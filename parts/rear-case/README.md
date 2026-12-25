@@ -11,6 +11,7 @@ A redraw of Squirrelbrain's rear case for the BTT SKR 2 on its own, once the Pi 
 | `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
 | `preview.png` | Outside, lid, lid off, a section through the fan, both cases on the frame, exploded |
 | `preview-riser-cutout.png` | The lid's cable cutout in the corner by the Z riser. Drawn before the fan moved: the grille and slots in it are the earlier layout |
+| `preview-cooling.png` | The heatsink clip and its 25 mm fan on the X and Y drivers under this lid, a section through them, and the lid |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 A remix of Squirrelbrain's **RatRig V-Minion Electronics Enclosure**
@@ -41,12 +42,22 @@ concave quarter-round, open from the seam to the top of the lid.
   the air crosses the board to the driver row and leaves through the slots above it.
 - **No Pi opening.** The rear face is a plain 5 mm wall.
 
-The fan was first drawn directly over the X and Y drivers, blowing down onto their heatsinks from 16 mm, with
-slots over the rest of the row. It was moved to the Z-riser edge at the owner's direction. Two things to know
-about where it is now: it no longer blows onto the heatsinks, and the half-moon and the riser cutout are both
-near it, so some of the air it brings in leaves there instead of crossing the board. Turning the fan over makes
-it an exhaust that pulls outside air in through the slots, straight onto the driver row; nothing in the case
-has to change for that.
+## Driver cooling
+
+Nothing in this case blows directly onto the drivers. Two things cool them:
+
+- **The heatsink clip** in `../skr2-driver-fan-clip/`, with its 25 mm fan, on the X and Y drivers, which run at
+  1.7 A. The temperature test passed with one of that folder's two prints on the drivers. Both fit under this
+  lid: 9.4 mm between the fan and the lid with the plain clip, 3.4 mm with the ducted one. The slots are straight
+  above it.
+- **Through-flow from the lid fan:** outside air in by the Z riser, across the board, out through the slots over
+  the driver row. On its own this is unproven. The half-moon and the riser cutout are both beside the fan, so
+  some of the air leaves there without crossing the board.
+
+The lid fan was first drawn directly over the X and Y drivers, blowing down onto their heatsinks from 16 mm, with
+no clip. It was moved to the Z-riser edge at the owner's direction (2026-12-25). Turning the fan over makes it an
+exhaust that pulls outside air in through the slots, straight onto the driver row; nothing in the case has to
+change for that.
 
 ## Board
 
@@ -68,8 +79,7 @@ PETG, no supports.
 
 ## To check before trusting it
 
-- **Cooling is unproven.** Once fitted, run the driver temperature test at 1.7 A (see the README at the top of
-  this repository). The clip in `../skr2-driver-fan-clip/` can stay on the X and Y heatsinks with this lid; the
-  fan above it is no longer in the way.
+- **Cooling in this case is unproven.** Once fitted, run the driver temperature test at 1.7 A (see the README at
+  the top of this repository) with the clip on. Leave the clip off only if the test also passes without it.
 - kevin's Y drag chain (Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573)
   is not in his model, so how it reaches the half-moon has not been checked.
