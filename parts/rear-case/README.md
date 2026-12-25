@@ -47,8 +47,9 @@ concave quarter-round, open from the seam to the top of the lid.
 Nothing in this case blows directly onto the drivers. Two things cool them:
 
 - **The heatsink clip** in `../skr2-driver-fan-clip/`, with its 25 mm fan, on the X and Y drivers, which run at
-  1.7 A. It is what passed the temperature test, and it fits under this lid: 9.4 mm between its fan and the lid
-  with the plain clip, 3.4 mm with the ducted one. The slots are straight above it.
+  1.7 A. The temperature test passed with one of that folder's two prints on the drivers. Both fit under this
+  lid: 9.4 mm between the fan and the lid with the plain clip, 3.4 mm with the ducted one. The slots are straight
+  above it.
 - **Through-flow from the lid fan:** outside air in by the Z riser, across the board, out through the slots over
   the driver row. On its own this is unproven. The half-moon and the riser cutout are both beside the fan, so
   some of the air leaves there without crossing the board.
