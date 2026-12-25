@@ -155,6 +155,11 @@ def T(m,mirror=False):
     if mirror: v=v[:,[1,0,2]]; f=f[:,::-1]
     return trimesh.Trimesh(v,f,process=True)
 out=sys.argv[1]
+env=box(-1,-1,-1,L-1.0,W+1,H+1)
+for piece in ((bottom^env)-outer).decompose():
+    v=np.asarray(piece.to_mesh().vert_properties)[:,:3]; print('  outside the shell before trimming: %.2f mm3 at X %.1f..%.1f Y %.1f..%.1f Z %.1f..%.1f'%(piece.volume(),*np.c_[v.min(0),v.max(0)].ravel()))
+bottom=bottom^(outer+box(L-0.02,-1,-1,L+3,W+1,H+1))        # nothing inside may stand out through the shell (the baffle seat's rim is beyond L)
+print('outside the shell (should be 0): bottom %.3f mm3, top %.3f mm3'%(((bottom^env)-outer).volume(),((top^env)-outer).volume()))
 for name,m in (('bottom',bottom),('top',top)):
     t_=T(m); print(f'{name:7s} watertight {t_.is_watertight} bodies {len(t_.split(only_watertight=False))} vol {t_.volume/1000:.1f} cm3 bounds {np.round(t_.bounds,2).tolist()}')
     t_.export(f'{out}/build-frame-{name}.stl')                # for the checks, in the build frame
