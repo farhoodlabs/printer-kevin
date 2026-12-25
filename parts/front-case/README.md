@@ -10,8 +10,8 @@ the SKR 2. It has a 5 V exhaust fan in the lid. Drawn 2026-12-25.
 | `kevin-front-case-bottom.stl` | Bottom, as it prints (floor on the bed), 139.5 × 104 × 57 mm |
 | `kevin-front-case-top.stl` | Lid, already turned for printing (lid face on the bed), 139.5 × 104 × 30.8 mm |
 | `build.py` | Source: `python build.py <out-dir> [Pi4_MOUNT.stl]` (numpy, shapely, trimesh, manifold3d). His mount's STL is optional and only adds reference bodies for checking |
-| `preview-assembly.png` | The case alone, on the frame beside the rear case, from above, opened and exploded (drawn before the fan was added) |
-| `preview-lid-and-bottoms.png` | The lid with the exhaust grille, both cases from above, and both bottoms |
+| `preview-assembly.png` | The case alone, on the frame with the rear case, both from above, lid off, the cable openings, exploded |
+| `preview-lid-and-bottom.png` | The lid's exhaust grille seen from the frame corner, and the bottom from both sides |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 ## Where the shapes come from

@@ -10,7 +10,7 @@ A redraw of Squirrelbrain's rear case for the BTT SKR 2 on its own, once the Pi 
 | `kevin-rear-case-top.stl` | Lid, already turned for printing (lid face on the bed), 136 × 139.5 × 30.8 mm |
 | `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
 | `preview.png` | Outside, lid, lid off, a section through the fan, both cases on the frame, exploded |
-| `preview-riser-cutout.png` | The lid's cable cutout in the corner by the Z riser (drawn before the fan moved) |
+| `preview-riser-cutout.png` | The lid's cable cutout in the corner by the Z riser. Drawn before the fan moved: the grille and slots in it are the earlier layout |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 A remix of Squirrelbrain's **RatRig V-Minion Electronics Enclosure**
