@@ -1,0 +1,167 @@
+# kevin
+
+kevin is a RatRig V-Minion, black and yellow, carrying most of Squirrelbrain's V-Minion mods and a growing set of
+its own parts. This repository holds what is known about the build and the printable parts drawn for it.
+
+- **What is fitted**, with part numbers and the numbers it runs at: this page.
+- **How it got there**, incidents and measurements: [`docs/notes.md`](docs/notes.md), the running log.
+- **The frame, measured**: [`docs/frame-geometry.md`](docs/frame-geometry.md), for anyone drawing parts that bolt
+  to a V-Minion with these mods.
+- **Parts drawn for kevin**: [`parts/`](parts/), each with its source script, print files and a README.
+
+The live Klipper and Moonraker configuration is in
+[farhoodliquor/printer-configs](https://git.farh.net/farhoodliquor/printer-configs) (`printer-kevin.cfg`,
+`toolhead-kevin.cfg`, `moonraker/moonraker-kevin.cfg` and the shared macro files). A copy of RatRig's published
+V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor/printers) under
+`parts/kevin/v-minion/`.
+
+State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
+
+## The machine
+
+| | |
+|---|---|
+| Base | RatRig V-Minion: cartesian, bed moves in Y, X on a cantilevered gantry, 180 × 180 × 180 mm |
+| Frame | 3060 extrusion: 270 mm under the bed, a 115 mm cross piece, a 345 mm column |
+| Travel in the config | X −4 to 180, Y −6 to 185, Z −1 to 180 mm |
+| Z drive | Squirrelbrain's belted Z ("Z Drive V2"), 80:16 reduction, 8 mm of travel per motor turn |
+| Cable chains | Squirrelbrain's Z and X drag chains; a cable chain on Y for the bed |
+| Toolhead | EVA 3 with Squirrelbrain's mod, Sherpa Mini extruder, two 5015 part-cooling blowers |
+| Hotend | Trianglelab CHC V6 with an ATC Semitec 104NT thermistor, 0.4 mm nozzle. A Phaetus Dragon HF is planned |
+| Probe | BLTouch, also the Z endstop |
+| Bed | Fabreeko HoneyBadger, 180 W at 24 V, on three silicone mounts with M4 screws |
+| Accelerometers | Two BTT ADXL345 V2.0 boards on USB, always connected: toolhead for X and Z, bed carriage for Y |
+| Extras | Orbiter filament sensor with an unload button, 14-LED strip, a USB webcam |
+| Colours and material | Black and yellow. kevin's own parts are PETG |
+
+### Motion
+
+| Axis | Motor | Driver current | Drive |
+|---|---|---|---|
+| X | OMC 17HM19-2004S, 0.9°, 2.0 A, 46 N·cm | 1.7 A | 20-tooth GT2 pulley, 40 mm per turn |
+| Y | OMC 17HM19-2004S | 1.7 A | 20-tooth GT2 pulley, 40 mm per turn |
+| Z | OMC 17HM15-0904S, 0.9°, 0.9 A (per the config's notes) | 0.8 A | belted, 80:16 |
+| Extruder | Sherpa Mini's motor | 0.85 A | rotation distance 4.637 |
+
+- TMC2209 drivers over UART, 64 microsteps with interpolation on X, Y and Z, 16 on the extruder.
+- **Limits:** X and Y 500 mm/s and 10,000 mm/s²; Z 80 mm/s and 3,000 mm/s². Set from step-loss ladders on
+  2026-12-24: Y ran clean at 600 mm/s and 10,000 mm/s² and lost steps at 12,500.
+- **Homing:** X and Y are sensorless at 40 mm/s, with the current dropped to 0.6 A for the home. Stall thresholds
+  110 (X) and 145 (Y). Z homes on the BLTouch.
+- **Input shaper**, measured 2026-12-25 at 1.7 A: X `mzv` 86.8 Hz, Y `3hump_ei` 108.8 Hz, Z `mzv` 52.4 Hz. Y has a
+  strong resonance near 63 Hz and a second near 120 Hz; the shaper's smoothing limit on Y is about 7,900 mm/s².
+- **1.7 A needs moving air on the drivers.** Without a fan the Y driver hit its 150°C shutdown while holding still.
+  With the clip in `parts/skr2-driver-fan-clip/` fitted, neither X nor Y raised the 120°C warning flag through a
+  resonance sweep and a ten-minute hold (2026-12-25). A long print in the closed case has not been checked yet.
+
+### Bed and probe
+
+- Mesh: 5 × 5 between (35, 5) and (175, 160). BLTouch offset from the nozzle: X +29, Y −14 mm.
+- Three bed mounts, adjusted with `SCREWS_TILT_CALCULATE` (probe points 22,102 / 97,65 / 97,140). On these
+  silicone mounts clockwise lowers the bed.
+- Bed limited to 100°C in the config; the hottest filament preset uses 80°C.
+
+## Electronics
+
+| | |
+|---|---|
+| Mainboard | BigTreeTech SKR 2 (STM32F429), since 2026-12-24. An SKR Mini E3 V3.0 before that |
+| Host | Raspberry Pi 4 on a microSD card |
+| Link | The Pi's UART to the SKR 2's TFT header (USART1) at 500,000 baud, three twisted wires |
+| Bootloader | Katapult on the same UART and baud, so the board is updated from the host with no power cycle |
+| Screen | Waveshare 4.3" DSI, 800 × 480, capacitive touch, running KlipperScreen |
+| Supply | 24 V. The bed alone draws 7.5 A |
+| Power relay | None at present. A 10 A relay module on the 24 V side is planned, in the front case |
+
+### What plugs in where on the SKR 2
+
+| Device | Connector | Pin |
+|---|---|---|
+| X motor | socket 1 | step `PE2`, dir `PE1`, enable `PE3`, UART `PE0` |
+| Y motor | socket 2 | `PD5`, `PD4`, `PD6`, `PD3` |
+| (empty) | socket 3 | |
+| Z motor | socket 4 (E0) | `PD15`, `PD14`, `PC7`, `PC6` |
+| Extruder motor | socket 5 (E1) | `PD11`, `PD10`, `PD13`, `PD12` |
+| X and Y stall signals | DIAG jumpers under sockets 1 and 2 only | `PC1`, `PC3` |
+| Driver power | on the board | `PC13`, must be on |
+| Hotend heater, thermistor | HE0, TH0 | `PB3`, `PA2` |
+| Bed heater, thermistor | BED, TB | `PD7`, `PA1` |
+| Part cooling fans | FAN2 | `PB5` |
+| Hotend fan | FAN1 | `PB6` |
+| Case fan, and the 25 mm driver fan with it | FAN0 | `PB7`, runs while the motors are on |
+| BLTouch | SERVOS (control) and Probe (trigger) | `PE5`, `PE4` |
+| LED strip | RGB | `PE6` |
+| Host | TFT header: the Pi's pin 8 to `PA10`, pin 10 to `PA9`, pin 6 to ground | |
+
+The filament sensor's two signals go to the Pi, not the board: filament sense on GPIO6 and the unload button on
+GPIO5, powered from the Pi's 3.3 V.
+
+Why the UART: the SKR 2's USB-A socket and its cables were unreliable. Klipper's batch mode put the link at about
+68% busy at 250,000 baud in the worst case this printer can ask for (0.5 mm segments at 500 mm/s and
+10,000 mm/s²), so it runs at 500,000.
+
+### Screen
+
+The Waveshare panel needs these lines in the Pi's `config.txt` for touch to work; the kernel's own driver for
+its touch controller does not:
+
+```
+display_auto_detect=0
+dtoverlay=vc4-kms-dsi-waveshare-800x480,disable_touch
+dtoverlay=rpi-ft5406
+```
+
+## Software
+
+- Klipper, mainline, v0.14.0 on both the host and the board. Kalico would be the only fork considered.
+- Moonraker v0.11, Mainsail, KlipperScreen v0.4.8, crowsnest for the camera, Obico.
+- Moonraker v0.11 checks the `Host` header: a host name that is not `.local` has to be listed under
+  `cors_domains` or the web interface cannot connect.
+- OrcaSlicer profiles, scaled to the limits above. Layer heights are whole multiples of 0.02 mm, one Z full step.
+
+| Profile | Outer / inner wall | Print acceleration | Travel |
+|---|---|---|---|
+| Standard, Strong | 165 / 335 mm/s | 4,200 mm/s² | 335 mm/s at 6,000 |
+| Faster | 335 / 415 | 5,600 | 415 at 8,000 |
+| Fastest | 500 / 500 | 7,000 | 500 at 10,000 |
+| TPU | 60 / 65 | 1,400 to 2,100 | 250 at 4,000 |
+
+With the current hotend the filament's flow limit, not these numbers, sets the speed on most walls.
+
+## The mods, and whose they are
+
+| Mod | By | Where |
+|---|---|---|
+| V-Minion | Rat Rig | [github.com/Rat-Rig/V-Minion](https://github.com/Rat-Rig/V-Minion), CC BY-NC-SA 4.0 |
+| Belted Z (Z Drive V2), Z and X drag chains | Squirrelbrain | [Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods) (whole machine), [134083](https://www.printables.com/model/134083-ratrig-v-minion-belted-z-assembly-mod) (first belted Z) |
+| Electronics enclosure and its Pi mounts | Squirrelbrain | [Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure), CC BY-NC-SA 4.0 |
+
+The case fitted now is Squirrelbrain's lid, with a cable cutout added in the corner by the Z riser, on a taller
+version of his bottom, with the Pi and the SKR 2 sharing it.
+
+## Parts in this repository
+
+| Folder | What | State |
+|---|---|---|
+| [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on his own Pi mount, the relay, a 5 V exhaust fan | Drawn, checked in the model, **unprinted** |
+| [`parts/rear-case/`](parts/rear-case/) | His rear case redrawn for the SKR 2 alone: driver row under the vent slots, a 24 V intake fan in the lid | Drawn, checked in the model, **unprinted** |
+| [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | Clip **fitted**; it is what the 1.7 A test passed with |
+| [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e | Drawn, **unprinted** |
+| [`tools/`](tools/) | `stepbox.py`, a small STEP reader used to measure the frame; `render.py`, the renderer for the previews | |
+
+Every part is generated by a Python script (numpy, shapely, trimesh, manifold3d) that sits beside its print
+files, with the dimensions and where each came from at the top.
+
+### Not here, on purpose
+
+- **Logos.** kevin's lid and screen carry third-party marks for personal use. Those files are not published.
+- **Parts whose licence is not known:** the reworked mount and frame for the Waveshare screen, the arm the camera
+  hangs from, and the DIN-rail holders.
+- **Anything about the network or accounts.** Host names, addresses and tokens stay on the host.
+
+## Licence
+
+- This repository's own work (notes, scripts, the fan clip, the webcam adapter): GPL-3.0, see `LICENSE`.
+- `parts/front-case/` and `parts/rear-case/` are remixes of Squirrelbrain's enclosure and carry its licence,
+  **CC BY-NC-SA 4.0**: share and adapt with credit, not for sale, under the same licence. Each has its own
+  `LICENSE`.

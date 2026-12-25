@@ -1,0 +1,173 @@
+"""kevin rear case, reworked for the SKR 2 alone (the Pi moves to the front case): Squirrelbrain's rear enclosure
+redrawn with the board turned so its driver row runs along the rear wall under the lid's vent slots, and a 40 mm
+intake fan behind a honeycomb grille in the lid, over the X and Y drivers.
+
+Outer shape, frame interface, cable baffle seat and half-moon cable opening are his (Printables 303376, CC BY-NC-SA
+4.0), measured from his parts and from his full machine model (Printables 310673).
+
+Build frame: X from the bed extrusion's side face outward along the stem, Y from the stem's REAR face rearward,
+Z up. That frame is left-handed on the machine, so the finished meshes are mirrored (X and Y swapped) at the end:
+the output is in his part coordinates (x from the stem, y from the bed extrusion).
+usage: build_rear.py outdir
+"""
+import sys, pickle, numpy as np, trimesh
+from manifold3d import Manifold, CrossSection
+from shapely.geometry import Polygon, Point, box as sbox, LineString
+from shapely.geometry.polygon import orient
+from shapely.ops import unary_union
+from shapely import affinity
+SEG=64
+L,W,H=138.0,136.0,60.0
+SEAM=29.16; FLOOR=4.0; LID=3.0; WALL=5.0; ZIN=H-LID
+CT=12.17; CB=14.67
+VC=11.17; VC0=4.67                  # corner bevels: rear / baffle corner, and rear / bed-extrusion corner
+GLAND_Y,GLAND_Z=W-37.0,32.5
+T_SLOTS=(15.0,45.0)
+CUT=[(0,0),(37.5,0),(36,1.5),(36,8.5),(33.41,8.5),(8,33.91),(8,36.5),(1.5,36.5),(0,38)]
+                                    # his lid's outline round the cast corner bracket (legs 35.5 long, 7.5 thick): it follows
+                                    # the bracket above the seam; below the seam the corner stays square, as his
+SETX,SET=54.0,4.0
+PLATE_BOLTS=[(70.0,0),(100.0,0),(130.0,0),(130.0,1)]
+M5_STEM=[(41.0,0)]; M5_BASE=[(23.0,0),(93.0,0)]          # his three M5, lower slots
+MOON=(47.5,63.5,6.98,8.0)
+SLOT_W,SLOT_P=3.0,6.0
+RISER=(120.0,128.0,7.0,15.0,8.0)    # the owner's cable cutout in the lid's corner by the Z riser (from kevin's lid, "wires-v5"): the
+                                    # stem-side wall stops at 120 from the bed extrusion, the baffle-end wall starts 15 from the stem,
+                                    # joined by an 8 mm concave quarter-round; open from the seam up
+# ---- SKR 2 (BTT size drawing: 109.67 x 84.30, holes 101.85 x 76.30). Board x from its left edge, y from its
+# driver edge. Driver edge toward the rear wall; on the machine the board's right edge is then toward the bed extrusion.
+BX,BY=124.0,121.0                   # build X of the board's left edge, build Y of its driver edge
+BOARD=(109.67,84.30); HOLES=[(3.91,4.0),(105.76,4.0),(3.91,80.30),(105.76,80.30)]
+SOCKETS=[11.4,33.1,54.8,76.5,98.2]; SOCKET_Y=15.35       # X, Y, (empty), Z, E; scaled from BTT's drawing, +-0.5
+POST_H=5.0                          # board underside 5 above the floor
+FAN=(110.0,39.5)                    # 40 mm intake fan at the stem-side edge near the Z riser (the owner, 2026-12-25); it was first
+                                    # drawn over the X and Y drivers. Air crosses the board to the vent slots over the driver row
+N_SLOTS=15
+FAN_PITCH=32.0
+CL=0.2
+def cs(poly):
+    out=[]
+    for p in getattr(poly,'geoms',[poly]):
+        p=orient(p,1.0); out.append(np.asarray(p.exterior.coords)[:-1]); out+=[np.asarray(h.coords)[:-1] for h in p.interiors]
+    return CrossSection(out)
+def prism_z(poly,z0,z1): return Manifold.extrude(cs(poly),z1-z0).translate([0,0,z0])
+def prism_x(poly_yz,x0,x1): return Manifold.extrude(cs(poly_yz),x1-x0).transform(np.array([[0,0,1,x0],[1,0,0,0],[0,1,0,0]],float))
+def cyl(x,y,z0,z1,r): return Manifold.cylinder(z1-z0,r,r,SEG).translate([x,y,z0])
+def cyl_y(x,z,y0,y1,r): return Manifold.cylinder(y1-y0,r,r,SEG).rotate([-90,0,0]).translate([x,y0,z])
+def cyl_x(y,z,x0,x1,r): return Manifold.cylinder(x1-x0,r,r,SEG).rotate([0,90,0]).translate([x0,y,z])
+def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
+def hexagon(r,rot=0): return Polygon([(r*np.cos(np.radians(rot+60*i)),r*np.sin(np.radians(rot+60*i))) for i in range(6)])
+def stadium(x0,y0,x1,y1,r): return LineString([(x0,y0),(x1,y1)]).buffer(r,32)
+def halfspace(n,d):
+    n=np.array(n,float); z=n/np.linalg.norm(n); x=np.cross([0,0,1.0],z)
+    x=np.array([1.0,0,0]) if np.linalg.norm(x)<1e-9 else x/np.linalg.norm(x); y=np.cross(z,x)
+    return Manifold.cube([2000,2000,1000]).translate([-1000,-1000,-1000]).transform(np.c_[x,y,z,z*d/np.linalg.norm(n)])
+def nut_trap(x,y,z,ang,reach,af=5.8,h=2.7):
+    r=af/np.sqrt(3)
+    g=unary_union([affinity.rotate(hexagon(r,30),ang,origin=(0,0)),affinity.rotate(sbox(0,-af/2,reach,af/2),ang,origin=(0,0))])
+    return prism_z(affinity.translate(g,x,y),z,z+h)
+
+# ---------------- shell (his outer planes; the rear wall is a plain 5 mm wall now that the Pi opening is gone)
+plan_low=Polygon([(0,0),(L,0),(L,W-VC),(L-VC,W),(VC0,W),(0,W-VC0)]).difference(sbox(SETX,-1,L+1,SET))
+plan_high=plan_low.difference(Polygon(CUT))
+p_out=Polygon([(0,0),(W-CB,0),(W,CB),(W,H-CT),(W-CT,H),(0,H)])
+t=3.0*np.sqrt(2)
+p_in =Polygon([(WALL,FLOOR),(W-CB-t+FLOOR,FLOOR),(W-WALL,CB+t-WALL),(W-WALL,H-CT-t+WALL),(W-CT-t+LID,ZIN),(WALL,ZIN)])
+OUT_PLANES=[((1,0,-1),L-9.5),((1,0,1),L+55.5),                                  # chamfers under and along the top of the baffle end
+            ((1,2,-1),377.27+(L-138)+2*(W-136)),((1,2,1),439.78+(L-138)+2*(W-136)),   # corner facets, rear / baffle corner
+            ((-1,2,-1),245.78+2*(W-136)),((-1,2,1),308.27+2*(W-136))]            # corner facets, rear / bed-extrusion corner
+def stack(lo,hi): return prism_z(lo,-1,SEAM)+prism_z(hi,SEAM-0.001,H+1)
+outer=prism_x(p_out,-1,L+1)^stack(plan_low,plan_high)
+for n,d in OUT_PLANES: outer=outer^halfspace(n,d)
+inner=prism_x(p_in,-1,L+1)^stack(plan_low.buffer(-WALL,join_style=2),plan_high.buffer(-WALL,join_style=2))
+inner=inner^halfspace((1,0,-1),L-9.5-t)
+for n,d in OUT_PLANES[2:]: inner=inner^halfspace(n,d-3.0*np.sqrt(6))
+case=outer-inner
+
+# ---------------- lid: vent slots over the whole driver row, intake grille + fan at the stem-side edge near the Z riser
+k=1/np.sqrt(2); CHL=CT*np.sqrt(2)
+mid=BX-(SOCKETS[0]+SOCKETS[-1])/2
+slot_x=[mid+(i-(N_SLOTS-1)/2)*SLOT_P for i in range(N_SLOTS)]      # centred on the driver row, over all five sockets
+for xc in slot_x:
+    a=Manifold.extrude(cs(stadium(0,4.2+SLOT_W/2,0,CHL+3,SLOT_W/2)),9.0).translate([0,0,-1.0])
+    a=a.transform(np.array([[1,0,0,xc],[0,-k,-k,W],[0,k,-k,H-CT]],float))
+    case=case-a-prism_z(stadium(xc,W-CT-5+SLOT_W/2,xc,W-CT+1,SLOT_W/2),ZIN-1,H+1)
+cells=[]; px=6.2; py=px*np.sqrt(3)/2
+for j in range(-4,5):
+    for i in range(-4,5):
+        cx=i*px+(px/2 if j%2 else 0); cy=j*py
+        if np.hypot(cx,cy)<=15.6: cells.append(affinity.translate(hexagon(2.5/np.cos(np.pi/6),30),FAN[0]+cx,FAN[1]+cy))
+case=case-prism_z(unary_union(cells),ZIN-1,H+1)
+for sx in(-1,1):
+    for sy in(-1,1):
+        x,y=FAN[0]+sx*FAN_PITCH/2,FAN[1]+sy*FAN_PITCH/2
+        case=case-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
+
+# ---------------- his cable baffle seat on the outward end
+def octo(s,c): h=s/2; return Polygon([(-h+c,-h),(h-c,-h),(h,-h+c),(h,h-c),(h-c,h),(-h+c,h),(-h,h-c),(-h,-h+c)])
+FLANGE=Polygon([(0,11),(0,2),(2,0),(11,0),(13,2),(25,2),(27,0),(36,0),(38,2),(38,11),(36,13),(36,25),(38,27),(38,36),(36,38),
+                (27,38),(25,36),(13,36),(11,38),(2,38),(0,36),(0,27),(2,25),(2,13)])
+seat=affinity.translate(FLANGE.buffer(0.3,join_style=2),GLAND_Y-19,GLAND_Z-19)
+case=case+Manifold.batch_hull([prism_x(affinity.translate(octo(45,4.05),GLAND_Y,GLAND_Z),L-0.01,L),
+                               prism_x(affinity.translate(octo(42,3.2),GLAND_Y,GLAND_Z),L+1.49,L+1.5)])
+case=case+box(L-5.5,GLAND_Y-21,GLAND_Z-17,L-WALL+0.01,GLAND_Y+21,GLAND_Z+17)
+case=case-prism_x(seat,L-1.5,L+3)
+case=case-cyl_x(GLAND_Y,GLAND_Z,L-6.5,L+3,11.0)-Manifold.cylinder(3.0,14.0,11.0,SEG).rotate([0,90,0]).translate([L-5.51,GLAND_Y,GLAND_Z])
+for sy in(-16,16):
+    for sz in(-16,16): case=case-cyl_x(GLAND_Y+sy,GLAND_Z+sz,L-6.5,L+3,2.0)
+
+# ---------------- his half-moon cable opening (Y cable chain, and the link to the front case)
+moon=unary_union([sbox(MOON[0],-2,MOON[1],MOON[2]),Point((MOON[0]+MOON[1])/2,MOON[2]).buffer(MOON[3],96)])
+case=case-prism_z(moon,SEAM,H+1)
+
+# ---------------- the owner's cable cutout by the Z riser
+riser=unary_union([sbox(RISER[0],-5,L+5,RISER[2]),sbox(RISER[1],-5,L+5,RISER[3]),Point(RISER[1],RISER[2]).buffer(RISER[4],96)])
+case=case-prism_z(riser,SEAM,H+1)
+
+# ---------------- frame
+for x,i in M5_STEM: case=case-cyl_y(x,T_SLOTS[i],-1,12,2.75)-cyl_y(x,T_SLOTS[i],3.0,12,4.8)
+for y,i in M5_BASE: case=case-cyl_x(y,T_SLOTS[i],-1,12,2.75)-cyl_x(y,T_SLOTS[i],3.0,12,4.8)
+for x,i in PLATE_BOLTS: case=case-cyl_y(x,T_SLOTS[i],SET-1,SET+WALL+1,6.0)
+
+# ---------------- split: the two frame-side walls are full height on the BOTTOM beyond the cast corner
+full_plan=unary_union([sbox(MOON[1],0,123.0,SET+WALL),sbox(0,38+WALL,WALL,120.0)])   # the stem-side wall is the BOTTOM's only past the half-moon; the short piece before it hangs from the lid, as his
+low=box(-5,-5,-5,L+10,W+10,SEAM)
+bottom=case^(low+prism_z(full_plan,SEAM-0.01,ZIN))
+top=case-(low+prism_z(full_plan.buffer(CL,join_style=2),SEAM-0.01,ZIN))
+
+# ---------------- BOTTOM fittings
+ZB=FLOOR+POST_H
+for hx,hy in HOLES:
+    x,y=BX-hx,BY-hy; ang=90 if hy<40 else -90
+    bottom=bottom+box(x-4,y-4,FLOOR-0.01,x+4,y+4,ZB-1.2)+cyl(x,y,ZB-1.3,ZB,3.4)
+    bottom=bottom-cyl(x,y,FLOOR-1.0,ZB+1,1.7)-nut_trap(x,y,FLOOR+0.5,ang,5.0,h=2.6)
+# lid screws: two posts and two wall bosses; nut slots near the top
+POSTS=[(129.2,120.0,180,'post',4.25),(85.0,SET+WALL+4.25,90,'post',4.75),(112.0,SET+WALL+4.25,90,'post',4.75),(9.5,104.75,-90,'boss',0)]
+for x,y,ang,kind,r in POSTS:
+    bottom=bottom+(cyl(x,y,FLOOR-0.01,ZIN,r) if kind=='post' else box(WALL-0.01,y-4.75,FLOOR-0.01,13.5,y+4.75,ZIN))
+for x,y,ang,kind,r in POSTS:
+    bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,7.0)
+    keep=cyl(x,y,SEAM-0.01,ZIN+0.01,r+0.3) if kind=='post' else box(WALL-0.3,y-5.05,SEAM-0.01,13.8,y+5.05,ZIN+0.01)
+    top=top-keep-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
+
+def T(m,mirror=False):
+    g=m.to_mesh(); v=np.asarray(g.vert_properties)[:,:3].copy(); f=np.asarray(g.tri_verts).copy()
+    if mirror: v=v[:,[1,0,2]]; f=f[:,::-1]
+    return trimesh.Trimesh(v,f,process=True)
+out=sys.argv[1]
+for name,m in (('bottom',bottom),('top',top)):
+    t_=T(m); print(f'{name:7s} watertight {t_.is_watertight} bodies {len(t_.split(only_watertight=False))} vol {t_.volume/1000:.1f} cm3 bounds {np.round(t_.bounds,2).tolist()}')
+    t_.export(f'{out}/build-frame-{name}.stl')                # for the checks, in the build frame
+    p=T(m,mirror=True)                                         # as on the machine
+    p.export(f'{out}/assembled-{name}.stl')
+    if name=='top': p.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0]))
+    p.apply_translation(-p.bounds[0]); p.export(f'{out}/kevin-rear-case-{name}.stl'); print('   print file',p.extents.round(2),'watertight',p.is_watertight,'volume ok',p.volume>0)
+# ---------------- reference bodies (build frame)
+B=lambda a,b: trimesh.creation.box(bounds=[a,b])
+zt=ZB+1.6
+ref={'pcb':B([BX-BOARD[0],BY-BOARD[1],ZB],[BX,BY,zt]),'fan':B([FAN[0]-20,FAN[1]-20,ZIN-10.5],[FAN[0]+20,FAN[1]+20,ZIN-0.05]),
+     'drivers':trimesh.util.concatenate([B([BX-s-7.65,BY-SOCKET_Y-10.2,zt],[BX-s+7.65,BY-SOCKET_Y+10.2,zt+9.0]) for i,s in enumerate(SOCKETS) if i!=2]),
+     'sinks':trimesh.util.concatenate([B([BX-s-4.5,BY-SOCKET_Y-4.25,zt+9.0],[BX-s+4.5,BY-SOCKET_Y+4.25,zt+20.0]) for i,s in enumerate(SOCKETS) if i!=2]),
+     'plugs':trimesh.util.concatenate([B([BX-s-6,BY-7.5,zt],[BX-s+6,BY-1.0,zt+11.0]) for s in SOCKETS])}
+pickle.dump(dict(ref=ref,L=L,W=W,FAN=FAN,BX=BX,BY=BY,slot_x=slot_x,ZB=ZB),open(f'{out}/ref.pkl','wb'))
+print('slots',len(slot_x),'at X',np.round(slot_x,1).tolist(),'| fan centre',np.round(FAN,2),'| sockets at X',[round(BX-s,1) for s in SOCKETS],'Y',BY-SOCKET_Y,'| heatsink tops Z',zt+20.0,'fan underside',ZIN-10.5)
