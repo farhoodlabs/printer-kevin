@@ -1,7 +1,7 @@
 """kevin front case v4: a Squirrelbrain-style clamshell for the Pi 4 (on Squirrelbrain's own Pi4_MOUNT, unmodified,
 tray down) and a 10 A relay module, for the corner in FRONT of the V-Minion's cross piece (stem).
 
-Profile, walls, chamfers, vent slots, Pi opening and gland seat are measured from Squirrelbrain's V-Minion
+Profile, walls, chamfers, Pi opening and gland seat are measured from Squirrelbrain's V-Minion
 electronics enclosure (Printables 303376, CC BY-NC-SA 4.0). The frame it bolts to is measured from his full machine
 model (Printables 310673, "RatRig_V-Minion with SB Mods 301223.step"); the front corner is the mirror image of the
 rear one his case sits in, except that the Y idler starts 80 mm forward of the stem.
@@ -20,7 +20,7 @@ SEG=64
 # ---- Squirrelbrain's profile
 L,W,H=138.0,104.0,60.0       # his length (139.5 with the baffle rim): it stops 5.5 short of the side leg
 SEAM=29.16; FLOOR=4.0; LID=3.0; WALL=5.0
-CT=12.17; CB=14.67                  # lid chamfer (vent slots) and underside chamfer on the Pi side
+CT=12.17; CB=14.67                  # lid chamfer and underside chamfer on the Pi side (his lid's vent slots are left out: see FAN)
 LEDGE,LINTEL,LW=20.5,44.2,11.0      # the Pi mount's wall stands on the ledge, under the lintel; both 11 deep
 ZIN=H-LID
 VC=11.17                            # 45 degree bevel on the Pi / baffle corner
@@ -30,8 +30,12 @@ END_PLANES=[((1,0,-1),L-9.5),         # 9.5 chamfer under the baffle end
             ((1,2,-1),313.27-138.0+L),# lower corner facet between the Pi side's underside chamfer and the corner bevel
             ((1,2,1),375.78-138.0+L)] # upper corner facet
 X0=5.85                             # Pi mount: case X = X0 + local y
+XC=X0+(5.0+119.3)/2                 # centre of the Pi opening along the case (the mount's wall runs from local 5 to 119.3)
+# the corner by the Y idler: the baffle corner's bevel and two facets, mirrored about the opening's centre, so the Pi
+# face ends the same way on both sides of the opening (1.38 mm of face beside it). The end wall is set back 6 for the
+# idler, so the bevel comes out 3.17 deep where his own corner there, with the wall 6 further out, has 4.67.
+IDLER_PLANES=[((-1,1,0),L+W-VC-2*XC),((-1,2,-1),313.27-138.0+L-2*XC),((-1,2,1),375.78-138.0+L-2*XC)]
 LIP=(6.0,10.3,34.14,51.48)          # the mount's key lip above its wall: local x and y ranges
-SLOT_W,SLOT_P,SLOT_N=3.0,6.0,13
 GLAND_Y,GLAND_Z=W-37.0,32.5         # his gland sits 37 from the Pi face, on the Pi's USB sockets
 # ---- frame, from his full model (case frame)
 T_SLOTS=(15.0,45.0)                 # 3060 slot centres
@@ -49,7 +53,9 @@ LEG=(min(143.5,L),31.5)             # side leg: X from 145, Y to 30 (20 tall). O
 MOON=(47.5,63.5,6.98,8.0)           # cable opening matching the rear lid's: slot X 47.5..63.5 in the stem-side wall, open
                                     # from the seam up, and a half-round r 8 in the lid centred 6.98 in (his lid, mirrored)
 FAN=(88.0,31.0); FAN_PITCH=32.0    # 40 x 40 x 10 exhaust fan (5 V, off the Pi's supply) under a honeycomb grille in the lid, at the
-                                    # back over the relay: air comes in at the front vents and crosses the Pi (the owner, 2026-12-25)
+                                    # back over the relay. Air comes in through the floor honeycomb, up through the holes in the
+                                    # mount's tray onto the Pi's component side, and out at the back. The lid has no vent slots over
+                                    # the Pi: they would let air run under the lid straight to the fan (the owner, 2026-12-25)
 CL=0.2
 def cs(poly):
     out=[]
@@ -82,7 +88,7 @@ def stack(lo,hi): return prism_z(lo,-1,SEAM)+prism_z(hi,SEAM-0.001,H+1)
 p_out=Polygon([(0,0),(W-CB,0),(W,CB),(W,H-CT),(W-CT,H),(0,H)])
 p_in =Polygon([(WALL,FLOOR),(W-16,FLOOR),(W-16,10),(W-LW,15),(W-LW,50),(W-18,ZIN),(WALL,ZIN)])
 outer=prism_x(p_out,-1,L+1)^stack(plan,plan_hi)
-for n,d in END_PLANES: outer=outer^halfspace(n,d)
+for n,d in END_PLANES+IDLER_PLANES: outer=outer^halfspace(n,d)
 inner=prism_x(p_in,-1,L+1)^stack(plan.buffer(-WALL,join_style=2),plan_hi.buffer(-WALL,join_style=2))
 inner=inner^halfspace((1,0,-1),L-9.5-3.0*np.sqrt(2))      # 3 mm of wall along the chamfer under the baffle end, as his
 case=outer-inner
@@ -94,14 +100,6 @@ op=affinity.translate(wall_o.buffer(0.3,join_style=2),X0,LEDGE).intersection(sbo
 case=case-Manifold.extrude(cs(op),LW+1.02).transform(np.array([[1,0,0,0],[0,0,-1,W+1.0],[0,1,0,0]],float))
 case=case-box(X0+LIP[2]-0.4,W+5-LIP[1]-0.4,LINTEL-0.01,X0+LIP[3]+0.4,W+5-LIP[0]+0.2,LINTEL+2.2)   # key lip pocket, 0.8 skin outside
 case=case-box(X0+78.5,W-LW-0.01,17.0,X0+99.5,W-6.6,LEDGE+0.01)        # relief under the USB sockets (1.6 below the tray)
-
-# ---------------- vent slots across the lid chamfer, over the Pi
-k=1/np.sqrt(2); xc0=X0+52.3-(SLOT_N-1)*SLOT_P/2; CHL=CT*np.sqrt(2)
-for i in range(SLOT_N):
-    xc=xc0+i*SLOT_P
-    a=Manifold.extrude(cs(stadium(0,4.2+SLOT_W/2,0,CHL+3,SLOT_W/2)),9.0).translate([0,0,-1.0])
-    a=a.transform(np.array([[1,0,0,xc],[0,-k,-k,W],[0,k,-k,H-CT]],float))
-    case=case-a-prism_z(stadium(xc,W-CT-5+SLOT_W/2,xc,W-CT+1,SLOT_W/2),ZIN-1,H+1)
 
 # ---------------- exhaust fan grille in the lid (same grille as the rear case's intake)
 gc=[]; gpx=6.2; gpy=gpx*np.sqrt(3)/2

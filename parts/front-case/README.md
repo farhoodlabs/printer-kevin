@@ -12,6 +12,7 @@ the SKR 2. It has a 5 V exhaust fan in the lid. Drawn 2026-12-25.
 | `build.py` | Source: `python build.py <out-dir> [Pi4_MOUNT.stl]` (numpy, shapely, trimesh, manifold3d). His mount's STL is optional and only adds reference bodies for checking |
 | `preview-assembly.png` | The case alone, on the frame with the rear case, both from above, lid off, the cable openings, exploded |
 | `preview-lid-and-bottom.png` | The lid's exhaust grille seen from the frame corner, and the bottom from both sides |
+| `preview-idler-corner.png` | The bevelled corner by the Y idler: on the frame from the front and from above, and alone |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 ## Where the shapes come from
@@ -26,8 +27,12 @@ measured from his parts and redrawn:
   lid's Pi-side edge and a 14.67 mm one under it.
 - The bevels at the baffle end, taken as planes from his parts: an 11.17 mm bevel on the corner beside the Pi
   face, the two sloping facets that join it to the Pi side's chamfers, a 4.5 mm chamfer along the end's top edge
-  and a 9.5 mm one under it. The corner at the other end of the Pi face is left square: it sits against the idler.
-- The vent slots: 13 slots, 3 mm wide at 6 mm pitch, across the lid chamfer.
+  and a 9.5 mm one under it.
+- The corner at the other end of the Pi face, by the Y idler: the same bevel and two facets, mirrored about the
+  Pi opening, so the face ends alike on both sides with 1.4 mm of face beside the opening. The bevel comes out
+  3.17 mm deep. His own corner there has 4.67 mm, which does not fit here: the end wall stands 6 mm in for the
+  idler, and 4.67 mm would cut into the opening.
+- His lid's 13 vent slots are left out on purpose, so the lid chamfer is plain: see Air, below.
 - The Pi opening: his mount's wall is 114.3 × 23.4 mm; it stands on a ledge 20.5 mm up, under the lid's edge at
   44.2 mm, with 0.3 mm of clearance round it.
 - The cut round the corner bracket: above the seam his lid steps round the cast bracket (8 mm clear of each
@@ -97,10 +102,14 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   the relay bay, clear of the relay. The baffle opening on the outward end is in line with the Pi's USB sockets.
   A flat notch at the seam beside it takes the DSI ribbon.
 - **Air.** A 40 × 40 × 10 mm exhaust fan (5 V, off the Pi's supply; the owner, 2026-12-25) hangs under a honeycomb
-  grille in the lid at the back, over the relay (19 mm above it). Air comes in through the vent slots along the
-  front edge and through a honeycomb in the floor under the tray, crosses the Pi and leaves at the back. The
-  fan was first drawn over the Pi, 9 mm from the slots, where most of the air would have gone straight from slot
-  to fan. The grille is the same as the rear case's intake.
+  grille in the lid at the back, over the relay (19 mm above it). Air comes in through the honeycomb in the floor
+  (51 cells, about 1,100 mm² open), which is under the Pi's processor. It rises through the holes in the mount's
+  tray onto the Pi's component side, which faces down, then crosses to the back and leaves through the fan. In
+  his model the floor is 16.5 mm above the table, on the printer's rubber feet.
+  The lid has no vent slots. Slots over the Pi, as on his lid, would let air run along under the lid, over the
+  back of the board, straight to the fan (the owner, 2026-12-25). The fan grille, about 410 mm² open, is the
+  narrowest opening in the path. The half-moon cable opening is near the fan, so some air comes in there without
+  crossing the Pi; the cables through it fill part of it. The grille is the same as the rear case's intake.
 - **Which half carries which wall.** The two frame-side walls are full height on the bottom only where they are
   plain: past the half-moon on the cross-piece side and up to the idler on the bed-extrusion side, each stopping
   short of the frame-bolt hole in the upper slot. The rest hangs from the lid, as on his.
