@@ -6,7 +6,8 @@ machine model, "RatRig_V-Minion with SB Mods 301223.step"
 Drive V2 and the Z and X drag chains, as kevin does. `tools/stepbox.py` reads the position and corner points of
 every part in a STEP assembly without a CAD kernel; that is how these were taken.
 
-Not in that model, so not covered: kevin's Y cable chain and its own spool holder.
+Not in that model, so not covered: kevin's Y drag chain (Squirrelbrain's Y-axis chain on 6d6178's fixed frame
+mount, Printables 155232 and 445573) and its spool holder (DJ_Designs' front-mounted one, Printables 548546).
 
 ## The three extrusions
 

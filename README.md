@@ -25,13 +25,15 @@ State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
 | Frame | 3060 extrusion: 270 mm under the bed, a 115 mm cross piece, a 345 mm column |
 | Travel in the config | X −4 to 180, Y −6 to 185, Z −1 to 180 mm |
 | Z drive | Squirrelbrain's belted Z ("Z Drive V2"), 80:16 reduction, 8 mm of travel per motor turn |
-| Cable chains | Squirrelbrain's Z and X drag chains; a cable chain on Y for the bed |
-| Toolhead | EVA 3 with Squirrelbrain's mod, Sherpa Mini extruder, two 5015 part-cooling blowers |
+| Cable chains | Squirrelbrain's Z and X drag chains, and his Y-axis drag chain (3-hole version) on 6d6178's fixed frame mount |
+| Toolhead | EVA 3 with Squirrelbrain's front-fixed hotend mod (FBS/Narrow), Sherpa Mini extruder, two 5015 part-cooling blowers |
 | Hotend | Trianglelab CHC V6 with an ATC Semitec 104NT thermistor, 0.4 mm nozzle. A Phaetus Dragon HF is planned |
 | Probe | BLTouch, also the Z endstop |
 | Bed | Fabreeko HoneyBadger, 180 W at 24 V, on three silicone mounts with M4 screws |
 | Accelerometers | Two BTT ADXL345 V2.0 boards on USB, always connected: toolhead for X and Z, bed carriage for Y |
-| Extras | Orbiter filament sensor with an unload button, 14-LED strip, a USB webcam |
+| Spool holder | DJ_Designs' front-mounted holder |
+| Lighting | A 14-LED Neopixel strip inside a 3030 slot, in andre2000's holders under Biny's clear diffuser |
+| Extras | Orbiter filament sensor with an unload button, a USB webcam |
 | Colours and material | Black and yellow. kevin's own parts are PETG |
 
 ### Motion
@@ -70,7 +72,7 @@ State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
 | Link | The Pi's UART to the SKR 2's TFT header (USART1) at 500,000 baud, three twisted wires |
 | Bootloader | Katapult on the same UART and baud, so the board is updated from the host with no power cycle |
 | Screen | Waveshare 4.3" DSI, 800 × 480, capacitive touch, running KlipperScreen |
-| Supply | 24 V. The bed alone draws 7.5 A |
+| Supply | 24 V, a Mean Well UHP-350 going by the support it sits in (Aldoale's slim support). The bed alone draws 7.5 A |
 | Power relay | None at present. A 10 A relay module on the 24 V side is planned, in the front case |
 
 ### What plugs in where on the SKR 2
@@ -130,11 +132,21 @@ With the current hotend the filament's flow limit, not these numbers, sets the s
 
 ## The mods, and whose they are
 
-| Mod | By | Where |
-|---|---|---|
-| V-Minion | Rat Rig | [github.com/Rat-Rig/V-Minion](https://github.com/Rat-Rig/V-Minion), CC BY-NC-SA 4.0 |
-| Belted Z (Z Drive V2), Z and X drag chains | Squirrelbrain | [Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods) (whole machine), [134083](https://www.printables.com/model/134083-ratrig-v-minion-belted-z-assembly-mod) (first belted Z) |
-| Electronics enclosure and its Pi mounts | Squirrelbrain | [Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure), CC BY-NC-SA 4.0 |
+| Part | By | Where | Licence |
+|---|---|---|---|
+| V-Minion | Rat Rig | [github.com/Rat-Rig/V-Minion](https://github.com/Rat-Rig/V-Minion) | CC BY-NC-SA 4.0 |
+| Belted Z (Z Drive V2), Z and X drag chains | Squirrelbrain | [Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods) (whole machine), [134083](https://www.printables.com/model/134083-ratrig-v-minion-belted-z-assembly-mod) (first belted Z) | see the pages |
+| Y-axis drag chain, 3-hole version | Squirrelbrain | [Printables 155232](https://www.printables.com/model/155232) | see the page |
+| Fixed frame mount for that Y chain. His frame mount runs into the 3030 corner bracket; this one clears it | 6d6178 | [Printables 445573](https://www.printables.com/model/445573-fixed-y-chain-frame-mount-for-squirrelbrain-v-mini) | CC BY-SA |
+| Electronics enclosure and its Pi mounts | Squirrelbrain | [Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure) | CC BY-NC-SA 4.0 |
+| EVA 3 FBS/Narrow, front fixed: the hotend is held from the front of the toolhead, not through its sides | Squirrelbrain | [Printables 301153](https://www.printables.com/model/301153-eva-3_fbsnarrow-front-fixed-mod) | CC BY-NC-SA |
+| Spool holder, front mounted: two M6 screws into 3030 T-nuts, spools up to 76 mm wide, leaves the side of the extrusion free for the belted Z | DJ_Designs | [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA |
+| Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
+| Neopixel holder that sits inside a 3030 slot | andre2000 | [Printables 343959](https://www.printables.com/model/343959-3030-extrusion-neopixel-inline-holder) | CC BY-SA |
+| Light diffuser for a 3030 slot, printed in clear filament | Biny | [Printables 294993](https://www.printables.com/model/294993-3030-slot-light-difuser) | CC BY |
+
+Licences are as each page showed them on 2026-12-25. None of these files are in this repository: get them from
+their pages. CC BY-ND means the power supply support may be passed on only unchanged.
 
 The case fitted now is Squirrelbrain's lid, with a cable cutout added in the corner by the Z riser, on a taller
 version of his bottom, with the Pi and the SKR 2 sharing it.

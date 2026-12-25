@@ -71,4 +71,5 @@ PETG, no supports.
 - **Cooling is unproven.** Once fitted, run the driver temperature test at 1.7 A (see the README at the top of
   this repository). The clip in `../skr2-driver-fan-clip/` can stay on the X and Y heatsinks with this lid; the
   fan above it is no longer in the way.
-- kevin's Y cable chain, and how it reaches the half-moon, are not in his model.
+- kevin's Y drag chain (Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573)
+  is not in his model, so how it reaches the half-moon has not been checked.
