@@ -6,16 +6,17 @@ Drawn 2026-12-25. Original to this repository, GPL-3.0.
 
 | File | What it is | State |
 |---|---|---|
-| `skr2-fan-clip.stl` | The clip: a flat plate with the fan on top, 3 mm above the heatsinks | A clip of this design is **fitted**. It is what the 1.7 A test passed with |
-| `skr2-fan-duct.stl` | The same grip with a duct: two funnels, one onto each heatsink, split under the fan's hub | Printed; not tested |
+| `skr2-fan-clip.stl` | The clip: a flat plate with the fan on top, 3 mm above the heatsinks | Printed |
+| `skr2-fan-duct.stl` | The same grip with a duct: two funnels, one onto each heatsink, split under the fan's hub | Printed |
 | `clip.py`, `duct.py` | Sources: `python clip.py <out-dir>` (numpy, trimesh, manifold3d) | |
 | `preview-clip.png`, `preview-duct.png` | Each part, alone and on the heatsinks | |
 
 ## Why
 
 kevin's X and Y motors run at 1.7 A on TMC2209s. Without moving air the Y driver reached its 150°C shutdown while
-holding still. With this clip and a 24 V 2510 fan on the board's FAN0 output, neither driver raised its 120°C
-warning through a resonance sweep and a ten-minute hold at full current.
+holding still. With one of these on the heatsinks and a 24 V 2510 fan on the board's FAN0 output, neither driver
+raised its 120°C warning through a resonance sweep and a ten-minute hold at full current (2026-12-25). That test
+ran with an earlier print; which of the two it was is not recorded, and the two have not been compared.
 
 ## What it fits
 

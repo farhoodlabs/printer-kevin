@@ -51,8 +51,8 @@ State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
 - **Input shaper**, measured 2026-12-25 at 1.7 A: X `mzv` 86.8 Hz, Y `3hump_ei` 108.8 Hz, Z `mzv` 52.4 Hz. Y has a
   strong resonance near 63 Hz and a second near 120 Hz; the shaper's smoothing limit on Y is about 7,900 mm/s².
 - **1.7 A needs moving air on the drivers.** Without a fan the Y driver hit its 150°C shutdown while holding still.
-  With the clip in `parts/skr2-driver-fan-clip/` fitted, neither X nor Y raised the 120°C warning flag through a
-  resonance sweep and a ten-minute hold (2026-12-25). A long print in the closed case has not been checked yet.
+  With a fan clip from `parts/skr2-driver-fan-clip/` fitted, neither X nor Y raised the 120°C warning flag through
+  a resonance sweep and a ten-minute hold (2026-12-25). A long print in the closed case has not been checked yet.
 
 ### Bed and probe
 
@@ -145,7 +145,7 @@ version of his bottom, with the Pi and the SKR 2 sharing it.
 |---|---|---|
 | [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on his own Pi mount, the relay, a 5 V exhaust fan | Drawn, checked in the model, **unprinted** |
 | [`parts/rear-case/`](parts/rear-case/) | His rear case redrawn for the SKR 2 alone: driver row under the vent slots, a 24 V intake fan in the lid | Drawn, checked in the model, **unprinted** |
-| [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | Clip **fitted**; it is what the 1.7 A test passed with |
+| [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **Fitted**; the 1.7 A test passed with one of the two on the drivers |
 | [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e | Drawn, **unprinted** |
 | [`tools/`](tools/) | `stepbox.py`, a small STEP reader used to measure the frame; `render.py`, the renderer for the previews | |
 
