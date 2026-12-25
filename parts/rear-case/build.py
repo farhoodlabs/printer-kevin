@@ -39,6 +39,8 @@ RISER=(120.0,128.0,7.0,15.0,8.0)    # the owner's cable cutout in the lid's corn
 BX,BY=124.0,121.0                   # build X of the board's left edge, build Y of its driver edge
 BOARD=(109.67,84.30); HOLES=[(3.91,4.0),(105.76,4.0),(3.91,80.30),(105.76,80.30)]
 SOCKETS=[11.4,33.1,54.8,76.5,98.2]; SOCKET_Y=15.35       # X, Y, (empty), Z, E; scaled from BTT's drawing, +-0.5
+STICK_H=12.6; SINK_H=11.0            # above the board: 8.5 socket + 2.5 pin strip + 1.6 stepstick board (standard parts, not
+                                    # measured on kevin), then the heatsink (11 tall, the owner). 9.0 was assumed until 2026-12-25
 POST_H=5.0                          # board underside 5 above the floor
 FAN=(110.0,39.5)                    # 40 mm intake fan at the stem-side edge near the Z riser (the owner, 2026-12-25); it was first
                                     # drawn over the X and Y drivers. Air crosses the board to the vent slots over the driver row
@@ -150,6 +152,47 @@ for x,y,ang,kind,r in POSTS:
     keep=cyl(x,y,SEAM-0.01,ZIN+0.01,r+0.3) if kind=='post' else box(WALL-0.3,y-5.05,SEAM-0.01,13.8,y+5.05,ZIN+0.01)
     top=top-keep-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
 
+# ---------------- lid: three 25 mm fans behind the vent slots, aimed at the drivers (the owner, 2026-12-25)
+# The slotted chamfer is at 45 degrees straight above the driver row, so a fan lying against it points at the heatsinks.
+# Each fan sits on a 45 degree shelf across the corner between the rear wall and the lid. Behind the shelf is a closed
+# box whose only other openings are five of the fifteen slots, so the fan draws outside air. One fan is centred between
+# the X and Y drivers, one over the empty middle socket, one between Z and the extruder. A box left without a fan is
+# just a vent. Local frame of the shelf: x along the driver row, s up its slope from the rear wall to the lid, w out of
+# its face toward the drivers.
+FAN25=25.0; F25_PITCH=20.0; F25_OPEN=23.0; F25_T=10.0
+kq=1/np.sqrt(2); KQ=169.6                       # shelf face: Y + Z = KQ, 26 long between the wall and the lid (0.5 spare each way)
+YW=W-WALL; ZQ=KQ-YW; S0=(YW+ZIN-KQ)/kq/2        # s of the fan's centre
+AQ=np.array([[1,0,0,0],[0,-kq,-kq,YW],[0,kq,-kq,ZQ]],float)
+def loc(m): return m.transform(AQ)
+def lbox(x0,s0,w0,x1,s1,w1): return loc(box(x0,s0,w0,x1,s1,w1))
+def lprism(poly,w0,w1): return loc(prism_z(poly,w0,w1))
+TS=2.4                                          # shelf thickness
+FAN_X=[BX-(SOCKETS[0]+SOCKETS[1])/2, BX-SOCKETS[2], BX-(SOCKETS[3]+SOCKETS[4])/2]
+BOXES=[(83.2,119.25),(53.2,85.2),(19.15,55.2)]   # each box's ends, set in the gaps between slots; neighbours share a wall
+for (xa,xb) in BOXES:
+    for xs in slot_x: assert not (xa-0.4<xs+1.5 and xa+2.4>xs-1.5) and not (xb-2.4<xs+1.5 and xb+0.4>xs-1.5), 'a box end is behind a slot'
+slot_cut=Manifold()
+for xc in slot_x:
+    a=Manifold.extrude(cs(stadium(0,4.2+SLOT_W/2,0,CHL+3,SLOT_W/2)),9.0).translate([0,0,-1.0])
+    slot_cut=slot_cut+a.transform(np.array([[1,0,0,xc],[0,-k,-k,W],[0,k,-k,H-CT]],float))+prism_z(stadium(xc,W-CT-5+SLOT_W/2,xc,W-CT+1,SLOT_W/2),ZIN-1,H+1)
+from shapely.geometry import Point
+fan25=[]
+for xc,(xa,xb) in zip(FAN_X,BOXES):
+    holes=[(xc+sx*F25_PITCH/2,S0+ss*F25_PITCH/2) for sx in(-1,1) for ss in(-1,1)]
+    add=lbox(xa,-3,-TS,xb,29,0)+lbox(xa,-3,-9,xa+2,29,0)+lbox(xb-2,-3,-9,xb,29,0)
+    for hx,hs in holes: add=add+lbox(hx-4.5,hs-4.5,-5.5,hx+4.5,hs+4.5,0)
+    top=top+(add^outer)
+    opening=Point(xc,S0).buffer(F25_OPEN/2,64)
+    for hx,hs in holes: opening=opening.difference(Point(hx,hs).buffer(5.8/np.sqrt(3)+1.0,32))    # material kept round each nut
+    top=top-lprism(opening,-6.5,0.5)
+    for hx,hs in holes:
+        ang=np.degrees(np.arctan2(S0-hs,xc-hx))
+        r=5.8/np.sqrt(3); g=unary_union([affinity.rotate(hexagon(r,30),ang,origin=(0,0)),affinity.rotate(sbox(0,-2.9,5.5,2.9),ang,origin=(0,0))])
+        top=top-lprism(Point(hx,hs).buffer(1.7,32),-6.8,0.5)-lprism(affinity.translate(g,hx,hs),-1.2-2.7,-1.2)   # M3 from the fan side, hex nut slid in from the opening
+    f=trimesh.creation.box(bounds=[[xc-FAN25/2,S0-FAN25/2,0.0],[xc+FAN25/2,S0+FAN25/2,F25_T]]); f.apply_transform(np.vstack([AQ,[0,0,0,1]])); fan25.append(f)
+top=top-slot_cut                                # the slots stay clear where a nut pad comes up behind them
+aim=[YW-S0*kq-F25_T*kq, ZQ+S0*kq-F25_T*kq]      # centre of a fan's outlet (Y, Z)
+
 def T(m,mirror=False):
     g=m.to_mesh(); v=np.asarray(g.vert_properties)[:,:3].copy(); f=np.asarray(g.tri_verts).copy()
     if mirror: v=v[:,[1,0,2]]; f=f[:,::-1]
@@ -171,8 +214,10 @@ for name,m in (('bottom',bottom),('top',top)):
 B=lambda a,b: trimesh.creation.box(bounds=[a,b])
 zt=ZB+1.6
 ref={'pcb':B([BX-BOARD[0],BY-BOARD[1],ZB],[BX,BY,zt]),'fan':B([FAN[0]-20,FAN[1]-20,ZIN-10.5],[FAN[0]+20,FAN[1]+20,ZIN-0.05]),
-     'drivers':trimesh.util.concatenate([B([BX-s-7.65,BY-SOCKET_Y-10.2,zt],[BX-s+7.65,BY-SOCKET_Y+10.2,zt+9.0]) for i,s in enumerate(SOCKETS) if i!=2]),
-     'sinks':trimesh.util.concatenate([B([BX-s-4.5,BY-SOCKET_Y-4.25,zt+9.0],[BX-s+4.5,BY-SOCKET_Y+4.25,zt+20.0]) for i,s in enumerate(SOCKETS) if i!=2]),
-     'plugs':trimesh.util.concatenate([B([BX-s-6,BY-7.5,zt],[BX-s+6,BY-1.0,zt+11.0]) for s in SOCKETS])}
-pickle.dump(dict(ref=ref,L=L,W=W,FAN=FAN,BX=BX,BY=BY,slot_x=slot_x,ZB=ZB),open(f'{out}/ref.pkl','wb'))
-print('slots',len(slot_x),'at X',np.round(slot_x,1).tolist(),'| fan centre',np.round(FAN,2),'| sockets at X',[round(BX-s,1) for s in SOCKETS],'Y',BY-SOCKET_Y,'| heatsink tops Z',zt+20.0,'fan underside',ZIN-10.5)
+     'drivers':trimesh.util.concatenate([B([BX-s-7.65,BY-SOCKET_Y-10.2,zt],[BX-s+7.65,BY-SOCKET_Y+10.2,zt+STICK_H]) for i,s in enumerate(SOCKETS) if i!=2]),
+     'sinks':trimesh.util.concatenate([B([BX-s-4.5,BY-SOCKET_Y-4.25,zt+STICK_H],[BX-s+4.5,BY-SOCKET_Y+4.25,zt+STICK_H+SINK_H]) for i,s in enumerate(SOCKETS) if i!=2]),
+     'plugs':trimesh.util.concatenate([B([BX-s-6,BY-7.5,zt],[BX-s+6,BY-1.0,zt+11.0]) for s in SOCKETS]),
+     'fan25':trimesh.util.concatenate(fan25)}
+pickle.dump(dict(ref=ref,L=L,W=W,FAN=FAN,BX=BX,BY=BY,slot_x=slot_x,ZB=ZB,FAN_X=FAN_X,BOXES=BOXES,aim=aim),open(f'{out}/ref.pkl','wb'))
+print('25 mm fans at X',np.round(FAN_X,2).tolist(),'| outlet centre Y %.1f Z %.1f, pointing down and inward at 45 degrees: it meets the heatsink tops (Z %.1f) at Y %.1f; heatsinks span Y %.1f..%.1f; %.1f mm from outlet to heatsink top'%(aim[0],aim[1],zt+STICK_H+SINK_H,aim[0]-(aim[1]-zt-STICK_H-SINK_H),BY-SOCKET_Y-4.25,BY-SOCKET_Y+4.25,(aim[1]-zt-STICK_H-SINK_H)*np.sqrt(2)))
+print('slots',len(slot_x),'at X',np.round(slot_x,1).tolist(),'| fan centre',np.round(FAN,2),'| sockets at X',[round(BX-s,1) for s in SOCKETS],'Y',BY-SOCKET_Y,'| heatsink tops Z',zt+STICK_H+SINK_H,'fan underside',ZIN-10.5)

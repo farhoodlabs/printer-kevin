@@ -11,7 +11,7 @@ A redraw of Squirrelbrain's rear case for the BTT SKR 2 on its own, once the Pi 
 | `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
 | `preview.png` | Outside, lid, lid off, a section through the fan, both cases on the frame, exploded |
 | `preview-riser-cutout.png` | The lid's cable cutout in the corner by the Z riser. Drawn before the fan moved: the grille and slots in it are the earlier layout |
-| `preview-cooling.png` | The heatsink clip and its 25 mm fan on the X and Y drivers under this lid, a section through them, and the lid |
+| `preview-fans.png` | The three 25 mm fans over the driver row, a section through one, and the lid's underside with and without them |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 A remix of Squirrelbrain's **RatRig V-Minion Electronics Enclosure**
@@ -37,27 +37,46 @@ concave quarter-round, open from the seam to the top of the lid.
   the heatsinks are under the lid's rear edge. In the case fitted now the row is along the opposite wall, against
   the frame.
 - **Vent slots over the whole driver row:** fifteen, 3 mm wide at 6 mm pitch, in the lid's rear chamfer.
-- **Intake fan in the lid.** A 40 × 40 × 10 mm fan (24 V, the one the lid has now) hangs under a honeycomb grille
-  at the cross-piece edge of the lid, near the Z riser. It blows in over the board's power and heater terminals;
-  the air crosses the board to the driver row and leaves through the slots above it.
+- **Three 25 mm fans behind the slots, aimed at the drivers** (the owner, 2026-12-25). See Driver cooling, below.
+- **A 40 mm fan in the lid.** A 40 × 40 × 10 mm fan (24 V, the one the lid has now) hangs under a honeycomb grille
+  at the cross-piece edge of the lid, near the Z riser. With the three small fans blowing in at the rear, mount it
+  blowing out.
 - **No Pi opening.** The rear face is a plain 5 mm wall.
 
 ## Driver cooling
 
-Nothing in this case blows directly onto the drivers. Two things cool them:
+The lid's slotted chamfer is at 45° straight above the driver row, so a fan lying against it points at the
+heatsinks. Three 25 × 25 × 10 mm fans hang there, inside the lid:
 
-- **The heatsink clip** in `../skr2-driver-fan-clip/`, with its 25 mm fan, on the X and Y drivers, which run at
-  1.7 A. The temperature test passed with one of that folder's two prints on the drivers. Both fit under this
-  lid: 9.4 mm between the fan and the lid with the plain clip, 3.4 mm with the ducted one. The slots are straight
-  above it.
-- **Through-flow from the lid fan:** outside air in by the Z riser, across the board, out through the slots over
-  the driver row. On its own this is unproven. The half-moon and the riser cutout are both beside the fan, so
-  some of the air leaves there without crossing the board.
+- Each sits on a 45° shelf across the corner between the rear wall and the lid. Behind the shelf is a closed box
+  whose only other openings are five of the fifteen slots, so the fan draws outside air and nothing else.
+- One fan is centred between the X and Y drivers, which run at 1.7 A. One is between Z and the extruder. The
+  third is over the empty middle socket: it cools no driver, only the board under it. A box left without a fan is
+  simply a vent.
+- Nothing shows from outside. The lid lifts off with the fans on it.
 
-The lid fan was first drawn directly over the X and Y drivers, blowing down onto their heatsinks from 16 mm, with
-no clip. It was moved to the Z-riser edge at the owner's direction (2026-12-25). Turning the fan over makes it an
-exhaust that pulls outside air in through the slots, straight onto the driver row; nothing in the case has to
-change for that.
+Spacing, in the model:
+
+| | |
+|---|---|
+| Fan outlet to the heatsinks, along the stream | 9 to 13 mm |
+| Where the middle of the stream lands | 2.5 mm below the heatsink tops, on their centre line |
+| Width of the stream at the heatsink tops | 32 mm front to back; the heatsink is 8.5 mm and the stepstick 20 mm |
+| Each of the X, Y, Z and extruder heatsinks | 57% of its length is straight behind a fan's opening, the rest beside it. The fan's hub is over the gap between the pair, as on the clip |
+| Closest a fan comes to a heatsink | 8.0 mm |
+| Closest to a stepstick | 11.6 mm |
+| Closest to a motor plug | 10.9 mm, for the wires to turn under |
+| Fan's lowest corner | 2.7 mm above the seam, 2.6 mm behind the board's edge |
+| Slots straight in front of each fan's opening | 34 to 42% of the opening; the rest of its air comes round inside the box |
+
+The heatsink tops are taken as 23.6 mm above the board: an 8.5 mm socket, a 2.5 mm pin strip, a 1.6 mm stepstick
+board and the 11 mm heatsink. Those are the usual sizes, not measured on kevin; the fans clear by enough that a few
+millimetres either way do not matter. Until this change the model had them at 20 mm.
+
+The heatsink clip in `../skr2-driver-fan-clip/` does not fit under this lid and is not needed with it.
+
+Before this the lid's 40 mm fan was the only moving air: first drawn directly over the X and Y drivers, then moved
+to the Z-riser edge at the owner's direction, which left nothing blowing on the drivers.
 
 ## Board
 
@@ -70,16 +89,20 @@ terminals) is toward the baffle end, 9 mm from that wall.
 
 - 3 × M5 screws, about 10 mm, and T-nuts (cross piece at 41 mm; bed extrusion at 23 and 93 mm; lower slots).
 - 4 × M3×10 countersunk screws and M3 hex nuts for the lid; 4 × M3×8 and hex nuts for the board.
-- Fan: 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts underneath.
+- 40 mm fan: 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts underneath.
+- 25 mm fans: up to three 24 V 2510 fans, each on 4 × M3×14 from the fan's side into M3 hex nuts. Slide each nut
+  into its slot from the fan's opening before the fan goes on. Label side toward the drivers.
 - His `CASE_CABLE_PASSTHROUGH` baffle, 4 × M3x5x4 heat-set inserts, 4 × M3×8.
 
 ## Print
 
-PETG, no supports.
+PETG, no supports. The fan shelves and their boxes print as 45° overhangs, as the lid's chamfer already does.
 
 ## To check before trusting it
 
 - **Cooling in this case is unproven.** Once fitted, run the driver temperature test at 1.7 A (see the README at
-  the top of this repository) with the clip on. Leave the clip off only if the test also passes without it.
+  the top of this repository).
+- **Heatsink height.** Measure board top to heatsink top on kevin; the model assumes 23.6 mm.
+- **Fan holes.** The seats take M3 on a 20 mm pattern, as the clip does. Check the fans you fit.
 - kevin's Y drag chain (Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573)
   is not in his model, so how it reaches the half-moon has not been checked.

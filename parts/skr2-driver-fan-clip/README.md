@@ -38,5 +38,5 @@ ran with an earlier print; which of the two it was is not recorded, and the two 
 
 PETG, fan face on the bed, no supports. Both files are already turned that way.
 
-The reworked rear case in `../rear-case/` cools the drivers a different way. With its first lid, which had the
-fan over the X and Y drivers, this clip had to come off; with the lid as it is now it can stay.
+The reworked rear case in `../rear-case/` cools the drivers a different way: three 25 mm fans inside its lid,
+behind the vent slots, aimed at the driver row. This clip does not fit under that lid and is not needed with it.

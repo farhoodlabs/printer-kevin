@@ -26,6 +26,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   front wall is plain, the lid has the rear case's row of fifteen slots, the floor is solid, and the corner by the
   Y idler has his bevel and facets. Both cases: a lid post's foot stood about 1 mm out through the chamfer under
   the baffle end; trimmed.
+- **Rear case, later still** (the owner): three 25 mm fans inside the lid, behind the vent slots, aimed at the
+  driver row, each drawing outside air through five of the slots. They replace the heatsink clip. The model's
+  heatsink height was corrected from 20 to 23.6 mm above the board.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
