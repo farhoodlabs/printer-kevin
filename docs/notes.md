@@ -21,9 +21,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   accelerometer is on the carriage, the rigid side of the silicone mounts, so it does not see the bed moving on
   them. Left as it is.
 - **Front and rear cases drawn** (`parts/front-case/`, `parts/rear-case/` here), unprinted.
-- **Front case, later the same day** (the owner): the lid's vent slots removed, so air comes in through the floor
-  honeycomb under the Pi and out through the fan at the back; the corner by the Y idler bevelled like the baffle
-  corner.
+- **Front case, later the same day** (the owner): Squirrelbrain's Pi mount dropped, since all the Pi's cabling is
+  internal and no port has to reach an outside face. The Pi now stands right side up on four fixed posts, the
+  front wall is plain, the lid has the rear case's row of fifteen slots, the floor is solid, and the corner by the
+  Y idler has his bevel and facets. Both cases: a lid post's foot stood about 1 mm out through the chamfer under
+  the baffle end; trimmed.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for

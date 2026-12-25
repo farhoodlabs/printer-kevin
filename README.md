@@ -155,7 +155,7 @@ version of his bottom, with the Pi and the SKR 2 sharing it.
 
 | Folder | What | State |
 |---|---|---|
-| [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on his own Pi mount, the relay, a 5 V exhaust fan | Drawn, checked in the model, **unprinted** |
+| [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on four fixed posts, the relay, a 5 V exhaust fan | Drawn, checked in the model, **unprinted** |
 | [`parts/rear-case/`](parts/rear-case/) | His rear case redrawn for the SKR 2 alone: driver row under the vent slots, a 24 V intake fan in the lid | Drawn, checked in the model, **unprinted** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **Fitted**; the 1.7 A test passed with one of the two on the drivers |
 | [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e | Drawn, **unprinted** |
