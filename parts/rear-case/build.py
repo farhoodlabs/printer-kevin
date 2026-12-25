@@ -193,6 +193,21 @@ for xc,(xa,xb) in zip(FAN_X,BOXES):
 top=top-slot_cut                                # the slots stay clear where a nut pad comes up behind them
 aim=[YW-S0*kq-F25_T*kq, ZQ+S0*kq-F25_T*kq]      # centre of a fan's outlet (Y, Z)
 
+# ---------------- lid: tie-down bridges for the fans' wiring (the owner, 2026-12-25)
+# All four fans (three 25 mm, one 40 mm) are wired together to the electronics fan output, so the harness lives in the
+# lid and leaves it as one plug. Each bridge is a bar on two feet under the lid; the wires lie along the bar and a zip
+# tie goes through the gap under it (4.6 x 2.2: ties up to 3.6 wide). Two are between the 25 mm fans, on a line 7 in
+# front of their top edges and clear of their air; three lead from the X/Y fan to the 40 mm fan.
+TIES=[(52.9,99.0,0),(85.5,99.0,0),(118.0,99.0,0),(118.0,84.0,90),(118.0,69.0,90)]     # X, Y, direction of the wires
+TIE_GAP,TIE_H,TIE_BAR,TIE_W,TIE_FOOT=4.6,2.2,1.6,4.0,2.0
+def tie_bridge(x,y,ang):
+    h=TIE_GAP/2; m=box(-h-TIE_FOOT,-TIE_W/2,ZIN-TIE_H-TIE_BAR,h+TIE_FOOT,TIE_W/2,ZIN-TIE_H+0.01)
+    for sg in(-1,1): m=m+box(min(sg*h,sg*(h+TIE_FOOT)),-TIE_W/2,ZIN-TIE_H,max(sg*h,sg*(h+TIE_FOOT)),TIE_W/2,ZIN+0.2)
+    return m.rotate([0,0,ang]).translate([x,y,0])
+ties=Manifold()
+for x,y,ang in TIES: ties=ties+tie_bridge(x,y,ang)
+top=top+ties
+
 def T(m,mirror=False):
     g=m.to_mesh(); v=np.asarray(g.vert_properties)[:,:3].copy(); f=np.asarray(g.tri_verts).copy()
     if mirror: v=v[:,[1,0,2]]; f=f[:,::-1]
@@ -218,6 +233,7 @@ ref={'pcb':B([BX-BOARD[0],BY-BOARD[1],ZB],[BX,BY,zt]),'fan':B([FAN[0]-20,FAN[1]-
      'sinks':trimesh.util.concatenate([B([BX-s-4.5,BY-SOCKET_Y-4.25,zt+STICK_H],[BX-s+4.5,BY-SOCKET_Y+4.25,zt+STICK_H+SINK_H]) for i,s in enumerate(SOCKETS) if i!=2]),
      'plugs':trimesh.util.concatenate([B([BX-s-6,BY-7.5,zt],[BX-s+6,BY-1.0,zt+11.0]) for s in SOCKETS]),
      'fan25':trimesh.util.concatenate(fan25)}
-pickle.dump(dict(ref=ref,L=L,W=W,FAN=FAN,BX=BX,BY=BY,slot_x=slot_x,ZB=ZB,FAN_X=FAN_X,BOXES=BOXES,aim=aim),open(f'{out}/ref.pkl','wb'))
+ties_mesh=T(ties); ties_mesh.export(f'{out}/ref-ties.stl')
+pickle.dump(dict(ref=ref,L=L,W=W,FAN=FAN,BX=BX,BY=BY,slot_x=slot_x,ZB=ZB,FAN_X=FAN_X,BOXES=BOXES,aim=aim,TIES=TIES),open(f'{out}/ref.pkl','wb'))
 print('25 mm fans at X',np.round(FAN_X,2).tolist(),'| outlet centre Y %.1f Z %.1f, pointing down and inward at 45 degrees: it meets the heatsink tops (Z %.1f) at Y %.1f; heatsinks span Y %.1f..%.1f; %.1f mm from outlet to heatsink top'%(aim[0],aim[1],zt+STICK_H+SINK_H,aim[0]-(aim[1]-zt-STICK_H-SINK_H),BY-SOCKET_Y-4.25,BY-SOCKET_Y+4.25,(aim[1]-zt-STICK_H-SINK_H)*np.sqrt(2)))
 print('slots',len(slot_x),'at X',np.round(slot_x,1).tolist(),'| fan centre',np.round(FAN,2),'| sockets at X',[round(BX-s,1) for s in SOCKETS],'Y',BY-SOCKET_Y,'| heatsink tops Z',zt+STICK_H+SINK_H,'fan underside',ZIN-10.5)

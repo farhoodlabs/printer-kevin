@@ -11,7 +11,7 @@ A redraw of Squirrelbrain's rear case for the BTT SKR 2 on its own, once the Pi 
 | `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
 | `preview.png` | Outside, lid, lid off, a section through the fan, both cases on the frame, exploded |
 | `preview-riser-cutout.png` | The lid's cable cutout in the corner by the Z riser. Drawn before the fan moved: the grille and slots in it are the earlier layout |
-| `preview-fans.png` | The three 25 mm fans over the driver row, a section through one, and the lid's underside with and without them |
+| `preview-fans.png` | The three 25 mm fans over the driver row, a section through one, and the lid's underside: fan seats, tie-down bridges, and the fans on with one harness |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 A remix of Squirrelbrain's **RatRig V-Minion Electronics Enclosure**
@@ -75,6 +75,17 @@ millimetres either way do not matter. Until this change the model had them at 20
 
 The heatsink clip in `../skr2-driver-fan-clip/` does not fit under this lid and is not needed with it.
 
+### Wiring
+
+All four fans, the three 25 mm ones and the 40 mm one, are wired together to the board's electronics fan output
+(FAN0, `controller_fan` in the config, already at full power), the owner's choice (2026-12-25). So the harness
+stays in the lid and the lid comes off with one plug.
+
+Five tie-down bridges under the lid hold it: two between the 25 mm fans and three leading from the X/Y fan to the
+40 mm fan. Each is a bar on two feet. Lay the wires along the bar and pass a zip tie through the gap under it
+(4.6 × 2.2 mm, for ties up to 3.6 mm wide). The line between the fans is 7 mm in front of their top edges, and a
+5 mm bundle on it hangs 5 mm clear of their air stream.
+
 Before this the lid's 40 mm fan was the only moving air: first drawn directly over the X and Y drivers, then moved
 to the Z-riser edge at the owner's direction, which left nothing blowing on the drivers.
 
@@ -92,11 +103,13 @@ terminals) is toward the baffle end, 9 mm from that wall.
 - 40 mm fan: 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts underneath.
 - 25 mm fans: up to three 24 V 2510 fans, each on 4 × M3×14 from the fan's side into M3 hex nuts. Slide each nut
   into its slot from the fan's opening before the fan goes on. Label side toward the drivers.
+- 5 zip ties, 2.5 or 3.6 mm wide, for the fans' wiring.
 - His `CASE_CABLE_PASSTHROUGH` baffle, 4 × M3x5x4 heat-set inserts, 4 × M3×8.
 
 ## Print
 
 PETG, no supports. The fan shelves and their boxes print as 45° overhangs, as the lid's chamfer already does.
+The five tie-down bars are 4.6 mm bridges.
 
 ## To check before trusting it
 
