@@ -21,6 +21,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   accelerometer is on the carriage, the rigid side of the silicone mounts, so it does not see the bed moving on
   them. Left as it is.
 - **Front and rear cases drawn** (`parts/front-case/`, `parts/rear-case/` here), unprinted.
+- **Front case, later the same day** (the owner): the lid's vent slots removed, so air comes in through the floor
+  honeycomb under the Pi and out through the fan at the back; the corner by the Y idler bevelled like the baffle
+  corner.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
