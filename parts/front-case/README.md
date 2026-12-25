@@ -78,7 +78,10 @@ The case is his length. That leaves 29 mm between the Pi's USB sockets and the e
 straight in through the baffle, but a straight USB plug on a cable that came in through the half-moon cannot turn
 round in that space. A version 12.5 mm longer was drawn for that and dropped (the owner, 2026-12-25).
 
-kevin's own Y cable chain and spool holder are not in that model.
+Two of kevin's parts are not in that model, so this case has **not** been checked against them: the Y drag chain
+(Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573) and the spool holder
+(DJ_Designs' front-mounted one, Printables 548546), which is on the same side of the printer as this case. The
+owner's plan is to work the spool holder round the case (2026-12-25).
 
 ## Inside
 

@@ -21,6 +21,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   accelerometer is on the carriage, the rigid side of the silicone mounts, so it does not see the bed moving on
   them. Left as it is.
 - **Front and rear cases drawn** (`parts/front-case/`, `parts/rear-case/` here), unprinted.
+- **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
+  front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
+  EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
+  Squirrelbrain's Y-axis drag chain.
 
 ---
 
