@@ -75,8 +75,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   hour; the owner dropped them.) Unprinted.
 - **Power supply mount** (the owner, 2026-12-26: it hangs really low). `parts/psu-mount/` has two end brackets
   that hold the UHP-350 15 mm further from the Y axis and 15 mm higher than Aldoale's supports do, on the same
-  M6 and M3 screws, and a front cap in the Y idler's manner. The supply's underside goes from 10 mm below the
-  extrusions' underside to 5 mm above it. Not checked against the accelerometer on the carriage. Unprinted.
+  M6 and M3 screws. The supply's underside goes from 10 mm below the extrusions' underside to 5 mm above it. The
+  front cap is Rat Rig's Y idler itself, mirrored, with the logo and its unused screw holes filled and its slot
+  widened for the supply's end (the owner: "the exact same shape"); it stands beside the idler, the same height,
+  fronts level. Not checked against the accelerometer on the carriage. Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
