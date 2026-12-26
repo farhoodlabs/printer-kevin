@@ -78,32 +78,47 @@ for x,z in LCD_HOLES:
 for x,z in BEZEL: plate=plate-cyl_y(x,z,-1,T+1,1.7)
 
 # ---------------- bracket
-# cheeks, as a side view in the case's (Y, Z): the pad on the wall, the edge under the plate from z -30 to +30, and a band
-# 12 deep behind the lower screws
-side=Polygon([(W,PAD_Z[0]),(W,PAD_Z[1]),(W+0.6,PAD_Z[1]),P(30,11),P(30),P(-30),P(-30,18),P(-12,18)])   # square ends, level with the rails
+# Drawn round the load: a press on the glass acts square to it, down and back at 45 degrees, and through the middle of
+# the screen that line passes 20 mm under the flat band of the case's front wall. So the bracket does not hang from that
+# band alone. Its seat follows the case's front from the band down the sloped foot and under the floor (a saddle), and
+# every rib fills the whole wedge between that seat and the back of the plate. Pressing down turns the bracket into the
+# case's floor and wall in plain bearing; lifting it is held by three screws through the floor, 24 mm behind and 22 mm
+# below the three in the wall. Nothing bears on the lid.
+CB=14.67                              # the case's underside chamfer: the sloped foot of its front wall
+LEG,LIP,FOOT_Y0=4.0,6.0,72.0          # saddle: thickness along the foot, thickness under the floor, how far back under it
+FLOOR_X=(35.0,70.0,105.0); FLOOR_Y=80.0   # SCREEN_FLOOR in the case script
+def prism_z(poly,z0,z1): return Manifold.extrude(cs(poly),z1-z0).translate([0,0,z0])
+co=W-CB+LEG*np.sqrt(2)                # outer face of the leg: Y - Z = co
+zp=W+6.0-co                           # where that face meets the front of the pad
+seat=[(W-CB,0.0),(W,CB),(W,PAD_Z[1])]                                     # against the case: floor, foot, flat band
+under=[(co-LIP,-LIP),(FOOT_Y0,-LIP),(FOOT_Y0,0.0)]                         # the lip under the floor
+saddle=Polygon(seat+[(W+6.0,PAD_Z[1]),(W+6.0,zp)]+under)
+LIP_X0=30.0                           # no lip under the floor nearer the bed extrusion than this: the power wires come up through
+                                      # the floor there (X 12..26), so that end sits on the band and the foot only
+saddle0=Polygon(seat+[(W+6.0,PAD_Z[1]),(W+6.0,zp),(co,0.0)])
+side0=Polygon(seat+[(W+0.6,PAD_Z[1]),P(30,11),P(30),P(-30),P(-30,18),(co,0.0)])
+side0_f=Polygon([Q(*p) for p in side0.exterior.coords[:-1]])
+side=Polygon(seat+[(W+0.6,PAD_Z[1]),P(30,11),P(30),P(-30),P(-30,18)]+under)   # a rib: the saddle and the wedge up to the plate
 side_f=Polygon([Q(*p) for p in side.exterior.coords[:-1]])              # the same outline in the screen's (y, z)
-ends=side_f.intersection(unary_union([sbox(0,18.5,60,40),sbox(0,-40,60,-18.5)]))   # round the nuts the cheeks are 2.5 thicker
+ends=side0_f.intersection(unary_union([sbox(0,18.5,26,40),sbox(0,-40,26,-18.5)]))   # round the nuts the cheeks are 2.5 thicker
                                                                        # inward; between them they stay clear of the DSI ribbon
 br=Manifold()
 for sx in(-1,1):
-    x0,x1=sorted((sx*52.5,sx*60.5)); br=br+prism_x(side_f,x0,x1)
+    x0,x1=sorted((sx*52.5,sx*60.5)); br=br+prism_x(side0_f if sx>0 else side_f,x0,x1)   # the two cheeks, which also hold the plate's screws
     x0,x1=sorted((sx*50.0,sx*52.6)); br=br+prism_x(ends,x0,x1)
-for z0,z1 in((24.0,30.0),(-30.0,-24.0)): br=br+prism_y(sbox(-52.6,z0,52.6,z1),T,T+5.0)   # a rail between the cheeks, top and bottom
+    x0,x1=sorted((sx*15.5,sx*19.5)); br=br+prism_x(side_f,x0,x1)        # two ribs between them
+for z0,z1 in((24.0,30.0),(-30.0,-24.0)): br=br+prism_y(sbox(-52.6,z0,52.6,z1),T,T+5.0)   # a rail under the plate, top and bottom
 for x,z in BEZEL:
     sx=np.sign(x); r=5.8/np.sqrt(3)
     trap=unary_union([affinity.translate(hexagon(r,0),x,z),sbox(min(x,sx*62),z-2.9,max(x,sx*62),z+2.9)])   # nut slides in from the side
     br=br-cyl_y(x,z,T-1,17.0,1.7)-prism_y(trap,*NUT_Y)
-br=br.transform(M)
-pad=box(XC-52.6,W,PAD_Z[0],XC+52.6,W+6.0,PAD_Z[1])
-# two thin webs from the pad to the top rail. Printed plate side down, the pad starts in mid air along its upper front
-# edge; the webs and the cheeks carry that edge in three spans of about 33
-run=(Y0+Z0-2*T*k-(W+6.0)-PAD_Z[0])/2                    # from the pad's lower front edge up to the plate's back, along the print's vertical
-web=Polygon([(W+6,PAD_Z[0]),(W+6,PAD_Z[1]),P(28,10),P(28,6),(W+6+run,PAD_Z[0]+run)]).convex_hull
-webs=Manifold()
-for xw in(XC-17.5,XC+17.5): webs=webs+prism_x(web,xw-1.5,xw+1.5)
-br=br+pad+webs
+br=br.transform(M)+prism_x(saddle,LIP_X0,XC+60.5)+prism_x(saddle0,XC-60.5,LIP_X0+0.01)
 for x in WALL_X: br=br-cyl_y(x,WALL_Z,W-1,W+7,1.7)-cyl_y(x,WALL_Z,W+6.0-3.2,W+80,3.1)   # M3 x 8 cap screw, head sunk 3.2
-br=br-halfspace((0,1,0),W)                                 # nothing behind the wall's face
+r=5.8/np.sqrt(3)
+for x in FLOOR_X:                                                       # M3 x 8 from inside the case; the nut slides into the lip from behind
+    trap=unary_union([affinity.rotate(hexagon(r,0),-90,origin=(0,0)),sbox(-2.9,FOOT_Y0-1-FLOOR_Y,2.9,0)])
+    br=br-Manifold.cylinder(LIP+2,1.7,1.7,SEG).translate([x,FLOOR_Y,-LIP-1])-prism_z(affinity.translate(trap,x,FLOOR_Y),-1.5-2.7,-1.5)
+br=br-(halfspace((0,1,0),W)^halfspace((0,0,-1),0.0)^halfspace((0,1,-1),W-CB))   # nothing inside the case's outline
 br=br-box(-50,W-1,PAD_Z[1],250,W+0.6,H+50)                 # nothing against the lid: it lifts straight up
 br=br^halfspace((0,1,1),Y0+Z0-2*T*k)                       # nothing in front of the plate's back
 
@@ -124,4 +139,4 @@ def fb(x0,y0,z0,x1,y1,z1): return Tm(box(x0,y0,z0,x1,y1,z1).transform(M))
 lcd={'pcb':fb(-53,-5.6,-34.0,53,-4.0,34.0),'panel':fb(-53,-12.14,-34.36,53,-5.6,33.9),'dsi':fb(DSI[0],-4.0,-DSI[2],DSI[1],DSI[3],DSI[2])}
 for i,(x,z) in enumerate(LCD_HOLES): lcd['standoff%d'%i]=Tm(cyl_y(x,z,-4.0,0.0,2.5).transform(M))
 import pickle
-pickle.dump(dict(lcd=lcd,M=M,XC=XC,Y0=Y0,Z0=Z0,BEZEL=BEZEL,WALL_X=WALL_X,WALL_Z=WALL_Z,T=T,NUT_Y=NUT_Y,BEZEL_FRONT=BEZEL_FRONT),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(lcd=lcd,M=M,XC=XC,Y0=Y0,Z0=Z0,BEZEL=BEZEL,WALL_X=WALL_X,WALL_Z=WALL_Z,FLOOR_X=FLOOR_X,FLOOR_Y=FLOOR_Y,LIP=LIP,LIP_X0=LIP_X0,T=T,NUT_Y=NUT_Y,BEZEL_FRONT=BEZEL_FRONT),open(f'{out}/ref.pkl','wb'))
