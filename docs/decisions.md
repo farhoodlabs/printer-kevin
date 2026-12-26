@@ -181,8 +181,25 @@ machine**)
   The hex seats are unchanged.
 - Evidence: [`rear-case-nuts`](../tools/checks/results/2026-12-26-rear-case-nuts.txt). The same check run on
   the printed bottom fails at its four board seats, 3 mm out, which is the step.
-- Not done: the front case has the same kind of slot and is unchanged. The audit's test piece and a trial with
-  real nuts are the owner's to do.
+- Not done: the audit's test piece and a trial with real nuts are the owner's to do. The front case had the
+  same kind of slot: see C8.
+
+**C8. The same nut slots in the front case** (2026-12-26, **model only**)
+- The owner: "do the same nut slot fix on the front case". Its bottom was never printed, so nothing printed is
+  superseded.
+- Now, in all fifteen seats (three lid, four relay, four Pi, four screen): M3 slots 3.0 mm deep, M2.5 slots
+  2.6 mm, each opening out toward its mouth. The relay's four sit on the case's floor; they started 1.4 mm
+  above it.
+- Decided on the way: how far each mouth opens is set by the plastic round it, so the Pi's and the screen's open
+  less than the lid's and the relay's (table in the [front case README](../parts/front-case/README.md)). The
+  screen's upper slots grew toward the front, as they have 1.2 mm of block behind them at the top; every other
+  slot keeps the face its nut is pulled against, or moves it with the floor (relay).
+- Consequence: the relay takes M3×8, not M3×6, now that its nuts are on the floor.
+- Evidence: [`front-case-nuts`](../tools/checks/results/2026-12-26-front-case-nuts.txt), 0 of 15 fail. The same
+  check on the bottom as it was fails the relay's four. The other front case checks give the same lines as
+  before, but for the Pi lifted straight up (172.001, was 173.119) and 27 mm² more of flat overhang, the slots'
+  opened-out roofs.
+- Not done: the relay's posts are still drawn for the HiLetgo module (issues #22 and #29 question it).
 
 ## Driver cooling
 
@@ -426,6 +443,7 @@ changes").
 | #21 | This record, the check scripts and their results | R3, P9 |
 | #36 | Rear case: nut slots redrawn after the first print | C7 |
 | #37 | Supply held by nuts in the plates; a chamber in the cap for the DC leads | P10, P11 |
+| #38 | Front case: the same nut slots | C8 |
 
 `printer-configs`, this period:
 

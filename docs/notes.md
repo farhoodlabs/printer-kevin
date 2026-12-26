@@ -95,6 +95,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   to get in. The audit (issue #31) found why for the board's four: the slots started 0.5 mm above the floor with
   a square edge. All eight slots are now 3.0 mm tall with a flared entrance, and the board's sit on the floor.
   The printed bottom is the earlier form; the new one is unprinted.
+- **Front case, the same nut slots** (2026-12-26, the owner's instruction). All fifteen slots of the bottom (lid,
+  relay, Pi, screen) are deeper and open out toward their mouths, and the relay's sit on the floor, which makes
+  its screws M3×8. Unprinted, as the whole front case is.
 - **Power supply: nuts and leads** (2026-12-26, the audit's issues #24 and #25). The UHP-350's mountings are open
   slots, not threads (Mean Well's drawing): the plates now hold a hex nut at each, slid in from the plate's end,
   and the screws are M3×8 from the supply's cover side. Its DC leads leave through its front end, which the

@@ -16,6 +16,7 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build "Back cover.stl" "Side door whit logo RatRig.stl"` | Aldoale's back cover and side door on the new rear bracket | His two files, Printables 298752 |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
 | `camera_arm.py` | `camera_arm.py out/camera-arm-build out/front-case-build out/screen-mount-build bezel-frame.stl parts/psu-mount/ratrig-y_idler.stl` | The arm on the idler against the idler, the front case, the screen and the bed; both M8; a C920 at each tilt | The screen's printed front frame |
+| `front_case_nuts.py` | `front_case_nuts.py out/front-case-build [older-assembled-bottom.stl]` | Pushes a nut into each of the bottom's fifteen seats (lid, screen, Pi, relay), along the floor for the relay's four; lifts it out; tries to turn it and pull it through once seated; measures each slot's depth and its mouth in the file; says which nuts lie under a board. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare: `assembled-bottom.stl` from an older `build.py` |
 | `rear_case_nuts.py` | `rear_case_nuts.py out/rear-case-build [older-build-frame-bottom.stl]` | Pushes an M3 nut into each of the bottom's eight seats, along the floor for the board's four, and tries to turn it once seated. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare, built from an older `build.py` |
 | `rear_case_fans.py` | `rear_case_fans.py out/rear-case-build` | The three lid fans against lid, bottom, board and drivers; lid removal; distances to heatsinks and plugs | The `rtree` package for the distance lines |
 | `frame_parts.py` | `frame_parts.py occ.pkl frame.pkl` | Makes `frame.pkl`: the frame parts round the two corners as convex hulls | `occ.pkl` |
@@ -52,13 +53,16 @@ Lines that are not zero, and why:
     `frame_artefacts.py` tests both: the first is a film 0.024 mm thick from rounding the frame's position, the
     second is the convex hull standing in for the cast corner (Squirrelbrain's own lid shares 802.06 with the
     same hull in his own corner);
-  - the Pi lifted straight up 30 mm (173.119): expected, it comes out by lifting 12, sliding 9, then lifting;
+  - the Pi lifted straight up 30 mm (172.001): expected, it comes out by lifting 12, sliding 9, then lifting;
   - the Pi raised 12 mm with the screen on (3.124 against the plate): expected, the screen comes off first.
 - `camera-arm`: a C920 at +45° is over the bed (8299.847), and at +60° the adapter also touches the arm
   (149.108). The README gives 30° as the limit.
 - `psu-back-cover`: the cover against the supply and the plate grown by 0.2 mm and more. It is a sliding fit;
   the line shows how close.
 - `rear-case-fans`: stops after the overlap lines, for want of `rtree`.
+- `front-case-nuts`: "the same way with the Pi and relay fitted" is not zero for the relay's nuts and three of
+  the Pi's: those lie under their boards and go in first. The second half is the bottom built from the script
+  before the slots were redrawn; its four relay seats fail on purpose, a nut on the floor meets the post.
 - `rear-case-nuts`: the second half is the bottom as printed on 2026-12-26, built from the script before the
   slots were redrawn. Its four board seats fail on purpose: that is the fault the redrawing removes.
 
