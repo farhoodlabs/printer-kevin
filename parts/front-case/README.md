@@ -13,7 +13,7 @@ repository's history.
 
 | File | What it is |
 |---|---|
-| `kevin-front-case-bottom.stl` | Bottom, as it prints (floor on the bed), 139.5 × 104 × 57 mm |
+| `kevin-front-case-bottom.stl` | Bottom with the console, as it prints (floor on the bed), 139.5 × 159 × 57 mm |
 | `kevin-front-case-top.stl` | Lid, already turned for printing (lid face on the bed), 139.5 × 104 × 30.8 mm |
 | `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
 | `preview-assembly.png` | The case alone, on the frame with the rear case, both from above, lid off, the cable openings, exploded |
