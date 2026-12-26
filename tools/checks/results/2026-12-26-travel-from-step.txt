@@ -1,0 +1,27 @@
+  rail on the bed extrusion, Y from..to                      model -154.98 95.02                                travel.py -155.00 95.00                                ok
+  carriage block, X Y Z from, X Y Z to                       model -30.53 -36.44 63.95 1.47 22.36 75.95         travel.py -30.50 -36.40 64.00 1.50 22.40 76.00         ok
+  bed plate and sheet                                        model -106.53 -99.04 92.75 77.47 84.96 98.15       travel.py -106.50 -99.00 92.80 77.50 85.00 98.20       ok
+  printed area on the sheet, X Y from, X Y to                model -104.53 -97.04 75.47 82.96                   travel.py -104.50 -97.00 75.50 83.00                   ok
+  carriage plate, underside and top                          model 75.95 79.95                                  travel.py 75.95 79.95                                  ok
+  bed screw at (23, -7): its nut's centre                    model 22.97 -7.04                                  travel.py 23.00 -7.00                                  ok
+     corners of the plate 5.00 from it (how many, how far)   model 4.00 5.00                                    travel.py 4.00 5.00                                    ok
+  bed screw at (-52, 30): its nut's centre                   model -52.03 30.46                                 travel.py -52.00 30.50                                 ok
+     corners of the plate 5.00 from it (how many, how far)   model 4.00 5.00                                    travel.py 4.00 5.00                                    ok
+  bed screw at (-52, -45): its nut's centre                  model -52.03 -44.54                                travel.py -52.00 -44.50                                ok
+     corners of the plate 5.00 from it (how many, how far)   model 4.00 5.00                                    travel.py 4.00 5.00                                    ok
+  bed screws Z from..to; their nuts Z from..to               model 67.75 97.75 70.15 75.15                      travel.py 67.80 97.80 70.20 75.20                      ok
+  M3 under the plate at (12, -13): centre, lowest point      model 11.79 -12.63 72.05                           travel.py 11.75 -12.65 72.10                           ok
+  M3 under the plate at (12, -1): centre, lowest point       model 11.79 -1.45 72.05                            travel.py 11.75 -1.45 72.10                            ok
+  belt mount, X Y Z from, X Y Z to (X to -30.5: its nuts)    model -58.53 -34.54 53.95 -31.53 19.46 75.95       travel.py -58.50 -34.50 54.00 -31.50 19.50 76.00       ok
+  belt tensioner                                             model -55.38 -0.54 58.10 -34.68 24.46 67.80        travel.py -55.40 -0.50 58.10 -34.70 24.50 67.80        ok
+  tensioner screw: Y from..to, Z from..to                    model -25.54 29.46 58.70 67.20                     travel.py -25.50 29.50 58.70 67.20                     ok
+  belt clamp screw: X from..to, Z from..to                   model -61.53 -33.53 70.70 73.20                    travel.py -61.50 -33.50 70.70 73.20                    ok
+  belt clamp screw: X from..to, Z from..to                   model -61.53 -33.53 70.70 73.20                    travel.py -61.50 -33.50 70.70 73.20                    ok
+  nozzle: Y of its axis                                      model -29.93                                       travel.py -29.90                                       ok
+  travel on the rail: 250.0 - 58.8 = 191.2 mm; kevin's Y range: 191 mm
+  moved forward against the idler (hull of each part's points), first contact; the firmware's limit is shift +72.4:
+     DIN 912 M5 50                      shift +71.5, which is Y 184.1
+     y_belt_tensioner                   shift +73.5, which is Y 186.1
+     y_belt_mount                       shift +73.5, which is Y 186.1
+     MGN15H carriage body               shift +83.0, which is Y 195.6
+0 numbers differ

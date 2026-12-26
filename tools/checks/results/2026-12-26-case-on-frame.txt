@@ -26,6 +26,9 @@ FRONT LID, raised 0 to 45 mm in 1 mm steps: the most it shares with each fixed t
    idler bolt head, lower                         0.000 mm3
    idler bolt head, upper                         0.000 mm3
    screen plate and LCD                           0.000 mm3
+   bed and carriage with the bed at Y -6          0.000 mm3
+   bed and carriage with the bed at Y 185     13590.849 mm3 at 38 mm; first touches at 5 mm  (expected: see below)
+   so: the bed goes to the back (Y -6) before this lid comes off
    cable baffle in its seat                      47.872 mm3 at 11 mm; first touches at 1 mm  (expected: see below)
    its two upper screws (M3 x 8)                 28.791 mm3 at 17 mm; first touches at 1 mm  (expected: see below)
    cable baffle pulled 3.5 mm outward             0.000 mm3
@@ -56,6 +59,9 @@ REAR LID, raised 0 to 45 mm in 1 mm steps: the most it shares with each fixed th
    Y endstop switch, if it is fitted           1525.594 mm3 at 25 mm; first touches at 4 mm  (expected: see below)
    Y motor                                        0.000 mm3
    Z drive                                        0.000 mm3
+   bed and carriage with the bed at Y -6      25944.259 mm3 at 38 mm; first touches at 5 mm  (expected: see below)
+   bed and carriage with the bed at Y 185         0.000 mm3
+   so: the bed goes to the front (Y 185) before this lid comes off
    cable baffle in its seat                      95.744 mm3 at 11 mm; first touches at 1 mm  (expected: see below)
    its two upper screws (M3 x 8)                 64.630 mm3 at 12 mm; first touches at 1 mm  (expected: see below)
    cable baffle pulled 3.5 mm outward             0.000 mm3

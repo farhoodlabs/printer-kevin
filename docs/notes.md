@@ -104,6 +104,12 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   heads, which held it down; the front bottom's wall steps out 7 mm behind the idler, without which it could not
   be put on; the rear case's two rear baffle insert holes are cut through the lid-screw block that closed them
   (the printed bottom has the closed one: M3×6 there). Both lids need the cable baffle out of its seat first.
+- **The bed's travel, corrected** (2026-12-26, issue #30). `tools/checks/travel.py` is now the one model of the
+  bed, its carriage, the screws under it and the belt mount, and `docs/frame-geometry.md` has the table. The
+  bed's front edge reaches 157.4 mm forward of the cross piece at Y 185, not 142.6: the carriage block runs over
+  the idler's low part. The screen is clear by 8 mm or more. Both camera arms are closer to the bed than their
+  READMEs said (0.8 mm for the one on the cap, 5.0 mm for the one on the idler, a C920 clear to 15° of lean, not
+  30°) and have not been redrawn.
 - **Power supply: nuts and leads** (2026-12-26, the audit's issues #24 and #25). The UHP-350's mountings are open
   slots, not threads (Mean Well's drawing): the plates now hold a hex nut at each, slid in from the plate's end,
   and the screws are M3×8 from the supply's cover side. Its DC leads leave through its front end, which the

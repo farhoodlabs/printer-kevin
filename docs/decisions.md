@@ -82,6 +82,26 @@ These came from the owner over the period and were applied to every part.
   somewhere so i can audit our work".
 - Before this the checks were run from a scratch folder and only their conclusions were written in the READMEs.
 
+**R4. One model of the bed's travel for every check, and its forward limit corrected** (2026-12-26, issue #30, **done**)
+- The audit found three checks with three different boxes for the carriage and its screws, and asked for one
+  model swept through the travel. The owner: "do 28 and 30".
+- Building it from Squirrelbrain's model found that all three boxes, and `docs/frame-geometry.md`, had the bed
+  stopping 14.8 mm short. I had stopped the carriage block at the Y idler's rear face, which is where the
+  idler's bounding box begins; the idler is only that tall 20 mm further forward.
+- Decided: `tools/checks/travel.py` holds the bed, the carriage plate (its real outline), the block, every screw
+  under the plate and the belt mount, and how a firmware Y places them. The checks for the front case, both
+  camera arms and the power supply mount use it. `carriage_sweep.py` takes it through Y -6 to 185 against every
+  part drawn for kevin.
+- How Y is placed: the block's travel on its rail is 191.2 mm and kevin's Y range is 191 mm, so the range is
+  taken to be the rail. The nozzle in his model then sits 2.3 mm inside the bed plate at Y 0, where 2.0 mm
+  would be exact. **Assumed**, not measured on kevin.
+- Evidence: [`travel-from-step`](../tools/checks/results/2026-12-26-travel-from-step.txt) (every number against
+  his model), [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt).
+- Result for the screen, which is what the issue asked: nothing that moves comes within 8.0 mm of the screen's
+  plate, 10 mm of its front frame or 16.8 mm of the LCD. The old claim (4.2 mm under the plate) was wrong in
+  both directions: the plate is a point there, not a rectangle, and the bed goes further.
+- Result for the camera arms: see K4.
+
 ## Electronics and firmware
 
 The config is in `farhoodliquor/printer-configs`; numbers and method are in [`notes.md`](notes.md) under the
@@ -299,6 +319,22 @@ Five designs. The first three were rejected for the same reason: each hung the s
 **K3. The camera on the power supply's cap instead** (2026-12-26, see P7 and P8)
 - K2 is kept in the repository as the other way. Which one the owner will use is not decided.
 
+**K4. Both camera arms were placed for a bed that stops 14.8 mm short** (2026-12-26, found by R4, **not fixed**)
+- With the bed's travel corrected, at firmware Y 185:
+
+  | | Arm on the idler (K2) | Arm on the cap (P8) |
+  |---|---|---|
+  | Arm to the bed plate | 5.0 mm | 0.8 mm |
+  | Arm to a print at the bed's front edge | 10.3 mm | 6.0 mm |
+  | C920 clear when leaning toward the bed up to | 15° (was given as 30°) | 15° (was given as 30°) |
+  | With 2 mm more travel than the firmware allows | 3.6 mm | touches |
+
+- Nothing shares volume inside the firmware's range, and the bed is only that far forward for Y above 180,
+  past the printed area. But 0.8 mm rests on a Y range that was not measured on kevin.
+- Not redrawn. Moving either pivot about 15 mm further forward would restore what was intended, and puts the
+  camera that much further out in front of the machine; that is the owner's choice, as is which arm is used
+  (K3). The READMEs now give the real figures.
+
 ## Power supply mount
 
 All 2026-12-26, all **model only**. Evidence for P1 to P8:
@@ -396,6 +432,8 @@ Listed together because an audit should find them easily.
 
 | What | Corrected in |
 |---|---|
+| The bed's most forward position was 14.8 mm short in every check and in the frame notes: the carriage block was stopped at the idler's bounding box, not its shape. The nozzle's line was then worked back from that (R4) | #40 for the checks and the claims; the camera arms that relied on it are not redrawn (K4) |
+| The carriage plate was taken as a rectangle out to 25 mm; it is a point reaching 28 mm (R4) | #40 |
 | The front lid was only ever lifted against my own parts: two of the frame's bolt heads held it down (C9) | #39 |
 | The front bottom was never tested for going on, and as drawn it could not (C10) | #39 |
 | Rear case: the lid-screw block closed the inner ends of two of the baffle's insert holes (C11) | #39 |
@@ -421,6 +459,8 @@ Listed together because an audit should find them easily.
 the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter.
 
 **Not known about kevin:**
+- Where kevin's Y range really sits on the rail. R4 takes it to be the whole rail, which fits to 0.3 mm in the
+  model; every moving clearance moves with it.
 - Where the accelerometer sits on the carriage and how far down it hangs (P4).
 - Where the supply's front end is now, and what stands behind its rear end (P1, P3).
 - The supply's base thickness, the room for a screw head in its corners, which way up it hangs, where its DC
@@ -433,6 +473,7 @@ the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
 
 **Not decided by the owner:**
+- What to do about the camera arms now that the bed is known to come 14.8 mm further forward (K4).
 - The look of the screen set into the case (S5).
 - Camera on the idler (K2) or on the cap (P8), and straight or turned 20° (P8).
 - Which repository is the home of the notes (R1).
@@ -484,6 +525,7 @@ changes").
 | #37 | Supply held by nuts in the plates; a chamber in the cap for the DC leads | P10, P11 |
 | #38 | Front case: the same nut slots | C8 |
 | #39 | Cases on the frame: front lid notch, front bottom's way on, rear baffle insert holes | C9, C10, C11 |
+| #40 | One model of the bed's travel; its forward limit corrected; the clearances that changed | R4, K4 |
 
 `printer-configs`, this period:
 

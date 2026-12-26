@@ -86,11 +86,16 @@ and from the cross piece's front face forward (Y), in mm:
 | Side leg, 20 mm tall | X 145 on | Case ends at X 139.5, as his does |
 | Bed, underside | 33 mm above the lid | The screen's top is 21 mm under it |
 | MGN15 carriage, over the bed extrusion's edge | 4 mm above the lid | Lid screws are countersunk flush |
-| Bed carriage plate, underside 76 mm up, out to X 25 | Moves with the bed. Its block cannot pass the idler, which puts the plate's front edge at Y 92.5 at most (worked out from the model, not measured) | The screen under it there is 9 mm lower; the screen's highest edge, further forward, is 4.2 mm lower than the plate |
+| Bed carriage plate and the bed's screws | Move with the bed. The plate is 76 mm up and comes to a point over this case, 28 mm out. A bed screw in that point comes down to 67.8 mm; at firmware Y 185 it is 65 mm forward of the cross piece (from the model, not measured: `docs/frame-geometry.md`, "The bed's travel") | Through the whole Y travel: the screen's plate is 8.0 mm from that screw, the front frame 10 mm and the LCD 16.8 mm from anything that moves, the lid 4 mm under the carriage block |
 
 Checked in the model: no contact with any of these (0.5 mm to the idler's upper bolt head, 1 mm or more to the
 rest), the lid lifts straight off with the screen in place once the cable baffle is out of its seat (next section), the screen comes out square to its face with the lid
 on, and his baffle seats flush.
+
+Until 2026-12-26 this table stopped the bed 14.8 mm short of where it goes, and gave the carriage plate as a
+rectangle (issue #30). [`tools/checks/carriage_sweep.py`](../../tools/checks/carriage_sweep.py) now takes the
+bed, its carriage and every screw under it through the whole travel against both cases and the screen: the
+figures above are from it.
 
 Two of kevin's parts are not in that model, so this case has **not** been checked against them: the Y drag chain
 (Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573) and the spool holder

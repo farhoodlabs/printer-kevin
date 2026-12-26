@@ -1,17 +1,17 @@
-front bracket  x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x carriage clamp 0.000 x carriage plate 0.000 x bed forward 0.000
-rear bracket   x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x carriage clamp 0.000 x carriage plate 0.000 x bed forward 0.000
-cap            x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x carriage clamp 0.000 x carriage plate 0.000 x bed forward 0.000
-camera arm     x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x carriage clamp 0.000 x carriage plate 0.000 x bed forward 0.000
-supply         x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x carriage clamp 0.000 x carriage plate 0.000 x bed forward 0.000
+front bracket  x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
+rear bracket   x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
+cap            x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
+camera arm     x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
+supply         x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
 between parts: front bracket x supply 0.000, rear bracket x supply 0.000, cap x supply 0.000, cap x front bracket 0.000, arm x cap 0.000, arm x supply 0.000
 cap: X -124.4..-67.2, Y 80.0..128.0, Z 0.0..66.5; clear between it and the idler 15.0 mm
 lane for the accelerometer, X -67.2..-52.2 above Z 33, supply's rear end to the cap's front: x front bracket 0.000 x rear bracket 0.000 x cap 0.000 x arm 0.000 x supply 0.000
-   bed at its most forward grown  5 mm all round x arm: 0.00
-   bed at its most forward grown 10 mm all round x arm: 119.22
-   bed at its most forward grown 15 mm all round x arm: 1931.16
-   bed at its most forward grown 16 mm all round x arm: 2557.88
-   bed at its most forward grown 17 mm all round x arm: 3272.71
-   bed at its most forward grown 18 mm all round x arm: 4075.66
+   front bracket  nearest moving part over the whole Y travel: belt mount, 1.95 mm; nearest a print can come: 31.40 mm
+   rear bracket   nearest moving part over the whole Y travel: belt mount, 1.95 mm; nearest a print can come: 31.40 mm
+   cap            nearest moving part over the whole Y travel: belt mount, 8.76 mm; nearest a print can come: 31.70 mm
+   camera arm     nearest moving part over the whole Y travel: bed plate, 0.84 mm; nearest a print can come: 5.99 mm
+   supply         nearest moving part over the whole Y travel: belt clamp screw M3 x 25, front, 15.68 mm; nearest a print can come: 31.40 mm
+   (bed plate front edge at Y 157.4 at firmware Y 185; until 2026-12-26 this check had it at 143)
   arm pulled  1 forward off the cap: x cap 0.000
   arm pulled 10 forward off the cap: x cap 0.000
   arm pulled 40 forward off the cap: x cap 0.000
@@ -38,14 +38,16 @@ DC leads: chamber in the cap X -108.5..-78.5, 28 mm deep in front of the supply'
    leads 10 x 10 along under the cap, the lane, the idler and the extrusion to X 32 x cap 0.000 x front bracket 0.000 x supply 0.000 x idler 0.000 x extrusion 0.000
    cap left round the chamber: outer side 15.9 mm, bracket side 11.3 mm, in front 20.0 mm, above 4.0 mm at the rear; the arm's two holes end 7.5 mm in front of it
 camera: pivot X -84.2 (69 from the bed's centre line), Y 186 (58 in front of the face), Z 112 (bed surface 98.2); a C920 spans X -131.2..-37.2
-    C920 on the adapter at -60 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
-    C920 on the adapter at -45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
-    C920 on the adapter at -30 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
-    C920 on the adapter at -15 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
-    C920 on the adapter at  +0 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
-    C920 on the adapter at +15 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
-    C920 on the adapter at +30 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
-    C920 on the adapter at +45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 6118.930 x idler 0.000
+    C920 on the adapter at -60 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
+    C920 on the adapter at -45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
+    C920 on the adapter at -30 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
+    C920 on the adapter at -15 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
+    C920 on the adapter at  +0 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
+    C920 on the adapter at +15 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
+    C920 on the adapter at +20 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 384.265 x idler 0.000
+    C920 on the adapter at +25 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 3735.034 x idler 0.000
+    C920 on the adapter at +30 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 9135.408 x idler 0.000
+    C920 on the adapter at +45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 30759.777 x idler 0.000
 AS PRINTED bracket-front   [47.  63.8 28. ] mm, on the bed 971 mm2; faces off the bed that are flatter than 30 deg: 87, 40 deg: 122, 45 deg: 139, 50 deg: 206 mm2
       49.7 mm2, 45 deg from flat, x 5.0..7.0 y 3.2..58.0 z 17.2..19.2
        7.2 mm2,  0 deg from flat, x 0.0..47.0 y 21.5..51.8 z 15.7..16.0

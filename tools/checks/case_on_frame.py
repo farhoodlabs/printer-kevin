@@ -12,7 +12,8 @@ known, so it is listed and not counted as a fault. The rear case is taken in its
   - The front BOTTOM is then taken along its way on, in 1 mm steps, with the idler's two M6 out: down 8 mm out and 27 mm forward
     of its place, in to 5.3 mm out (between the idler's flange and the side leg), back to 6 mm forward, in against the bed
     extrusion, back onto the corner plate's three lower heads. And once more with the idler's bolts left in.
-  - Each LID is raised 45 mm in 1 mm steps the same way.
+  - Each LID is raised 45 mm in 1 mm steps the same way, and against the bed and its carriage (travel.py) at both ends of
+    the Y travel: the carriage runs 4 mm over both lids' edges, so the bed has to be at the other end.
 his-case.model is `3D/3dmodel.model` unzipped from Squirrelbrain's V-Minion_Case_1.0.3mf (Printables 303376), which holds his
 cable baffle. With it the baffle is put in its seat, and then pulled 3.5 mm outward, which is out of the seat. Without it
 that part is skipped, and the script says so.
@@ -21,6 +22,7 @@ import os, sys, re, pickle, numpy as np, trimesh, warnings
 warnings.filterwarnings('ignore')
 from manifold3d import Manifold, Mesh
 REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import travel as tv     # the bed and what moves with it
 def M_(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
 def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
 def cyl_y(x,z,y0,y1,r): return Manifold.cylinder(y1-y0,r,r,48).rotate([-90,0,0]).translate([x,y0,z])
@@ -87,6 +89,12 @@ for name,top,bot,gy,fixed in cases:
         hold=bool(first); bad+=hold and not expect
         print('   %-42s %9.3f mm3%s'%(k,v[i],'' if not hold else ' at %d mm; first touches at %d mm%s'%(steps[i],first[0],'  (expected: see below)' if expect else '  HOLDS THE LID')))
     for k,m in fixed.items(): line(k,m,'if it is fitted' in k)
+    front=name.startswith('FRONT')
+    for y,ok in((tv.Y_MIN,front),(tv.Y_MAX,not front)):
+        m=tv.union(tv.at(tv.shift(y),groups=('bed','carriage','belt')))
+        if not front: m=m.mirror([0,1,0]).translate([0,-30.0,0])      # into the rear case's own frame
+        line('bed and carriage with the bed at Y %.0f'%y,m,not ok)
+    print('   so: the bed goes to the %s before this lid comes off'%('back (Y %.0f)'%tv.Y_MIN if front else 'front (Y %.0f)'%tv.Y_MAX))
     if baffle:
         b=baffle(gy); scr=Manifold()
         for sy in(-16,16): scr=scr+cyl_x(gy+sy,SEAT_Z+16,L-6.5,L+1.5,1.5)
