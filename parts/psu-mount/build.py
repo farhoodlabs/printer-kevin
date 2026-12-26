@@ -7,8 +7,13 @@ and its wire; the cap the same shape as the Y idler, without its logo, holes and
 removable, and printable without supports.
 
 The brackets are drawn from scratch. What is kept from his supports so that the owner's hardware and his other covers carry
-over: two M6 into the extrusion's side slots through a 6 mm plate, four M3 into the supply through a 5 mm plate 62 tall, the M3
-holes 46.4 apart and 3.2 from the supply's ends, and his two 2.8 mm holes in the end of the rear plate.
+over: two M6 into the extrusion's side slots through a 6 mm plate, four M3 for the supply through a 5 mm plate 62 tall, 46.4 apart,
+and his two 2.8 mm holes in the end of the rear plate.
+
+The supply's four mountings are open 3.3 mm slots in its base, 214 x 46.4 apart, 3 from each end (Mean Well's drawing; his holes
+and the first drawing here had them 3.2 from the ends). They are not threaded: a screw goes in from the supply's cover side, as
+Mean Well mean it to, and needs a nut. The nuts are held in slots in the plates (issue #24). The supply's DC terminals are at its
+front end and their leads leave through that end, so the cap has a chamber in its hidden rear face for them (issue #25).
 
 The front cap is Rat Rig's own Y idler (PP000044 y_idler, CC BY-NC-SA 4.0), moved sideways, solid: its logo, every screw
 hole, the belt's slot, the pulley's pocket and the slot for the extrusion are filled (the last as if the extrusion were in it).
@@ -38,7 +43,12 @@ OUT,UP=15.0,15.0                     # the owner's move
 PW,PT,PL=62.0,31.0,220.0             # tall, thick, long as it hangs
 XP=XF-OLD_OUT-OUT                    # its face against the brackets: -77
 ZM=OLD_MID+UP                        # its middle: 35.8
-M3_Z=(ZM-23.2,ZM+23.2); M3_END=3.2   # its four M3
+M3_Z=(ZM-23.2,ZM+23.2); M3_END=3.0   # its four mounting slots: 46.4 apart, 3 from each end (Mean Well's drawing)
+NUT_AF,NUT_T=5.7,2.6                 # slot for an M3 hex nut, 5.5 across flats and 2.4 thick, in each plate at each of those
+NUT_SKIN,NUT_PAD=2.0,2.0             # plastic between the nut and the supply; a pad on the plate's back, so that 2.4 is left behind the nut
+TERM_Z=(21.0,51.0)                   # where the four DC terminals are, up the supply's end: 17 to 44 from one edge (his drawing),
+                                     # so within this whichever way up the supply hangs
+LEAD_D=28.0                          # room in front of the supply's end for the leads to turn down (his front cover leaves 19)
 YFRONT=IDLER_Y[0]-0.3                # its front end, just behind the cap. His supports hold it 11.3 further forward: the brackets
                                      # stay where they are on the extrusion and the supply moves back by that much
 # ---- brackets
@@ -57,7 +67,7 @@ XC1=IDLER_X[0]-CAP_GAP               # the cap's side toward the idler: -67.2
 CAP_DX=XC1-IDLER_X[1]                # their idler moved this far: -72.2
 CAP_SCREW_Z=(24.75,36.2)             # two M3 x 35 through the front bracket's length into the cap, one either side of its middle rib
 XL=(XP+XC1)/2                        # on this line: -72.1
-TONGUE_Z=((6.5,19.5),(41.0,49.0))    # two tongues on the end of the bracket's plate, into grooves in the cap's rear face
+TONGUE_Z=((17.0,21.0),(42.0,54.0))   # two tongues on the end of the bracket's plate, into grooves in the cap's rear face, clear of the nut slots
 # ---- camera arm: a part of its own on the cap's front face (the owner, 2026-12-26: removable, and no supports)
 ARM_X=(-95.2,-73.2)                  # across the cap's front face: as near the bed as the flat of that face goes
 HINGE=(186.0,112.0)                  # pivot (Y, Z): 58 in front of the face and 14 above the bed's surface
@@ -101,8 +111,17 @@ def bracket(y0,front):
     for z in SLOT_Z:                 # M6 into the slot, head on the 6 mm plate; a 7 mm way in for a hex key from the supply's side
         b=b-cyl_x(y0+M6_U,z,XF-T_IN-1,XF+1,3.2)-cyl_x(y0+M6_U,z,XP-1,XG1-0.01,3.5)-cyl_x(y0+M6_U,z,XG0+0.01,XG1-0.01,5.6)
     ym=YFRONT-M3_END if front else YS0+M3_END
-    for z in M3_Z:                   # M3 into the supply, head on the back of the 5 mm plate
-        b=b-cyl_x(ym,z,XP-1,XG0+1,1.7)-cyl_x(ym,z,XG0-0.01,XG0+25,3.3)
+    yend,sg=(y0+LEN,1.0) if front else (YS0,-1.0)          # the plate's outer end, and which way that is
+    for z in M3_Z:                   # M3 x 8 from the supply's cover side, through its slot, into a nut that slides into the plate from its end.
+        # The cap closes the front pair's mouths; the rear pair are held by their screws. Flats above and below, a corner leading; the mouth is flared.
+        ya,yb=sorted((ym-sg*2.5,yend)); ra,rb=sorted((ym-sg*4.5,ym-sg*4.49))      # the pad runs out in a 45 degree ramp at its inner end,
+        b=b+Manifold.batch_hull([box(XG0-0.01,ya,z-4.6,XG0+NUT_PAD,yb,z+4.6),box(XG0-0.01,ra,z-4.6,XG0+0.01,rb,z+4.6)])   # which faces the bed as it prints
+        x0,x1=XP+NUT_SKIN,XP+NUT_SKIN+NUT_T
+        slot=Manifold.cylinder(NUT_T,NUT_AF/np.sqrt(3),NUT_AF/np.sqrt(3),6).rotate([0,0,90]).rotate([0,90,0]).translate([x0,ym,z])
+        ca,cb=sorted((ym,yend+sg*0.5)); slot=slot+box(x0,ca,z-NUT_AF/2,x1,cb,z+NUT_AF/2)
+        ma,mb=sorted((yend-sg*1.5,yend-sg*1.49)); na,nb=sorted((yend-sg*0.01,yend+sg*0.5))
+        slot=slot+Manifold.batch_hull([box(x0,ma,z-NUT_AF/2,x1,mb,z+NUT_AF/2),box(x0,na,z-NUT_AF/2-0.5,x1,nb,z+NUT_AF/2+0.5)])
+        b=b-cyl_x(ym,z,XP-1,XG0+NUT_PAD+1,1.7)-slot
     if front:
         for z in CAP_SCREW_Z: b=b-cyl_y(XL,z,y0-1,y0+LEN+1,1.7)
     else:                            # his two 2.8 mm holes in the plate's rear end, 10 deep
@@ -130,6 +149,11 @@ for q in sorted(left.decompose(),key=lambda m:-m.volume())[:6]:
 cap=solid.translate([CAP_DX,0,0])
 for z in CAP_SCREW_Z: cap=cap-cyl_y(XL,z,IDLER_Y[0]-1,IDLER_Y[0]+12.0,1.4)        # 2.8 mm holes for the two long M3
 for z0,z1 in TONGUE_Z: cap=cap-box(XP+0.15,IDLER_Y[0]-1,z0-0.25,XG0-0.15,IDLER_Y[0]+3.3,z1+0.25)
+# a chamber in the rear face for the DC leads (issue #25): the supply's end is 0.3 behind this face and its leads come out of that end.
+# It is as wide as the supply is thick less 1.5 on the bracket's side, reaches from under the cap to 5 above the highest terminal,
+# and is open below, where the leads leave toward the front case under the idler. Front, top and both sides are untouched.
+CHAMBER=(XP-PT-0.5,IDLER_Y[0]-1,-1.0,XP-1.5,IDLER_Y[0]+LEAD_D,TERM_Z[1]+5.0)
+cap=cap-box(*CHAMBER)
 
 # ---------------- the camera's arm: a part of its own
 # From the side it is one outline: the edge that faces forward and down runs straight from the foot on the cap to the hinge.
@@ -170,4 +194,4 @@ for name,m in(('bracket-front',front),('bracket-rear',rear),('front-cap',cap),('
     q.export(f'{out}/kevin-psu-{name}.stl'); print(f'                  as printed {np.round(q.extents,1).tolist()}')
 T(idler).export(f'{out}/ref-idler.stl'); T(psu).export(f'{out}/ref-psu.stl')
 pickle.dump(dict(XP=XP,ZP=ZP,YS0=YS0,YFRONT=YFRONT,PT=PT,M3_Z=M3_Z,M3_END=M3_END,SLOT_Z=SLOT_Z,M6_U=M6_U,LEN=LEN,Y_FB=Y_FB,Y_RB=Y_RB,XG0=XG0,XG1=XG1,XF=XF,
-                 CAP_SCREW_Z=CAP_SCREW_Z,XL=XL,XC1=XC1,CAP_DX=CAP_DX,HINGE=HINGE,xm=xm,ARM_X=(ax0,ax1),BELT_Z=BELT_Z,OLD_OUT=OLD_OUT,OLD_MID=OLD_MID,beta=beta,ARM_SCREW_Z=ARM_SCREW_Z,ARM_SEAT=ARM_SEAT,ARM_HOLE=ARM_HOLE,FACE=IDLER_Y[1]),open(f'{out}/ref.pkl','wb'))
+                 CAP_SCREW_Z=CAP_SCREW_Z,XL=XL,XC1=XC1,CAP_DX=CAP_DX,HINGE=HINGE,xm=xm,ARM_X=(ax0,ax1),BELT_Z=BELT_Z,OLD_OUT=OLD_OUT,OLD_MID=OLD_MID,beta=beta,ARM_SCREW_Z=ARM_SCREW_Z,ARM_SEAT=ARM_SEAT,ARM_HOLE=ARM_HOLE,FACE=IDLER_Y[1],NUT_SKIN=NUT_SKIN,NUT_T=NUT_T,NUT_PAD=NUT_PAD,CHAMBER=CHAMBER,TERM_Z=TERM_Z,LEAD_D=LEAD_D),open(f'{out}/ref.pkl','wb'))

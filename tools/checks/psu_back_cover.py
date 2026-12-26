@@ -24,4 +24,8 @@ for k in(0.2,0.5,1.0): print('   supply grown %.1f mm x back cover: %.2f mm3; re
 for z in(20.8,50.8):
     sc=Manifold.cylinder(60,1.5,1.5,24).rotate([-90,0,0]).translate([-74.5,-200.3,z])
     print('   a 3 mm screw on the line of the plate\'s end hole at Z %.1f, from 60 mm behind the plate\'s end: x back cover %.2f mm3 (near 0: the cover has a hole on that line)'%(z,V(sc,BC)))
+import pickle; r=pickle.load(open(d+'ref.pkl','rb')); xn=r['XP']+r['NUT_SKIN']+0.1
+for z in r['M3_Z']:
+    n=Manifold.cylinder(2.4,5.5/np.sqrt(3),5.5/np.sqrt(3),6).rotate([0,0,90]).rotate([0,90,0]).translate([xn,r['YS0']+r['M3_END']-2.0,z])
+    print('   rear bracket nut at Z %.1f, 2 mm back out of its seat: x back cover %.2f mm3 (more than 0: the cover shuts it in)'%(z,V(n,BC)))
 print('rear end of the cover is at Y %.1f; the Y motor cage ends at -216.0, the rear case at -166, the bed extrusion at -170'%bc.bounds[0][1])

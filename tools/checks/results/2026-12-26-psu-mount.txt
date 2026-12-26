@@ -19,7 +19,24 @@ lane for the accelerometer, X -67.2..-52.2 above Z 33, supply's rear end to the 
   arm screw at Z 55 (M3 x 16): shank x arm 0.000, 12.0 mm of it in the cap; head x arm 0.000; a hex key 120 long in front of it x arm 0.000 x cap 0.000 x idler 0.000; the cap's hole lies in solid: 3 mm round it missing 0.111 mm3
   cap screw at Z 24.75 (M3 x 35 through the bracket): shank x bracket 0.000, 10.0 mm in the cap; head x bracket 0.000 x supply 0.000; hex key behind it x supply 0.000 x brackets 0.000
   cap screw at Z 36.20 (M3 x 35 through the bracket): shank x bracket 0.000, 10.0 mm in the cap; head x bracket 0.000 x supply 0.000; hex key behind it x supply 0.000 x brackets 0.000
-  brackets: four M6 (head, straight key, L-key) and four M3 (head, L-key): total overlap 0.000
+  brackets: four M6 (head, straight key from outside, L-key between the plates): total overlap 0.000
+  front bracket nut at Z 12.6: on its way in from the plate's end shares at most 0.000; seated 0.000; turned 30 degrees 1.76, pushed 1 mm toward the supply 15.42, 1 mm away from it 15.42 (all three must be more than 0); with the cap on, the nut 2 mm back out of its seat x cap 14.28 (more than 0: it cannot leave)
+  front bracket nut at Z 59.0: on its way in from the plate's end shares at most 0.000; seated 0.000; turned 30 degrees 1.76, pushed 1 mm toward the supply 15.42, 1 mm away from it 15.42 (all three must be more than 0); with the cap on, the nut 2 mm back out of its seat x cap 10.95 (more than 0: it cannot leave)
+     M3 x  8 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 1.5 mm past the nut, x the accelerometer's lane 0.000
+     M3 x 10 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 3.5 mm past the nut, x the accelerometer's lane 0.000
+     M3 x 12 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 5.5 mm past the nut, x the accelerometer's lane 1.410
+     M3 x 16 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 9.5 mm past the nut, x the accelerometer's lane 29.603
+  rear bracket nut at Z 12.6: on its way in from the plate's end shares at most 0.000; seated 0.000; turned 30 degrees 1.76, pushed 1 mm toward the supply 15.37, 1 mm away from it 15.37 (all three must be more than 0)
+  rear bracket nut at Z 59.0: on its way in from the plate's end shares at most 0.000; seated 0.000; turned 30 degrees 1.76, pushed 1 mm toward the supply 15.37, 1 mm away from it 15.37 (all three must be more than 0)
+     M3 x  8 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 1.5 mm past the nut, x the accelerometer's lane 0.000
+     M3 x 10 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 3.5 mm past the nut, x the accelerometer's lane 0.000
+     M3 x 12 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 5.5 mm past the nut, x the accelerometer's lane 1.410
+     M3 x 16 from the cover side (2 mm of supply base under its head): x bracket 0.000, tip 9.5 mm past the nut, x the accelerometer's lane 29.603
+DC leads: chamber in the cap X -108.5..-78.5, 28 mm deep in front of the supply's end, up to Z 56, open below; terminals between Z 21 and 51
+   leads 5 mm wide, out of the end and forward 16                                 x cap 0.000 x front bracket 0.000 x supply 0.000 x idler 0.000 x extrusion 0.000
+   leads 10 x 10 down through the chamber                                         x cap 0.000 x front bracket 0.000 x supply 0.000 x idler 0.000 x extrusion 0.000
+   leads 10 x 10 along under the cap, the lane, the idler and the extrusion to X 32 x cap 0.000 x front bracket 0.000 x supply 0.000 x idler 0.000 x extrusion 0.000
+   cap left round the chamber: outer side 15.9 mm, bracket side 11.3 mm, in front 20.0 mm, above 4.0 mm at the rear; the arm's two holes end 7.5 mm in front of it
 camera: pivot X -84.2 (69 from the bed's centre line), Y 186 (58 in front of the face), Z 112 (bed surface 98.2); a C920 spans X -131.2..-37.2
     C920 on the adapter at -60 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
     C920 on the adapter at -45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
@@ -29,20 +46,20 @@ camera: pivot X -84.2 (69 from the bed's centre line), Y 186 (58 in front of the
     C920 on the adapter at +15 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
     C920 on the adapter at +30 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 0.000 x idler 0.000
     C920 on the adapter at +45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed forward 6118.930 x idler 0.000
-AS PRINTED bracket-front   [47.  63.8 28. ] mm, on the bed 971 mm2; faces off the bed that are flatter than 30 deg: 89, 40 deg: 124, 45 deg: 142, 50 deg: 160 mm2
+AS PRINTED bracket-front   [47.  63.8 28. ] mm, on the bed 971 mm2; faces off the bed that are flatter than 30 deg: 87, 40 deg: 122, 45 deg: 139, 50 deg: 206 mm2
+      49.7 mm2, 45 deg from flat, x 5.0..7.0 y 3.2..58.0 z 17.2..19.2
        7.2 mm2,  0 deg from flat, x 0.0..47.0 y 21.5..51.8 z 15.7..16.0
        7.2 mm2, 45 deg from flat, x 0.0..47.0 y 23.8..24.5 z 14.5..15.2
-       5.3 mm2,  0 deg from flat, x 0.0..47.0 y 21.8..52.1 z 15.7..16.0
-       4.4 mm2, 11 deg from flat, x 0.0..47.0 y 20.8..53.9 z 15.6..24.7
-       4.4 mm2,  6 deg from flat, x 0.0..47.0 y 8.0..52.5 z 15.6..23.2
-       4.4 mm2, 24 deg from flat, x 0.0..47.0 y 8.5..23.4 z 15.3..23.1
-AS PRINTED bracket-rear    [47.  63.8 36.3] mm, on the bed 928 mm2; faces off the bed that are flatter than 30 deg: 89, 40 deg: 124, 45 deg: 142, 50 deg: 160 mm2
+       5.5 mm2,  0 deg from flat, x 0.0..47.0 y 3.2..58.0 z 15.7..17.2
+       4.3 mm2,  6 deg from flat, x 0.0..47.0 y 8.0..52.5 z 15.6..23.4
+       4.3 mm2, 24 deg from flat, x 0.0..47.0 y 8.5..23.4 z 15.3..23.3
+AS PRINTED bracket-rear    [47.  63.8 36.3] mm, on the bed 928 mm2; faces off the bed that are flatter than 30 deg: 87, 40 deg: 122, 45 deg: 139, 50 deg: 208 mm2
+      51.9 mm2, 45 deg from flat, x 5.0..7.0 y 4.9..60.5 z 28.8..30.8
        7.2 mm2,  0 deg from flat, x 0.0..47.0 y 11.6..12.3 z 15.7..16.0
        7.2 mm2, 45 deg from flat, x 0.0..47.0 y 14.0..14.7 z 14.5..15.2
        5.3 mm2, 45 deg from flat, x 0.0..47.0 y 9.2..9.9 z 14.7..15.2
-       3.6 mm2, 29 deg from flat, x 0.0..47.0 y 11.1..43.9 z 15.2..36.0
-       3.6 mm2, 24 deg from flat, x 0.0..47.0 y 10.3..54.7 z 15.3..36.1
-       3.6 mm2, 45 deg from flat, x 0.0..47.0 y 39.5..53.6 z 14.8..35.4
+       4.3 mm2, 29 deg from flat, x 0.0..47.0 y 10.4..43.9 z 15.2..34.8
+       3.6 mm2, 29 deg from flat, x 0.0..47.0 y 40.0..40.4 z 15.2..15.6
 AS PRINTED front-cap       [57.2 66.5 48. ] mm, on the bed 2561 mm2; faces off the bed that are flatter than 30 deg: 12, 40 deg: 12, 45 deg: 12, 50 deg: 360 mm2
      347.9 mm2, 45 deg from flat, x 4.0..53.2 y 61.5..66.5 z 0.0..5.0
       12.3 mm2,  0 deg from flat, x 38.8..41.6 y 41.6..56.4 z 12.5..12.5

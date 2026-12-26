@@ -12,7 +12,7 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `psu_mount.py` | `psu_mount.py out/psu-mount-build` | Brackets, cap, camera arm and supply against the frame, belt, carriage and bed; the 15 mm lane; every screw's head, shank and tool; a C920 at each tilt; overhangs as printed | Nothing |
+| `psu_mount.py` | `psu_mount.py out/psu-mount-build` | Brackets, cap, camera arm and supply against the frame, belt, carriage and bed; the 15 mm lane; every screw's head, shank and tool; the four nuts for the supply (way in, seat, cannot turn or leave) and how far each screw length reaches; the DC leads' way out through the cap's chamber; a C920 at each tilt; overhangs as printed | Nothing |
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build "Back cover.stl" "Side door whit logo RatRig.stl"` | Aldoale's back cover and side door on the new rear bracket | His two files, Printables 298752 |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
 | `camera_arm.py` | `camera_arm.py out/camera-arm-build out/front-case-build out/screen-mount-build bezel-frame.stl parts/psu-mount/ratrig-y_idler.stl` | The arm on the idler against the idler, the front case, the screen and the bed; both M8; a C920 at each tilt | The screen's printed front frame |
@@ -44,7 +44,9 @@ How to read them: a number after `x` is the volume two solids share, in mm³. `0
 
 Lines that are not zero, and why:
 
-- `psu-mount`: a C920 at +45° reaches over the bed (the README says so: 30° is the limit).
+- `psu-mount`: a C920 at +45° reaches over the bed (the README says so: 30° is the limit). The nut lines marked
+  "must be more than 0" are meant to be: they show the nut cannot turn, move or leave. M3×12 and M3×16 reach
+  into the accelerometer's lane, which is why the README gives M3×8.
 - `front-case-and-screen`:
   - the cross piece against the bottom (34.84) and the lid (5.56), and the cast corner against the lid (800.22).
     `frame_artefacts.py` tests both: the first is a film 0.024 mm thick from rounding the frame's position, the
