@@ -39,9 +39,26 @@ bad=0
 for nm,B,y0,ym in(('front',BF,r['Y_FB'],r['YFRONT']-r['M3_END']),('rear',BR,r['Y_RB'],r['YS0']+r['M3_END'])):
     for z in r['SLOT_Z']:
         y=y0+r['M6_U']; bad+=V(cyl_x(y,z,r['XG1']-6.0,r['XG1'],5.0),B)+V(cyl_x(y,z,-130,r['XG1']-6.0,2.6),B)+V(box(r['XG1']-6.0-28.0,y-2.6,z-2.6,r['XG1']-6.0,y+2.6,z+2.6),B)
+print('  brackets: four M6 (head, straight key from outside, L-key between the plates): total overlap %.3f'%bad)
+# the supply's four M3: a screw from its cover side through its open slot, into a nut that slides into the plate from the plate's end
+def nut(x,y,z,turn=0.0): return Manifold.cylinder(2.4,5.5/np.sqrt(3),5.5/np.sqrt(3),6).rotate([0,0,90+turn]).rotate([0,90,0]).translate([x,y,z])
+xn=r['XP']+r['NUT_SKIN']+0.1; lane2=box(-67.2,-141,-20,-52.2,128,300)
+for nm,B,ym,yend,sg in(('front',BF,r['YFRONT']-r['M3_END'],r['Y_FB']+r['LEN'],1.0),('rear',BR,r['YS0']+r['M3_END'],r['YS0'],-1.0)):
     for z in r['M3_Z']:
-        lk=cyl_x(ym,z,r['XG0']+3.0,r['XG0']+21.0,2.2); bad+=V(cyl_x(ym,z,r['XG0'],r['XG0']+3.0,2.75),B)+V(lk,B)+V(lk,belt)+V(lk,I)
-print('  brackets: four M6 (head, straight key, L-key) and four M3 (head, L-key): total overlap %.3f'%bad)
+        way=max(V(nut(xn,ym+sg*u,z),B) for u in np.arange(10.0,-0.01,-0.5))
+        print('  %s bracket nut at Z %.1f: on its way in from the plate\'s end shares at most %.3f; seated %.3f; turned 30 degrees %.2f, pushed 1 mm toward the supply %.2f, 1 mm away from it %.2f (all three must be more than 0)%s'%(
+            nm,z,way,V(nut(xn,ym,z),B),V(nut(xn,ym,z,30.0),B),V(nut(xn-1.0,ym,z),B),V(nut(xn+1.0,ym,z),B),'; with the cap on, the nut 2 mm back out of its seat x cap %.2f (more than 0: it cannot leave)'%V(nut(xn,ym+sg*2.0,z),CAP) if nm=='front' else ''))
+    z=r['M3_Z'][1]
+    for Ls in(8,10,12,16):
+        sc=cyl_x(ym,z,r['XP']-2.0,r['XP']-2.0+Ls,1.5)
+        print('     M3 x %2d from the cover side (2 mm of supply base under its head): x bracket %.3f, tip %.1f mm past the nut, x the accelerometer\'s lane %.3f'%(Ls,V(sc,B),r['XP']-2.0+Ls-(xn+2.4),V(sc,lane2)))
+# the DC leads (issue #25): out of the supply's front end, down inside the cap's chamber, out under it and across to the front case's floor
+cx0,cy0,cz0,cx1,cy1,cz1=r['CHAMBER']; tz=r['TERM_Z']
+L1=box(-92.5,r['YFRONT'],tz[0]+1,-87.5,96.0,tz[1]-1); L2=box(-95.0,95.0,-12.0,-85.0,105.0,tz[1]-1); L3=box(-95.0,95.0,-14.0,32.0,105.0,-4.0)
+print('DC leads: chamber in the cap X %.1f..%.1f, %.0f mm deep in front of the supply\'s end, up to Z %.0f, open below; terminals between Z %.0f and %.0f'%(cx0,cx1,r['LEAD_D'],cz1,tz[0],tz[1]))
+for nm,Lb in(('5 mm wide, out of the end and forward 16',L1),('10 x 10 down through the chamber',L2),('10 x 10 along under the cap, the lane, the idler and the extrusion to X 32',L3)):
+    print('   leads %-72s x cap %.3f x front bracket %.3f x supply %.3f x idler %.3f x extrusion %.3f'%(nm,V(Lb,CAP),V(Lb,BF),V(Lb,PSU),V(Lb,I),V(Lb,ext)))
+print('   cap left round the chamber: outer side %.1f mm, bracket side %.1f mm, in front %.1f mm, above %.1f mm at the rear; the arm\'s two holes end %.1f mm in front of it'%(cx0-tC.bounds[0][0],tC.bounds[1][0]-cx1,r['FACE']-cy1,60.0-cz1,(r['FACE']-r['ARM_HOLE'])-cy1))
 hy,hz=r['HINGE']
 adp=trimesh.load(REPO+'/parts/c920-webcam-adapter/c920-gopro-adapter.stl'); adp.apply_translation([0,0,-23.1])
 def placed(mesh,ang):

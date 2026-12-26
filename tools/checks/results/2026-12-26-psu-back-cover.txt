@@ -6,4 +6,6 @@ back cover x rear bracket 0.000, x supply 0.000, x side door 0.000, x Y motor ca
    supply grown 1.0 mm x back cover: 2777.90 mm3; rear bracket's plate grown the same x back cover: 510.40
    a 3 mm screw on the line of the plate's end hole at Z 20.8, from 60 mm behind the plate's end: x back cover 2.80 mm3 (near 0: the cover has a hole on that line)
    a 3 mm screw on the line of the plate's end hole at Z 50.8, from 60 mm behind the plate's end: x back cover 2.80 mm3 (near 0: the cover has a hole on that line)
+   rear bracket nut at Z 12.6, 2 mm back out of its seat: x back cover 1.08 mm3 (more than 0: the cover shuts it in)
+   rear bracket nut at Z 59.0, 2 mm back out of its seat: x back cover 18.24 mm3 (more than 0: the cover shuts it in)
 rear end of the cover is at Y -210.9; the Y motor cage ends at -216.0, the rear case at -166, the bed extrusion at -170

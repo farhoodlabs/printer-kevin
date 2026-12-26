@@ -321,6 +321,24 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
 - Evidence: [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt). **Not seen:** his IEC
   support, which would not download.
 
+**P10. The supply is held by nuts in the plates, not by threads in the supply** (2026-12-26, issue #24)
+- The audit found that the supply's mountings are open 3.3 mm slots; the README had the screws going into
+  threads. Confirmed on Mean Well's drawing, which also gives 3 mm from each end where the script had 3.2.
+- Decided: a hex nut slides into a slot in the end of each plate; an M3×8 goes in from the supply's cover side,
+  as Mean Well mean it to. Hex nuts are the owner's first choice of fastener, and nothing has to be reached
+  between the plates. The slot's mouth is flared, after C7.
+- Rejected: his M3×16 with self-locking nuts. The nut is too tall for a 5 mm plate, and the screw reaches into
+  the accelerometer's lane.
+- **Assumed:** 2 mm of base under the screw head; room for the head in the supply's corner.
+
+**P11. A chamber in the cap's hidden face for the DC leads** (2026-12-26, issue #25)
+- The audit found that the solid cap left 0.3 mm in front of the supply's end, where its DC leads come out.
+  P3 moved the supply back and never asked where its leads went.
+- Decided: a chamber in the rear face, 28 mm deep, open below. The leads turn down in it and leave under the
+  cap toward the front case. The owner's "exact same shape" holds from the front, the top and both sides.
+- Rejected: moving the supply further back (it has already gone 11.3 mm), and an opening in a visible face.
+- **Assumed:** the terminals' places, scaled from the drawing; leads no thicker than 4.5 mm.
+
 ## Mistakes made and corrected
 
 Listed together because an audit should find them easily.
@@ -339,6 +357,9 @@ Listed together because an audit should find them easily.
 | "No supports" claimed for a part leaning at 45° | #20 |
 | A "rear view" that showed only the new parts against boxes | Redrawn with the machine and his back cover; picture not in the repository |
 | README said his back cover was unchecked after it had been checked | #21 |
+| The printed rear bottom's board nut slots started 0.5 mm above the floor | #36 |
+| README had the supply's screws going into threads; it has open slots | #37 |
+| No way out for the supply's DC leads behind the solid cap | #37 |
 
 ## Open and unverified
 
@@ -348,6 +369,8 @@ the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter
 **Not known about kevin:**
 - Where the accelerometer sits on the carriage and how far down it hangs (P4).
 - Where the supply's front end is now, and what stands behind its rear end (P1, P3).
+- The supply's base thickness, the room for a screw head in its corners, which way up it hangs, where its DC
+  terminals are to the millimetre, and the size of kevin's leads (P10, P11).
 - The height of kevin's feet (the models use Squirrelbrain's 16.5 mm).
 - How tall the jumper plugs on the Pi's header are, and how the screen's ribbon folds (S5).
 - What went wrong assembling the printed rear case bottom (C6).
@@ -402,6 +425,7 @@ changes").
 | #20 | Camera arm as its own part | P8 |
 | #21 | This record, the check scripts and their results | R3, P9 |
 | #36 | Rear case: nut slots redrawn after the first print | C7 |
+| #37 | Supply held by nuts in the plates; a chamber in the cap for the DC leads | P10, P11 |
 
 `printer-configs`, this period:
 

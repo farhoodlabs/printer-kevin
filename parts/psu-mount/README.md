@@ -21,7 +21,7 @@ The owner (2026-12-26), in the order it was said:
 | `kevin-psu-front-cap.stl` | Front cap: Rat Rig's Y idler, solid, with two small holes in its face for the arm | front face on the bed, as their idler prints, 57.2 × 66.5 × 48 mm |
 | `kevin-psu-cap-camera-arm.stl` | Camera arm, on two screws in the cap's face. Leave it off and the cap is complete | lying on its lower edge, 22 × 103.9 × 17 mm |
 | `ratrig-y_idler.stl` | Rat Rig's `PP000044-y_idler_V01_20230628.stl`, unchanged: what the cap is made from | |
-| `preview.png` | From the front and the side with a C920; the cap with the arm off; the arm and its screws; the arm as printed |
+| `preview.png` | From the front and the side with a C920; the cap with the arm off; the arm and its screws; the arm as printed; the cap's chamber for the DC leads; the nut slots in a bracket's plate |
 | `build.py` | Draws them: `build.py outdir ratrig-y_idler.stl` (needs `manifold3d`, `shapely`, `trimesh`) |
 
 ![preview](preview.png)
@@ -36,8 +36,8 @@ files are not here. These take the place of his `Front support`, `Back support` 
 Kept from his supports, measured from his files, so that the hardware on the machine carries over:
 
 - two M6 per bracket into the extrusion's two side slots, through a plate 6 mm thick, the pairs 184 mm apart;
-- four M3 into the supply, through a plate 5 mm thick and 62 mm tall, 46.4 mm apart and 3.2 mm from the supply's
-  ends;
+- four M3 for the supply, through a plate 5 mm thick and 62 mm tall, 46.4 mm apart (how they hold is below: the
+  supply has no threads);
 - the two 2.8 mm holes in the end of the rear plate, so his back cover, IEC support and side door go on as
   before. Checked in the model on 2026-12-26 for the back cover and the side door
   ([`tools/checks/psu_back_cover.py`](../../tools/checks/psu_back_cover.py)): no overlap with the new rear
@@ -92,12 +92,55 @@ Frame, belt and carriage are from Squirrelbrain's machine model, not from kevin.
 2. Brackets onto the extrusion, each with its two M6 and the T-nuts already there. A straight hex key reaches
    each head through a 7 mm hole in the plate on the supply's side. Slide the front one until the cap's front
    is level with the idler's.
-3. The supply onto the brackets with its four M3 from between the plates, heads on the back of the 5 mm plate.
-   There is 36 mm between the plates (21 mm on his), and the upper pair are above the ribs, in the open. A 2.5 mm
-   L-key reaches all four.
+3. The supply onto the brackets: a hex nut into each of the four slots in the plates' ends, then four **M3×8**
+   from the supply's cover side, through its slots. See "How the supply is held".
 4. Or the other way round: brackets on the supply first, then the M6 with a 5 mm L-key between the plates.
 5. The camera arm, at any time: its foot on the cap's face, two M3×16 from the front. A hex key reaches both
    heads straight from the front, through the tunnels in the arm's root.
+
+## How the supply is held
+
+From [Mean Well's drawing](https://www.meanwell.com/Upload/PDF/UHP-350%28R%29/UHP-350-spec.pdf) (page 5), read
+on 2026-12-26 after the audit asked (issue #24): the supply's four mountings are **open 3.3 mm slots** in its
+base, 214 × 46.4 mm apart, 3 mm from each end and 7.8 mm from each side. They are not threaded. Mean Well mean a
+screw to go in from the cover side into a threaded plate behind the base. Until then this README had the screws
+going into threads in the supply, and the holes 3.2 mm from its ends.
+
+- **Nuts:** four plain M3 hex nuts, 2.4 mm thick. Each slides into a slot in the end of a plate, a corner
+  leading, and sits on the screw's line with 2 mm of plastic between it and the supply and 2.4 mm behind it (a
+  pad on the plate's back). It cannot turn or fall through. The front pair are shut in by the cap. The rear
+  pair can slide back out of the plate's end until their screws are started (his back cover only partly covers
+  the lower one), so start those screws before moving anything. The self-locking nuts of his parts list are
+  4 mm tall and do not fit.
+- **Screws:** four **M3×8** socket heads from the supply's cover side, through its slots and the plate. M3×10
+  also fits. **Not M3×12 or longer:** an M3×16, which his list gives, reaches 9.5 mm past the nut and into the
+  lane kept clear for the accelerometer.
+- **Order:** nuts in, the supply against the plates, screws from outside with a 2.5 mm hex key. Nothing has to
+  be reached between the plates. The rear pair go in before his back cover, which covers them.
+
+## DC leads
+
+The supply's DC terminals (TB2 and TB3 on the drawing, two +V and two −V) are at one end, the mains terminals
+at the other. With the mains end at the rear, where Aldoale's cover with the IEC inlet is, the DC end is at the
+front, 0.3 mm behind the cap. The terminal screws face the supply's cover side, about 5.5 mm from the end, and
+are reached from outside with the cap on. The leads leave through the end face. The solid cap of 2026-12-26
+left them nowhere to go (issue #25); Aldoale's front cover leaves 19 mm there.
+
+The cap now has a chamber in its rear face, which the supply hides:
+
+| | |
+|---|---|
+| Across the supply's thickness | 30 mm: from 0.5 mm outside the supply's outer face to 1.5 mm short of its face on the bracket |
+| In front of the supply's end | 28 mm |
+| Height | from the cap's underside to 56 mm; the terminals are between 21 and 51 mm whichever way up the supply hangs |
+| Open | to the rear and below |
+| Cap left round it | 15.9 mm on the outer side, 11.3 mm on the bracket's side, 20 mm in front, 4 mm above |
+
+The leads come out of the supply's end, turn down inside the chamber, leave under the cap and run under the
+15 mm gap, the idler and the bed extrusion to the front case's power entry in its floor. Checked with a bundle
+10 × 10 mm (four 4.5 mm leads): it touches nothing. From the front, the top and both sides the cap is unchanged.
+
+Connect the leads with the cap off, then push the cap on over them.
 
 ## Front cap
 
@@ -109,8 +152,8 @@ level, both with their thick cheek on the supply's side. Changed from their part
   length; the pulley's pocket; and the slot for the end of the 30 × 60 extrusion, filled as the extrusion fills
   it in the idler (60 mm tall between the 51 mm cheeks);
 - **left:** the notch in each side, 5 mm deep, which is its outline;
-- **added:** in its rear face, two 2.8 mm holes for its screws and two grooves 3.3 mm deep for the bracket's
-  tongues; in its front face, two 2.8 mm holes 12.5 mm deep for the camera arm, 12 mm apart, one above the
+- **added:** in its rear face, two 2.8 mm holes for its screws, two grooves 3.3 mm deep for the bracket's
+  tongues, and a chamber for the supply's DC leads ("DC leads", below); in its front face, two 2.8 mm holes 12.5 mm deep for the camera arm, 12 mm apart, one above the
   other, 11.6 mm to the bed's side of its middle.
 
 ## Camera arm
@@ -149,8 +192,9 @@ PETG, no supports. Nothing in any of the four leans over the bed.
 
 - **Brackets:** on their ends, so every plate and rib is a wall; the round holes across them are the only
   overhangs.
-- **Cap:** front face down, as their idler. Its holes stand upright. Nothing on it is flatter than their own
-  5 mm chamfer along the top of the front face, at 45°.
+- **Cap:** front face down, as their idler. Its holes stand upright, and the chamber is open upward and to one
+  side, so it is walls only. Nothing on the cap is flatter than their own 5 mm chamfer along the top of the
+  front face, at 45°.
 - **Camera arm:** lying on its lower edge, the one that faces forward and down on the machine, with the hinge's
   pin level. It is 17 mm tall. From the side it is one outline with a straight lower edge, so every other face
   is a wall or faces up: the foot, the upper edge, the fingers and their gaps. What is left:
@@ -169,7 +213,10 @@ PETG, no supports. Nothing in any of the four leans over the bed.
 - Where the accelerometer sits and how far down it hangs; kevin's own carriage and belt against the model's.
 - Where the supply's front end is now on kevin, and what stands behind its rear end, which goes 11.3 mm back.
 - His IEC support on the back cover (the cover and the side door are checked, see above).
-- The supply's thread depth for the M3 screws: the plate is 5 mm as his, so the screws in use now fit.
+- The supply itself: its base's thickness (2 mm assumed, for the screw length), the room for an M3 head in
+  each corner, which way up it hangs, and where exactly its four DC terminals are. The terminals' places are
+  scaled from Mean Well's drawing, not measured.
+- The leads kevin has: their size, their lugs, and where they leave Aldoale's front cover now.
 - How steady the camera is. The cap sits on the end of the front bracket, a seat 9.8 mm wide, held by its two
   M3; a knock on the camera twists it there. The arm on the idler's M8 bolts is the stiffer of the two.
 - How often the arm can come off and go back on before the two threads in the cap wear. They are threads cut in

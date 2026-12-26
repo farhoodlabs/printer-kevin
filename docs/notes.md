@@ -95,6 +95,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   to get in. The audit (issue #31) found why for the board's four: the slots started 0.5 mm above the floor with
   a square edge. All eight slots are now 3.0 mm tall with a flared entrance, and the board's sit on the floor.
   The printed bottom is the earlier form; the new one is unprinted.
+- **Power supply: nuts and leads** (2026-12-26, the audit's issues #24 and #25). The UHP-350's mountings are open
+  slots, not threads (Mean Well's drawing): the plates now hold a hex nut at each, slid in from the plate's end,
+  and the screws are M3×8 from the supply's cover side. Its DC leads leave through its front end, which the
+  solid cap had shut: the cap has a chamber in its hidden rear face, open below, and the leads run under the
+  idler to the front case. Unprinted.
 - **Decision record** (the owner, 2026-12-26, for an outside audit). `docs/decisions.md` gathers the decisions
   of 2026-12-22 to 26 with their reasons and evidence. `tools/verify.py` rebuilds every part (all 13 print files
   came out byte for byte the same) and `tools/checks/` holds the clash checks with their output.
