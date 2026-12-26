@@ -1,0 +1,60 @@
+# Checks
+
+The scripts behind every "checked in the model" in this repository, and what they printed on 2026-12-26. They
+only take the volume common to two solids (`manifold3d`), so each runs in under a minute on one thread.
+[`docs/decisions.md`](../../docs/decisions.md) says which decision rests on which.
+
+Build the parts first; the checks read what the build scripts write:
+
+```
+python tools/verify.py out                 # rebuilds every part into out/<part>-build and compares with the committed STLs
+```
+
+| Script | Command, after `verify.py out` | Checks | Needs from outside |
+|---|---|---|---|
+| `psu_mount.py` | `psu_mount.py out/psu-mount-build` | Brackets, cap, camera arm and supply against the frame, belt, carriage and bed; the 15 mm lane; every screw's head, shank and tool; a C920 at each tilt; overhangs as printed | Nothing |
+| `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build "Back cover.stl" "Side door whit logo RatRig.stl"` | Aldoale's back cover and side door on the new rear bracket | His two files, Printables 298752 |
+| `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
+| `camera_arm.py` | `camera_arm.py out/camera-arm-build out/front-case-build out/screen-mount-build bezel-frame.stl parts/psu-mount/ratrig-y_idler.stl` | The arm on the idler against the idler, the front case, the screen and the bed; both M8; a C920 at each tilt | The screen's printed front frame |
+| `rear_case_fans.py` | `rear_case_fans.py out/rear-case-build` | The three lid fans against lid, bottom, board and drivers; lid removal; distances to heatsinks and plugs | The `rtree` package for the distance lines |
+| `frame_parts.py` | `frame_parts.py occ.pkl frame.pkl` | Makes `frame.pkl`: the frame parts round the two corners as convex hulls | `occ.pkl` |
+| `frame_artefacts.py` | `frame_artefacts.py out/front-case-build frame.pkl occ.pkl his-case.model` | Whether the two non-zero frame lines of the front case check are clashes or artefacts of the frame model | `frame.pkl`, `occ.pkl`, Squirrelbrain's case file |
+
+## The two inputs that are not here
+
+- **`occ.pkl`** is what `tools/stepbox.py` writes from Squirrelbrain's machine model,
+  "RatRig_V-Minion with SB Mods 301223.step" ([Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods)):
+  `python tools/stepbox.py that.step occ.pkl`. The model is his and is not copied here. `frame_parts.py` gave
+  92 parts from it.
+- **The screen's front frame** is `waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl`, the frame already printed
+  for kevin's screen. It is not in this repository.
+- **Squirrelbrain's case file**, for `frame_artefacts.py` only: `3D/3dmodel.model` unzipped from his
+  `V-Minion_Case_1.0.3mf` ([Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure)).
+
+`psu_mount.py` uses neither: its frame is a handful of boxes with the numbers of
+[`docs/frame-geometry.md`](../../docs/frame-geometry.md), written out in the script.
+
+## Results
+
+In [`results/`](results/), one file per script, as printed on 2026-12-26 from a fresh `verify.py` build with
+Python 3.14.8, numpy 2.5.5, trimesh 5.2.6, manifold3d 4.0.0, shapely 2.2.0.
+
+How to read them: a number after `x` is the volume two solids share, in mm³. `0.000` is no contact.
+
+Lines that are not zero, and why:
+
+- `psu-mount`: a C920 at +45° reaches over the bed (the README says so: 30° is the limit).
+- `front-case-and-screen`:
+  - the cross piece against the bottom (34.84) and the lid (5.56), and the cast corner against the lid (800.22).
+    `frame_artefacts.py` tests both: the first is a film 0.024 mm thick from rounding the frame's position, the
+    second is the convex hull standing in for the cast corner (Squirrelbrain's own lid shares 802.06 with the
+    same hull in his own corner);
+  - the Pi lifted straight up 30 mm (173.119): expected, it comes out by lifting 12, sliding 9, then lifting;
+  - the Pi raised 12 mm with the screen on (3.124 against the plate): expected, the screen comes off first.
+- `camera-arm`: a C920 at +45° is over the bed (8299.847), and at +60° the adapter also touches the arm
+  (149.108). The README gives 30° as the limit.
+- `psu-back-cover`: the cover against the supply and the plate grown by 0.2 mm and more. It is a sliding fit;
+  the line shows how close.
+- `rear-case-fans`: stops after the overlap lines, for want of `rtree`.
+
+These scripts check the designs as they are now. The scripts for designs that were replaced were not kept.

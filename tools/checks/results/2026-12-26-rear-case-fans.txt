@@ -1,0 +1,6 @@
+25 mm fans x lid 0.000, x bottom 0.000, x 40 mm fan 0.000; x pcb 0.000, drivers 0.000, sinks 0.000, plugs 0.000
+  lid with its fans raised  1: x bottom 0.000, x board parts 0.000
+  lid with its fans raised  5: x bottom 0.000, x board parts 0.000
+  lid with its fans raised 15: x bottom 0.000, x board parts 0.000
+  lid with its fans raised 30: x bottom 0.000, x board parts 0.000
+(stopped here: the remaining lines measure distances and need the rtree package, which was not installed for this run)

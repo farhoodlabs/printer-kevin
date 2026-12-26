@@ -1,0 +1,9 @@
+his back cover on the new mount: X -113.8..-72.0, Y -210.9..-114.3, Z 1.7..69.9
+his side door:                   X -114.3..-111.1, Y -201.9..-140.3, Z 1.7..69.9
+back cover x rear bracket 0.000, x supply 0.000, x side door 0.000, x Y motor cage 0.000, x its pulley 0.000, x Y motor 0.000, x its shaft 0.000, x extrusion 0.000
+   supply grown 0.2 mm x back cover: 235.39 mm3; rear bracket's plate grown the same x back cover: 71.50
+   supply grown 0.5 mm x back cover: 1147.47 mm3; rear bracket's plate grown the same x back cover: 225.06
+   supply grown 1.0 mm x back cover: 2777.90 mm3; rear bracket's plate grown the same x back cover: 510.40
+   a 3 mm screw on the line of the plate's end hole at Z 20.8, from 60 mm behind the plate's end: x back cover 2.80 mm3 (near 0: the cover has a hole on that line)
+   a 3 mm screw on the line of the plate's end hole at Z 50.8, from 60 mm behind the plate's end: x back cover 2.80 mm3 (near 0: the cover has a hole on that line)
+rear end of the cover is at Y -210.9; the Y motor cage ends at -216.0, the rear case at -166, the bed extrusion at -170

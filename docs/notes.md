@@ -87,6 +87,13 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   17 mm tall: pivot 58 mm in front of the idler's face, 14 mm above the bed, 69 mm to the supply's side of the
   bed's centre line, looking straight back. Where the accelerometer sits and how far down it hangs is not known
   to me. Unprinted.
+- **Rear view and his back cover** (the owner, 2026-12-26). Aldoale's back cover and side door were placed on the
+  new rear bracket in the model: they go on, and the cover ends 5 mm short of the Y motor cage's rear end. His
+  files are exported pulled apart along the supply (cover and door 43.8 mm, front cover 100 mm);
+  `tools/checks/psu_back_cover.py` holds the numbers. His IEC support would not download and is unseen.
+- **Decision record** (the owner, 2026-12-26, for an outside audit). `docs/decisions.md` gathers the decisions
+  of 2026-12-22 to 26 with their reasons and evidence. `tools/verify.py` rebuilds every part (all 13 print files
+  came out byte for byte the same) and `tools/checks/` holds the clash checks with their output.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
