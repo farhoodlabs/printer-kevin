@@ -27,6 +27,7 @@ like that is gross"). Those are in the history too. Now the case has no front wa
 | `preview-lid-and-bottom.png` | The lid's exhaust grille seen from the frame corner, the bottom from both sides, the lid's inside |
 | `preview-power-entry.png` | Power coming up through the floor at the front corner |
 | `preview-lid-screw-blocks.png` | The lid screws' blocks, both cases |
+| `preview-lid-off.png` | The lid's corner by the column, notched round the corner plate's upper bolt heads, lid on and raised |
 | `preview-nut-slots.png` | The nut slots as redrawn on 2026-12-26, one of each kind, with a nut at its mouth |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
@@ -79,8 +80,8 @@ and from the cross piece's front face forward (Y), in mm:
 |---|---|---|
 | Cast corner bracket | X 0–35.5, Y 0–35.5, upper slot | Lid follows his outline round it; bottom stays square under it |
 | Corner plate, 3 mm, on the cross piece and column | X 55–145 | Wall stands 4 mm off from X 54 |
-| That plate's M6 heads | X 70, 100, 130 (lower slot), X 130 (upper) | 12 mm clearance holes |
-| Y idler, 5 mm proud of the bed extrusion, 66.5 mm tall | Y 80–128 | Wall stands 6 mm off from Y 79 and runs on forward as the screen's side wall, 1 mm from the idler. The case's foot is at Y 127.4, 0.6 mm behind the idler's face |
+| That plate's M6 heads, standing 9 mm off the cross piece | X 70, 100, 130 (lower slot); X 130 again, 45 and 75 mm up | 12 mm clearance holes in the bottom over the lower three. The lid is notched round the upper two, which stand over its wall |
+| Y idler, 5 mm proud of the bed extrusion, 66.5 mm tall | Y 80–128 | Wall stands 6 mm off from Y 73, 7 mm behind the idler, and runs on forward as the screen's side wall, 1 mm from the idler. The case's foot is at Y 127.4, 0.6 mm behind the idler's face |
 | The idler's M6 heads, 11 mm proud | Y 90, both slots | 12 mm clearance holes; the upper head ends 0.5 mm from the edge of the screen's plate, which is why the screen sits 1 mm off centre |
 | Side leg, 20 mm tall | X 145 on | Case ends at X 139.5, as his does |
 | Bed, underside | 33 mm above the lid | The screen's top is 21 mm under it |
@@ -88,13 +89,47 @@ and from the cross piece's front face forward (Y), in mm:
 | Bed carriage plate, underside 76 mm up, out to X 25 | Moves with the bed. Its block cannot pass the idler, which puts the plate's front edge at Y 92.5 at most (worked out from the model, not measured) | The screen under it there is 9 mm lower; the screen's highest edge, further forward, is 4.2 mm lower than the plate |
 
 Checked in the model: no contact with any of these (0.5 mm to the idler's upper bolt head, 1 mm or more to the
-rest), the lid lifts straight off with the screen in place, the screen comes out square to its face with the lid
+rest), the lid lifts straight off with the screen in place once the cable baffle is out of its seat (next section), the screen comes out square to its face with the lid
 on, and his baffle seats flush.
 
 Two of kevin's parts are not in that model, so this case has **not** been checked against them: the Y drag chain
 (Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573) and the spool holder
 (DJ_Designs' front-mounted one, Printables 548546), which is on the same side of the printer as this case. The
 owner's plan is to work the spool holder round the case (2026-12-25).
+
+## Getting it on the frame, and the lid off (2026-12-26)
+
+The audit (issue #28) found that the head of the corner plate's upper bolt held the lid down. Testing both halves
+against the frame's own hardware ([`tools/checks/case_on_frame.py`](../../tools/checks/case_on_frame.py)) found
+more than that. What holds now, in the model:
+
+**The bottom does not go on by one straight move.** In its place it has 1 to 1.5 mm to the cross piece, the bed
+extrusion, the corner plate's edge, the idler, the joining plate underneath and the cast bracket over its
+corner. It goes on like this, before the Pi and the relay are in:
+
+1. Take out the idler's two M6 bolts on this side (90 mm forward of the cross piece, both slots). The idler stays
+   on its two M8 and its two M6 on the other side.
+2. With the bed at the back, lower the bottom to the height of its place, 8 mm outward and 27 mm forward of it.
+3. Move it in until it is 5.3 mm outward. There it passes between the idler's flange and the side leg with 0.3
+   and 0.2 mm to spare. If that binds, tip its outer end up over the leg, which is 20 mm tall.
+4. Slide it back until it is 6 mm forward of its place, push it in against the bed extrusion, then slide it back
+   onto the corner plate's three lower bolt heads.
+5. Put the idler's two bolts back through their holes in the wall, then the three M5.
+
+It comes off the same way backwards. Until 2026-12-26 the wall stepped out round the idler 1 mm behind it, and
+the bottom could not be put on at all; the step is now 7 mm behind the idler, which is what lets it stand 6 mm
+forward in step 4. **This has only been done in the model**, and step 3 is tight.
+
+**The lid lifts straight up**, after two things:
+
+- The cable baffle comes out of its seat: its four screws out, and the baffle pulled 3.5 mm outward along its
+  cables. Its flange is keyed into the seat in both halves, as on his, and one of its screws is in the lid.
+- The bed goes to the back (home Y). Its carriage runs 4 mm over the lid's edge by the bed extrusion.
+
+The lid's corner by the column is notched through its whole height, 12 mm along the cross piece and 6 mm deep.
+The corner plate's two upper bolt heads (45 and 75 mm up) stand over the lid's wall there; until 2026-12-26 the
+lid had a closed hole over the lower one, as his, which held it down from 2 mm of lift, and the upper one held
+it from 11 mm. 2.4 mm of wall is left at the corner to close the end face. See `preview-lid-off.png`.
 
 ## Inside
 
@@ -245,6 +280,8 @@ four: a nut on the floor meets the post. **Not printed.** Whether it is easy wit
 
 ## Not done yet
 
+- Putting the bottom on the frame has been done in the model only, and its passage between the idler's flange
+  and the side leg is 0.3 and 0.2 mm ("Getting it on the frame").
 - Nothing is printed. The fit of the plate and the printed front frame between the side walls (0.5 mm each
   side) is from the scripts that drew them, not from the parts.
 - The DSI ribbon is not modelled, only the space it passes through, and which way its contacts face after the
