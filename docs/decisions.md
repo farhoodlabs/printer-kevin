@@ -319,7 +319,7 @@ Five designs. The first three were rejected for the same reason: each hung the s
 **K3. The camera on the power supply's cap instead** (2026-12-26, see P7 and P8)
 - K2 is kept in the repository as the other way. Which one the owner will use is not decided.
 
-**K4. Both camera arms were placed for a bed that stops 14.8 mm short** (2026-12-26, found by R4, **not fixed**)
+**K4. Both camera arms were placed for a bed that stops 14.8 mm short** (2026-12-26, found by R4, **fixed by K5**)
 - With the bed's travel corrected, at firmware Y 185:
 
   | | Arm on the idler (K2) | Arm on the cap (P8) |
@@ -331,9 +331,28 @@ Five designs. The first three were rejected for the same reason: each hung the s
 
 - Nothing shares volume inside the firmware's range, and the bed is only that far forward for Y above 180,
   past the printed area. But 0.8 mm rests on a Y range that was not measured on kevin.
-- Not redrawn. Moving either pivot about 15 mm further forward would restore what was intended, and puts the
-  camera that much further out in front of the machine; that is the owner's choice, as is which arm is used
-  (K3). The READMEs now give the real figures.
+- Not redrawn in that PR. Moving either pivot about 15 mm further forward would restore what was intended, and
+  puts the camera that much further out in front of the machine; the owner was asked.
+
+**K5. Both pivots 15 mm further forward** (2026-12-26, **model only**)
+- The owner: "yes move the pivot the 15mm, if i hate it i'll take the camera off". Which arm was not said, so
+  both were moved; which one is used is still open (K3).
+- Pivot Y 186 to 201, 73 mm in front of the idler's face. Nothing else in either script changed.
+
+  | | Arm on the idler | Arm on the cap |
+  |---|---|---|
+  | Arm to the bed plate at Y 185 | 10.2 mm (was 5.0) | 6.3 mm (was 0.8) |
+  | Arm to a print at the bed's front edge | 15.7 mm | 11.7 mm |
+  | C920 clear when leaning toward the bed up to | 30° | 30° |
+  | With 2 mm more travel than the firmware allows | 9.0 mm | 5.0 mm |
+  | As printed | 34.3 × 106 × 80 mm, 58 g (was 65 tall, 50 g) | 22 × 113.6 × 19 mm (was 103.9 × 17) |
+
+- The arm on the cap had been given as 11 mm from the bed; it is 6.3 mm, not 11. Getting 11 would take a lower
+  foot on the cap or more than 15 mm, neither of which was asked for.
+- Evidence: [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt),
+  [`camera-arm`](../tools/checks/results/2026-12-26-camera-arm.txt),
+  [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt). Both still print as before: the idler arm
+  with its idler face on the bed, the cap's arm lying on its lower edge.
 
 ## Power supply mount
 
@@ -432,7 +451,7 @@ Listed together because an audit should find them easily.
 
 | What | Corrected in |
 |---|---|
-| The bed's most forward position was 14.8 mm short in every check and in the frame notes: the carriage block was stopped at the idler's bounding box, not its shape. The nozzle's line was then worked back from that (R4) | #40 for the checks and the claims; the camera arms that relied on it are not redrawn (K4) |
+| The bed's most forward position was 14.8 mm short in every check and in the frame notes: the carriage block was stopped at the idler's bounding box, not its shape. The nozzle's line was then worked back from that (R4) | #40 for the checks and the claims; #41 for the camera arms that relied on it (K5) |
 | The carriage plate was taken as a rectangle out to 25 mm; it is a point reaching 28 mm (R4) | #40 |
 | The front lid was only ever lifted against my own parts: two of the frame's bolt heads held it down (C9) | #39 |
 | The front bottom was never tested for going on, and as drawn it could not (C10) | #39 |
@@ -473,7 +492,6 @@ the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
 
 **Not decided by the owner:**
-- What to do about the camera arms now that the bed is known to come 14.8 mm further forward (K4).
 - The look of the screen set into the case (S5).
 - Camera on the idler (K2) or on the cap (P8), and straight or turned 20° (P8).
 - Which repository is the home of the notes (R1).
@@ -526,6 +544,7 @@ changes").
 | #38 | Front case: the same nut slots | C8 |
 | #39 | Cases on the frame: front lid notch, front bottom's way on, rear baffle insert holes | C9, C10, C11 |
 | #40 | One model of the bed's travel; its forward limit corrected; the clearances that changed | R4, K4 |
+| #41 | Both camera arms: pivot 15 mm further forward | K5 |
 
 `printer-configs`, this period:
 

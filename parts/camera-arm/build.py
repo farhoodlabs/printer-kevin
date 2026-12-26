@@ -27,7 +27,9 @@ SEAT=5.0                                     # plastic under each head: M8 x 50 
 # ---- the part
 X0,X1=-26.0,-4.0                             # 22 wide, on the bolts' line: 3.8 of wall either side of the upper bolt's way in
 BASE=(5.0,62.0,13.0)                         # base block: Z range, depth (the heads sit flush in its front)
-HINGE=(186.0,104.0)                          # pivot (Y, Z): 58 in front of the idler, 6 above the bed's surface (his: 63 and 7)
+HINGE=(201.0,104.0)                          # pivot (Y, Z): 73 in front of the idler, 6 above the bed's surface (his: 63 and 7).
+                                             # Until 2026-12-26 it was 58 in front (Y 186), placed for a bed whose front edge stops at Y 143;
+                                             # the bed goes to 157.4 (tools/checks/travel.py), so the pivot went 15 forward (the owner)
 FR=7.0                                       # finger end radius (his fingers are 14 wide)
 FING=((-7.6,-4.6),(-1.45,1.45),(4.6,7.6))    # three fingers across X, about the middle: gaps 3.15, gap centres 6.05 apart (his)
 PIVOT=5.4                                    # M5
