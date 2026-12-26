@@ -46,6 +46,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   three more screws through the floor. The front case gets a fourth frame screw, in the bed extrusion's upper slot.
 - **Power into the front case** (the owner): an oval hole through the floor at the front corner by the bed
   extrusion, for 24 V and 5 V feeds in heavy silicone, with a tie-down behind it.
+- **Lid screw posts made solid** (the owner: "posts for screws sticking off in to neverland with almost no meat and
+  a nut insert slot"). In both cases the slim round posts are now 13 mm blocks on the walls, or a column from the
+  floor where the bottom half's wall stops at the seam; relay and board posts are 10 mm square.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for

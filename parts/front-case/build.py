@@ -168,12 +168,21 @@ bottom=case^(low+prism_z(full_plan,SEAM-0.01,ZIN))
 top=case-(low+prism_z(full_plan.buffer(CL,join_style=2),SEAM-0.01,ZIN))
 
 # ---------------- BOTTOM fittings
-POSTS={'A':(7.25,56.0,0,4.25),'B':(117.5,SET+WALL+4.25,90,4.75),'E':(L-9.0,33.5,180,4.75)}      # three lid screws, as his; E is 6.5 nearer
-                                                                                              # the stem than his, clear of a plug in the USB 2 sockets
-for n,(x,y,ang,r) in POSTS.items(): bottom=bottom+cyl(x,y,FLOOR-0.01,ZIN,r)
-for n,(x,y,ang,r) in POSTS.items():
-    bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,7.0)
-    top=top-cyl(x,y,SEAM-0.01,ZIN+0.01,r+0.3)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
+# lid screws: three, where his are, each in a block with 3.6 mm of plastic either side of its nut and 4 above it. A and B are corbels
+# on the full-height frame-side walls. E is at the end wall, which the BOTTOM carries only to the seam, so it is a column from the
+# floor, 10 x 13. (Until 2026-12-25 these were 8.5 and 9.5 mm round posts with the nut slot cut most of the way through them.)
+POSTS={'A':(7.25,56.0,0,2.25,36.0),'B':(117.5,SET+WALL+4.25,90,4.25,36.0),'E':(L-10.0,33.5,180,5.0,None)}   # x, y, way the slot opens, wall behind, corbel from
+def lid_boss(x,y,ang,back,z0,grow=0.0,half=6.5,front=4.5):
+    """A block for a lid screw: 13 wide, from `back` behind the screw (the wall) to 4.5 in front of it, where the nut slot opens.
+    z0 None: a column from the floor. Otherwise a corbel on the wall: full section from z0 up, underside at 45 degrees below it."""
+    if z0 is None: prof=[(FLOOR-0.01,-back-grow),(FLOOR-0.01,front+grow),(ZIN,front+grow),(ZIN,-back-grow)]
+    else: prof=[(z0-(front+back),-back-grow),(z0,front+grow),(ZIN,front+grow),(ZIN,-back-grow)]
+    if grow: prof=[(SEAM-0.01,-back-grow),(SEAM-0.01,front+grow),(ZIN+0.01,front+grow),(ZIN+0.01,-back-grow)]
+    return prism_y(Polygon(prof),-half-grow,half+grow).rotate([0,0,ang]).translate([x,y,0])
+for n,(x,y,ang,back,z0) in POSTS.items(): bottom=bottom+lid_boss(x,y,ang,back,z0)
+for n,(x,y,ang,back,z0) in POSTS.items():
+    bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,4.6)
+    top=top-lid_boss(x,y,ang,back,z0,grow=0.3)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
 # screen bracket: a hex nut pocket 2.6 deep in the front wall's inner face behind each screw, open up to the seam so the nut
 # drops in (2.4 of wall left under it); and the ribbon notch in the lid
 for x in SCREEN_X:
@@ -196,12 +205,12 @@ for (u,v),ang in zip(PI_HOLES,(-90,180,-90,-90)):
     bottom=bottom+((box(x-4.5,y-4.5,FLOOR-0.01,x+4.5,y+4.5,PI_ZB-3.0)+cyl(x,y,PI_ZB-3.01,PI_ZB,3.0))^outer)   # kept inside the shell: the
                                                                     # front pair stand where the underside chamfer comes in
     bottom=bottom-cyl(x,y,PI_ZB-10.0,PI_ZB+1,1.45)-nut_trap(x,y,PI_ZB-3.0-1.2-2.4,ang,5.5,af=5.3,h=2.4)
-# relay (24 V DC, so no divider): 45 x 20 M3 pattern, board 50 x 26, 6 mm standoffs 9 x 9 with nut slots
+# relay (24 V DC, so no divider): 45 x 20 M3 pattern, board 50 x 26, 6 mm standoffs 10 x 10 with nut slots
 RX,RY=85.0,SET+WALL+2+13.0
 for sx in(-1,1):
     for sy in(-1,1):
         x,y=RX+sx*22.5,RY+sy*10.0
-        bottom=bottom+box(x-4.5,y-4.5,FLOOR-0.01,x+4.5,y+4.5,FLOOR+6)
+        bottom=bottom+box(x-5,y-5,FLOOR-0.01,x+5,y+5,FLOOR+6)
         bottom=bottom-cyl(x,y,FLOOR-1.0,FLOOR+7,1.7)-nut_trap(x,y,FLOOR+1.4,90 if sy<0 else -90,5.5,h=2.6)   # the nuts go in from between
                                                 # the posts: lid post B stands 1.3 from the end of the one nearest it
 

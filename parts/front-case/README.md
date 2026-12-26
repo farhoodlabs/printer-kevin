@@ -131,9 +131,10 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   is new, in the bed extrusion's upper slot at Y 68: the screen hangs on this case, and a press on it tries to roll
   the case about the lower row. Heads are inside the case. Fit them before the Pi: the one at Y 70 is under its
   SD-card end.
-- 3 × M3×10 countersunk screws and 3 × M3 hex nuts for the lid (his has three screws too). The nuts slide into
-  slots near the tops of three posts. The post by the baffle end is 6.5 mm nearer the cross piece than his, to
-  stay clear of a plug in the USB 2 sockets.
+- 3 × M3×10 countersunk screws and 3 × M3 hex nuts for the lid (his has three screws too). Each nut slides into a
+  block 13 mm wide. Two are corbels on the full-height walls. The one by the baffle end is a 10 × 13 mm column from
+  the floor, 6.5 mm nearer the cross piece than his post, to stay clear of a plug in the USB 2 sockets. See
+  `preview-lid-screw-blocks.png`.
 - Pi: 4 × M2.5×8 screws and 4 × M2.5 hex nuts. The nuts slide into slots in the posts. The Pi's holes are
   2.7 mm, so M3 does not fit.
 - 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay. Slide the nuts in from between the posts.
@@ -145,7 +146,8 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 ## Print
 
 PETG, no supports. The largest unsupported faces are the nut slots' ceilings and the tops of the bolt holes.
-The nut pockets leave 0.9 mm of post at their corners on the slimmest lid post, 1.1 mm or more on the others.
+Round each lid nut there is 3.6 mm of plastic either side and 4 mm above. The relay's posts leave 2.1 mm beside
+the nut, the Pi's 1.85 mm.
 
 ## Screws, looked at again (2026-12-25)
 
@@ -154,7 +156,9 @@ The owner asked whether each fastener is where it is for a reason that still hol
 - **Every nut pocket was turned 30°.** A nut slides in on its flats, corner first. The pockets had a flat at the
   far end, so the nut stopped 0.3 mm short of the screw hole. Now a corner of the pocket is at the far end.
 - **Relay posts.** The slot of the post nearest lid post B opened 1.3 mm from that post, so no nut could go in.
-  All four slots now open toward the space between the posts. The posts went from 8 to 9 mm square.
+  All four slots now open toward the space between the posts. The posts went from 8 to 10 mm square.
+- **Lid screw posts.** They were round posts, 8.5 and 9.5 mm across, with the nut slot cut most of the way through
+  near the top (the owner: "almost no meat"). Each is now a block, as under Hardware.
 
 What stayed, and why:
 
