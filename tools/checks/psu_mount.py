@@ -1,11 +1,13 @@
 """Power supply brackets, front cap and the camera arm on the cap: clashes, screws and tool access, camera tilt, overhangs.
 Booleans only, one thread, about a minute.
 usage: psu_mount.py build-dir      (build-dir is what parts/psu-mount/build.py wrote)
-The frame, belt, carriage and bed are boxes with the numbers of docs/frame-geometry.md and parts/psu-mount/README.md."""
+The frame and belt are boxes with the numbers of docs/frame-geometry.md and parts/psu-mount/README.md. The bed, its carriage
+and the belt mount are tools/checks/travel.py, swept through the whole Y travel."""
 import os; REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import sys, pickle, numpy as np, trimesh, warnings
 warnings.filterwarnings('ignore')
 from manifold3d import Manifold, Mesh
+import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import travel as tv     # the bed and what moves with it: one model for every check
 def M_(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
 def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
 def cyl_x(y,z,x0,x1,r): return Manifold.cylinder(x1-x0,r,r,48).rotate([0,90,0]).translate([x0,y,z])
@@ -16,15 +18,19 @@ tF=trimesh.load(d+'assembled-bracket-front.stl'); tR=trimesh.load(d+'assembled-b
 BF,BR,CAP,ARM,PSU=M_(tF),M_(tR),M_(tC),M_(tA),M_(trimesh.load(d+'ref-psu.stl')); I=M_(trimesh.load(d+'ref-idler.stl'))
 ext=box(-30,-170,0,0,100,60); cage=box(-50,-216,0,0,-130,80); pulley=box(-54,-199,51,-35,-185,66)
 belt=box(-45.7,-192,49.4,-36.7,116,52.8)+box(-45.7,-192,63.9,-36.7,116,65.3)
-clamp=box(-61.5,-150,54.7,-30,93,84); plate=box(-57,-150,67,25.2,93,84)
-bedfwd=box(-106.5,-290,92.8,77.5,143,300)        # the bed at its most forward with a print of any height on it
+clamp=tv.union(tv.swept(groups=('belt',))); plate=tv.union(tv.swept(groups=('carriage',)))   # through firmware Y -6 to 185
+bedfwd=tv.union(tv.swept(groups=('bed','print')))   # the bed through its whole travel, with a print of any height on it
+MOVING=tv.swept(groups=('bed','carriage','belt')); PRINTS=tv.swept(groups=('print',))
 for n,m in(('front bracket',BF),('rear bracket',BR),('cap',CAP),('camera arm',ARM),('supply',PSU)):
-    print('%-14s x extrusion %.3f x idler %.3f x Y motor cage %.3f x its pulley %.3f x belt %.3f x carriage clamp %.3f x carriage plate %.3f x bed forward %.3f'%(n,V(m,ext),V(m,I),V(m,cage),V(m,pulley),V(m,belt),V(m,clamp),V(m,plate),V(m,bedfwd)))
+    print('%-14s x extrusion %.3f x idler %.3f x Y motor cage %.3f x its pulley %.3f x belt %.3f x belt mount %.3f x carriage and its screws %.3f x bed and prints %.3f'%(n,V(m,ext),V(m,I),V(m,cage),V(m,pulley),V(m,belt),V(m,clamp),V(m,plate),V(m,bedfwd)))
 print('between parts: front bracket x supply %.3f, rear bracket x supply %.3f, cap x supply %.3f, cap x front bracket %.3f, arm x cap %.3f, arm x supply %.3f'%(V(BF,PSU),V(BR,PSU),V(CAP,PSU),V(CAP,BF),V(ARM,CAP),V(ARM,PSU)))
 print('cap: X %.1f..%.1f, Y %.1f..%.1f, Z %.1f..%.1f; clear between it and the idler %.1f mm'%(*np.c_[tC.bounds[0],tC.bounds[1]].ravel(),-52.2-tC.bounds[1][0]))
 lane=box(-67.2,-141,33.01,-52.2,128,300)
 print('lane for the accelerometer, X -67.2..-52.2 above Z 33, supply\'s rear end to the cap\'s front: x front bracket %.3f x rear bracket %.3f x cap %.3f x arm %.3f x supply %.3f'%(V(lane,BF),V(lane,BR),V(lane,CAP),V(lane,ARM),V(lane,PSU)))
-for k in(5,10,15,16,17,18): print('   bed at its most forward grown %2d mm all round x arm: %.2f'%(k,V(box(-106.5-k,-290,92.8-k,77.5+k,142.6+k,300),ARM)))
+for n,m in(('front bracket',BF),('rear bracket',BR),('cap',CAP),('camera arm',ARM),('supply',PSU)):
+    g=tv.nearest(m,MOVING); gp=tv.nearest(m,PRINTS)
+    print('   %-14s nearest moving part over the whole Y travel: %s, %.2f mm; nearest a print can come: %.2f mm'%(n,g[1],g[0],gp[0]))
+print('   (bed plate front edge at Y %.1f at firmware Y %.0f; until 2026-12-26 this check had it at 143)'%(tv.BED[4]+tv.FWD,tv.Y_MAX))
 for dy in(1,10,40): print('  arm pulled %2d forward off the cap: x cap %.3f'%(dy,V(ARM.translate([0,dy,0]),CAP)))
 xm=r['xm']; F=r['FACE']; S=r['ARM_SEAT']
 for z in r['ARM_SCREW_Z']:
@@ -65,9 +71,9 @@ def placed(mesh,ang):
     q=mesh.copy(); q.apply_transform(trimesh.transformations.rotation_matrix(np.pi+np.radians(ang),[1,0,0])); q.apply_translation([xm,hy,hz]); return q
 cam=trimesh.util.concatenate([trimesh.creation.box(bounds=[[-20,-15,-33.1],[20,15,-23.1]]),trimesh.creation.box(bounds=[[-47,-12,-62.1],[47,12,-33.1]])])
 print('camera: pivot X %.1f (%.0f from the bed\'s centre line), Y %.0f (%.0f in front of the face), Z %.0f (bed surface 98.2); a C920 spans X %.1f..%.1f'%(xm,-15-xm,hy,hy-128,hz,xm-47,xm+47))
-for ang in(-60,-45,-30,-15,0,15,30,45):
+for ang in(-60,-45,-30,-15,0,15,20,25,30,45):
     a=M_(placed(adp,ang)); c=M_(placed(cam,ang))
-    print('    C920 on the adapter at %+3d deg (+ = leaning toward the bed): adapter x arm %.3f, camera x arm %.3f x cap %.3f x bed forward %.3f x idler %.3f'%(ang,V(a,ARM),V(c,ARM),V(c,CAP),V(c,bedfwd),V(c,I)))
+    print('    C920 on the adapter at %+3d deg (+ = leaning toward the bed): adapter x arm %.3f, camera x arm %.3f x cap %.3f x bed and prints %.3f x idler %.3f'%(ang,V(a,ARM),V(c,ARM),V(c,CAP),V(c,bedfwd),V(c,I)))
 for nm in('bracket-front','bracket-rear','front-cap','cap-camera-arm'):
     p=trimesh.load(d+'kevin-psu-%s.stl'%nm); n=p.face_normals; a=p.area_faces; c=p.triangles_center
     onbed=c[:,2]<0.02

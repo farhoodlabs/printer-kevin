@@ -52,8 +52,13 @@ The arm ends in a three-finger GoPro-style hinge with the dimensions of his: fin
 
 The 12 mm keeps a C920's body, 94 mm wide, 4 mm short of the screen's picture.
 
-A C920 upright on the adapter, or leaning up to 30° toward the bed, stays in front of the bed at its most forward
-and of anything printed on it. At 45° its body reaches over the bed's front edge.
+A C920 upright on the adapter, or leaning up to 15° toward the bed, stays clear of the bed through its whole
+travel and of anything printed on it. At 20° its body reaches into the space a print at the bed's front edge can
+fill. The arm itself passes 5.0 mm from the bed plate at firmware Y 185, and 10.3 mm from a print.
+
+**These figures changed on 2026-12-26** (issue #30). The arm was placed for a bed whose front edge stops 143 mm
+forward of the cross piece. It goes to 157.4 mm (`docs/frame-geometry.md`, "The bed's travel"). The limit was
+given here as 30°. The arm has not been redrawn: whether the pivot moves forward is the owner's to decide.
 
 ## The cable
 

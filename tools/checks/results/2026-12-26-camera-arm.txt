@@ -1,7 +1,8 @@
 ARM: bodies 1, 39.4 cm3 (about 50 g in PETG), X -38.6..-4.0, Y 128.0..193.0, Z 5.0..111.0; pivot Y 186 (58 in front of the idler), Z 104 (bed surface 98.2)
 overlaps mm3: arm x idler 0.000 x front case bottom 0.000 x lid 0.000 x screen plate 0.000 x front frame 0.000
   nearest the front case: arm X to -4.0, case wall from 6.0, front frame from 11.5, picture from 24.4; a C920 on the hinge reaches X 20.0
-  bed at its most forward with a print of any height (Y to 143, Z from 92.8): x arm 0.000 | carriage plate: x arm 0.000
+  bed through its whole travel with a print of any height (plate front edge to Y 157.4; until 2026-12-26 this check had 143): x arm 0.000 | carriage and belt mount: x arm 0.000
+  nearest moving part to the arm: bed plate, 5.01 mm; nearest a print can come: 10.27 mm
   M8 x 50 at Z 15: shank x arm 0.000, head x arm 0.000, its way in from the front (13.2 round) x arm 0.000; plastic under the head 5.0; tip at Y 83 (the M8 x 30 it replaces: 83)
   M8 x 50 at Z 45: shank x arm 0.000, head x arm 0.000, its way in from the front (13.2 round) x arm 0.000; plastic under the head 5.0; tip at Y 83 (the M8 x 30 it replaces: 83)
   C920 on the adapter, tilted about the pivot (0 = upright, + = leaning toward the bed): overlap of adapter with arm / camera with arm / camera with bed space / camera with the case
@@ -11,9 +12,11 @@ overlaps mm3: arm x idler 0.000 x front case bottom 0.000 x lid 0.000 x screen p
     -15 deg: 0.000 / 0.000 / 0.000 / 0.000
      +0 deg: 0.000 / 0.000 / 0.000 / 0.000
     +15 deg: 0.000 / 0.000 / 0.000 / 0.000
-    +30 deg: 0.000 / 0.000 / 0.000 / 0.000
-    +45 deg: 0.000 / 0.000 / 8299.847 / 0.000
-    +60 deg: 149.108 / 0.000 / 28082.412 / 0.000
+    +20 deg: 0.000 / 0.000 / 536.715 / 0.000
+    +25 deg: 0.000 / 0.000 / 5216.838 / 0.000
+    +30 deg: 0.000 / 0.000 / 12759.705 / 0.000
+    +45 deg: 0.000 / 0.000 / 42778.409 / 0.000
+    +60 deg: 149.108 / 0.000 / 60021.145 / 0.000
   M5 pivot bolt x arm 0.000
 AS PRINTED: [ 34.6 106.   65. ] mm, on the bed 874 mm2, other faces flatter than 45 deg 134 mm2
    44 mm2 normal (0.0, 0.7, -0.7) at x 5.9..28.2 y 24.9..26.3 z 31.7..33.1

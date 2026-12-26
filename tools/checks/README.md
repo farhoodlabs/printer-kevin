@@ -12,6 +12,9 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
+| `travel.py` | imported by the others; `travel.py` alone prints its table | The bed, its carriage plate and block, every screw under the plate and the belt mount, as solids, and how a firmware Y places them. The one model of what moves (issue #30) | Nothing |
+| `travel_from_step.py` | `travel_from_step.py occ.pkl` | Reads every number of `travel.py` again from Squirrelbrain's model, and moves his belt tensioner and carriage block against the idler to find the mechanical end of the travel. Exits non-zero if a number differs | `occ.pkl` |
+| `carriage_sweep.py` | `carriage_sweep.py out [bezel-frame.stl]` | `travel.py` swept through firmware Y -6 to 185 against both cases, the screen's plate and LCD, both camera arms, the supply's brackets, cap and stand-in: the nearest moving part to each, the gap, where, the same with 2 mm more travel, and the gap to a print. Exits non-zero if anything shares volume with what moves | Nothing. The screen's printed front frame is optional and reported as skipped without it |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build` | Brackets, cap, camera arm and supply against the frame, belt, carriage and bed; the 15 mm lane; every screw's head, shank and tool; the four nuts for the supply (way in, seat, cannot turn or leave) and how far each screw length reaches; the DC leads' way out through the cap's chamber; a C920 at each tilt; overhangs as printed | Nothing |
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build "Back cover.stl" "Side door whit logo RatRig.stl"` | Aldoale's back cover and side door on the new rear bracket | His two files, Printables 298752 |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
@@ -35,7 +38,8 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
   `V-Minion_Case_1.0.3mf` ([Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure)).
 
 `psu_mount.py` uses neither: its frame is a handful of boxes with the numbers of
-[`docs/frame-geometry.md`](../../docs/frame-geometry.md), written out in the script.
+[`docs/frame-geometry.md`](../../docs/frame-geometry.md), written out in the script. `travel.py`,
+`carriage_sweep.py` and `case_on_frame.py` are written out the same way.
 
 ## Results
 
@@ -46,7 +50,9 @@ How to read them: a number after `x` is the volume two solids share, in mm³. `0
 
 Lines that are not zero, and why:
 
-- `psu-mount`: a C920 at +45° reaches over the bed (the README says so: 30° is the limit). The nut lines marked
+- `psu-mount`: a C920 at +20° and more reaches into the space a print can fill (the README says so: 15° is
+  the limit; it was given as 30° until the bed's travel was corrected, issue #30). The camera arm is 0.84 mm
+  from the bed plate. The nut lines marked
   "must be more than 0" are meant to be: they show the nut cannot turn, move or leave. M3×12 and M3×16 reach
   into the accelerometer's lane, which is why the README gives M3×8.
 - `front-case-and-screen`:
@@ -56,8 +62,10 @@ Lines that are not zero, and why:
     same hull in his own corner);
   - the Pi lifted straight up 30 mm (172.001): expected, it comes out by lifting 12, sliding 9, then lifting;
   - the Pi raised 12 mm with the screen on (3.124 against the plate): expected, the screen comes off first.
-- `camera-arm`: a C920 at +45° is over the bed (8299.847), and at +60° the adapter also touches the arm
-  (149.108). The README gives 30° as the limit.
+- `camera-arm`: a C920 at +20° and more is in the space a print can fill, and at +60° the adapter also touches
+  the arm (149.108). The README gives 15° as the limit; it was 30° until the bed's travel was corrected.
+- `carriage-sweep`: no line is zero or "SHARES" inside the firmware's range. With 2 mm more travel the camera
+  arm on the cap shares 7.1 mm³ with the bed plate: that is K4 in the decision record.
 - `psu-back-cover`: the cover against the supply and the plate grown by 0.2 mm and more. It is a sliding fit;
   the line shows how close.
 - `rear-case-fans`: stops after the overlap lines, for want of `rtree`.

@@ -7,7 +7,7 @@ overlaps mm3: BOTTOM x lid 0.000 x plate 0.000 x front frame 0.000 x LCD 0.000 |
   screen (plate, LCD, front frame) pulled 10 out square to its face: x BOTTOM 0.000 x lid 0.000
   screen (plate, LCD, front frame) pulled 30 out square to its face: x BOTTOM 0.000 x lid 0.000
   screen: top Z 71.8 (lid 60, idler top 66.5), front-most Y 125.8, BOTTOM front-most Y 127.42 (old front wall 104, idler face 128), front frame lower edge Z 2.6, plate lowest Z 1.4; front frame X 11.5..134.5
-  under the bed carriage plate at its most forward (X < 25.2, Y < 92.5, underside Z 76): highest point of the screen there Z 66.6
+  the bed, its carriage and their screws through the whole Y travel (tools/checks/travel.py), nearest part and gap: plate: bed screw M4 x 30 (23, -7), 8.00 mm; LCD: M3 head under the plate (12, -1), 16.81 mm; front frame: carriage block, 10.00 mm; lid: carriage block, 4.00 mm; BOTTOM: carriage block, 6.02 mm
   head of the idler's upper M6 bolt (X 5..11, Y 90, Z 45): x plate 0.000 x front frame 0.000 x LCD 0.000 x BOTTOM 0.000
   frame part 3060 115 mm x BOTTOM 34.84, x plate or front frame 0.00, x lid 5.56
   frame part cast_corner x BOTTOM 0.00, x plate or front frame 0.00, x lid 800.22

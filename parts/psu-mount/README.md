@@ -170,13 +170,17 @@ for an M5×20 and nut. The 3DO camera's housing and the [C920 adapter](../c920-w
 | Pivot above the bed's surface | 14 mm |
 | Pivot from the bed's centre line | 69 mm, toward the power supply |
 
-- **Room.** A C920 upright on the adapter, or leaning up to 30° toward the bed, stays in front of the bed at its
-  most forward and of anything printed on it. At 45° its body reaches over the bed's front edge. The arm passes
-  11 mm from the bed's front lower edge.
+- **Room.** A C920 upright on the adapter, or leaning up to 15° toward the bed, stays clear of the bed through
+  its whole travel and of anything printed on it. At 20° its body reaches into the space a print at the bed's
+  front edge can fill. The arm itself passes **0.8 mm** from the bed plate's front lower edge at firmware Y 185,
+  and 6.0 mm from a print. With 2 mm more travel than the firmware allows it would touch.
+  **These figures changed on 2026-12-26** (issue #30): the arm was placed for a bed whose front edge stops 143 mm
+  forward of the cross piece, and it goes to 157.4 mm (`docs/frame-geometry.md`, "The bed's travel"). They were
+  30° and 11 mm. The arm has not been redrawn: whether the pivot moves forward is the owner's to decide.
 - **Where the camera looks.** Straight back, from 69 mm to one side (DJ_Designs' arm looks straight back from
-  53 mm to the other side). At the nozzle's line, which is my estimate from the bed's travel in the model, a
-  C920 sees the bed's whole width but about its last 12 mm on the far side, and the bed takes up a little over
-  half of the picture. The first drawing of this arm, when it was part
+  53 mm to the other side). At the nozzle's line, 216 mm from the pivot in Squirrelbrain's model, a
+  C920 (70° across) sees 152 mm to each side: the bed's whole width but about its last 10 mm on the far side,
+  and the bed takes up a little over half of the picture. The first drawing of this arm, when it was part
   of the cap, had its hinge turned 20° toward the bed. A turned hinge cannot lie flat on the bed, so it is gone.
   An arm that stands on the cap 20° askew would look at the bed's middle and print the same way; it is not
   drawn.
