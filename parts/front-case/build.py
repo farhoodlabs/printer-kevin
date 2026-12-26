@@ -187,7 +187,8 @@ def nose(g): return box(-5,NOSE_Y-g,SEAM-0.01,L+10,YF+10,H+40)     # everything 
 bottom=case^(low+prism_z(full_plan,SEAM-0.01,ZIN)+nose(0))
 top=case-(low+prism_z(full_plan.buffer(CL,join_style=2),SEAM-0.01,ZIN)+nose(CL))
 top=top+box(SC_X-hw+1.0,ROOF_Y-2.0,ZIN-5.0,L-WALL-1.0,ROOF_Y,ZIN+0.01)   # a rib 2 x 5 under the lid's free front edge
-top=top-box(L-WALL-0.6,ROOF_Y+0.3,SEAM-1,L-WALL+0.01,NOSE_Y,GLAND_Z+17.5)  # the pad behind the baffle seat stops short of the screen's upper block
+top=top-box(L-WALL-0.6,ROOF_Y+0.3,SEAM-1,L-WALL+1.5,NOSE_Y,ZIN)            # the lid's end wall is 1.5 thinner (and without the pad behind
+                                                                          # the baffle seat) beside the screen's upper block
 
 # ---------------- BOTTOM fittings
 # lid screws: three, where his are, each in a block with 3.6 mm of plastic either side of its nut and 4 above it. A and B are corbels
@@ -221,8 +222,9 @@ def rest(x0,x1,z0,z1,yb): return prism_x(Polygon([(yb,z0),(YP(z0),z0),(YP(z1),z1
 XL,XR=SC_X-hw,L-WALL                 # the side walls' inner faces behind the plate: 11 and 133
 blocks=rest(XL-0.01,XL+12.0,FLOOR-0.01,16.0,96.5)+rest(XR-9.0,XR+0.01,FLOOR-0.01,16.0,96.5)
 blocks=blocks+(rest(XL-0.01,XL+11.0,30.0,ZIN-0.3,ROOF_Y+0.5)^halfspace((1,0,-1),XL+11.0-44.0))
-blocks=blocks+((rest(XR-8.0,XR+0.01,30.0,ZIN-0.3,ROOF_Y+0.5)^halfspace((-1,0,-1),-(XR-8.0)-44.0)^halfspace((0,-1,-1),-(NOSE_Y+36.0)))
-               -box(XR-0.2,0,SEAM,XR+1,NOSE_Y,H))   # behind NOSE_Y that wall is the lid's
+blocks=blocks+((rest(XR-8.0,XR+1.5,30.0,ZIN-0.3,ROOF_Y+0.5)^halfspace((-1,0,-1),-(XR-8.0)-44.0)^halfspace((0,-1,-1),-(NOSE_Y+36.0)))
+               -box(XR+1.3,0,SEAM,XR+3,NOSE_Y,H))   # behind NOSE_Y that wall is the lid's: it is 1.5 thinner beside this block, so
+                                                    # that 1.9 mm of the block is left outside the nut (0.4 without)
 bottom=bottom+blocks-holes
 rr=5.8/np.sqrt(3)
 for x,z in SC_BEZEL:

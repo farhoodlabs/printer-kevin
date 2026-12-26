@@ -167,8 +167,9 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 - Screen: 2 × M3×25 (lower) and 2 × M3×30 (upper) countersunk screws and 4 × M3 hex nuts. The lower nuts slide
   into their blocks sideways, from the middle of the open front. The upper nuts drop into their blocks from the
   top; the plate's wedge covers the slots. The upper screws are 5 mm longer so that the nut by the baffle is clear
-  of the baffle seat's upper front insert: with M3×25 there was 0.2 mm between them. The LCD's own screws are
-  listed with the plate.
+  of the baffle seat's upper front insert: with M3×25 there was 0.2 mm between them. That block hangs back
+  beside the lid's end wall, which is 1.5 mm thinner there so that the block has 1.9 mm of plastic outside the
+  nut. The LCD's own screws are listed with the plate.
 - Pi: 4 × M2.5×8 screws and 4 × M2.5 hex nuts. The nuts slide into slots in the posts. The Pi's holes are
   2.7 mm, so M3 does not fit.
 - 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay. Slide the nuts in from between the posts.
