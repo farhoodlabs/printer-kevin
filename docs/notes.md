@@ -91,6 +91,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   new rear bracket in the model: they go on, and the cover ends 5 mm short of the Y motor cage's rear end. His
   files are exported pulled apart along the supply (cover and door 43.8 mm, front cover 100 mm);
   `tools/checks/psu_back_cover.py` holds the numbers. His IEC support would not download and is unseen.
+- **Rear case bottom, after its first print** (2026-12-26). The owner printed the bottom; the nuts were obnoxious
+  to get in. The audit (issue #31) found why for the board's four: the slots started 0.5 mm above the floor with
+  a square edge. All eight slots are now 3.0 mm tall with a flared entrance, and the board's sit on the floor.
+  The printed bottom is the earlier form; the new one is unprinted.
 - **Decision record** (the owner, 2026-12-26, for an outside audit). `docs/decisions.md` gathers the decisions
   of 2026-12-22 to 26 with their reasons and evidence. `tools/verify.py` rebuilds every part (all 13 print files
   came out byte for byte the same) and `tools/checks/` holds the clash checks with their output.

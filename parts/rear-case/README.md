@@ -2,7 +2,9 @@
 
 A redraw of Squirrelbrain's rear case for the BTT SKR 2 on its own, once the Pi has moved to the front case
 (`../front-case/`). First pass, 2026-12-25.
-**Not printed or fitted: everything below was checked in the model only.**
+**The bottom was printed once, on 2026-12-26, in its earlier form: getting the nuts into it was obnoxious (the
+owner), and its nut slots have been redrawn since ("Nut slots, after the first print", below). The bottom as it
+is now, and the lid, are not printed. Everything else below was checked in the model only.**
 
 | File | What it is |
 |---|---|
@@ -107,7 +109,8 @@ terminals) is toward the baffle end, 9 mm from that wall.
 - 3 × M5 screws, about 10 mm, and T-nuts (cross piece at 41 mm; bed extrusion at 23 and 93 mm; lower slots).
 - Lid: 3 × M3×10 countersunk screws, 1 × M3×40 cap screw (the split block at the baffle end, head flush in the
   lid) and 4 × M3 hex nuts.
-- Board: 4 × M3×6 or ×8 and hex nuts. All four nuts slide in from the cross-piece side.
+- Board: 4 × M3×6 or ×8 and hex nuts. All four nuts slide in from the cross-piece side, along the case's floor.
+  Put them in before the board goes on.
 - 40 mm fan: 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts underneath.
 - 25 mm fans: up to three 24 V 2510 fans, each on 4 × M3×14 from the fan's side into M3 hex nuts. Slide each nut
   into its slot from the fan's opening before the fan goes on. Label side toward the drivers.
@@ -135,6 +138,26 @@ The owner asked whether each fastener is where it is for a reason that still hol
 What stayed, and why: the three M5 positions are his and nothing is in their way; the two lid posts on the
 cross-piece side stand in the gaps between the corner plate's bolt heads (70, 100, 130 mm); the other two hold
 the rear corners.
+
+## Nut slots, after the first print (2026-12-26)
+
+The owner printed the bottom and found the hex nuts obnoxious to get in. In that print:
+
+- the board's four slots started 0.5 mm above the floor with a square edge, so a nut pushed along the floor
+  caught on the step;
+- every slot was 2.6 or 2.7 mm tall for a 2.4 mm nut, under a bridged roof, with square edges all round.
+
+Now, in all eight seats of the bottom:
+
+- the board's slots have the case's floor as their floor: a nut pushed along the floor goes straight in;
+- each slot is 3.0 mm tall. The screw pulls the nut up against the slot's roof, which is where it was;
+- over its last 3 mm each slot opens out: 0.6 mm wider on each side and 1 mm taller (0.8 mm above and below on
+  the lid's four, which have no floor to slide on);
+- the hex seat on the screw's line is unchanged, so the nut still cannot turn.
+
+[`tools/checks/rear_case_nuts.py`](../../tools/checks/rear_case_nuts.py) pushes a nut into each seat in the
+model, and says of the printed bottom that its four board seats fail: the nut meets the step 3 mm out.
+**Not printed in this form.** Whether it is now easy with real nuts is not known.
 
 ## Print
 

@@ -168,10 +168,21 @@ machine**)
 - Each lid nut now sits in a 13 mm block with 3.6 mm of plastic either side.
 
 **C6. Rear case bottom printed** (2026-12-26, **printed**)
-- The file printed is the committed `kevin-rear-case-bottom.stl`. On assembly the owner found hex nuts in the
-  slots hard to place and said a piece was wasted by a "lack of understanding of assembly". Square nuts were asked
-  for, then withdrawn ("leave them hex"). **What failed is not known**; in the model every slot has 26 mm or more
-  of open room in front of it. Ask before the next case print.
+- The file printed was `kevin-rear-case-bottom.stl` as it stood until 2026-12-26 (commit `eca67fa`). On assembly
+  the owner found hex nuts in the slots hard to place and said a piece was wasted by a "lack of understanding of
+  assembly". Square nuts were asked for, then withdrawn ("leave them hex"). In the model every slot had 26 mm or
+  more of open room in front of it, which was the wrong thing to have checked: see C7.
+
+**C7. Nut slots redrawn after the print** (2026-12-26, issue #31, **model only**)
+- The audit found that the board's four slots started 0.5 mm above the floor with a square edge and 0.2 mm of
+  height to spare, so a nut pushed along the floor caught. The owner: "fix 31 because it's obnoxious but i have
+  printed it so the new current version is verified as annoying and the new version will be unprinted for now."
+- Now: the board's slots sit on the case's floor, every slot is 3.0 mm tall and opens out over its last 3 mm.
+  The hex seats are unchanged.
+- Evidence: [`rear-case-nuts`](../tools/checks/results/2026-12-26-rear-case-nuts.txt). The same check run on
+  the printed bottom fails at its four board seats, 3 mm out, which is the step.
+- Not done: the front case has the same kind of slot and is unchanged. The audit's test piece and a trial with
+  real nuts are the owner's to do.
 
 ## Driver cooling
 
@@ -390,6 +401,7 @@ changes").
 | #19 | Solid cap 15 mm from the idler; brace removed; one-piece camera arm | P2 to P7 |
 | #20 | Camera arm as its own part | P8 |
 | #21 | This record, the check scripts and their results | R3, P9 |
+| #36 | Rear case: nut slots redrawn after the first print | C7 |
 
 `printer-configs`, this period:
 
