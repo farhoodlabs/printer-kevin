@@ -165,8 +165,8 @@ holes=cyl_x(GLAND_Y,GLAND_Z,L-6.5,L+3,11.0)+Manifold.cylinder(3.0,14.0,11.0,SEG)
 for sy in(-16,16):
     for sz in(-16,16): holes=holes+cyl_x(GLAND_Y+sy,GLAND_Z+sz,L-6.5,L+3,2.0)
 case=case-holes
-# flat notch at the seam beside the gland: thin wires are laid in before the lid goes on (the DSI ribbon leaves at the front)
-case=case-prism_x(stadium(12.6,SEAM,27.4,SEAM,1.6),LEG[0]-WALL-1,LEG[0]+1)
+# (Until 2026-12-26 a flat notch at the seam beside the gland, 18 x 3.2: drawn as the way out for the screen's DSI ribbon when the screen
+# was to stand outside the case. The ribbon stays inside now, so the notch is gone.)
 
 # ---------------- cable opening toward the rear case, opposite the rear lid's half-moon
 from shapely.geometry import Point
