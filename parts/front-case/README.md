@@ -2,8 +2,10 @@
 
 A second case in Squirrelbrain's style, for the corner in **front** of the V-Minion's cross piece. It holds the
 Raspberry Pi 4, right side up on four fixed posts, and a 10 A relay module, so the rear case is left to the SKR 2.
-It has a 5 V exhaust fan in the lid. Drawn 2026-12-25.
+It has a 5 V exhaust fan in the lid, and its front is the screen. Drawn 2026-12-25, front redrawn 2026-12-26.
 **Not yet printed or fitted: everything below was checked in the model only.**
+
+![the screen set into the front](preview-screen.png)
 
 Until the evening of 2026-12-25 the Pi sat upside down on Squirrelbrain's `Pi4_MOUNT`, in an opening in the front
 wall. The owner dropped the mount: none of the Pi's ports has to reach an outside face, since all its cabling is
@@ -11,14 +13,20 @@ inside the case. In this mirrored corner the mount could only go in upside down,
 into the floor, and its opening left the lid 0.65 mm thick beside the corner bevels. That version is in this
 repository's history.
 
+Until 2026-12-26 the case had a plain front wall and the screen stood in front of it: on two brackets, on an arm
+from the Y idler, and last on a console 55 mm deep, 44 mm past the idler (the owner: "hanging way off the front
+like that is gross"). Those are in the history too. Now the case has no front wall and the screen closes it.
+
 | File | What it is |
 |---|---|
-| `kevin-front-case-bottom.stl` | Bottom with the console, as it prints (floor on the bed), 139.5 × 159 × 57 mm |
-| `kevin-front-case-top.stl` | Lid, already turned for printing (lid face on the bed), 139.5 × 104 × 30.8 mm |
+| `kevin-front-case-bottom.stl` | Bottom, as it prints (floor on the bed), 139.5 × 127.4 × 60 mm |
+| `kevin-front-case-top.stl` | Lid, already turned for printing (lid face on the bed), 139.5 × 78.8 × 30.8 mm |
 | `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
+| `preview-screen.png` | The screen in the front: on the frame, from the side, exploded, the ribbon, from underneath |
 | `preview-assembly.png` | The case alone, on the frame with the rear case, both from above, lid off, the cable openings, exploded |
-| `preview-lid-and-bottom.png` | The lid's exhaust grille seen from the frame corner, and the bottom from both sides |
-| `preview-corner-and-inside.png` | The corner by the Y idler, alone and on the frame, and the inside seen from the frame corner |
+| `preview-lid-and-bottom.png` | The lid's exhaust grille seen from the frame corner, the bottom from both sides, the lid's inside |
+| `preview-power-entry.png` | Power coming up through the floor at the front corner |
+| `preview-lid-screw-blocks.png` | The lid screws' blocks, both cases |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 ## Where the shapes come from
@@ -29,18 +37,16 @@ this folder carries the same licence, not the repository's GPL-3.0. His parts ar
 `CASE_CABLE_PASSTHROUGH` baffle from his page. Nothing of his mesh is copied; these were measured from his parts
 and redrawn:
 
-- The section: 60 mm tall, split at 29.16 mm, 5 mm walls, 4 mm floor, 3 mm lid, a 12.17 mm chamfer along the
-  lid's front edge and a 14.67 mm one under it.
-- The bevels at the baffle end, taken as planes from his parts: an 11.17 mm bevel on the corner beside the front
-  face, the two sloping facets that join it to the front's chamfers, a 4.5 mm chamfer along the end's top edge
-  and a 9.5 mm one under it.
-- The corner by the Y idler: his case's other corner on that face, a 4.67 mm bevel and two facets, as planes from
-  his parts. It is 6 mm further in than his, with the end wall, which stands off the bed extrusion there for the
-  idler.
-- The vent slots: 3 mm wide at 6 mm pitch, across the lid chamfer. His lid has 13. This one has the rear case's
-  fifteen, at the same distances from the bed extrusion, so the two rows face each other across the cross piece
-  (the owner, 2026-12-25).
-- The front wall is plain, where his has the opening for the Pi mount.
+- The section: 60 mm tall, split at 29.16 mm, 5 mm walls, 4 mm floor, 3 mm lid. His 12.17 mm chamfer along the
+  lid's front edge and the 14.67 mm one under it went with the front wall; the foot of the new front has a 45°
+  chamfer under it, as his underside has.
+- The bevels at the baffle end, taken as planes from his parts: a 4.5 mm chamfer along the end's top edge, which
+  runs on to the front, and a 9.5 mm one under it, which runs out over 9.5 mm where the screen's side wall
+  starts. His 11.17 mm corner bevel, its two facets and the bevel by the Y idler went with the front wall.
+- The vent slots: 3 mm wide at 6 mm pitch. His lid has 13 across its front chamfer; until 2026-12-26 this lid had
+  the rear case's fifteen there, at the same distances from the bed extrusion. The lid's front edge is now the
+  screen's, so that row is gone: twelve of the fifteen positions are slots in the floor, under the screen's foot
+  (the first three are where the power comes in).
 - The cut round the corner bracket: above the seam his lid steps round the cast bracket (8 mm clear of each
   leg, a diagonal along its web); below the seam the corner is square. The same outline is used here, mirrored.
   The triangle over the square corner is open, as his: the bracket sits in it. (A simplified solid model of the
@@ -60,7 +66,7 @@ and redrawn:
 
 His rear case bolts to the rear face of the cross piece and to the bed extrusion, with its vent slots toward the
 back of the printer and the cable baffle facing outward. This case is the mirror image: it bolts to the **front**
-face of the cross piece and to the bed extrusion, its vent slots face the **front** of the printer, and the baffle
+face of the cross piece and to the bed extrusion, its screen faces the **front** of the printer, and the baffle
 faces outward.
 
 The frame was measured from his full machine model, "RatRig_V-Minion with SB Mods 301223.step"
@@ -73,17 +79,16 @@ and from the cross piece's front face forward (Y), in mm:
 | Cast corner bracket | X 0–35.5, Y 0–35.5, upper slot | Lid follows his outline round it; bottom stays square under it |
 | Corner plate, 3 mm, on the cross piece and column | X 55–145 | Wall stands 4 mm off from X 54 |
 | That plate's M6 heads | X 70, 100, 130 (lower slot), X 130 (upper) | 12 mm clearance holes |
-| Y idler, 5 mm proud of the bed extrusion | Y 80–128 | Wall stands 6 mm off from Y 79; the console's cheek is 2.5 mm from it |
-| The idler's M6 heads, 11 mm proud | Y 90, both slots | 12 mm clearance holes |
+| Y idler, 5 mm proud of the bed extrusion, 66.5 mm tall | Y 80–128 | Wall stands 6 mm off from Y 79 and runs on forward as the screen's side wall, 1 mm from the idler. The case's foot is at Y 127.4, 0.6 mm behind the idler's face |
+| The idler's M6 heads, 11 mm proud | Y 90, both slots | 12 mm clearance holes; the upper head ends 0.5 mm from the edge of the screen's plate, which is why the screen sits 1 mm off centre |
 | Side leg, 20 mm tall | X 145 on | Case ends at X 139.5, as his does |
-| Bed, underside | 33 mm above the lid | |
+| Bed, underside | 33 mm above the lid | The screen's top is 21 mm under it |
 | MGN15 carriage, over the bed extrusion's edge | 4 mm above the lid | Lid screws are countersunk flush |
+| Bed carriage plate, underside 76 mm up, out to X 25 | Moves with the bed. Its block cannot pass the idler, which puts the plate's front edge at Y 92.5 at most (worked out from the model, not measured) | The screen under it there is 9 mm lower; the screen's highest edge, further forward, is 4.2 mm lower than the plate |
 
-Checked in the model: no contact with any of these (1 mm or more to each), the Pi lowers straight onto its posts,
-the lid lifts straight off, and his baffle seats flush.
-
-Beside the idler, about 1.2 mm of wall is left between the corner's lower facet and the clearance hole for the idler's
-lower bolt. That is the thinnest place in the shell; the idler hides it.
+Checked in the model: no contact with any of these (0.5 mm to the idler's upper bolt head, 1 mm or more to the
+rest), the lid lifts straight off with the screen in place, the screen comes out square to its face with the lid
+on, and his baffle seats flush.
 
 Two of kevin's parts are not in that model, so this case has **not** been checked against them: the Y drag chain
 (Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573) and the spool holder
@@ -95,7 +100,11 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 - **Pi.** Right side up on four posts, 13.3 mm above the floor. That puts its USB and Ethernet sockets at the
   height they have in his case and leaves room for wires under the board. The sockets face the baffle end, 29 mm
   from the end wall as in his, and the two USB 3 sockets are in line with the baffle's hole. The GPIO header runs
-  along the front wall, 4.5 mm from it.
+  along the front, under the leaning screen: jumper plugs on it, taken as reaching 42 mm above the underside, are
+  1.7 mm behind the back of the screen's board.
+- **Getting the Pi out.** The screen leans over the Pi's front edge, and the block for the screen's upper screw
+  by the idler stands over its corner. So: screen off (four screws from the front), the Pi's four screws out,
+  lift it 12 mm, slide it 9 mm toward the baffle, lift it out. In the model that path touches nothing.
 - **Side ports.** USB-C, the two HDMI sockets and the audio jack face the back, inside the case, as all the Pi's
   cabling is internal (the owner, 2026-12-25). A USB-C plug has about 32 mm before the cross-piece wall.
 - **SD card.** At the end by the bed extrusion, 8 mm from the wall. That is not enough to slide the card out:
@@ -104,25 +113,45 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   cross-piece wall. It switches 24 V DC, so there is no divider.
 - **Cables.** Wires from the rear case and the Y chain come in through the half-moon and drop behind the Pi,
   beside the relay. A flat notch at the seam beside the baffle takes thin wires.
-- **Screen: a console on the bottom half.** Two cheeks and a floor run 55 mm forward from the front wall, as part
-  of the bottom. The screen's back plate ([`../screen-mount/`](../screen-mount/)) lies on the cheeks' sloped edges
-  at 45° and closes the console; the front frame already printed for the screen goes on top, and four M3×25
-  screws pass through both into hex nuts in the cheeks. Nothing hangs off the case and nothing is lower than its
-  floor. The lid is untouched by it and lifts off with the screen in place. The DSI ribbon runs inside the console
-  and into the case through a notch 20 mm wide and 6 mm tall in the lower edge of the lid's front wall. See
-  `preview-console.png`.
+- **Screen.** The case has no front wall. From 79 mm forward, where the Y idler starts, both side walls are the
+  bottom's, full height, and run on to the plane of the screen's face, which leans back 25° from upright. The
+  screen's back plate ([`../screen-mount/`](../screen-mount/)) with the LCD and the front frame already printed
+  for it drops in between them, square to its face, onto four blocks on the side walls: two on the floor in the
+  front corners, two under the lid's level. Four countersunk M3 go through the frame and the plate into hex nuts
+  in the blocks. A chin under the frame's lower edge joins the two walls at the foot. A wedge on the plate's top
+  edge carries the plane of the frame's top face back down to the lid, whose top stops against it with a rib
+  under its free edge. See `preview-screen.png`.
+- **Where the screen ends up.** Its face is 0.6 mm behind the idler's face at the foot and leans back from
+  there. Its top is 71.8 mm above the extrusions' underside: 11.8 mm above the lid and 5.3 mm above the idler's
+  top. The frame's lower front edge is 8.7 mm above the underside, 25 mm above the table on his 16.5 mm feet;
+  nothing is lower than the case's floor. It is 23.4 mm deeper than the old front wall, where the console was 55.
+- **What that cost.** The screen is 25° from upright where the mount on the machine now is 45°: it is read from
+  in front and above, not from straight above. A flatter screen is a deeper case: each 5° adds about 6 mm at
+  the foot, and 45° would put it 28 mm past the idler again.
+- **Ribbon.** All inside the case: out of the screen's socket at the baffle side, along the back of the LCD's
+  board in the plate's window, back over the Pi across GPIO pins 13 to 26, then across to the Pi's display socket
+  by the SD card. About 155 mm by that route, so a 200 mm ribbon (15 conductors, 1 mm pitch). It lies on the
+  header where it crosses, so those pins cannot carry plugs.
+- **GPIO header.** Pins 1 to 12 and 27 to 40 take plugs; pins 13 to 26 are under the ribbon. What kevin has on
+  the header fits without moving a signal: the SKR 2's UART on pins 6, 8 and 10, the lid fan on 5 V (pin 4) and
+  a ground, the filament sensor's two signals on pins 29 and 31 with a ground on 30 or 34. Two things to hold
+  to: the sensor's 3.3 V comes from pin 1, not pin 17, and a relay does not go back on GPIO27, which is pin 13
+  (GPIO26 on pin 37, with the ground on pin 39, is free). The plate has a notch beside its window so that plugs
+  on pins 1 to 4 clear it.
 - **Power** (the owner, 2026-12-25: 24 V and 5 V feeds in heavy silicone, in at the bottom front corner by the bed
-  extrusion). An oval hole 14 × 10 mm through the console's floor, 18 to 32 mm from the bed extrusion, with both
-  edges chamfered; it takes four wires up to 4.5 mm across, two by two. From the console the wires pass into the
-  case under the Pi, through a window 16 × 10 mm in the foot of the front wall, and over a tie-down bridge on the
-  floor just inside (zip ties up to 3.6 mm wide). See `preview-power-entry.png`.
+  extrusion). An oval hole 14 × 10 mm through the floor, 25 to 39 mm from the bed extrusion, in front of the Pi's
+  edge and behind the screen's foot, with both edges chamfered; it takes four wires up to 4.5 mm across, two by
+  two. They turn back under the Pi over a tie-down bridge on the floor (zip ties up to 3.6 mm wide). The corner
+  itself is taken by the block for the screen's lower screw. See `preview-power-entry.png`.
 - **Air.** A 40 × 40 × 10 mm exhaust fan (5 V, off the Pi's supply; the owner, 2026-12-25) hangs under a honeycomb
   grille in the lid at the back, over the relay (19 mm above it, 11.6 mm above the Pi's tallest socket). Air comes
-  in through the slots along the lid's front edge, crosses the Pi's component side, which faces up, and leaves at
-  the back. The floor is solid. The grille is the same as the rear case's intake.
-- **Which half carries which wall.** The two frame-side walls are full height on the bottom only where they are
-  plain: past the half-moon on the cross-piece side and up to the idler on the bed-extrusion side, each stopping
-  short of the frame-bolt hole in the upper slot. The rest hangs from the lid, as on his.
+  in through twelve slots in the floor under the screen's foot, 3 × 7.5 mm each, rises in front of the Pi, crosses
+  its component side, which faces up, and leaves at the back. The grille is the same as the rear case's intake.
+- **Which half carries which wall.** Behind 79 mm the two frame-side walls are full height on the bottom only
+  where they are plain, past the half-moon on the cross-piece side, and the rest hangs from the lid, as on his.
+  From 79 mm forward everything is the bottom's. That puts the clearance hole for the idler's upper bolt in the
+  bottom's wall (the bolt goes in through it), and it splits the baffle seat above the seam: the lid has the part
+  behind 79 mm, the bottom the 10 mm in front with the upper front insert.
 
 ## Hardware
 
@@ -135,6 +164,12 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   wall with the nut in it, the upper half hangs from the lid, and the M3×40 goes through both with its head flush
   in the lid. It is 6.5 mm nearer the cross piece than his post, to stay clear of a plug in the USB 2 sockets. See
   `preview-lid-screw-blocks.png`.
+- Screen: 2 × M3×25 (lower) and 2 × M3×30 (upper) countersunk screws and 4 × M3 hex nuts. The lower nuts slide
+  into their blocks sideways, from the middle of the open front. The upper nuts drop into their blocks from the
+  top; the plate's wedge covers the slots. The upper screws are 5 mm longer so that the nut by the baffle is clear
+  of the baffle seat's upper front insert: with M3×25 there was 0.2 mm between them. That block hangs back
+  beside the lid's end wall, which is 1.5 mm thinner there so that the block has 1.9 mm of plastic outside the
+  nut. The LCD's own screws are listed with the plate.
 - Pi: 4 × M2.5×8 screws and 4 × M2.5 hex nuts. The nuts slide into slots in the posts. The Pi's holes are
   2.7 mm, so M3 does not fit.
 - 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay. Slide the nuts in from between the posts.
@@ -165,10 +200,15 @@ What stayed, and why:
   corner bracket take the ends of the bed extrusion's, so 41, 23 and 70 mm are what is left.
 - **Lid posts.** A stands at the middle of the bed-extrusion wall. B stands between the corner plate's bolt heads
   (100 and 130 mm), past the relay, which fills the cross-piece wall from 60 to 110 mm. E is as far forward on
-  the end wall as the baffle seat and a USB 2 plug allow. The front edge has no screw: the Pi's header is 4.5 mm
-  from the front wall, and a post in the front outward corner would stand in the way of an Ethernet plug.
+  the end wall as the baffle seat and a USB 2 plug allow. The lid's front edge has no screw: it stops at the
+  screen's wedge with a rib under it, and a post in the front outward corner would stand in the way of an
+  Ethernet plug.
 
 ## Not done yet
 
-- The DSI ribbon's route inside the case is worked out on paper only (see the screen mount's README).
+- Nothing is printed. The fit of the plate and the printed front frame between the side walls (0.5 mm each
+  side) is from the scripts that drew them, not from the parts.
+- The DSI ribbon is not modelled, only the space it passes through, and which way its contacts face after the
+  folds has not been worked out.
+- kevin's own feet (the 16.5 mm is his model's), and the height of real jumper plugs on the GPIO header.
 - Logos (left out for now, the owner, 2026-12-25).
