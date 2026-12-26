@@ -68,7 +68,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   in the floor in front of the Pi's edge. The upper pair of the front frame's screws are M3×30. The DSI ribbon
   stays inside the case and lies across GPIO pins 13 to 26, which is clear of what kevin has on the header as
   long as the filament sensor's 3.3 V is on pin 1 and a relay stays off GPIO27. Unprinted.
-- **Camera arm** (the owner, 2026-12-26). The arm the camera hangs from bolts to the side of the Y idler where
+- **Camera arm** (the owner, 2026-12-26; dropped later the same day, see "The camera arm on the idler is gone"). The arm the camera hangs from bolts to the side of the Y idler where
   the front case now stands. `parts/camera-arm/` takes the idler's front face instead, on two M8×50 in place of
   its M8×30, and keeps the same hinge for the 3DO camera's housing or the C920 adapter. The cable is zip-tied to
   the arm and goes under the front case to the baffle. (It had two pegs to wrap the spare cable round for an
@@ -110,6 +110,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   the idler's low part. The screen is clear by 8 mm or more. Both camera arms are closer to the bed than their
   READMEs said (0.8 mm for the one on the cap, 5.0 mm for the one on the idler, a C920 clear to 15° of lean, not
   30°).
+- **The camera arm on the idler is gone** (2026-12-26, the owner: "ditch the one that mounts to the Y idler").
+  The camera's mount is the arm on the power supply's cap. `parts/camera-arm/` is in the history.
 - **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm
   cage with the two holes and square-nut slots Squirrelbrain's drag chain base bolts to, and a 0.5 mm pad under
   it. Unprinted. The rest of Dan's mod (back plate, belt grabber, idlers) is used as it comes.

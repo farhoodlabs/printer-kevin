@@ -7,7 +7,6 @@ LCD                      | M3 head under the plate (12, -1)     16.81      185 |
 screen front frame       | carriage block                       10.00      176 |   10.00    |   26.36      |   26.36
 rear case bottom         | carriage block                        7.00       -6 |    7.00    |   41.20      |   41.20
 rear case lid            | carriage block                        4.00       -6 |    4.00    |   38.20      |   38.20
-camera arm on the idler  | bed plate                            10.20      185 |    9.00    |   15.72      |   14.52
 supply bracket, front    | belt mount                            1.95      149 |    1.95    |   31.40      |   31.40
 supply bracket, rear     | belt mount                            1.95       -6 |    1.95    |   31.40      |   31.40
 supply (stand-in)        | belt clamp screw M3 x 25, front      15.68       -6 |   15.68    |   31.40      |   31.40

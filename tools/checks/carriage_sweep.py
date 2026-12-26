@@ -23,7 +23,7 @@ if bez:
     b=trimesh.load(bez); v=b.vertices; b=trimesh.Trimesh(np.c_[v[:,0],v[:,2]-14.34,-v[:,1]+0.7],b.faces,process=False); b.apply_transform(np.vstack([sref['M'],[0,0,0,1]]))
     fixed.append(('screen front frame',M_(b)))
 fixed+=[('rear case bottom',rear('rear-case-build/build-frame-bottom.stl')),('rear case lid',rear('rear-case-build/build-frame-top.stl')),
-        ('camera arm on the idler',L('camera-arm-build/assembled-arm.stl')),('supply bracket, front',L('psu-mount-build/assembled-bracket-front.stl')),
+        ('supply bracket, front',L('psu-mount-build/assembled-bracket-front.stl')),
         ('supply bracket, rear',L('psu-mount-build/assembled-bracket-rear.stl')),('supply (stand-in)',L('psu-mount-build/ref-psu.stl')),
         ('supply front cap',L('psu-mount-build/assembled-front-cap.stl')),('camera arm on the cap',L('psu-mount-build/assembled-cap-camera-arm.stl'))]
 MOVE=('bed','carriage','belt')
