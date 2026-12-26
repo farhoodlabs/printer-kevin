@@ -26,7 +26,7 @@ State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
 | Travel in the config | X −4 to 180, Y −6 to 185, Z −1 to 180 mm |
 | Z drive | Squirrelbrain's belted Z ("Z Drive V2"), 80:16 reduction, 8 mm of travel per motor turn |
 | Cable chains | Squirrelbrain's Z and X drag chains, and his Y-axis drag chain (3-hole version) on 6d6178's fixed frame mount |
-| Toolhead | EVA 3 with Squirrelbrain's front-fixed hotend mod (FBS/Narrow), Sherpa Mini extruder, two 5015 part-cooling blowers |
+| Toolhead | EVA 3 with Squirrelbrain's front-fixed hotend mod (FBS/Narrow), Orbiter 2 extruder, two 5015 part-cooling blowers |
 | Hotend | Trianglelab CHC V6 with an ATC Semitec 104NT thermistor, 0.4 mm nozzle. A Phaetus Dragon HF is planned |
 | Probe | BLTouch, also the Z endstop |
 | Bed | Fabreeko HoneyBadger, 180 W at 24 V, on three silicone mounts with M4 screws |
@@ -43,7 +43,7 @@ State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
 | X | OMC 17HM19-2004S, 0.9°, 2.0 A, 46 N·cm | 1.7 A | 20-tooth GT2 pulley, 40 mm per turn |
 | Y | OMC 17HM19-2004S | 1.7 A | 20-tooth GT2 pulley, 40 mm per turn |
 | Z | OMC 17HM15-0904S, 0.9°, 0.9 A (per the config's notes) | 0.8 A | belted, 80:16 |
-| Extruder | Sherpa Mini's motor | 0.85 A | rotation distance 4.637 |
+| Extruder | Orbiter 2 | 0.85 A | rotation distance 4.637 |
 
 - TMC2209 drivers over UART, 64 microsteps with interpolation on X, Y and Z, 16 on the extruder.
 - **Limits:** X and Y 500 mm/s and 10,000 mm/s²; Z 80 mm/s and 3,000 mm/s². Set from step-loss ladders on
