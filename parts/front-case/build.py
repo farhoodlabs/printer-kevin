@@ -20,7 +20,8 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from shapely import affinity
 SEG=64
-IDX0=6.0                            # the end wall stands 6 off the bed extrusion beside the Y idler
+IDX0=11.3                           # the end wall stands 11.3 off the bed extrusion beside the Y idler: 5 for the idler, 6.3 for the root of
+                                    # the screen's arm, which sits between them on the idler's own two bolts (it stood 6 off until 2026-12-25)
 # ---- Squirrelbrain's profile
 L,W,H=138.0,104.0,60.0       # his length (139.5 with the baffle rim): it stops 5.5 short of the side leg
 SEAM=29.16; FLOOR=4.0; LID=3.0; WALL=5.0
@@ -39,7 +40,8 @@ SLOT_W,SLOT_P=3.0,6.0
 SLOT_X=[27.2+SLOT_P*i for i in range(15)]   # the rear case's fifteen slots, at the same distances from the bed extrusion,
                                     # so the two rows face each other across the stem (the owner, 2026-12-25)
 # ---- Raspberry Pi 4, right side up: u along the board from the SD end, v across it from the side ports to the GPIO edge
-PI_X,PI_Y=15.6,38.5                 # case X of the SD-end edge (USB socket faces 29 from the end wall, as his), case Y of the
+PI_X,PI_Y=17.2,38.5                 # case X of the SD-end edge (0.9 from the end wall beside the idler; USB socket faces 27.8 from the
+                                    # other end wall, his are 29), case Y of the
                                     # side-port edge (1.5 clear of the relay board)
 PI_ZT=18.9                          # board top: USB and Ethernet sockets at the height they have in his case (18.9..34.9)
 PI_HOLES=[(3.5,3.5),(61.5,3.5),(3.5,52.5),(61.5,52.5)]   # 2.7 holes, 58 x 49
@@ -52,12 +54,9 @@ CUT=[(0,0),(37.5,0),(36,1.5),(36,8.5),(33.41,8.5),(8,33.91),(8,36.5),(1.5,36.5),
 SETX,SET=54.0,4.0                   # corner plate on the stem's face from X 55, 3 thick: wall stands 4 off (as his)
 PLATE_BOLTS=[(70.0,0),(100.0,0),(130.0,0),(130.0,1)]   # M6 heads on that plate, reaching 9 from the stem
 IDY,IDX=79.0,IDX0                   # Y idler from Y 80, 5 proud of the bed extrusion
-IDLER_BOLTS=[(90.0,0),(90.0,1)]     # its M6 heads, reaching 11 from the bed extrusion
+IDLER_BOLTS=[(90.0,0),(90.0,1)]     # its M6 bolts; over the arm's root their button heads reach 14.6 from the bed extrusion, inside this wall
 M5_STEM=[(41.0,0)]                  # M5 into the stem's lower slot, where his is
-M5_BASE=[(23.0,0),(70.0,0),(68.0,1)] # into the bed extrusion: two in the lower slot (his: 23 and 93; the idler is in the way of 93) and
-                                    # one in the upper slot, added with the screen: a press on the screen tries to roll the case about
-                                    # the lower row, and the upper screw gives that a 30 mm arm on the frame
-#   # M5 into the bed extrusion (his: two, lower slot)
+M5_BASE=[(23.0,0),(70.0,0)]         # two into the bed extrusion's lower slot (his: 23 and 93; the idler is in the way of 93)
 LEG=(min(143.5,L),31.5)             # side leg: X from 145, Y to 30 (20 tall). Only a case longer than his has to step back round it
 MOON=(45.5,65.5,8.73,10.0)          # cable opening matching the rear lid's: slot X 45.5..65.5 in the stem-side wall, open
                                     # from the seam up, and a half-round r 10 in the lid centred 8.73 in (his lid, mirrored, a quarter larger:
@@ -65,12 +64,11 @@ MOON=(45.5,65.5,8.73,10.0)          # cable opening matching the rear lid's: slo
 FAN=(88.0,31.0); FAN_PITCH=32.0    # 40 x 40 x 10 exhaust fan (5 V, off the Pi's supply) under a honeycomb grille in the lid, at the
                                     # back over the relay: air comes in at the front slots, crosses the Pi's component side
                                     # and leaves at the back (the owner, 2026-12-25)
-# ---- screen (parts/screen-mount): its bracket bolts to the front wall below the seam, and the DSI ribbon leaves through the lid
-SCREEN_X=(34.25,70.0,105.75); SCREEN_Z=22.0   # three M3 x 8 from outside into hex nuts in pockets in the wall's inner face
-SCREEN_FLOOR=((35.0,70.0,105.0),80.0) # and three M3 x 8 from inside, down through the floor into nuts in the bracket's lip under it
-POWER=(12.0,26.0,72.0,82.0)         # power comes in through the floor at the front corner by the bed extrusion (the owner, 2026-12-25:
+# ---- screen (parts/screen-mount): its arm bolts to the frame, not to this case. The DSI ribbon leaves through the lid
+POWER=(12.0,26.0,62.0,72.0)         # power comes in through the floor by the bed extrusion, as near the front corner as the wall round the idler
+                                    # lets it (that wall's inner corner is at X 16.3, Y 74) (the owner, 2026-12-25:
                                     # 24 V and 5 V feeds in heavy silicone): an oval 14 x 10, room for four 4.5 mm wires, edges chamfered
-POWER_TIE=(19.0,62.0)               # and a tie-down bridge on the floor behind it, as the rear lid's, to take the pull off the plugs
+POWER_TIE=(19.0,52.5)               # and a tie-down bridge on the floor behind it, as the rear lid's, to take the pull off the plugs
 RIBBON=(93.0,113.0,6.0)             # notch in the lower edge of the lid's front wall: X range, height above the seam (the Pi's
                                     # Ethernet socket stands 3.2 above the seam just inside it; the ribbon passes over it)
 CL=0.2
@@ -170,7 +168,7 @@ top=case-(low+prism_z(full_plan.buffer(CL,join_style=2),SEAM-0.01,ZIN))
 # ---------------- BOTTOM fittings
 # lid screws: three, where his are, each in a block with 3.6 mm of plastic either side of its nut and 4 above it. A and B are corbels
 # on the full-height frame-side walls. E is at the end wall, which the BOTTOM carries only to the seam, so it is a column from the
-# floor, 10 x 13. (Until 2026-12-25 these were 8.5 and 9.5 mm round posts with the nut slot cut most of the way through them.)
+# floor, 10 x 13, split at the seam. (Until 2026-12-25 these were 8.5 and 9.5 mm round posts with the nut slot cut most of the way through them.)
 POSTS={'A':(7.25,56.0,0,2.25,36.0),'B':(117.5,SET+WALL+4.25,90,4.25,36.0),'E':(L-10.0,33.5,180,5.0,None)}   # x, y, way the slot opens, wall behind, corbel from
 def lid_boss(x,y,ang,back,z0,grow=0.0,half=6.5,front=4.5):
     """A block for a lid screw: 13 wide, from `back` behind the screw (the wall) to 4.5 in front of it, where the nut slot opens.
@@ -179,16 +177,19 @@ def lid_boss(x,y,ang,back,z0,grow=0.0,half=6.5,front=4.5):
     else: prof=[(z0-(front+back),-back-grow),(z0,front+grow),(ZIN,front+grow),(ZIN,-back-grow)]
     if grow: prof=[(SEAM-0.01,-back-grow),(SEAM-0.01,front+grow),(ZIN+0.01,front+grow),(ZIN+0.01,-back-grow)]
     return prism_y(Polygon(prof),-half-grow,half+grow).rotate([0,0,ang]).translate([x,y,0])
-for n,(x,y,ang,back,z0) in POSTS.items(): bottom=bottom+lid_boss(x,y,ang,back,z0)
 for n,(x,y,ang,back,z0) in POSTS.items():
+    if z0 is None:                               # split at the seam (the owner, 2026-12-25): the lower half stays on the BOTTOM's wall with
+        blk=lid_boss(x,y,ang,back,z0)        # the nut in it, the upper half hangs from the lid, one M3 x 40 cap screw through both
+        bottom=bottom+(blk^box(-500,-500,-5,500,500,SEAM))
+        bottom=bottom-cyl(x,y,15.0,SEAM+1,1.7)-nut_trap(x,y,SEAM-4.0-2.7,ang,4.5+0.1)
+        top=top+((blk-box(-500,-500,-5,500,500,SEAM+0.2))^outer)
+        top=top-cyl(x,y,SEAM-1,H+1,1.7)-cyl(x,y,ZIN-0.01,H+1,3.1)   # the head sits on the block, flush with the lid's top
+        continue
+    bottom=bottom+lid_boss(x,y,ang,back,z0)
     bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,4.6)
     top=top-lid_boss(x,y,ang,back,z0,grow=0.3)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
-# screen bracket: a hex nut pocket 2.6 deep in the front wall's inner face behind each screw, open up to the seam so the nut
-# drops in (2.4 of wall left under it); and the ribbon notch in the lid
-for x in SCREEN_X:
-    pocket=unary_union([hexagon(5.8/np.sqrt(3),0),sbox(0,-2.9,SEAM+1-SCREEN_Z,2.9)])
-    bottom=bottom-prism_y(affinity.translate(pocket,SCREEN_Z,x),W-WALL-0.01,W-WALL+2.6)-cyl_y(x,SCREEN_Z,W-WALL-1,W+1,1.7)
-for x in SCREEN_FLOOR[0]: bottom=bottom-cyl(x,SCREEN_FLOOR[1],-1,FLOOR+1,1.7)
+# the notch for the screen's ribbon in the lid
+top=top-prism_y(sbox(SEAM-3,RIBBON[0],SEAM+RIBBON[2],RIBBON[1]).buffer(-1.5,join_style=2).buffer(1.5,quad_segs=16),W-WALL-1,W+1)
 # power entry and its tie-down
 x0,x1,y0,y1=POWER; rr=(y1-y0)/2; oval=stadium(x0+rr,(y0+y1)/2,x1-rr,(y0+y1)/2,rr)
 bottom=bottom-prism_z(oval,-1,FLOOR+1)
@@ -241,4 +242,4 @@ relay=trimesh.util.concatenate([trimesh.creation.box(bounds=[[RX-25,RY-13,FLOOR+
                                 trimesh.creation.box(bounds=[[RX+12,RY-11,FLOOR+7.6],[RX+24,RY+11,FLOOR+18]])])
 relay.export(f'{out}/ref-relay.stl')
 fan=trimesh.creation.box(bounds=[[FAN[0]-20,FAN[1]-20,ZIN-10.5],[FAN[0]+20,FAN[1]+20,ZIN-0.05]]); fan.export(f'{out}/ref-fan.stl')
-pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,SCREEN_X=SCREEN_X,SCREEN_Z=SCREEN_Z,SCREEN_FLOOR=SCREEN_FLOOR,RIBBON=RIBBON,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,RIBBON=RIBBON,IDX0=IDX0,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE),open(f'{out}/ref.pkl','wb'))

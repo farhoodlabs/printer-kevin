@@ -105,8 +105,9 @@ terminals) is toward the baffle end, 9 mm from that wall.
 ## Hardware
 
 - 3 × M5 screws, about 10 mm, and T-nuts (cross piece at 41 mm; bed extrusion at 23 and 93 mm; lower slots).
-- 4 × M3×10 countersunk screws and M3 hex nuts for the lid; 4 × M3×6 or ×8 and hex nuts for the board. All four
-  board nuts slide in from the cross-piece side.
+- Lid: 3 × M3×10 countersunk screws, 1 × M3×40 cap screw (the split block at the baffle end, head flush in the
+  lid) and 4 × M3 hex nuts.
+- Board: 4 × M3×6 or ×8 and hex nuts. All four nuts slide in from the cross-piece side.
 - 40 mm fan: 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts underneath.
 - 25 mm fans: up to three 24 V 2510 fans, each on 4 × M3×14 from the fan's side into M3 hex nuts. Slide each nut
   into its slot from the fan's opening before the fan goes on. Label side toward the drivers.
@@ -126,8 +127,10 @@ The owner asked whether each fastener is where it is for a reason that still hol
   cutout, and the 40 mm fan moved 2 mm away from the cross piece for the same reason.
 - **Lid screw posts.** Three were round posts, 8.5 and 9.5 mm across, with the nut slot cut most of the way through
   near the top (the owner: "almost no meat"). All four are now blocks 13 mm wide, with 3.6 mm of plastic either
-  side of the nut and 4 mm above it: corbels on the full-height walls, and a column from the floor beside the
-  board at the baffle end. The board posts are now 10 mm square.
+  side of the nut and 4 mm above it: corbels on the full-height walls. At the baffle end, where the bottom's wall
+  stops at the seam, the block is split at the seam (the owner): the lower half is on the bottom's wall with the
+  nut in it, the upper half hangs from the lid, and one M3×40 goes through both. The board posts are now 10 mm
+  square.
 
 What stayed, and why: the three M5 positions are his and nothing is in their way; the two lid posts on the
 cross-piece side stand in the gaps between the corner plate's bolt heads (70, 100, 130 mm); the other two hold

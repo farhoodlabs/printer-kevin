@@ -35,8 +35,8 @@ and redrawn:
   face, the two sloping facets that join it to the front's chamfers, a 4.5 mm chamfer along the end's top edge
   and a 9.5 mm one under it.
 - The corner by the Y idler: his case's other corner on that face, a 4.67 mm bevel and two facets, as planes from
-  his parts. It is 6 mm further in than his, with the end wall, which stands off the bed extrusion there for the
-  idler.
+  his parts. It is 11.3 mm further in than his, with the end wall, which stands off the bed extrusion there for the
+  idler and for the root of the screen's arm.
 - The vent slots: 3 mm wide at 6 mm pitch, across the lid chamfer. His lid has 13. This one has the rear case's
   fifteen, at the same distances from the bed extrusion, so the two rows face each other across the cross piece
   (the owner, 2026-12-25).
@@ -73,7 +73,7 @@ and from the cross piece's front face forward (Y), in mm:
 | Cast corner bracket | X 0–35.5, Y 0–35.5, upper slot | Lid follows his outline round it; bottom stays square under it |
 | Corner plate, 3 mm, on the cross piece and column | X 55–145 | Wall stands 4 mm off from X 54 |
 | That plate's M6 heads | X 70, 100, 130 (lower slot), X 130 (upper) | 12 mm clearance holes |
-| Y idler, 5 mm proud of the bed extrusion | Y 80–128 | Wall stands 6 mm off from Y 79 |
+| Y idler, 5 mm proud of the bed extrusion | Y 80–128 | Wall stands 11.3 mm off from Y 79: 5 for the idler, 6.3 for the screen arm's root |
 | The idler's M6 heads, 11 mm proud | Y 90, both slots | 12 mm clearance holes |
 | Side leg, 20 mm tall | X 145 on | Case ends at X 139.5, as his does |
 | Bed, underside | 33 mm above the lid | |
@@ -82,8 +82,9 @@ and from the cross piece's front face forward (Y), in mm:
 Checked in the model: no contact with any of these (1 mm or more to each), the Pi lowers straight onto its posts,
 the lid lifts straight off, and his baffle seats flush.
 
-Beside the idler, about 1.2 mm of wall is left between the corner's lower facet and the clearance hole for the idler's
-lower bolt. That is the thinnest place in the shell; the idler hides it.
+Beside the idler, the shell is thinnest between the corner's lower facet and the clearance hole for the idler's
+lower bolt. It was about 1.2 mm there before the wall moved in for the arm; it has not been measured since. The
+idler hides it.
 
 Two of kevin's parts are not in that model, so this case has **not** been checked against them: the Y drag chain
 (Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573) and the spool holder
@@ -93,29 +94,28 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 ## Inside
 
 - **Pi.** Right side up on four posts, 13.3 mm above the floor. That puts its USB and Ethernet sockets at the
-  height they have in his case and leaves room for wires under the board. The sockets face the baffle end, 29 mm
-  from the end wall as in his, and the two USB 3 sockets are in line with the baffle's hole. The GPIO header runs
+  height they have in his case and leaves room for wires under the board. The sockets face the baffle end, 27.8 mm
+  from the end wall (29 in his), and the two USB 3 sockets are in line with the baffle's hole. The GPIO header runs
   along the front wall, 4.5 mm from it.
 - **Side ports.** USB-C, the two HDMI sockets and the audio jack face the back, inside the case, as all the Pi's
   cabling is internal (the owner, 2026-12-25). A USB-C plug has about 32 mm before the cross-piece wall.
-- **SD card.** At the end by the bed extrusion, 8 mm from the wall. That is not enough to slide the card out:
+- **SD card.** At the end by the bed extrusion, 9.7 mm from the wall. That is not enough to slide the card out:
   take the Pi off its four screws to change it.
 - **Relay.** HiLetgo 10 A module on its 45 × 20 mm M3 pattern, on 6 mm posts, 9 mm square, with nut slots that open toward each other, along the
   cross-piece wall. It switches 24 V DC, so there is no divider.
 - **Cables.** Wires from the rear case and the Y chain come in through the half-moon and drop behind the Pi,
   beside the relay. A flat notch at the seam beside the baffle takes thin wires.
-- **Screen.** The Waveshare 4.3" screen hangs in front of the front wall on its own bracket
-  ([`../screen-mount/`](../screen-mount/)). Three hex nuts drop into pockets in the inner face of the front wall,
-  below the seam, for the bracket's screws. Three more screws go down through the floor, 24 mm behind the front
-  wall, into the lip of the bracket under it. A notch 20 mm wide and 6 mm tall in the lower edge of the lid's front
-  wall lets the DSI ribbon out; it is laid over the bottom's wall before the lid goes on. The earlier screen
-  mount clamped to the bed extrusion, in the corner this case fills.
+- **Screen.** The Waveshare 4.3" screen sits in front of the front wall on an arm bolted to the frame
+  ([`../screen-mount/`](../screen-mount/)); nothing of it is fixed to this case. The arm's root goes between the
+  Y idler and this case's end wall, which is why that wall stands 11.3 mm off the bed extrusion and the Pi sits
+  0.9 mm from it. A notch 20 mm wide and 6 mm tall in the lower edge of the lid's front wall lets the DSI ribbon
+  out; it is laid over the bottom's wall before the lid goes on.
 - **Power** (the owner, 2026-12-25: 24 V and 5 V feeds in heavy silicone, in at the bottom front corner by the bed
-  extrusion). An oval hole 14 × 10 mm through the floor, 12 to 26 mm from the bed extrusion and 72 to 82 mm from
-  the cross piece, with both edges chamfered. It takes four wires up to 4.5 mm across, two by two. The wires come
-  up under the Pi's SD-card end, which is 11.9 mm above the floor. A tie-down bridge on the floor, centred 15 mm behind the
-  hole's centre, (zip ties up to 3.6 mm wide) takes the pull off the plugs. The screen bracket's lip stops short of this
-  corner. See `preview-power-entry.png`.
+  extrusion). An oval hole 14 × 10 mm through the floor, 12 to 26 mm from the bed extrusion and 62 to 72 mm from
+  the cross piece, with both edges chamfered. That is as near the front corner as the wall round the idler allows.
+  It takes four wires up to 4.5 mm across, two by two. The wires come up under the Pi's SD-card end, which is
+  11.9 mm above the floor. A tie-down bridge on the floor, centred 14.5 mm behind the hole's centre (zip ties up to
+  3.6 mm wide), takes the pull off the plugs. See `preview-power-entry.png`.
 - **Air.** A 40 × 40 × 10 mm exhaust fan (5 V, off the Pi's supply; the owner, 2026-12-25) hangs under a honeycomb
   grille in the lid at the back, over the relay (19 mm above it, 11.6 mm above the Pi's tallest socket). Air comes
   in through the slots along the lid's front edge, crosses the Pi's component side, which faces up, and leaves at
@@ -126,19 +126,18 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 
 ## Hardware
 
-- 4 × M5 screws, about 10 mm, and T-nuts. Three are in the lower slots as his: one into the cross piece (X 41, his
-  position), two into the bed extrusion (Y 23, his, and Y 70; his second is at 93, where the idler is). The fourth
-  is new, in the bed extrusion's upper slot at Y 68: the screen hangs on this case, and a press on it tries to roll
-  the case about the lower row. Heads are inside the case. Fit them before the Pi: the one at Y 70 is under its
-  SD-card end.
-- 3 × M3×10 countersunk screws and 3 × M3 hex nuts for the lid (his has three screws too). Each nut slides into a
-  block 13 mm wide. Two are corbels on the full-height walls. The one by the baffle end is a 10 × 13 mm column from
-  the floor, 6.5 mm nearer the cross piece than his post, to stay clear of a plug in the USB 2 sockets. See
+- 3 × M5 screws, about 10 mm, and T-nuts, all in the lower slots as his: one into the cross piece (X 41, his
+  position), two into the bed extrusion (Y 23, his, and Y 70; his second is at 93, where the idler is). Heads are
+  inside the case. Fit them before the Pi: the one at Y 70 is under its SD-card end.
+- Lid: 2 × M3×10 countersunk screws, 1 × M3×40 cap screw and 3 × M3 hex nuts (his has three screws too). Each nut
+  slides into a block 13 mm wide. Two are corbels on the full-height walls. The one by the baffle end, where the
+  bottom's wall stops at the seam, is split at the seam (the owner, 2026-12-25): the lower half is on the bottom's
+  wall with the nut in it, the upper half hangs from the lid, and the M3×40 goes through both with its head flush
+  in the lid. It is 6.5 mm nearer the cross piece than his post, to stay clear of a plug in the USB 2 sockets. See
   `preview-lid-screw-blocks.png`.
 - Pi: 4 × M2.5×8 screws and 4 × M2.5 hex nuts. The nuts slide into slots in the posts. The Pi's holes are
   2.7 mm, so M3 does not fit.
 - 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay. Slide the nuts in from between the posts.
-- 3 × M3 hex nuts in the front wall for the screen bracket, and 3 × M3×8 screws down through the floor into it.
 - Fan: a 5 V 4010 fan, 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts
   underneath.
 - His `CASE_CABLE_PASSTHROUGH` baffle, 4 × M3x5x4 heat-set inserts and 4 × M3×8 screws.
@@ -163,8 +162,7 @@ The owner asked whether each fastener is where it is for a reason that still hol
 What stayed, and why:
 
 - **Frame screws.** The corner plate covers the cross piece's slots from 55 mm out, and the idler and the cast
-  corner bracket take the ends of the bed extrusion's, so 41, 23 and 70 mm are what is left. The screen added a
-  fourth, in the bed extrusion's upper slot at 68 mm.
+  corner bracket take the ends of the bed extrusion's, so 41, 23 and 70 mm are what is left.
 - **Lid posts.** A stands at the middle of the bed-extrusion wall. B stands between the corner plate's bolt heads
   (100 and 130 mm), past the relay, which fills the cross-piece wall from 60 to 110 mm. E is as far forward on
   the end wall as the baffle seat and a USB 2 plug allow. The front edge has no screw: the Pi's header is 4.5 mm
