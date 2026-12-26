@@ -157,8 +157,8 @@ for hx,hy in HOLES:
     bottom=bottom+box(x-5,y-5,FLOOR-0.01,x+5,y+5,ZB-1.2)+cyl(x,y,ZB-1.3,ZB,3.4)   # 10 x 10: 2.1 beside the nut, 1.65 behind its corner
     bottom=bottom-cyl(x,y,FLOOR-2.5,ZB+1,1.7)-nut_trap(x,y,FLOOR+0.5,ang,5.5,h=2.6)   # hole 9.1 deep under the board's top: M3 x 6 or x 8
 # lid screws: four, where his are, each in a block with 3.6 mm of plastic either side of its nut and 4 above it. Three are corbels on
-# the full-height frame-side walls. The one at the baffle end is a column from the floor beside the board, because the BOTTOM carries
-# that wall only to the seam. (Until 2026-12-25 three were 8.5 and 9.5 mm round posts with the nut slot cut most of the way through.)
+# the full-height frame-side walls. The one at the baffle end is a column from the floor beside the board, split at the seam,
+# because the BOTTOM carries that wall only to the seam. (Until 2026-12-25 three were 8.5 and 9.5 mm round posts with the nut slot cut most of the way through.)
 # The two on the stem side stand in the gaps between the corner plate's bolt heads (70, 100, 130).
 POSTS=[(128.0,120.0,180,5.0,None,3.4),(85.0,SET+WALL+4.25,90,4.25,36.0,4.5),(110.75,SET+WALL+4.25,90,4.25,36.0,4.5),(9.5,104.75,0,4.5,36.0,4.5)]
 def lid_boss(x,y,ang,back,z0,grow=0.0,half=6.5,front=4.5):
@@ -168,11 +168,18 @@ def lid_boss(x,y,ang,back,z0,grow=0.0,half=6.5,front=4.5):
     else: prof=[(z0-(front+back),-back-grow),(z0,front+grow),(ZIN,front+grow),(ZIN,-back-grow)]
     if grow: prof=[(SEAM-0.01,-back-grow),(SEAM-0.01,front+grow),(ZIN+0.01,front+grow),(ZIN+0.01,-back-grow)]
     return prism_y(Polygon(prof),-half-grow,half+grow).rotate([0,0,ang]).translate([x,y,0])
-for x,y,ang,back,z0,front in POSTS: bottom=bottom+lid_boss(x,y,ang,back,z0,front=front)
-bottom=bottom-prism_z(riser,SEAM,H+1)             # the block by the riser cutout stops at the cutout
 for x,y,ang,back,z0,front in POSTS:
+    if z0 is None:                               # split at the seam (the owner, 2026-12-25): the lower half stays on the BOTTOM's wall with
+        blk=lid_boss(x,y,ang,back,z0,front=front)        # the nut in it, the upper half hangs from the lid, one M3 x 40 cap screw through both
+        bottom=bottom+(blk^box(-500,-500,-5,500,500,SEAM))
+        bottom=bottom-cyl(x,y,15.0,SEAM+1,1.7)-nut_trap(x,y,SEAM-4.0-2.7,ang,front+0.1)
+        top=top+((blk-box(-500,-500,-5,500,500,SEAM+0.2))^outer)
+        top=top-cyl(x,y,SEAM-1,H+1,1.7)-cyl(x,y,ZIN-0.01,H+1,3.1)   # the head sits on the block, flush with the lid's top
+        continue
+    bottom=bottom+lid_boss(x,y,ang,back,z0,front=front)
     bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,front+0.1)
     top=top-lid_boss(x,y,ang,back,z0,grow=0.3,front=front)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
+bottom=bottom-prism_z(riser,SEAM,H+1)             # the block by the riser cutout stops at the cutout
 
 # ---------------- lid: three 25 mm fans behind the vent slots, aimed at the drivers (the owner, 2026-12-25)
 # The slotted chamfer is at 45 degrees straight above the driver row, so a fan lying against it points at the heatsinks.

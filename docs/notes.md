@@ -49,6 +49,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **Lid screw posts made solid** (the owner: "posts for screws sticking off in to neverland with almost no meat and
   a nut insert slot"). In both cases the slim round posts are now 13 mm blocks on the walls, or a column from the
   floor where the bottom half's wall stops at the seam; relay and board posts are 10 mm square.
+- **Screen on an arm on the frame** (the owner: the bracket on the case was "nowhere near as elegant as that arm i
+  showed you"). The arm they pointed to bolts where the front case sits, so this one uses the Y idler's own two M6
+  bolts, 30 mm apart: a 5.8 mm side plate between the idler and the case, two rails behind the plate. Both brackets
+  that hung the screen on the case are dropped, with their screws in the case. The case steps in 11.3 mm beside the
+  idler for the arm's root and the power entry moved 10 mm back. Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
