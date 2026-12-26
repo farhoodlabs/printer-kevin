@@ -3,6 +3,11 @@
 An arm that holds a webcam in front of the bed from the two M8 bolts in the front face of the Y idler. It is
 optional: the front case and the screen do not need it. Drawn 2026-12-26. **Unprinted.** Checked in the model only.
 
+Later the same day the power supply's front cap got an arm of its own
+([`../psu-mount/`](../psu-mount/), `kevin-psu-front-cap-camera.stl`), which the owner asked for as the more
+seamless way. This arm stays as the other way to hold the camera: bolted to the frame, and 12 mm from the bed's
+centre line where that one is 81 mm. Use one or the other.
+
 | File | What |
 |---|---|
 | `kevin-camera-arm.stl` | The arm, as it prints (the face that sits on the idler on the bed), 34.6 × 106 × 65 mm, about 50 g |
@@ -68,7 +73,8 @@ PETG, the idler face on the bed, no supports. Every face stands at 45° or steep
 
 - Nothing is printed.
 - The power supply's support (Aldoale's, Printables 298752) stands beside the idler and is not in my model. The
-  arm stays 13.6 mm inside the idler's side face on that side.
+  arm stays 13.6 mm inside the idler's side face on that side. The cap of `../psu-mount/` stands 15 mm from the
+  idler and no higher than it, under a C920 on this arm.
 - How deep the thread in the end of the extrusion goes. The M8×50 goes no deeper than the M8×30 it replaces.
 - How much the arm shakes with the bed. By a beam estimate it is stiffer than his (shorter and deeper at the
   root); that is not a measurement.

@@ -72,13 +72,19 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   the front case now stands. `parts/camera-arm/` takes the idler's front face instead, on two M8×50 in place of
   its M8×30, and keeps the same hinge for the 3DO camera's housing or the C920 adapter. The cable is zip-tied to
   the arm and goes under the front case to the baffle. (It had two pegs to wrap the spare cable round for an
-  hour; the owner dropped them.) Unprinted.
+  hour; the owner dropped them.) Unprinted. The power supply's front cap can hold the camera instead, see below.
 - **Power supply mount** (the owner, 2026-12-26: it hangs really low). `parts/psu-mount/` has two end brackets
   that hold the UHP-350 15 mm further from the Y axis and 15 mm higher than Aldoale's supports do, on the same
   M6 and M3 screws. The supply's underside goes from 10 mm below the extrusions' underside to 5 mm above it. The
-  front cap is Rat Rig's Y idler itself, mirrored, with the logo and its unused screw holes filled and its slot
-  widened for the supply's end (the owner: "the exact same shape"); it stands beside the idler, the same height,
-  fronts level. Not checked against the accelerometer on the carriage. Unprinted.
+  front cap is Rat Rig's Y idler itself (the owner: "the exact same shape"), solid: logo, every screw hole, the
+  belt's slot, the pulley's pocket and the slot for the extrusion are filled. It stands 15 mm from the idler,
+  which the owner asked for as room for the accelerometer and its wire, the same height, fronts level; the same
+  15 mm lane runs on behind it over both brackets, clear down to 33 mm above the extrusions' underside. Because
+  the cap is solid the supply sits 11.3 mm further back than my reading of where it is now. A second cap has
+  the camera's arm growing out of it (the owner: a more seamless way than the other mounts): pivot 64 mm in
+  front of the idler's face, 19 mm above the bed, 81 mm to the supply's side of the bed's centre line, the hinge
+  turned 20° toward the bed. Where the accelerometer sits and how far down it hangs is not known to me.
+  Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
