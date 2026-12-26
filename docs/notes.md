@@ -110,6 +110,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   the idler's low part. The screen is clear by 8 mm or more. Both camera arms are closer to the bed than their
   READMEs said (0.8 mm for the one on the cap, 5.0 mm for the one on the idler, a C920 clear to 15° of lean, not
   30°).
+- **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm
+  cage with the two holes and square-nut slots Squirrelbrain's drag chain base bolts to, and a 0.5 mm pad under
+  it. Unprinted. The rest of Dan's mod (back plate, belt grabber, idlers) is used as it comes.
 - **Camera pivots 15 mm further forward** (2026-12-26, the owner). Both arms: pivot 73 mm in front of the idler's
   face. The arm on the cap is 6.3 mm from the bed plate at Y 185, the one on the idler 10.2 mm, and a C920 is
   clear to 30° of lean on either.
@@ -119,7 +122,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   solid cap had shut: the cap has a chamber in its hidden rear face, open below, and the leads run under the
   idler to the front case. Unprinted.
 - **Decision record** (the owner, 2026-12-26, for an outside audit). `docs/decisions.md` gathers the decisions
-  of 2026-12-22 to 26 with their reasons and evidence. `tools/verify.py` rebuilds every part (all 13 print files
+  of 2026-12-22 to 26 with their reasons and evidence. `tools/verify.py` rebuilds every part (all the print files
   came out byte for byte the same) and `tools/checks/` holds the clash checks with their output.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
