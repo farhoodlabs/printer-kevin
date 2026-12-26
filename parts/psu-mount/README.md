@@ -151,7 +151,8 @@ PETG, no supports. Nothing in any of the four leans over the bed.
   pin level. It is 17 mm tall. From the side it is one outline with a straight lower edge, so every other face
   is a wall or faces up: the foot, the upper edge, the fingers and their gaps. What is left:
   - the 2 mm chamfer along the two bed edges, at 45°;
-  - the pivot hole and the two screw tunnels, round holes of 5.4 and 6.2 mm;
+  - the pivot hole, 5.4 mm, which lies level and has a pointed top so that it does not sag onto the bolt;
+  - the two screw tunnels, 6.2 mm, which rise from the bed at 49°;
   - the two screw seats inside the tunnels, rings 1.4 mm wide;
   - the zip-tie slots, whose roofs are pointed (two 45° walls) so that they are not bridges;
   - the hinge's round end, which leaves the bed at 50° on a small heel and not as the underside of a cylinder.

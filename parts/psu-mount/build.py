@@ -147,6 +147,8 @@ cut=FR+1.6
 gapp=Point(hy,hz).buffer(cut,48).union(Polygon([far(-cut,60),far(-cut,-60),far(60,-60),far(60,60)]))
 for a,b in((ax0-3,xm+FING[0][0]),(xm+FING[0][1],xm+FING[1][0]),(xm+FING[1][1],xm+FING[2][0]),(xm+FING[2][1],ax1+3)): arm=arm-prism_x(gapp,a,b)
 arm=arm-cyl_x(hy,hz,ax0-3,ax1+3,PIVOT/2)
+up=-nb; rp=PIVOT/2; s45=np.sqrt(0.5)                             # the pin's hole lies level as it prints: a pointed top, not a round one that sags
+arm=arm-prism_x(Polygon([tuple(P_+rp*s45*(e+up)),tuple(P_+rp*np.sqrt(2)*up),tuple(P_+rp*s45*(up-e))]),ax0-3,ax1+3)
 for a in TIE:                        # 4 wide, 2 tall, with a pointed roof as it prints, so the roof is two 45 degree walls and not a bridge
     arm=arm-prism_x(Polygon([far(-a-2.0,1.0),far(-a+2.0,1.0),far(-a+2.0,-1.0),far(-a,-3.0),far(-a-2.0,-1.0)]),ax0-3,ax1+3)
 for z in ARM_SCREW_Z:                # M3 from the front: a 3.4 hole, the head on a seat 4 from the cap, in a 6.2 tunnel out to the lower edge
