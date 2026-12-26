@@ -45,7 +45,8 @@ Kept from his supports, measured from his files, so that the hardware on the mac
   ([`tools/checks/psu_back_cover.py`](../../tools/checks/psu_back_cover.py)): no overlap with the new rear
   bracket or the supply, his two long screws line up with the two holes, and the cover ends 5 mm short of the Y
   motor cage's rear end, 11.3 mm further back than on his supports. His files are exported pulled apart along
-  the supply; that script says by how much. **Not checked:** his IEC support, which I have not seen.
+  the supply; that script says by how much. His IEC support, the plate the mains inlet snaps into, was added to the check
+  later the same day: it lies on the cover's rear end and touches nothing else.
 
 ## Where the supply ends up
 
@@ -198,7 +199,6 @@ PETG, no supports. Nothing in any of the three leans over the bed.
 - Nothing is printed.
 - Where the accelerometer sits and how far down it hangs; kevin's own carriage and belt against the model's.
 - Where the supply's front end is now on kevin, and what stands behind its rear end, which goes 11.3 mm back.
-- His IEC support on the back cover (the cover and the side door are checked, see above).
 - The supply itself: its base's thickness (2 mm assumed, for the screw length), the room for an M3 head in
   each corner, which way up it hangs, and where exactly its four DC terminals are. The terminals' places are
   scaled from Mean Well's drawing, not measured.

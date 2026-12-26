@@ -485,8 +485,9 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
   further back. The supports are where they belong.
 - Placed so, the cover and door do not overlap the new bracket or the supply, and his two long screws line up
   with the holes in the plate's end. The cover ends 5 mm short of the Y motor cage's rear end.
-- Evidence: [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt). **Not seen:** his IEC
-  support, which would not download.
+- Evidence: [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt). His IEC support was read later the same day (PR #46): a plate
+  4.9 mm thick on the cover's rear end, 70.6 mm behind the supply's mains terminals. It shares no volume with
+  the cover, the door, the bracket, the supply or the Y motor.
 
 **P10. The supply is held by nuts in the plates, not by threads in the supply** (2026-12-26, issue #24)
 - The audit found that the supply's mountings are open 3.3 mm slots; the README had the screws going into

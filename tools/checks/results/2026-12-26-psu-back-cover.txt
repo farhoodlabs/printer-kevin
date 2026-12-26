@@ -9,3 +9,6 @@ back cover x rear bracket 0.000, x supply 0.000, x side door 0.000, x Y motor ca
    rear bracket nut at Z 12.6, 2 mm back out of its seat: x back cover 1.08 mm3 (more than 0: the cover shuts it in)
    rear bracket nut at Z 59.0, 2 mm back out of its seat: x back cover 18.24 mm3 (more than 0: the cover shuts it in)
 rear end of the cover is at Y -210.9; the Y motor cage ends at -216.0, the rear case at -166, the bed extrusion at -170
+his IEC support:                 X -113.8..-72.0, Y -215.8..-210.9, Z 1.7..69.9
+IEC support x back cover 0.000, x side door 0.000, x rear bracket 0.000, x supply 0.000, x Y motor cage 0.000, x its pulley 0.000, x Y motor 0.000, x its shaft 0.000; between it and the cover 0.00 mm
+   from the supply's rear end (its mains terminals) to the plate: 70.6 mm inside the cover for the inlet's body and its wires; the plate's rear face is at Y -215.8, 0.2 mm short of the Y motor cage's rear end; the plug and cord stand out behind it
