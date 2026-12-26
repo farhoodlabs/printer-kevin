@@ -69,11 +69,18 @@ def halfspace(n,d):
     n=np.array(n,float); z=n/np.linalg.norm(n); x=np.cross([0,0,1.0],z)
     x=np.array([1.0,0,0]) if np.linalg.norm(x)<1e-9 else x/np.linalg.norm(x); y=np.cross(z,x)
     return Manifold.cube([2000,2000,1000]).translate([-1000,-1000,-1000]).transform(np.c_[x,y,z,z*d/np.linalg.norm(n)])
-def nut_trap(x,y,z,ang,reach,af=5.8,h=2.7):
+NUTS=[]                             # every nut seat in the BOTTOM, for tools/checks/rear_case_nuts.py: x, y, floor of the slot, direction, reach, what
+def nut_trap(x,y,z,ang,reach,af=5.8,h=3.0,up=1.0,down=0.0,flare=0.6,mouth=3.0,what=None):
+    """A slot for an M3 hex nut (5.5 across flats, 2.4 thick) that slides in on its flats from `reach` away, with a hex seat on
+    the screw's line. The printed bottom of 2026-12-26 had these 2.6 or 2.7 tall with square edges, and the board's four started
+    0.5 above the floor: the owner found the nuts obnoxious to get in (issue #31). Now the slot is 3.0 tall, and over its last
+    `mouth` mm it opens out: `flare` wider on each side, `up` taller above and `down` below. The seat is unchanged in plan."""
     r=af/np.sqrt(3)
     g=unary_union([affinity.rotate(hexagon(r,0),ang,origin=(0,0)),affinity.rotate(sbox(0,-af/2,reach,af/2),ang,origin=(0,0))])   # a corner of the
     # hexagon leads, as the nut's does when it slides in on its flats (until 2026-12-25 a flat led, which stopped the nut 0.3 short of the hole)
-    return prism_z(affinity.translate(g,x,y),z,z+h)
+    lead=Manifold.batch_hull([box(reach-mouth,-af/2,z,reach-mouth+0.01,af/2,z+h),box(reach-0.01,-af/2-flare,z-down,reach+0.6,af/2+flare,z+h+up)])
+    if what: NUTS.append((x,y,z,ang,reach,what))
+    return prism_z(affinity.translate(g,x,y),z,z+h)+lead.rotate([0,0,ang]).translate([x,y,0])
 
 # ---------------- shell (his outer planes; the rear wall is a plain 5 mm wall now that the Pi opening is gone)
 plan_low=Polygon([(0,0),(L,0),(L,W-VC),(L-VC,W),(VC0,W),(0,W-VC0)]).difference(sbox(SETX,-1,L+1,SET))
@@ -155,7 +162,8 @@ for hx,hy in HOLES:
     x,y=BX-hx,BY-hy; ang=-90     # every nut goes in from the stem side. Until 2026-12-25 the two posts by the rear wall opened toward it,
                                  # where the wall's sloped foot left no room to push a nut in
     bottom=bottom+box(x-5,y-5,FLOOR-0.01,x+5,y+5,ZB-1.2)+cyl(x,y,ZB-1.3,ZB,3.4)   # 10 x 10: 2.1 beside the nut, 1.65 behind its corner
-    bottom=bottom-cyl(x,y,FLOOR-2.5,ZB+1,1.7)-nut_trap(x,y,FLOOR+0.5,ang,5.5,h=2.6)   # hole 9.1 deep under the board's top: M3 x 6 or x 8
+    bottom=bottom-cyl(x,y,FLOOR-2.5,ZB+1,1.7)-nut_trap(x,y,FLOOR,ang,5.5,what='board')   # the slot's floor is the case's floor, so a nut pushed along
+                                 # the floor goes straight in (it was 0.5 above it). Hole 9.1 deep under the board's top: M3 x 6 or x 8
 # lid screws: four, where his are, each in a block with 3.6 mm of plastic either side of its nut and 4 above it. Three are corbels on
 # the full-height frame-side walls. The one at the baffle end is a column from the floor beside the board, split at the seam,
 # because the BOTTOM carries that wall only to the seam. (Until 2026-12-25 three were 8.5 and 9.5 mm round posts with the nut slot cut most of the way through.)
@@ -172,12 +180,12 @@ for x,y,ang,back,z0,front in POSTS:
     if z0 is None:                               # split at the seam (the owner, 2026-12-25): the lower half stays on the BOTTOM's wall with
         blk=lid_boss(x,y,ang,back,z0,front=front)        # the nut in it, the upper half hangs from the lid, one M3 x 40 cap screw through both
         bottom=bottom+(blk^box(-500,-500,-5,500,500,SEAM))
-        bottom=bottom-cyl(x,y,15.0,SEAM+1,1.7)-nut_trap(x,y,SEAM-4.0-2.7,ang,front+0.1)
+        bottom=bottom-cyl(x,y,15.0,SEAM+1,1.7)-nut_trap(x,y,SEAM-4.0-3.0,ang,front+0.1,up=0.8,down=0.8,what='lid')
         top=top+((blk-box(-500,-500,-5,500,500,SEAM+0.2))^outer)
         top=top-cyl(x,y,SEAM-1,H+1,1.7)-cyl(x,y,ZIN-0.01,H+1,3.1)   # the head sits on the block, flush with the lid's top
         continue
     bottom=bottom+lid_boss(x,y,ang,back,z0,front=front)
-    bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,front+0.1)
+    bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.1,ang,front+0.1,up=0.8,down=0.8,what='lid')      # roof of the slot where it was, at 53.1
     top=top-lid_boss(x,y,ang,back,z0,grow=0.3,front=front)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
 bottom=bottom-prism_z(riser,SEAM,H+1)             # the block by the riser cutout stops at the cutout
 
@@ -262,6 +270,6 @@ ref={'pcb':B([BX-BOARD[0],BY-BOARD[1],ZB],[BX,BY,zt]),'fan':B([FAN[0]-20,FAN[1]-
      'plugs':trimesh.util.concatenate([B([BX-s-6,BY-7.5,zt],[BX-s+6,BY-1.0,zt+11.0]) for s in SOCKETS]),
      'fan25':trimesh.util.concatenate(fan25)}
 ties_mesh=T(ties); ties_mesh.export(f'{out}/ref-ties.stl')
-pickle.dump(dict(ref=ref,L=L,W=W,FAN=FAN,BX=BX,BY=BY,slot_x=slot_x,ZB=ZB,FAN_X=FAN_X,BOXES=BOXES,aim=aim,TIES=TIES),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(ref=ref,L=L,W=W,FAN=FAN,BX=BX,BY=BY,slot_x=slot_x,ZB=ZB,FAN_X=FAN_X,BOXES=BOXES,aim=aim,TIES=TIES,NUTS=NUTS,FLOOR=FLOOR),open(f'{out}/ref.pkl','wb'))
 print('25 mm fans at X',np.round(FAN_X,2).tolist(),'| outlet centre Y %.1f Z %.1f, pointing down and inward at 45 degrees: it meets the heatsink tops (Z %.1f) at Y %.1f; heatsinks span Y %.1f..%.1f; %.1f mm from outlet to heatsink top'%(aim[0],aim[1],zt+STICK_H+SINK_H,aim[0]-(aim[1]-zt-STICK_H-SINK_H),BY-SOCKET_Y-4.25,BY-SOCKET_Y+4.25,(aim[1]-zt-STICK_H-SINK_H)*np.sqrt(2)))
 print('slots',len(slot_x),'at X',np.round(slot_x,1).tolist(),'| fan centre',np.round(FAN,2),'| sockets at X',[round(BX-s,1) for s in SOCKETS],'Y',BY-SOCKET_Y,'| heatsink tops Z',zt+STICK_H+SINK_H,'fan underside',ZIN-10.5)

@@ -16,6 +16,7 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build "Back cover.stl" "Side door whit logo RatRig.stl"` | Aldoale's back cover and side door on the new rear bracket | His two files, Printables 298752 |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
 | `camera_arm.py` | `camera_arm.py out/camera-arm-build out/front-case-build out/screen-mount-build bezel-frame.stl parts/psu-mount/ratrig-y_idler.stl` | The arm on the idler against the idler, the front case, the screen and the bed; both M8; a C920 at each tilt | The screen's printed front frame |
+| `rear_case_nuts.py` | `rear_case_nuts.py out/rear-case-build [older-build-frame-bottom.stl]` | Pushes an M3 nut into each of the bottom's eight seats, along the floor for the board's four, and tries to turn it once seated. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare, built from an older `build.py` |
 | `rear_case_fans.py` | `rear_case_fans.py out/rear-case-build` | The three lid fans against lid, bottom, board and drivers; lid removal; distances to heatsinks and plugs | The `rtree` package for the distance lines |
 | `frame_parts.py` | `frame_parts.py occ.pkl frame.pkl` | Makes `frame.pkl`: the frame parts round the two corners as convex hulls | `occ.pkl` |
 | `frame_artefacts.py` | `frame_artefacts.py out/front-case-build frame.pkl occ.pkl his-case.model` | Whether the two non-zero frame lines of the front case check are clashes or artefacts of the frame model | `frame.pkl`, `occ.pkl`, Squirrelbrain's case file |
@@ -56,5 +57,7 @@ Lines that are not zero, and why:
 - `psu-back-cover`: the cover against the supply and the plate grown by 0.2 mm and more. It is a sliding fit;
   the line shows how close.
 - `rear-case-fans`: stops after the overlap lines, for want of `rtree`.
+- `rear-case-nuts`: the second half is the bottom as printed on 2026-12-26, built from the script before the
+  slots were redrawn. Its four board seats fail on purpose: that is the fault the redrawing removes.
 
 These scripts check the designs as they are now. The scripts for designs that were replaced were not kept.
