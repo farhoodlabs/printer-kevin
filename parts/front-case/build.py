@@ -57,11 +57,16 @@ M5_STEM=[(41.0,0)]                  # M5 into the stem's lower slot, where his i
 M5_BASE=[(23.0,0),(70.0,0)]         # two into the bed extrusion's lower slot (his: 23 and 93; the idler is in the way of 93)
 #   # M5 into the bed extrusion (his: two, lower slot)
 LEG=(min(143.5,L),31.5)             # side leg: X from 145, Y to 30 (20 tall). Only a case longer than his has to step back round it
-MOON=(47.5,63.5,6.98,8.0)           # cable opening matching the rear lid's: slot X 47.5..63.5 in the stem-side wall, open
-                                    # from the seam up, and a half-round r 8 in the lid centred 6.98 in (his lid, mirrored)
+MOON=(45.5,65.5,8.73,10.0)          # cable opening matching the rear lid's: slot X 45.5..65.5 in the stem-side wall, open
+                                    # from the seam up, and a half-round r 10 in the lid centred 8.73 in (his lid, mirrored, a quarter larger:
+                                    # the owner, 2026-12-25; his is 16 wide, r 8)
 FAN=(88.0,31.0); FAN_PITCH=32.0    # 40 x 40 x 10 exhaust fan (5 V, off the Pi's supply) under a honeycomb grille in the lid, at the
                                     # back over the relay: air comes in at the front slots, crosses the Pi's component side
                                     # and leaves at the back (the owner, 2026-12-25)
+# ---- screen (parts/screen-mount): its bracket bolts to the front wall below the seam, and the DSI ribbon leaves through the lid
+SCREEN_X=(34.25,70.0,105.75); SCREEN_Z=22.0   # three M3 x 8 from outside into hex nuts in pockets in the wall's inner face
+RIBBON=(93.0,113.0,6.0)             # notch in the lower edge of the lid's front wall: X range, height above the seam (the Pi's
+                                    # Ethernet socket stands 3.2 above the seam just inside it; the ribbon passes over it)
 CL=0.2
 def cs(poly):
     out=[]
@@ -72,6 +77,7 @@ def prism_z(poly,z0,z1): return Manifold.extrude(cs(poly),z1-z0).translate([0,0,
 def prism_x(poly_yz,x0,x1): return Manifold.extrude(cs(poly_yz),x1-x0).transform(np.array([[0,0,1,x0],[1,0,0,0],[0,1,0,0]],float))
 def cyl(x,y,z0,z1,r): return Manifold.cylinder(z1-z0,r,r,SEG).translate([x,y,z0])
 def cyl_y(x,z,y0,y1,r): return Manifold.cylinder(y1-y0,r,r,SEG).rotate([-90,0,0]).translate([x,y0,z])
+def prism_y(poly_zx,y0,y1): return Manifold.extrude(cs(poly_zx),y1-y0).transform(np.array([[0,1,0,0],[0,0,1,y0],[1,0,0,0]],float))
 def cyl_x(y,z,x0,x1,r): return Manifold.cylinder(x1-x0,r,r,SEG).rotate([0,90,0]).translate([x0,y,z])
 def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
 def hexagon(r,rot=0): return Polygon([(r*np.cos(np.radians(rot+60*i)),r*np.sin(np.radians(rot+60*i))) for i in range(6)])
@@ -83,7 +89,8 @@ def halfspace(n,d):
     return Manifold.cube([2000,2000,1000]).translate([-1000,-1000,-1000]).transform(np.c_[x,y,z,z*d/np.linalg.norm(n)])
 def nut_trap(x,y,z,ang,reach,af=5.8,h=2.7):
     r=af/np.sqrt(3)
-    g=unary_union([affinity.rotate(hexagon(r,30),ang,origin=(0,0)),affinity.rotate(sbox(0,-af/2,reach,af/2),ang,origin=(0,0))])
+    g=unary_union([affinity.rotate(hexagon(r,0),ang,origin=(0,0)),affinity.rotate(sbox(0,-af/2,reach,af/2),ang,origin=(0,0))])   # a corner of the
+    # hexagon leads, as the nut's does when it slides in on its flats (until 2026-12-25 a flat led, which stopped the nut 0.3 short of the hole)
     return prism_z(affinity.translate(g,x,y),z,z+h)
 
 # ---------------- shell
@@ -134,7 +141,7 @@ case=case-prism_x(seat,L-1.5,L+3)
 case=case-cyl_x(GLAND_Y,GLAND_Z,L-6.5,L+3,11.0)-Manifold.cylinder(3.0,14.0,11.0,SEG).rotate([0,90,0]).translate([L-5.51,GLAND_Y,GLAND_Z])
 for sy in(-16,16):
     for sz in(-16,16): case=case-cyl_x(GLAND_Y+sy,GLAND_Z+sz,L-6.5,L+3,2.0)
-# flat notch at the seam beside the gland: the DSI ribbon and thin wires are laid in before the lid goes on
+# flat notch at the seam beside the gland: thin wires are laid in before the lid goes on (the DSI ribbon leaves at the front)
 case=case-prism_x(stadium(12.6,SEAM,27.4,SEAM,1.6),LEG[0]-WALL-1,LEG[0]+1)
 
 # ---------------- cable opening toward the rear case, opposite the rear lid's half-moon
@@ -161,6 +168,12 @@ for n,(x,y,ang,r) in POSTS.items(): bottom=bottom+cyl(x,y,FLOOR-0.01,ZIN,r)
 for n,(x,y,ang,r) in POSTS.items():
     bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,7.0)
     top=top-cyl(x,y,SEAM-0.01,ZIN+0.01,r+0.3)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
+# screen bracket: a hex nut pocket 2.6 deep in the front wall's inner face behind each screw, open up to the seam so the nut
+# drops in (2.4 of wall left under it); and the ribbon notch in the lid
+for x in SCREEN_X:
+    pocket=unary_union([hexagon(5.8/np.sqrt(3),0),sbox(0,-2.9,SEAM+1-SCREEN_Z,2.9)])
+    bottom=bottom-prism_y(affinity.translate(pocket,SCREEN_Z,x),W-WALL-0.01,W-WALL+2.6)-cyl_y(x,SCREEN_Z,W-WALL-1,W+1,1.7)
+top=top-prism_y(sbox(SEAM-3,RIBBON[0],SEAM+RIBBON[2],RIBBON[1]).buffer(-1.5,join_style=2).buffer(1.5,quad_segs=16),W-WALL-1,W+1)
 # Raspberry Pi: four posts, each a 9 x 9 pillar with a 6 mm boss 3 tall under the board (the Pi's keep-out round its
 # holes is 6 mm), an M2.5 screw from above and an M2.5 hex nut in a slot under the pillar's shoulder
 PI_ZB=PI_ZT-1.6
@@ -169,13 +182,14 @@ for (u,v),ang in zip(PI_HOLES,(-90,180,-90,-90)):
     bottom=bottom+((box(x-4.5,y-4.5,FLOOR-0.01,x+4.5,y+4.5,PI_ZB-3.0)+cyl(x,y,PI_ZB-3.01,PI_ZB,3.0))^outer)   # kept inside the shell: the
                                                                     # front pair stand where the underside chamfer comes in
     bottom=bottom-cyl(x,y,PI_ZB-10.0,PI_ZB+1,1.45)-nut_trap(x,y,PI_ZB-3.0-1.2-2.4,ang,5.5,af=5.3,h=2.4)
-# relay (24 V DC, so no divider): 45 x 20 M3 pattern, board 50 x 26, 6 mm standoffs with nut slots
+# relay (24 V DC, so no divider): 45 x 20 M3 pattern, board 50 x 26, 6 mm standoffs 9 x 9 with nut slots
 RX,RY=85.0,SET+WALL+2+13.0
 for sx in(-1,1):
     for sy in(-1,1):
         x,y=RX+sx*22.5,RY+sy*10.0
-        bottom=bottom+box(x-4,y-4,FLOOR-0.01,x+4,y+4,FLOOR+6)
-        bottom=bottom-cyl(x,y,FLOOR-1.0,FLOOR+7,1.7)-nut_trap(x,y,FLOOR+1.4,0 if sx>0 else 180,5.0,h=2.6)
+        bottom=bottom+box(x-4.5,y-4.5,FLOOR-0.01,x+4.5,y+4.5,FLOOR+6)
+        bottom=bottom-cyl(x,y,FLOOR-1.0,FLOOR+7,1.7)-nut_trap(x,y,FLOOR+1.4,90 if sy<0 else -90,5.5,h=2.6)   # the nuts go in from between
+                                                # the posts: lid post B stands 1.3 from the end of the one nearest it
 
 def T(m):
     g=m.to_mesh(); return trimesh.Trimesh(np.asarray(g.vert_properties)[:,:3],np.asarray(g.tri_verts),process=True)
@@ -204,4 +218,4 @@ relay=trimesh.util.concatenate([trimesh.creation.box(bounds=[[RX-25,RY-13,FLOOR+
                                 trimesh.creation.box(bounds=[[RX+12,RY-11,FLOOR+7.6],[RX+24,RY+11,FLOOR+18]])])
 relay.export(f'{out}/ref-relay.stl')
 fan=trimesh.creation.box(bounds=[[FAN[0]-20,FAN[1]-20,ZIN-10.5],[FAN[0]+20,FAN[1]+20,ZIN-0.05]]); fan.export(f'{out}/ref-fan.stl')
-pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,SCREEN_X=SCREEN_X,SCREEN_Z=SCREEN_Z,RIBBON=RIBBON,SEAM=SEAM),open(f'{out}/ref.pkl','wb'))
