@@ -70,9 +70,11 @@ SC_GAP=0.5                          # between the front frame and each side wall
 SKIN=1.1                            # floor left under the plate's lower edge
 NOSE_Y=79.0                         # from here forward (where the Y idler starts) both side walls are full height on the BOTTOM
 SC_BEZEL=[(sx*56.5,sz*24.0) for sx in(-1,1) for sz in(-1,1)]   # the front frame's four countersunk M3, into hex nuts in blocks on the side walls
-SC_NUT_LO=(7.8,10.5)                # lower pair, M3 x 25 (ends at y 10.7)
-SC_NUT_UP=(12.8,15.5)               # upper pair, M3 x 30 (ends at y 15.7): 5 further back, so the nut by the baffle is clear of the
-                                    # baffle seat's upper front insert (with M3 x 25 there was 0.2 mm between them)
+SC_NUT_LO=(7.8,10.8)                # lower pair, M3 x 25 (ends at y 10.7). The screw pulls the nut against the first face
+SC_NUT_UP=(12.5,15.5)               # upper pair, M3 x 30 (ends at y 15.7): 5 further back, so the nut by the baffle is clear of the
+                                    # baffle seat's upper front insert (with M3 x 25 there was 0.2 mm between them).
+                                    # Both slots were 2.7 deep until 2026-12-26 (7.8..10.5 and 12.8..15.5): the lower grew at its
+                                    # back; the upper at its front, as it has 1.2 mm of block behind it at the top
 POWER=(25.0,39.0,95.0,105.0)        # power comes up through the floor at the front corner by the bed extrusion, in front of the Pi's
                                     # edge and behind the screen (the owner, 2026-12-25: 24 V and 5 V feeds in heavy silicone): an
                                     # oval 14 x 10, room for four 4.5 mm wires
@@ -97,11 +99,23 @@ def halfspace(n,d):
     n=np.array(n,float); z=n/np.linalg.norm(n); x=np.cross([0,0,1.0],z)
     x=np.array([1.0,0,0]) if np.linalg.norm(x)<1e-9 else x/np.linalg.norm(x); y=np.cross(z,x)
     return Manifold.cube([2000,2000,1000]).translate([-1000,-1000,-1000]).transform(np.c_[x,y,z,z*d/np.linalg.norm(n)])
-def nut_trap(x,y,z,ang,reach,af=5.8,h=2.7):
-    r=af/np.sqrt(3)
-    g=unary_union([affinity.rotate(hexagon(r,0),ang,origin=(0,0)),affinity.rotate(sbox(0,-af/2,reach,af/2),ang,origin=(0,0))])   # a corner of the
-    # hexagon leads, as the nut's does when it slides in on its flats (until 2026-12-25 a flat led, which stopped the nut 0.3 short of the hole)
-    return prism_z(affinity.translate(g,x,y),z,z+h)
+NUTS=[]; SLOTS=[]
+def nut_slot(T,reach,what,af=5.8,h=3.0,up=0.0,down=0.0,flare=0.6,mouth=3.0,over=0.6,nut=(5.5,2.4),track='air'):
+    """A slot for a hex nut that slides in on its flats, a corner leading, to a hex seat on the screw's line. (Until 2026-12-25
+    a flat led, which stopped the nut 0.3 short of the hole.) T (3 x 4) places it: its x points from the seat out through the
+    slot's mouth, `reach` away; its z is the screw's line, pointing the way the screw pulls the nut, so z = h is the face the
+    nut is pulled against and z = 0 the face behind it. Over its last `mouth` mm the slot opens out: `flare` wider on each side,
+    `up` past the pulled-against face and `down` past the other, and stays that size for `over` beyond the mouth.
+    Until 2026-12-26 these slots were 2.4 to 2.7 deep with square edges, and the relay's started 1.4 above the floor: the same
+    slots as the rear case's, which the owner printed and found obnoxious to get nuts into (issue #31)."""
+    T=np.asarray(T,float); r=af/np.sqrt(3)
+    g=unary_union([hexagon(r,0),sbox(0,-af/2,reach+over,af/2)])
+    lead=Manifold.batch_hull([box(reach-mouth,-af/2,0,reach-mouth+0.01,af/2,h),box(reach-0.01,-af/2-flare,-down,reach+over,af/2+flare,h+up)])
+    NUTS.append(dict(what=what,T=T,reach=reach,h=h,nut=nut,track=track))
+    cut=(prism_z(g,0,h)+lead).transform(T); SLOTS.append(cut); return cut
+def on_z(x,y,z,ang):
+    """A slot whose screw comes from above: seat at x, y, the slot's lower face at z, opening toward `ang`."""
+    c,s=np.cos(np.radians(ang)),np.sin(np.radians(ang)); return np.array([[c,-s,0,x],[s,c,0,y],[0,0,1,z]])
 
 # ---------------- shell
 ca,sa=np.cos(np.radians(TILT)),np.sin(np.radians(TILT))
@@ -206,12 +220,12 @@ for n,(x,y,ang,back,z0) in POSTS.items():
     if z0 is None:                               # split at the seam (the owner, 2026-12-25): the lower half stays on the BOTTOM's wall with
         blk=lid_boss(x,y,ang,back,z0)        # the nut in it, the upper half hangs from the lid, one M3 x 40 cap screw through both
         bottom=bottom+(blk^box(-500,-500,-5,500,500,SEAM))
-        bottom=bottom-cyl(x,y,15.0,SEAM+1,1.7)-nut_trap(x,y,SEAM-4.0-2.7,ang,4.5+0.1)
+        bottom=bottom-cyl(x,y,15.0,SEAM+1,1.7)-nut_slot(on_z(x,y,SEAM-4.0-3.0,ang),4.5,'lid '+n,up=0.8,down=0.8)   # the face the nut is pulled against stays 4.0 under the seam
         top=top+((blk-box(-500,-500,-5,500,500,SEAM+0.2))^outer)
         top=top-cyl(x,y,SEAM-1,H+1,1.7)-cyl(x,y,ZIN-0.01,H+1,3.1)   # the head sits on the block, flush with the lid's top
         continue
     bottom=bottom+lid_boss(x,y,ang,back,z0)
-    bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.4,ang,4.6)
+    bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_slot(on_z(x,y,50.1,ang),4.5,'lid '+n,up=0.8,down=0.8)             # and here at 53.1, where it was
     top=top-lid_boss(x,y,ang,back,z0,grow=0.3)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
 # ---------------- screen: four blocks on the side walls for the front frame's M3 x 25. Their faces are the plane of the plate's back.
 # Lower pair: on the floor in the front corners, nut pushed in sideways from the middle of the open front. Upper pair: corbels under
@@ -226,13 +240,21 @@ blocks=blocks+((rest(XR-8.0,XR+1.5,30.0,ZIN-0.3,ROOF_Y+0.5)^halfspace((-1,0,-1),
                -box(XR+1.3,0,SEAM,XR+3,NOSE_Y,H))   # behind NOSE_Y that wall is the lid's: it is 1.5 thinner beside this block, so
                                                     # that 1.9 mm of the block is left outside the nut (0.4 without)
 bottom=bottom+blocks-holes
-rr=5.8/np.sqrt(3)
+def on_screen(x,z,ny,out):
+    """A slot in a screen block, in the screen's frame: the screw comes from the front, so the nut is pulled toward -y, against
+    y = ny[0]. `out` is the way the slot opens."""
+    zz=np.array([0.0,-1.0,0.0]); xx=np.array(out,float); t=np.c_[xx,np.cross(zz,xx),zz,[x,ny[1],z]]
+    return np.c_[MC[:,:3]@t[:,:3],MC[:,:3]@t[:,3]+MC[:,3]]
 for x,z in SC_BEZEL:
-    sg=1.0 if x>0 else -1.0
-    if z<0: trap=unary_union([affinity.translate(hexagon(rr,0),x,z),sbox(min(x,x-sg*13.0),z-2.9,max(x,x-sg*13.0),z+2.9)])
-    else:   trap=unary_union([affinity.translate(hexagon(rr,90),x,z),sbox(x-2.9,z,x+2.9,z+14.0)])
-    ny=SC_NUT_LO if z<0 else SC_NUT_UP
-    bottom=bottom-(Manifold.cylinder(ny[1]+0.9-(SC_T-1),1.7,1.7,SEG).rotate([-90,0,0]).translate([x,SC_T-1,z])+prism_y(swap(trap),*ny)).transform(MC)
+    sg=1.0 if x>0 else -1.0; lower=z<0; ny=SC_NUT_LO if lower else SC_NUT_UP; side='idler' if x>0 else 'baffle'
+    hole=Manifold.cylinder((16.4 if not lower else 11.4)-(SC_T-1),1.7,1.7,SEG).rotate([-90,0,0]).translate([x,SC_T-1,z]).transform(MC)
+    if lower: cut=nut_slot(on_screen(x,z,ny,(-sg,0,0)),6.5 if x>0 else 5.5,'screen lower, '+side,h=ny[1]-ny[0],down=0.5)
+    # the lower blocks' inner faces are 6.5 and 5.5 from the screws. Their backs are close behind the slot, so it opens 0.5 that way
+    else: cut=nut_slot(on_screen(x,z,ny,(0,0,1)),7.0,'screen upper, '+side,h=ny[1]-ny[0],up=0.8,flare=0.4,over=2.4)
+    # the upper slots come out through the blocks' level tops, 7.0 to 8.4 up the slot from the screw. They open toward the front
+    # only: at the top there is 1.2 mm of block behind them. 0.4 wider each side, not 0.6: the block by the baffle has 1.6 beside the nut
+    bottom=bottom-hole-cut
+print('screen nut slots x the baffle seat\'s holes (should be 0): %.3f mm3'%sum((c^holes).volume() for c in SLOTS[-4:]))
 # power: up through the floor in front of the Pi's edge, tied down under the Pi
 x0,x1,y0,y1=POWER; rr_=(y1-y0)/2; oval=stadium(x0+rr_,(y0+y1)/2,x1-rr_,(y0+y1)/2,rr_)
 bottom=bottom-prism_z(oval,-1,FLOOR+1)
@@ -247,15 +269,19 @@ for (u,v),ang in zip(PI_HOLES,(-90,180,-90,-90)):
     x,y=PI_X+u,PI_Y+v
     bottom=bottom+((box(x-4.5,y-4.5,FLOOR-0.01,x+4.5,y+4.5,PI_ZB-3.0)+cyl(x,y,PI_ZB-3.01,PI_ZB,3.0))^outer)   # kept inside the shell: the
                                                                     # front pair stand where the underside chamfer comes in
-    bottom=bottom-cyl(x,y,PI_ZB-10.0,PI_ZB+1,1.45)-nut_trap(x,y,PI_ZB-3.0-1.2-2.4,ang,5.5,af=5.3,h=2.4)
+    bottom=bottom-cyl(x,y,PI_ZB-10.0,PI_ZB+1,1.45)-nut_slot(on_z(x,y,PI_ZB-3.0-1.2-2.6,ang),4.5,'Pi (%g, %g)'%(u,v),af=5.3,h=2.6,up=0.4,down=0.8,flare=0.4,mouth=2.0,over=1.0,nut=(5.0,2.0))
+    # an M2.5 nut is 5.0 across flats and 2.0 thick. The roof stays 1.2 thick under the pillar's shoulder; the mouth opens less
+    # than the M3 slots', as the pillar has 1.85 mm beside the nut
 # relay (24 V DC, so no divider): 45 x 20 M3 pattern, board 50 x 26, 6 mm standoffs 10 x 10 with nut slots
 RX,RY=85.0,SET+WALL+2+13.0
 for sx in(-1,1):
     for sy in(-1,1):
         x,y=RX+sx*22.5,RY+sy*10.0
         bottom=bottom+box(x-5,y-5,FLOOR-0.01,x+5,y+5,FLOOR+6)
-        bottom=bottom-cyl(x,y,FLOOR-1.0,FLOOR+7,1.7)-nut_trap(x,y,FLOOR+1.4,90 if sy<0 else -90,5.5,h=2.6)   # the nuts go in from between
-                                                # the posts: lid post B stands 1.3 from the end of the one nearest it
+        bottom=bottom-cyl(x,y,FLOOR-2.5,FLOOR+7,1.7)-nut_slot(on_z(x,y,FLOOR,90 if sy<0 else -90),5.0,'relay (%+g, %+g)'%(sx*22.5,sy*10.0),up=1.0,track='floor')
+        # the nuts go in from between the posts (lid post B stands 1.3 from the end of the one nearest it), along the case's
+        # floor, which is the slot's floor: until 2026-12-26 the slot started 1.4 above it. The hole runs 2.5 into the floor for
+        # the end of an M3 x 8
 
 def T(m):
     g=m.to_mesh(); return trimesh.Trimesh(np.asarray(g.vert_properties)[:,:3],np.asarray(g.tri_verts),process=True)
@@ -285,4 +311,4 @@ relay=trimesh.util.concatenate([trimesh.creation.box(bounds=[[RX-25,RY-13,FLOOR+
                                 trimesh.creation.box(bounds=[[RX+12,RY-11,FLOOR+7.6],[RX+24,RY+11,FLOOR+18]])])
 relay.export(f'{out}/ref-relay.stl')
 fan=trimesh.creation.box(bounds=[[FAN[0]-20,FAN[1]-20,ZIN-10.5],[FAN[0]+20,FAN[1]+20,ZIN-0.05]]); fan.export(f'{out}/ref-fan.stl')
-pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,IDX0=IDX0,SC=(SC_X,SC_Y0,SC_Z0,SC_T),TILT=TILT,MC=MC,SC_OUT=SC_OUT,SC_GAP=SC_GAP,SKIN=SKIN,ROOF_Y=ROOF_Y,NOSE_Y=NOSE_Y,LIP=LIP,SC_BEZEL=SC_BEZEL,SC_NUT_LO=SC_NUT_LO,SC_NUT_UP=SC_NUT_UP,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,IDX0=IDX0,SC=(SC_X,SC_Y0,SC_Z0,SC_T),TILT=TILT,MC=MC,SC_OUT=SC_OUT,SC_GAP=SC_GAP,SKIN=SKIN,ROOF_Y=ROOF_Y,NOSE_Y=NOSE_Y,LIP=LIP,SC_BEZEL=SC_BEZEL,SC_NUT_LO=SC_NUT_LO,SC_NUT_UP=SC_NUT_UP,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE,NUTS=NUTS,FLOOR=FLOOR),open(f'{out}/ref.pkl','wb'))

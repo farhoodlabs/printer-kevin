@@ -27,6 +27,7 @@ like that is gross"). Those are in the history too. Now the case has no front wa
 | `preview-lid-and-bottom.png` | The lid's exhaust grille seen from the frame corner, the bottom from both sides, the lid's inside |
 | `preview-power-entry.png` | Power coming up through the floor at the front corner |
 | `preview-lid-screw-blocks.png` | The lid screws' blocks, both cases |
+| `preview-nut-slots.png` | The nut slots as redrawn on 2026-12-26, one of each kind, with a nut at its mouth |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
 ## Where the shapes come from
@@ -109,8 +110,8 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   cabling is internal (the owner, 2026-12-25). A USB-C plug has about 32 mm before the cross-piece wall.
 - **SD card.** At the end by the bed extrusion, 8 mm from the wall. That is not enough to slide the card out:
   take the Pi off its four screws to change it.
-- **Relay.** HiLetgo 10 A module on its 45 × 20 mm M3 pattern, on 6 mm posts, 9 mm square, with nut slots that open toward each other, along the
-  cross-piece wall. It switches 24 V DC, so there is no divider.
+- **Relay.** HiLetgo 10 A module on its 45 × 20 mm M3 pattern, on 6 mm posts, 10 mm square, with nut slots on
+  the floor that open toward each other, along the cross-piece wall. It switches 24 V DC, so there is no divider.
 - **Cables.** Wires from the rear case and the Y chain come in through the half-moon and drop behind the Pi,
   beside the relay. The outward end has no other opening than the baffle: the flat notch that was at the seam
   beside it was the screen ribbon's way out when the screen stood outside the case, and went on 2026-12-26.
@@ -173,7 +174,10 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   nut. The LCD's own screws are listed with the plate.
 - Pi: 4 × M2.5×8 screws and 4 × M2.5 hex nuts. The nuts slide into slots in the posts. The Pi's holes are
   2.7 mm, so M3 does not fit.
-- 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay. Slide the nuts in from between the posts.
+- Relay: 4 × M3×8 screws and 4 × M3 hex nuts. Lay each nut on the floor between the posts and push it in. Not
+  M3×6 any more: the nuts sit on the floor now, and a 6 mm screw would hold by 1.4 mm of thread.
+- Put the relay's and the Pi's nuts in before their boards: the boards cover them. The lid's and the screen's
+  are not under a board and can go in afterwards, the screen's before the screen.
 - Fan: a 5 V 4010 fan, 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts
   underneath.
 - His `CASE_CABLE_PASSTHROUGH` baffle, 4 × M3x5x4 heat-set inserts and 4 × M3×8 screws.
@@ -181,8 +185,9 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 ## Print
 
 PETG, no supports. The largest unsupported faces are the nut slots' ceilings and the tops of the bolt holes.
-Round each lid nut there is 3.6 mm of plastic either side and 4 mm above. The relay's posts leave 2.1 mm beside
-the nut, the Pi's 1.85 mm.
+Round each lid nut there is 3.6 mm of plastic either side and 4 mm above (3.0 and 3.1 mm at the slot's mouth).
+The relay's posts leave 2.1 mm beside the nut and 3.0 mm above it (1.5 and 2.0 mm at the mouth), the Pi's
+1.85 mm beside and 1.2 mm above (1.45 and 0.8 mm at the mouth).
 
 ## Screws, looked at again (2026-12-25)
 
@@ -204,6 +209,39 @@ What stayed, and why:
   the end wall as the baffle seat and a USB 2 plug allow. The lid's front edge has no screw: it stops at the
   screen's wedge with a rib under it, and a post in the front outward corner would stand in the way of an
   Ethernet plug.
+
+## Nut slots (2026-12-26)
+
+The rear case's bottom was printed with the same slots this case had, and the owner found the nuts obnoxious to
+get in ([rear case README](../rear-case/README.md), issue #31). This bottom was not printed, so the same change
+was made here before it is. In all fifteen seats:
+
+- the relay's four slots have the case's floor as their floor. They started 1.4 mm above it with a square edge;
+- each M3 slot is 3.0 mm deep for a 2.4 mm nut (they were 2.6 or 2.7), each M2.5 slot 2.6 mm for a 2.0 mm nut
+  (2.4). The face the screw pulls the nut against is where it was, except in the relay's posts and the screen's
+  upper blocks;
+- each slot opens out toward its mouth:
+
+  | Slots | Opens out over the last | Wider, each side | Deeper |
+  |---|---|---|---|
+  | Lid, three | 3 mm | 0.6 mm | 0.8 mm above and below |
+  | Relay, four | 3 mm | 0.6 mm | 1.0 mm above (the floor is below) |
+  | Pi, four | 2 mm | 0.4 mm | 0.4 mm above, 0.8 mm below |
+  | Screen, lower two | 3 mm | 0.6 mm | 0.5 mm toward the back |
+  | Screen, upper two | 3 mm | 0.4 mm | 0.8 mm toward the front |
+
+  The Pi's and the screen's open less than the others because there is less plastic round them: 1.85 mm beside
+  a Pi nut, 1.6 mm beside the upper nut by the baffle, and 1.2 mm of block behind the upper slots at the top;
+- the hex seat on the screw's line is unchanged in plan, so no nut can turn.
+
+Two things follow. The relay needs M3×8 screws (see Hardware). The screen's upper slots grew toward the front,
+so those nuts sit 0.3 mm nearer the plate; the M3×30 still goes right through them.
+
+![one of each kind of slot](preview-nut-slots.png)
+
+[`tools/checks/front_case_nuts.py`](../../tools/checks/front_case_nuts.py) pushes a nut into each seat in the
+model and measures each slot in the file. All fifteen pass. Run on the bottom as it was, it fails the relay's
+four: a nut on the floor meets the post. **Not printed.** Whether it is easy with real nuts is not known.
 
 ## Not done yet
 
