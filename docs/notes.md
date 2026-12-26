@@ -68,6 +68,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   in the floor in front of the Pi's edge. The upper pair of the front frame's screws are M3×30. The DSI ribbon
   stays inside the case and lies across GPIO pins 13 to 26, which is clear of what kevin has on the header as
   long as the filament sensor's 3.3 V is on pin 1 and a relay stays off GPIO27. Unprinted.
+- **Camera arm** (the owner, 2026-12-26). The arm the camera hangs from bolts to the side of the Y idler where
+  the front case now stands. `parts/camera-arm/` takes the idler's front face instead, on two M8×50 in place of
+  its M8×30, keeps the same hinge for the 3DO camera's housing or the C920 adapter, and has two pegs for the
+  spare length of the camera's cable. The cable goes under the front case to the baffle. Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
