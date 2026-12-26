@@ -14,7 +14,7 @@ the entry says the machine itself was looked at.
 ## How to audit this
 
 **1. The print files are what the scripts make.** `python tools/verify.py <out-dir>` rebuilds every part and
-compares it with the committed STL. Run on 2026-12-26: all 13 are byte for byte the same
+compares it with the committed STL. Run on 2026-12-26: every one is byte for byte the same
 ([result](../tools/checks/results/2026-12-26-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
 manifold3d 4.0.0, shapely 2.2.0. Another manifold3d or trimesh version may give the same shape with other bytes;
 the script then says "same mesh".
@@ -445,6 +445,24 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
 - Rejected: moving the supply further back (it has already gone 11.3 mm), and an opening in a visible face.
 - **Assumed:** the terminals' places, scaled from the drawing; leads no thicker than 4.5 mm.
 
+## X axis
+
+**X1. The 9 mm X motor cage gets the chain base's mount** (2026-12-26, **model only**)
+- The owner, looking at the whole printer drawn with their parts: "doesn't have the 9mm X belt mod either", then
+  "the 9mm motor block for X needs modification for the mount for the cable chain".
+- The mod is Dan Cernogorsky's (Printables 297798, CC BY-NC-SA 4.0). kevin's drag chains are Squirrelbrain's;
+  their base bolts to the top rear of **his** motor cage with two M3×16 into square nuts. Dan's cage is solid
+  there.
+- Decided: Dan's cage, unchanged but for two 3.4 mm holes, two square-nut slots open at the rear face, and a
+  0.5 mm pad that makes the deck level under the base. Each is where and what it is on Squirrelbrain's cage,
+  read from his model, so his base and its own screws and nuts fit as they are.
+- Rejected: hex nuts, the owner's first choice of fastener elsewhere. The base and its hardware are his and are
+  already on the machine; a square nut also cannot turn in a plain slot.
+- Not copied: the horn of his cage that carries the X endstop plate. kevin homes X without a switch.
+- Evidence: [`x-motor-cage`](../tools/checks/results/2026-12-26-x-motor-cage.txt), run with his chain base
+  exported from his machine model: 0 mm³ shared, both nuts held.
+- **Not known:** how Dan's cage itself fits kevin's gantry and motor; which of his two idlers kevin needs.
+
 ## Mistakes made and corrected
 
 Listed together because an audit should find them easily.
@@ -545,6 +563,7 @@ changes").
 | #39 | Cases on the frame: front lid notch, front bottom's way on, rear baffle insert holes | C9, C10, C11 |
 | #40 | One model of the bed's travel; its forward limit corrected; the clearances that changed | R4, K4 |
 | #41 | Both camera arms: pivot 15 mm further forward | K5 |
+| #42 | X motor cage for the 9 mm belt, with the chain base's mount | X1 |
 
 `printer-configs`, this period:
 
