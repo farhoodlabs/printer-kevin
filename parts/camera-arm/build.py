@@ -1,7 +1,8 @@
 """kevin camera arm: holds a webcam in front of the bed, on the bed's centre line, from the two M8 bolts in the front face of
 the Y idler. It ends in the same three-finger GoPro-style hinge as DJ_Designs' "3DO usb camera mount for Ratrig V-Minion"
 (Printables 608858), so that mount's camera housing fits it, and so does parts/c920-webcam-adapter for a Logitech C920 or
-C930e. Two cleats on its side take the spare length of the camera's cable.
+C930e. Two slots through it take zip ties for the camera's cable. (Until later on 2026-12-26 it had two pegs on its side to
+wrap the spare cable round; the owner dropped them.)
 
 Why not his arm: it bolts to the side of the Y idler that the front case now stands against.
 
@@ -34,11 +35,7 @@ ROOT_Z=30.0                                  # where the arm's front edge leaves
 CH=2.0                                       # chamfer on the long edges
 OFF=12.0                                     # the hinge stands this far toward the power supply side of the bolts' line, so that a
                                              # C920 (94 wide) ends 4 short of the screen's picture; its lens is then 12 off the bed's centre
-# ---- cord wrap: two pegs on the side away from the screen, 55.6 apart, each with a ledge at its end on the side away from the
-# other: one turn is about 165 mm, and 20 mm of peg takes ten turns of a 3.8 mm cable in two layers (1.6 m)
-CLEAT=((148.0,42.0),(176.0,90.0))            # centres (Y, Z)
-CLEAT_R=6.5; CLEAT_L=20.0; LEDGE_R=9.0; LEDGE_OUT=3.5; LEDGE_T=2.5
-TIE=((159.0,84.0),(141.5,24.0))              # two zip-tie slots through the arm (Y, Z): above the wrap and below it
+TIE=((159.0,84.0),(141.5,24.0))              # two zip-tie slots through the arm (Y, Z): near the hinge and at the base
 
 def cs(poly):
     out=[]
@@ -85,16 +82,8 @@ body=body-cyl_x(hy,hz,X0-OFF-3,X1-OFF+3,PIVOT/2)
 for bz in BOLT_Z:
     body=body-cyl_y(BOLT_X,bz,FACE_Y-1,FACE_Y+dep+60,M8_HOLE/2)-cyl_y(BOLT_X,bz,FACE_Y+SEAT,FACE_Y+dep+60,M8_HEAD/2)
 
-# ---------------- cord wrap: each cleat is a peg with a ledge at its end. Their undersides (toward the idler, down on the printer)
-# come to a blunt point so that they print without support
-def drop(c,r):
-    y,z=c; k=r*np.sqrt(0.5)
-    return unary_union([Point(y,z).buffer(r,48),Polygon([(y-k,z-k),(y-k,z+k),(y-r*np.sqrt(2)+1.5,z+1.5),(y-r*np.sqrt(2)+1.5,z-1.5)])])
-ab=np.array(CLEAT[1])-np.array(CLEAT[0]); ab=ab/np.linalg.norm(ab)
-CLEAT_X=[X0-k*(c[0]-Ys) for c in CLEAT]            # the beam's side face at each peg
-for c,o,xf in((CLEAT[0],-ab,CLEAT_X[0]),(CLEAT[1],ab,CLEAT_X[1])):
-    body=body+prism_x(drop(c,CLEAT_R),xf-CLEAT_L,xf+4.0)+prism_x(drop(tuple(np.array(c)+LEDGE_OUT*o),LEDGE_R),xf-CLEAT_L-LEDGE_T,xf-CLEAT_L+0.01)
-for y,z in TIE:                                   # slots for a zip tie up to 3.6 wide, square to the arm
+# ---------------- cable: two slots for a zip tie up to 3.6 wide, square to the arm
+for y,z in TIE:
     q=Polygon([tuple(np.array([y,z])+a*d+b*n) for a,b in((-2.0,-1.0),(2.0,-1.0),(2.0,1.0),(-2.0,1.0))])
     body=body-prism_x(q,X0-OFF-3,X1+3)
 
@@ -106,4 +95,4 @@ t_.export(f'{out}/assembled-arm.stl')
 P=np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,-FACE_Y]],float)          # as printed: x, -z, y - 128 (the idler face on the bed)
 p=T(body.transform(P)); p.apply_translation([-p.bounds[0][0],-p.bounds[0][1],0]); p.export(f'{out}/kevin-camera-arm.stl')
 print('as printed',np.round(p.extents,1).tolist(),'lowest z %.3f'%p.bounds[0][2])
-pickle.dump(dict(HINGE=HINGE,X=(X0,X1),OFF=OFF,CLEAT_X=CLEAT_X,xm=xm,d=d,n=n,CLEAT=CLEAT,CLEAT_R=CLEAT_R,CLEAT_L=CLEAT_L,LEDGE_R=LEDGE_R,LEDGE_T=LEDGE_T,LEDGE_OUT=LEDGE_OUT,BOLT_X=BOLT_X,BOLT_Z=BOLT_Z,FACE_Y=FACE_Y,SEAT=SEAT,FING=FING,FR=FR,TIE=TIE),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(HINGE=HINGE,X=(X0,X1),OFF=OFF,k=k,Ys=Ys,xm=xm,d=d,n=n,BOLT_X=BOLT_X,BOLT_Z=BOLT_Z,FACE_Y=FACE_Y,SEAT=SEAT,FING=FING,FR=FR,TIE=TIE),open(f'{out}/ref.pkl','wb'))

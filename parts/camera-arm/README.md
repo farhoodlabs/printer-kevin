@@ -5,8 +5,8 @@ optional: the front case and the screen do not need it. Drawn 2026-12-26. **Unpr
 
 | File | What |
 |---|---|
-| `kevin-camera-arm.stl` | The arm, as it prints (the face that sits on the idler on the bed), 55.4 × 106 × 65 mm, about 59 g |
-| `preview.png` | On the machine with a C920, the cord wrap, from the front, the cable's way to the Pi, as it prints |
+| `kevin-camera-arm.stl` | The arm, as it prints (the face that sits on the idler on the bed), 34.6 × 106 × 65 mm, about 50 g |
+| `preview.png` | On the machine with a C920, from the side, from the front, the cable's way to the Pi, as it prints |
 | `build.py` | Draws it: `build.py outdir` (needs `manifold3d`, `shapely`, `trimesh`) |
 
 ![preview](preview.png)
@@ -52,26 +52,23 @@ and of anything printed on it. At 45° its body reaches over the bed's front edg
 
 ## The cable
 
-- **Cord wrap.** Two pegs on the side away from the screen, 55.6 mm apart, each 20 mm long with a ledge at its end
-  on the side away from the other peg. One turn is about 165 mm. The pegs take ten turns of a 3.8 mm cable in two
-  layers, 1.6 m. By my tally the camera needs about 0.45 m to reach the Pi, so a C920's 1.5 m cable leaves 1.05 m
-  (seven turns) and a C930e's 1.8 m leaves 1.35 m (eight or nine).
-- **Two slots** through the arm take a zip tie up to 3.6 mm wide, one above the wrap and one below it.
-- **To the Pi.** Down from the lower peg, under the idler's front edge, along under the front case, and up the
-  case's outward end into the baffle. Under the case the cable can be tied through the twelve air slots in the
-  floor.
+- **Two slots** through the arm take a zip tie up to 3.6 mm wide, one near the hinge and one at the base. The
+  cable runs down the side of the arm away from the screen.
+- **To the Pi.** Down past the base, under the idler's front edge, along under the front case, and up the case's
+  outward end into the baffle: about 0.45 m by my tally. Under the case the cable can be tied through the twelve
+  air slots in the floor.
+- **Spare cable.** There is no place for it on the arm. Until later on 2026-12-26 the arm had two pegs on its
+  side to wrap it round; the owner dropped them ("ugly"). A C920's cable is 1.5 m, so about a metre is left over.
 
 ## Print
 
-PETG, the idler face on the bed, no supports. Every face stands at 45° or steeper. The pegs' undersides come to
-a blunt point 3 mm wide for that.
+PETG, the idler face on the bed, no supports. Every face stands at 45° or steeper.
 
 ## Not checked
 
 - Nothing is printed.
 - The power supply's support (Aldoale's, Printables 298752) stands beside the idler and is not in my model. The
-  upper peg's ledge reaches 7 mm past the idler's side face, 40 mm in front of the idler and 84 mm above the
-  extrusions' underside; the lower peg stays inside that face.
+  arm stays 13.6 mm inside the idler's side face on that side.
 - How deep the thread in the end of the extrusion goes. The M8×50 goes no deeper than the M8×30 it replaces.
 - How much the arm shakes with the bed. By a beam estimate it is stiffer than his (shorter and deeper at the
   root); that is not a measurement.
