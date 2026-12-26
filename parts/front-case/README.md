@@ -112,7 +112,8 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 - **Relay.** HiLetgo 10 A module on its 45 × 20 mm M3 pattern, on 6 mm posts, 9 mm square, with nut slots that open toward each other, along the
   cross-piece wall. It switches 24 V DC, so there is no divider.
 - **Cables.** Wires from the rear case and the Y chain come in through the half-moon and drop behind the Pi,
-  beside the relay. A flat notch at the seam beside the baffle takes thin wires.
+  beside the relay. The outward end has no other opening than the baffle: the flat notch that was at the seam
+  beside it was the screen ribbon's way out when the screen stood outside the case, and went on 2026-12-26.
 - **Screen.** The case has no front wall. From 79 mm forward, where the Y idler starts, both side walls are the
   bottom's, full height, and run on to the plane of the screen's face, which leans back 25° from upright. The
   screen's back plate ([`../screen-mount/`](../screen-mount/)) with the LCD and the front frame already printed
