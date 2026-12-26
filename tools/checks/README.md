@@ -50,9 +50,7 @@ How to read them: a number after `x` is the volume two solids share, in mm³. `0
 
 Lines that are not zero, and why:
 
-- `psu-mount`: a C920 at +20° and more reaches into the space a print can fill (the README says so: 15° is
-  the limit; it was given as 30° until the bed's travel was corrected, issue #30). The camera arm is 0.84 mm
-  from the bed plate. The nut lines marked
+- `psu-mount`: a C920 at +45° reaches into the space a print can fill (the README says so: 30° is the limit). The nut lines marked
   "must be more than 0" are meant to be: they show the nut cannot turn, move or leave. M3×12 and M3×16 reach
   into the accelerometer's lane, which is why the README gives M3×8.
 - `front-case-and-screen`:
@@ -62,10 +60,10 @@ Lines that are not zero, and why:
     same hull in his own corner);
   - the Pi lifted straight up 30 mm (172.001): expected, it comes out by lifting 12, sliding 9, then lifting;
   - the Pi raised 12 mm with the screen on (3.124 against the plate): expected, the screen comes off first.
-- `camera-arm`: a C920 at +20° and more is in the space a print can fill, and at +60° the adapter also touches
-  the arm (149.108). The README gives 15° as the limit; it was 30° until the bed's travel was corrected.
-- `carriage-sweep`: no line is zero or "SHARES" inside the firmware's range. With 2 mm more travel the camera
-  arm on the cap shares 7.1 mm³ with the bed plate: that is K4 in the decision record.
+- `camera-arm`: a C920 at +45° and more is in the space a print can fill, and the adapter touches the arm
+  (23.198 at +45°, 341.222 at +60°). The README gives 30° as the limit.
+- `carriage-sweep`: no line is zero or "SHARES", inside the firmware's range or with 2 mm more travel. The
+  closest pair is the supply's front bracket and the belt mount, 1.95 mm.
 - `psu-back-cover`: the cover against the supply and the plate grown by 0.2 mm and more. It is a sliding fit;
   the line shows how close.
 - `rear-case-fans`: stops after the overlap lines, for want of `rtree`.

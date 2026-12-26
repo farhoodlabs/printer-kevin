@@ -7,11 +7,11 @@ LCD                      | M3 head under the plate (12, -1)     16.81      185 |
 screen front frame       | carriage block                       10.00      176 |   10.00    |   26.36      |   26.36
 rear case bottom         | carriage block                        7.00       -6 |    7.00    |   41.20      |   41.20
 rear case lid            | carriage block                        4.00       -6 |    4.00    |   38.20      |   38.20
-camera arm on the idler  | bed plate                             5.01      185 |    3.61    |   10.27      |    8.87
+camera arm on the idler  | bed plate                            10.20      185 |    9.00    |   15.72      |   14.52
 supply bracket, front    | belt mount                            1.95      149 |    1.95    |   31.40      |   31.40
 supply bracket, rear     | belt mount                            1.95       -6 |    1.95    |   31.40      |   31.40
 supply (stand-in)        | belt clamp screw M3 x 25, front      15.68       -6 |   15.68    |   31.40      |   31.40
 supply front cap         | belt mount                            8.76      179 |    8.76    |   31.70      |   31.70
-camera arm on the cap    | bed plate                             0.84      185 | SHARES 7.1 mm3 |    5.99      |    4.52
-closest pair inside the firmware's range: camera arm on the cap and bed plate, 0.84 mm, at Y 185
+camera arm on the cap    | bed plate                             6.27      185 |    4.99    |   11.70      |   10.41
+closest pair inside the firmware's range: supply bracket, front and belt mount, 1.95 mm, at Y 149
 0 fixed parts share volume with the bed, the carriage or the belt mount

@@ -10,7 +10,7 @@ frame, and 12 mm from the bed's centre line where that one is 69 mm. Use one or 
 
 | File | What |
 |---|---|
-| `kevin-camera-arm.stl` | The arm, as it prints (the face that sits on the idler on the bed), 34.6 × 106 × 65 mm, about 50 g |
+| `kevin-camera-arm.stl` | The arm, as it prints (the face that sits on the idler on the bed), 34.3 × 106 × 80 mm, about 58 g |
 | `preview.png` | On the machine with a C920, from the side, from the front, the cable's way to the Pi, as it prints |
 | `build.py` | Draws it: `build.py outdir` (needs `manifold3d`, `shapely`, `trimesh`) |
 
@@ -46,19 +46,21 @@ The arm ends in a three-finger GoPro-style hinge with the dimensions of his: fin
 
 | | This arm | His arm |
 |---|---|---|
-| Pivot in front of the idler's face | 58 mm | 63 mm |
+| Pivot in front of the idler's face | 73 mm | 63 mm |
 | Pivot above the bed's surface | 6 mm | 7 mm |
 | Pivot from the bed's centre line | 12 mm, toward the power supply | 52 mm, toward the front case |
 
 The 12 mm keeps a C920's body, 94 mm wide, 4 mm short of the screen's picture.
 
-A C920 upright on the adapter, or leaning up to 15° toward the bed, stays clear of the bed through its whole
-travel and of anything printed on it. At 20° its body reaches into the space a print at the bed's front edge can
-fill. The arm itself passes 5.0 mm from the bed plate at firmware Y 185, and 10.3 mm from a print.
+A C920 upright on the adapter, or leaning up to 30° toward the bed, stays clear of the bed through its whole
+travel and of anything printed on it. At 45° its body reaches into the space a print at the bed's front edge can
+fill, and the adapter touches the arm. The arm itself passes 10.2 mm from the bed plate at firmware Y 185, and
+15.7 mm from a print.
 
-**These figures changed on 2026-12-26** (issue #30). The arm was placed for a bed whose front edge stops 143 mm
-forward of the cross piece. It goes to 157.4 mm (`docs/frame-geometry.md`, "The bed's travel"). The limit was
-given here as 30°. The arm has not been redrawn: whether the pivot moves forward is the owner's to decide.
+**The pivot went 15 mm forward on 2026-12-26** (the owner: "yes move the pivot the 15mm, if i hate it i'll take
+the camera off"). The arm had been placed for a bed whose front edge stops 143 mm forward of the cross piece; it
+goes to 157.4 mm (issue #30; `docs/frame-geometry.md`, "The bed's travel"). With the pivot 58 mm in front of the
+idler the arm was 5.0 mm from the bed plate and a C920 was clear only to 15°.
 
 ## The cable
 

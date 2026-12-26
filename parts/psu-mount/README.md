@@ -19,7 +19,7 @@ The owner (2026-12-26), in the order it was said:
 | `kevin-psu-bracket-front.stl` | Front bracket. The cap screws to its front end | rear end on the bed, 47 × 63.8 × 28 mm |
 | `kevin-psu-bracket-rear.stl` | Rear bracket | front end on the bed, 47 × 63.8 × 36.3 mm |
 | `kevin-psu-front-cap.stl` | Front cap: Rat Rig's Y idler, solid, with two small holes in its face for the arm | front face on the bed, as their idler prints, 57.2 × 66.5 × 48 mm |
-| `kevin-psu-cap-camera-arm.stl` | Camera arm, on two screws in the cap's face. Leave it off and the cap is complete | lying on its lower edge, 22 × 103.9 × 17 mm |
+| `kevin-psu-cap-camera-arm.stl` | Camera arm, on two screws in the cap's face. Leave it off and the cap is complete | lying on its lower edge, 22 × 113.6 × 19 mm |
 | `ratrig-y_idler.stl` | Rat Rig's `PP000044-y_idler_V01_20230628.stl`, unchanged: what the cap is made from | |
 | `preview.png` | From the front and the side with a C920; the cap with the arm off; the arm and its screws; the arm as printed; the cap's chamber for the DC leads; the nut slots in a bracket's plate |
 | `build.py` | Draws them: `build.py outdir ratrig-y_idler.stl` (needs `manifold3d`, `shapely`, `trimesh`) |
@@ -166,21 +166,22 @@ for an M5×20 and nut. The 3DO camera's housing and the [C920 adapter](../c920-w
 
 | | |
 |---|---|
-| Pivot in front of the idler's and the cap's face | 58 mm |
+| Pivot in front of the idler's and the cap's face | 73 mm |
 | Pivot above the bed's surface | 14 mm |
 | Pivot from the bed's centre line | 69 mm, toward the power supply |
 
-- **Room.** A C920 upright on the adapter, or leaning up to 15° toward the bed, stays clear of the bed through
-  its whole travel and of anything printed on it. At 20° its body reaches into the space a print at the bed's
-  front edge can fill. The arm itself passes **0.8 mm** from the bed plate's front lower edge at firmware Y 185,
-  and 6.0 mm from a print. With 2 mm more travel than the firmware allows it would touch.
-  **These figures changed on 2026-12-26** (issue #30): the arm was placed for a bed whose front edge stops 143 mm
-  forward of the cross piece, and it goes to 157.4 mm (`docs/frame-geometry.md`, "The bed's travel"). They were
-  30° and 11 mm. The arm has not been redrawn: whether the pivot moves forward is the owner's to decide.
+- **Room.** A C920 upright on the adapter, or leaning up to 30° toward the bed, stays clear of the bed through
+  its whole travel and of anything printed on it. At 45° its body reaches into the space a print at the bed's
+  front edge can fill. The arm itself passes 6.3 mm from the bed plate's front lower edge at firmware Y 185,
+  and 11.7 mm from a print; with 2 mm more travel than the firmware allows, 5.0 mm.
+  **The pivot went 15 mm forward on 2026-12-26** (the owner: "yes move the pivot the 15mm, if i hate it i'll take
+  the camera off"). The arm had been placed for a bed whose front edge stops 143 mm forward of the cross piece;
+  it goes to 157.4 mm (issue #30; `docs/frame-geometry.md`, "The bed's travel"). With the pivot 58 mm in front
+  of the face the arm was 0.8 mm from the bed plate and a C920 was clear only to 15°.
 - **Where the camera looks.** Straight back, from 69 mm to one side (DJ_Designs' arm looks straight back from
-  53 mm to the other side). At the nozzle's line, 216 mm from the pivot in Squirrelbrain's model, a
-  C920 (70° across) sees 152 mm to each side: the bed's whole width but about its last 10 mm on the far side,
-  and the bed takes up a little over half of the picture. The first drawing of this arm, when it was part
+  53 mm to the other side). At the nozzle's line, 231 mm from the pivot in Squirrelbrain's model, a
+  C920 (70° across) sees 163 mm to each side: the bed's whole width, with 1 mm to spare on the far side, and
+  the bed takes up a little over half of the picture. The first drawing of this arm, when it was part
   of the cap, had its hinge turned 20° toward the bed. A turned hinge cannot lie flat on the bed, so it is gone.
   An arm that stands on the cap 20° askew would look at the bed's middle and print the same way; it is not
   drawn.
@@ -200,7 +201,7 @@ PETG, no supports. Nothing in any of the four leans over the bed.
   side, so it is walls only. Nothing on the cap is flatter than their own 5 mm chamfer along the top of the
   front face, at 45°.
 - **Camera arm:** lying on its lower edge, the one that faces forward and down on the machine, with the hinge's
-  pin level. It is 17 mm tall. From the side it is one outline with a straight lower edge, so every other face
+  pin level. It is 19 mm tall. From the side it is one outline with a straight lower edge, so every other face
   is a wall or faces up: the foot, the upper edge, the fingers and their gaps. What is left:
   - the 2 mm chamfer along the two bed edges, at 45°;
   - the pivot hole, 5.4 mm, which lies level and has a pointed top so that it does not sag onto the bolt;

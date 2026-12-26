@@ -70,7 +70,9 @@ XL=(XP+XC1)/2                        # on this line: -72.1
 TONGUE_Z=((17.0,21.0),(42.0,54.0))   # two tongues on the end of the bracket's plate, into grooves in the cap's rear face, clear of the nut slots
 # ---- camera arm: a part of its own on the cap's front face (the owner, 2026-12-26: removable, and no supports)
 ARM_X=(-95.2,-73.2)                  # across the cap's front face: as near the bed as the flat of that face goes
-HINGE=(186.0,112.0)                  # pivot (Y, Z): 58 in front of the face and 14 above the bed's surface
+HINGE=(201.0,112.0)                  # pivot (Y, Z): 73 in front of the face and 14 above the bed's surface. Until 2026-12-26 it was 58
+                                     # in front (Y 186), placed for a bed whose front edge stops at Y 143; the bed goes to 157.4
+                                     # (tools/checks/travel.py), so the pivot went 15 forward (the owner)
 ARM_FOOT=(34.0,60.0)                 # where it sits on the face (Z); the flat of the face ends at 61.5
 ARM_SCREW_Z=(43.0,55.0)              # two M3 x 16 through its root into 2.8 mm holes in the cap
 ARM_SEAT=4.0                         # plastic under each screw head
