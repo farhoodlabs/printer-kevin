@@ -29,11 +29,14 @@ CUT=[(0,0),(37.5,0),(36,1.5),(36,8.5),(33.41,8.5),(8,33.91),(8,36.5),(1.5,36.5),
 SETX,SET=54.0,4.0
 PLATE_BOLTS=[(70.0,0),(100.0,0),(130.0,0),(130.0,1)]
 M5_STEM=[(41.0,0)]; M5_BASE=[(23.0,0),(93.0,0)]          # his three M5, lower slots
-MOON=(47.5,63.5,6.98,8.0)
+MOON=(45.5,65.5,8.73,10.0)          # his half-moon cable opening, a quarter larger (the owner, 2026-12-25): slot 20 wide, r 10; his is 16 and r 8
 SLOT_W,SLOT_P=3.0,6.0
-RISER=(120.0,128.0,7.0,15.0,8.0)    # the owner's cable cutout in the lid's corner by the Z riser (from kevin's lid, "wires-v5"): the
-                                    # stem-side wall stops at 120 from the bed extrusion, the baffle-end wall starts 15 from the stem,
-                                    # joined by an 8 mm concave quarter-round; open from the seam up
+RISER=(115.5,125.5,8.75,18.75,10.0) # the owner's cable cutout in the lid's corner by the Z riser (from kevin's lid, "wires-v5"), a quarter
+                                    # larger (the owner, 2026-12-25; it was 18 x 7 and 10 x 15 with an 8 mm round): the
+                                    # stem-side wall stops at 115.5 from the bed extrusion, the baffle-end wall starts 18.75 from the stem,
+                                    # joined by a 10 mm concave quarter-round; open from the seam up
+YMOTOR=(9.0,17.0,8.0)               # the Y motor's wire comes in at the corner of the rear wall by the bed extrusion (the owner,
+                                    # 2026-12-25): a notch in the lower edge of the lid's rear wall, X range and height, round topped
 # ---- SKR 2 (BTT size drawing: 109.67 x 84.30, holes 101.85 x 76.30). Board x from its left edge, y from its
 # driver edge. Driver edge toward the rear wall; on the machine the board's right edge is then toward the bed extrusion.
 BX,BY=124.0,121.0                   # build X of the board's left edge, build Y of its driver edge
@@ -42,7 +45,8 @@ SOCKETS=[11.4,33.1,54.8,76.5,98.2]; SOCKET_Y=15.35       # X, Y, (empty), Z, E; 
 STICK_H=12.6; SINK_H=11.0            # above the board: 8.5 socket + 2.5 pin strip + 1.6 stepstick board (standard parts, not
                                     # measured on kevin), then the heatsink (11 tall, the owner). 9.0 was assumed until 2026-12-25
 POST_H=5.0                          # board underside 5 above the floor
-FAN=(110.0,39.5)                    # 40 mm intake fan at the stem-side edge near the Z riser (the owner, 2026-12-25); it was first
+FAN=(110.0,41.5)                    # 40 mm intake fan at the stem-side edge near the Z riser (the owner, 2026-12-25; 2 further from the
+                                    # stem since the riser cutout grew, to keep 3.4 of lid between it and a fan screw); it was first
                                     # drawn over the X and Y drivers. Air crosses the board to the vent slots over the driver row
 N_SLOTS=15
 FAN_PITCH=32.0
@@ -56,6 +60,7 @@ def prism_z(poly,z0,z1): return Manifold.extrude(cs(poly),z1-z0).translate([0,0,
 def prism_x(poly_yz,x0,x1): return Manifold.extrude(cs(poly_yz),x1-x0).transform(np.array([[0,0,1,x0],[1,0,0,0],[0,1,0,0]],float))
 def cyl(x,y,z0,z1,r): return Manifold.cylinder(z1-z0,r,r,SEG).translate([x,y,z0])
 def cyl_y(x,z,y0,y1,r): return Manifold.cylinder(y1-y0,r,r,SEG).rotate([-90,0,0]).translate([x,y0,z])
+def prism_y(poly_zx,y0,y1): return Manifold.extrude(cs(poly_zx),y1-y0).transform(np.array([[0,1,0,0],[0,0,1,y0],[1,0,0,0]],float))
 def cyl_x(y,z,x0,x1,r): return Manifold.cylinder(x1-x0,r,r,SEG).rotate([0,90,0]).translate([x0,y,z])
 def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
 def hexagon(r,rot=0): return Polygon([(r*np.cos(np.radians(rot+60*i)),r*np.sin(np.radians(rot+60*i))) for i in range(6)])
@@ -66,7 +71,8 @@ def halfspace(n,d):
     return Manifold.cube([2000,2000,1000]).translate([-1000,-1000,-1000]).transform(np.c_[x,y,z,z*d/np.linalg.norm(n)])
 def nut_trap(x,y,z,ang,reach,af=5.8,h=2.7):
     r=af/np.sqrt(3)
-    g=unary_union([affinity.rotate(hexagon(r,30),ang,origin=(0,0)),affinity.rotate(sbox(0,-af/2,reach,af/2),ang,origin=(0,0))])
+    g=unary_union([affinity.rotate(hexagon(r,0),ang,origin=(0,0)),affinity.rotate(sbox(0,-af/2,reach,af/2),ang,origin=(0,0))])   # a corner of the
+    # hexagon leads, as the nut's does when it slides in on its flats (until 2026-12-25 a flat led, which stopped the nut 0.3 short of the hole)
     return prism_z(affinity.translate(g,x,y),z,z+h)
 
 # ---------------- shell (his outer planes; the rear wall is a plain 5 mm wall now that the Pi opening is gone)
@@ -126,6 +132,10 @@ case=case-prism_z(moon,SEAM,H+1)
 riser=unary_union([sbox(RISER[0],-5,L+5,RISER[2]),sbox(RISER[1],-5,L+5,RISER[3]),Point(RISER[1],RISER[2]).buffer(RISER[4],96)])
 case=case-prism_z(riser,SEAM,H+1)
 
+# ---------------- the Y motor's wire: laid over the BOTTOM's rear wall, the notch in the lid comes down over it
+r_=(YMOTOR[1]-YMOTOR[0])/2
+ymotor=unary_union([sbox(SEAM-1,YMOTOR[0],SEAM+YMOTOR[2]-r_,YMOTOR[1]),Point(SEAM+YMOTOR[2]-r_,(YMOTOR[0]+YMOTOR[1])/2).buffer(r_,48)])
+
 # ---------------- frame
 for x,i in M5_STEM: case=case-cyl_y(x,T_SLOTS[i],-1,12,2.75)-cyl_y(x,T_SLOTS[i],3.0,12,4.8)
 for y,i in M5_BASE: case=case-cyl_x(y,T_SLOTS[i],-1,12,2.75)-cyl_x(y,T_SLOTS[i],3.0,12,4.8)
@@ -137,14 +147,19 @@ low=box(-5,-5,-5,L+10,W+10,SEAM)
 bottom=case^(low+prism_z(full_plan,SEAM-0.01,ZIN))
 top=case-(low+prism_z(full_plan.buffer(CL,join_style=2),SEAM-0.01,ZIN))
 
+top=top-prism_y(ymotor,W-WALL-1,W+1)
+
 # ---------------- BOTTOM fittings
 ZB=FLOOR+POST_H
 for hx,hy in HOLES:
-    x,y=BX-hx,BY-hy; ang=90 if hy<40 else -90
-    bottom=bottom+box(x-4,y-4,FLOOR-0.01,x+4,y+4,ZB-1.2)+cyl(x,y,ZB-1.3,ZB,3.4)
-    bottom=bottom-cyl(x,y,FLOOR-1.0,ZB+1,1.7)-nut_trap(x,y,FLOOR+0.5,ang,5.0,h=2.6)
+    x,y=BX-hx,BY-hy; ang=-90     # every nut goes in from the stem side. Until 2026-12-25 the two posts by the rear wall opened toward it,
+                                 # where the wall's sloped foot left no room to push a nut in
+    bottom=bottom+box(x-4.5,y-4.5,FLOOR-0.01,x+4.5,y+4.5,ZB-1.2)+cyl(x,y,ZB-1.3,ZB,3.4)   # 9 x 9: 1.6 beside the nut, 1.15 behind its corner
+    bottom=bottom-cyl(x,y,FLOOR-2.5,ZB+1,1.7)-nut_trap(x,y,FLOOR+0.5,ang,5.5,h=2.6)   # hole 9.1 deep under the board's top: M3 x 6 or x 8
 # lid screws: two posts and two wall bosses; nut slots near the top
-POSTS=[(129.2,120.0,180,'post',4.25),(85.0,SET+WALL+4.25,90,'post',4.75),(112.0,SET+WALL+4.25,90,'post',4.75),(9.5,104.75,-90,'boss',0)]
+POSTS=[(129.2,120.0,180,'post',4.25),(85.0,SET+WALL+4.25,90,'post',4.75),(110.75,SET+WALL+4.25,90,'post',4.75),(9.5,104.75,-90,'boss',0)]
+# his four. The two on the stem side stand in the gaps between the corner plate's bolt heads (70, 100, 130); the second moved
+# 1.25 toward the first when the riser cutout grew. The lid's corner over the cast bracket has no screw, as his.
 for x,y,ang,kind,r in POSTS:
     bottom=bottom+(cyl(x,y,FLOOR-0.01,ZIN,r) if kind=='post' else box(WALL-0.01,y-4.75,FLOOR-0.01,13.5,y+4.75,ZIN))
 for x,y,ang,kind,r in POSTS:
@@ -175,7 +190,6 @@ slot_cut=Manifold()
 for xc in slot_x:
     a=Manifold.extrude(cs(stadium(0,4.2+SLOT_W/2,0,CHL+3,SLOT_W/2)),9.0).translate([0,0,-1.0])
     slot_cut=slot_cut+a.transform(np.array([[1,0,0,xc],[0,-k,-k,W],[0,k,-k,H-CT]],float))+prism_z(stadium(xc,W-CT-5+SLOT_W/2,xc,W-CT+1,SLOT_W/2),ZIN-1,H+1)
-from shapely.geometry import Point
 fan25=[]
 for xc,(xa,xb) in zip(FAN_X,BOXES):
     holes=[(xc+sx*F25_PITCH/2,S0+ss*F25_PITCH/2) for sx in(-1,1) for ss in(-1,1)]
@@ -187,7 +201,7 @@ for xc,(xa,xb) in zip(FAN_X,BOXES):
     top=top-lprism(opening,-6.5,0.5)
     for hx,hs in holes:
         ang=np.degrees(np.arctan2(S0-hs,xc-hx))
-        r=5.8/np.sqrt(3); g=unary_union([affinity.rotate(hexagon(r,30),ang,origin=(0,0)),affinity.rotate(sbox(0,-2.9,5.5,2.9),ang,origin=(0,0))])
+        r=5.8/np.sqrt(3); g=unary_union([affinity.rotate(hexagon(r,0),ang,origin=(0,0)),affinity.rotate(sbox(0,-2.9,5.5,2.9),ang,origin=(0,0))])
         top=top-lprism(Point(hx,hs).buffer(1.7,32),-6.8,0.5)-lprism(affinity.translate(g,hx,hs),-1.2-2.7,-1.2)   # M3 from the fan side, hex nut slid in from the opening
     f=trimesh.creation.box(bounds=[[xc-FAN25/2,S0-FAN25/2,0.0],[xc+FAN25/2,S0+FAN25/2,F25_T]]); f.apply_transform(np.vstack([AQ,[0,0,0,1]])); fan25.append(f)
 top=top-slot_cut                                # the slots stay clear where a nut pad comes up behind them

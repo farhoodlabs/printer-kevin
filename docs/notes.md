@@ -31,6 +31,15 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   heatsink height was corrected from 20 to 23.6 mm above the board.
 - **Rear lid wiring** (the owner): the three 25 mm fans and the 40 mm fan all go to the electronics fan output
   together. Five tie-down bridges under the lid hold that one harness.
+- **Screen on the front case** (the owner: the cases had no place for it). The screen's mount clamps to the bed
+  extrusion in the corner the front case fills, so `parts/screen-mount/` hangs it on the case's front wall instead,
+  at the same 45°: a bracket on three M3 screws and a back plate, with the existing front frame. The DSI ribbon
+  leaves through a notch in the lid's front wall. Unprinted.
+- **Wire openings** (the owner): the half-moons in both lids and the cutout by the Z riser are a quarter larger,
+  and the rear lid has a notch at the rear wall's corner by the bed extrusion for the Y motor's wire.
+- **Fasteners looked at again** (the owner). Two faults found and fixed in the drawings: every nut pocket was
+  turned 30° from the way a nut slides in, which stopped it 0.3 mm short of its hole; and three nut slots opened
+  where nothing could be pushed in (one relay post, two SKR 2 posts). The READMEs of the two cases list the rest.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for

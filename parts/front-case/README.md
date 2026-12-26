@@ -53,7 +53,8 @@ and redrawn:
 - The cable opening toward the other case: his lid has a 16 mm slot in its cross-piece wall, open from the seam
   up, with an 8 mm half-round notched into the lid, 47.5 to 63.5 mm out from the bed extrusion. On kevin the Y
   cable chain feeds into it. This case has the mirror of it, so the two openings face each other across the
-  30 mm cross piece (the owner, 2026-12-25: UART and USB run between the cases through them).
+  30 mm cross piece (the owner, 2026-12-25: UART and USB run between the cases through them). Both openings are
+  a quarter larger than his (the owner, 2026-12-25): a 20 mm slot, 45.5 to 65.5 mm out, and a 10 mm half-round.
 
 ## How it sits on the frame
 
@@ -81,7 +82,7 @@ and from the cross piece's front face forward (Y), in mm:
 Checked in the model: no contact with any of these (1 mm or more to each), the Pi lowers straight onto its posts,
 the lid lifts straight off, and his baffle seats flush.
 
-Beside the idler, 1.5 mm of wall is left between the corner's lower facet and the clearance hole for the idler's
+Beside the idler, about 1.2 mm of wall is left between the corner's lower facet and the clearance hole for the idler's
 lower bolt. That is the thinnest place in the shell; the idler hides it.
 
 Two of kevin's parts are not in that model, so this case has **not** been checked against them: the Y drag chain
@@ -99,10 +100,15 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   cabling is internal (the owner, 2026-12-25). A USB-C plug has about 32 mm before the cross-piece wall.
 - **SD card.** At the end by the bed extrusion, 8 mm from the wall. That is not enough to slide the card out:
   take the Pi off its four screws to change it.
-- **Relay.** HiLetgo 10 A module on its 45 × 20 mm M3 pattern, on 6 mm posts with nut slots, along the
+- **Relay.** HiLetgo 10 A module on its 45 × 20 mm M3 pattern, on 6 mm posts, 9 mm square, with nut slots that open toward each other, along the
   cross-piece wall. It switches 24 V DC, so there is no divider.
 - **Cables.** Wires from the rear case and the Y chain come in through the half-moon and drop behind the Pi,
-  beside the relay. A flat notch at the seam beside the baffle takes the DSI ribbon.
+  beside the relay. A flat notch at the seam beside the baffle takes thin wires.
+- **Screen.** The Waveshare 4.3" screen hangs in front of the front wall on its own bracket
+  ([`../screen-mount/`](../screen-mount/)). Three hex nuts drop into pockets in the inner face of the front wall,
+  below the seam, for the bracket's screws. A notch 20 mm wide and 6 mm tall in the lower edge of the lid's front
+  wall lets the DSI ribbon out; it is laid over the bottom's wall before the lid goes on. The earlier screen
+  mount clamped to the bed extrusion, in the corner this case fills.
 - **Air.** A 40 × 40 × 10 mm exhaust fan (5 V, off the Pi's supply; the owner, 2026-12-25) hangs under a honeycomb
   grille in the lid at the back, over the relay (19 mm above it, 11.6 mm above the Pi's tallest socket). Air comes
   in through the slots along the lid's front edge, crosses the Pi's component side, which faces up, and leaves at
@@ -121,7 +127,8 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   stay clear of a plug in the USB 2 sockets.
 - Pi: 4 × M2.5×8 screws and 4 × M2.5 hex nuts. The nuts slide into slots in the posts. The Pi's holes are
   2.7 mm, so M3 does not fit.
-- 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay.
+- 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay. Slide the nuts in from between the posts.
+- 3 × M3 hex nuts in the front wall for the screen bracket.
 - Fan: a 5 V 4010 fan, 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts
   underneath.
 - His `CASE_CABLE_PASSTHROUGH` baffle, 4 × M3x5x4 heat-set inserts and 4 × M3×8 screws.
@@ -129,9 +136,27 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 ## Print
 
 PETG, no supports. The largest unsupported faces are the nut slots' ceilings and the tops of the bolt holes.
-The nut pockets leave about 1 mm of post beside their corners (0.65 mm on the relay's posts).
+The nut pockets leave 0.9 mm of post at their corners on the slimmest lid post, 1.1 mm or more on the others.
+
+## Screws, looked at again (2026-12-25)
+
+The owner asked whether each fastener is where it is for a reason that still holds. What changed:
+
+- **Every nut pocket was turned 30°.** A nut slides in on its flats, corner first. The pockets had a flat at the
+  far end, so the nut stopped 0.3 mm short of the screw hole. Now a corner of the pocket is at the far end.
+- **Relay posts.** The slot of the post nearest lid post B opened 1.3 mm from that post, so no nut could go in.
+  All four slots now open toward the space between the posts. The posts went from 8 to 9 mm square.
+
+What stayed, and why:
+
+- **Frame screws.** The corner plate covers the cross piece's slots from 55 mm out, and the idler and the cast
+  corner bracket take the ends of the bed extrusion's, so 41, 23 and 70 mm are what is left.
+- **Lid posts.** A stands at the middle of the bed-extrusion wall. B stands between the corner plate's bolt heads
+  (100 and 130 mm), past the relay, which fills the cross-piece wall from 60 to 110 mm. E is as far forward on
+  the end wall as the baffle seat and a USB 2 plug allow. The front edge has no screw: the Pi's header is 4.5 mm
+  from the front wall, and a post in the front outward corner would stand in the way of an Ethernet plug.
 
 ## Not done yet
 
-- The arm for the screen, and with it the DSI ribbon's route and length.
+- The DSI ribbon's route inside the case is worked out on paper only (see the screen mount's README).
 - Logos (left out for now, the owner, 2026-12-25).

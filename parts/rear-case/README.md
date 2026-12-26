@@ -10,7 +10,8 @@ A redraw of Squirrelbrain's rear case for the BTT SKR 2 on its own, once the Pi 
 | `kevin-rear-case-top.stl` | Lid, already turned for printing (lid face on the bed), 136 × 139.5 × 30.8 mm |
 | `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
 | `preview.png` | Outside, lid, lid off, a section through the fan, both cases on the frame, exploded |
-| `preview-riser-cutout.png` | The lid's cable cutout in the corner by the Z riser. Drawn before the fan moved: the grille and slots in it are the earlier layout |
+| `preview-riser-cutout.png` | The lid's cable cutout in the corner by the Z riser |
+| `preview-y-motor-wire.png` | The notch for the Y motor's wire, at the rear wall's corner by the bed extrusion |
 | `preview-fans.png` | The three 25 mm fans over the driver row, a section through one, and the lid's underside: fan seats, tie-down bridges, and the fans on with one harness |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
@@ -27,9 +28,11 @@ corner plate's bolt heads, the lid's step round the cast corner bracket, the hal
 cables, and the cable baffle seat on heat-set inserts. The space round the case is fixed: the Z drive stands
 1.5 mm beyond the baffle end, and the Y motor and endstop are behind the rear face.
 
-**kevin's**, from the lid on the machine now: the cable cutout in the corner by the Z riser. The cross-piece wall
-stops 120 mm from the bed extrusion and the baffle-end wall starts 15 mm from the cross piece, joined by an 8 mm
-concave quarter-round, open from the seam to the top of the lid.
+**kevin's**, from the lid on the machine now: the cable cutout in the corner by the Z riser, drawn a quarter larger
+(the owner, 2026-12-25). The cross-piece wall stops 115.5 mm from the bed extrusion and the baffle-end wall starts
+18.75 mm from the cross piece, joined by a 10 mm concave quarter-round, open from the seam to the top of the lid.
+On the lid it is 120 mm, 15 mm and 8 mm. The half-moon is a quarter larger than his as well: a 20 mm slot and a
+10 mm half-round.
 
 **New** (the owner, 2026-12-25: drivers closer to the vents, a forced-air intake, nothing gawky):
 
@@ -42,6 +45,9 @@ concave quarter-round, open from the seam to the top of the lid.
   at the cross-piece edge of the lid, near the Z riser. With the three small fans blowing in at the rear, mount it
   blowing out.
 - **No Pi opening.** The rear face is a plain 5 mm wall.
+- **A way in for the Y motor's wire** (the owner, 2026-12-25). A round-topped notch, 8 mm wide and 8 mm tall, in
+  the lower edge of the lid's rear wall, 9 to 17 mm from the bed extrusion, beside the Y motor. Lay the wire over
+  the bottom's wall and the lid comes down over it. Inside, it runs along the rear wall behind the board's edge.
 
 ## Driver cooling
 
@@ -99,12 +105,29 @@ terminals) is toward the baffle end, 9 mm from that wall.
 ## Hardware
 
 - 3 × M5 screws, about 10 mm, and T-nuts (cross piece at 41 mm; bed extrusion at 23 and 93 mm; lower slots).
-- 4 × M3×10 countersunk screws and M3 hex nuts for the lid; 4 × M3×8 and hex nuts for the board.
+- 4 × M3×10 countersunk screws and M3 hex nuts for the lid; 4 × M3×6 or ×8 and hex nuts for the board. All four
+  board nuts slide in from the cross-piece side.
 - 40 mm fan: 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts underneath.
 - 25 mm fans: up to three 24 V 2510 fans, each on 4 × M3×14 from the fan's side into M3 hex nuts. Slide each nut
   into its slot from the fan's opening before the fan goes on. Label side toward the drivers.
 - 5 zip ties, 2.5 or 3.6 mm wide, for the fans' wiring.
 - His `CASE_CABLE_PASSTHROUGH` baffle, 4 × M3x5x4 heat-set inserts, 4 × M3×8.
+
+## Screws, looked at again (2026-12-25)
+
+The owner asked whether each fastener is where it is for a reason that still holds. What changed:
+
+- **Every nut pocket was turned 30°**, in the posts and on the fan shelves. A nut slides in on its flats, corner
+  first. The pockets had a flat at the far end, so the nut stopped 0.3 mm short of the screw hole.
+- **The two board posts by the rear wall** had their nut slots opening toward that wall, where its sloped foot
+  leaves no room to push a nut in. They now open toward the cross piece, like the other two. The posts went from
+  8 to 9 mm square, and the screw holes are 1.5 mm deeper so that an M3×8 no longer bottoms out.
+- **The second lid post on the cross-piece side** moved 1.25 mm (112 to 110.75 mm) to clear the larger riser
+  cutout, and the 40 mm fan moved 2 mm away from the cross piece for the same reason.
+
+What stayed, and why: the three M5 positions are his and nothing is in their way; the two lid posts on the
+cross-piece side stand in the gaps between the corner plate's bolt heads (70, 100, 130 mm); the other two hold
+the rear corners.
 
 ## Print
 

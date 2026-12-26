@@ -157,6 +157,7 @@ version of his bottom, with the Pi and the SKR 2 sharing it.
 |---|---|---|
 | [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on four fixed posts, the relay, a 5 V exhaust fan | Drawn, checked in the model, **unprinted** |
 | [`parts/rear-case/`](parts/rear-case/) | His rear case redrawn for the SKR 2 alone: driver row under the vent slots, three 25 mm fans behind the slots aimed at the drivers, a 40 mm fan in the lid | Drawn, checked in the model, **unprinted** |
+| [`parts/screen-mount/`](parts/screen-mount/) | A bracket and back plate that hang the Waveshare screen on the front case's front wall, tilted back 45° | Drawn, checked in the model, **unprinted** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **Fitted**; the 1.7 A test passed with one of the two on the drivers |
 | [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e | Drawn, **unprinted** |
 | [`tools/`](tools/) | `stepbox.py`, a small STEP reader used to measure the frame; `render.py`, the renderer for the previews | |
@@ -167,13 +168,15 @@ files, with the dimensions and where each came from at the top.
 ### Not here, on purpose
 
 - **Logos.** kevin's lid and screen carry third-party marks for personal use. Those files are not published.
-- **Parts whose licence is not known:** the reworked mount and frame for the Waveshare screen, the arm the camera
-  hangs from, and the DIN-rail holders.
+- **The screen's first mount and its front frame.** The mount on the machine now was reworked from John Harvey's
+  mount for the BTT TFT43 (Printables 1867696, CC BY-NC 4.0); `parts/screen-mount/` is drawn to replace it. The
+  front frame drawn for it is still used and is not in this repository.
+- **Parts whose licence is not known:** the arm the camera hangs from, and the DIN-rail holders.
 - **Anything about the network or accounts.** Host names, addresses and tokens stay on the host.
 
 ## Licence
 
-- This repository's own work (notes, scripts, the fan clip, the webcam adapter): GPL-3.0, see `LICENSE`.
+- This repository's own work (notes, scripts, the fan clip, the webcam adapter, the screen mount): GPL-3.0, see `LICENSE`.
 - `parts/front-case/` and `parts/rear-case/` are remixes of Squirrelbrain's enclosure and carry its licence,
   **CC BY-NC-SA 4.0**: share and adapt with credit, not for sale, under the same licence. Each has its own
   `LICENSE`.
