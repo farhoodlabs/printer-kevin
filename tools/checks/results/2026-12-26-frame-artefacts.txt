@@ -1,0 +1,7 @@
+Frame <1>/3060 115 mm        x bottom    34.84 mm3, box X 0.000..54.000 Y 0.000..0.024 Z 1.927..29.160; hull of the part: [[-0.032, -29.976, -0.049], [114.968, 0.024, 59.951]]
+Frame <1>/3060 115 mm        x lid        5.56 mm3, box X 37.476..45.500 Y 0.000..0.024 Z 29.160..57.975; hull of the part: [[-0.032, -29.976, -0.049], [114.968, 0.024, 59.951]]
+t Corner <2> (1)/cast_corner x lid      800.22 mm3, box X 8.000..34.492 Y 8.500..34.992 Z 30.701..59.201; hull of the part: [[-0.032, 0.024, 30.701], [35.468, 35.524, 59.201]]
+his own lid placed on his model: mean distance of the model's points to it 0.001 mm
+   his lid x the hull of the cast corner at X -0..35 Y -65..-30 Z 31..59: 802.06 mm3
+   his lid x the hull of the cast corner at X 79..115 Y -29..-0 Z 60..95: 0.00 mm3
+   his lid x the hull of the cast corner at X -0..35 Y 0..36 Z 31..59: 0.00 mm3

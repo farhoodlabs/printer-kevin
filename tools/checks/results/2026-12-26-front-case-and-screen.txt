@@ -1,0 +1,32 @@
+BOTTOM: bodies 1, 143.5 cm3, X 0.0..139.5, Y 0.0..127.4, Z 0.0..60.0 | LID: bodies 1, Y to 78.8 | PLATE: bodies 1, Z 1.4..66.6
+overlaps mm3: BOTTOM x lid 0.000 x plate 0.000 x front frame 0.000 x LCD 0.000 | lid x plate 0.000 x front frame 0.000 x LCD 0.000 | plate x LCD -0.000 | Pi x plate 0.000 x front frame 0.000 x LCD 0.000
+  lid raised  1: x BOTTOM 0.000 x plate 0.000 x front frame 0.000
+  lid raised 10: x BOTTOM 0.000 x plate 0.000 x front frame 0.000
+  lid raised 40: x BOTTOM 0.000 x plate 0.000 x front frame 0.000
+  screen (plate, LCD, front frame) pulled  1 out square to its face: x BOTTOM 0.000 x lid 0.000
+  screen (plate, LCD, front frame) pulled 10 out square to its face: x BOTTOM 0.000 x lid 0.000
+  screen (plate, LCD, front frame) pulled 30 out square to its face: x BOTTOM 0.000 x lid 0.000
+  screen: top Z 71.8 (lid 60, idler top 66.5), front-most Y 125.8, BOTTOM front-most Y 127.42 (old front wall 104, idler face 128), front frame lower edge Z 2.6, plate lowest Z 1.4; front frame X 11.5..134.5
+  under the bed carriage plate at its most forward (X < 25.2, Y < 92.5, underside Z 76): highest point of the screen there Z 66.6
+  head of the idler's upper M6 bolt (X 5..11, Y 90, Z 45): x plate 0.000 x front frame 0.000 x LCD 0.000 x BOTTOM 0.000
+  frame part 3060 115 mm x BOTTOM 34.84, x plate or front frame 0.00, x lid 5.56
+  frame part cast_corner x BOTTOM 0.00, x plate or front frame 0.00, x lid 800.22
+  frame screw (-56.5,-24.0) lower, M3 x 25, nut from the side: nut x BOTTOM 0.000; way in x BOTTOM 0.000 x lid 0.000 x Pi 0.000; shank x BOTTOM 0.000 x plate 0.000 x lid 0.000
+  frame screw (-56.5,+24.0) upper, M3 x 30, nut from the top: nut x BOTTOM 0.000; way in x BOTTOM 0.000 x lid 0.000 x Pi 0.000; shank x BOTTOM 0.000 x plate 0.000 x lid 0.000
+  frame screw (+56.5,-24.0) lower, M3 x 25, nut from the side: nut x BOTTOM 0.000; way in x BOTTOM 0.000 x lid 0.000 x Pi 0.000; shank x BOTTOM 0.000 x plate 0.000 x lid 0.000
+  frame screw (+56.5,+24.0) upper, M3 x 30, nut from the top: nut x BOTTOM 0.000; way in x BOTTOM 0.000 x lid 0.000 x Pi 0.000; shank x BOTTOM 0.000 x plate 0.000 x lid 0.000
+  ribbon space, along the LCD back, connector to X 81:       x BOTTOM 0.000 x lid 0.000 x plate 0.000 x Pi 0.000
+  ribbon space, along the LCD back, X 81 to 38, within 2 mm: x BOTTOM 0.000 x lid 0.000 x plate 0.000 x Pi 0.000
+  ribbon space, back over the board, X 38..54:               x BOTTOM 0.000 x lid 0.000 x plate 0.000 x Pi 0.000
+  ribbon space, toward the Pi connector:                     x BOTTOM 0.000 x lid 0.000 x plate 0.000 x Pi 0.000
+  ribbon space, down into it:                                x BOTTOM 0.000 x lid 0.000 x plate 0.000 x Pi 0.000
+  jumper plugs on GPIO pins 1-10 and 29-34 (taken to Z 42): x plate 0.000 x LCD 0.000 x BOTTOM 0.000 x lid 0.000 x the ribbon spaces 0.000
+  nut pocket by the baffle, grown 0.8 all round: x the baffle seat's upper front insert hole 0.000
+  way to the LCD's two upper standoff screws through the wedge (5.2 mm round): x plate 0.000
+CASE: Pi parts worst x BOTTOM 0.000 x lid 0.000 x relay 0.000 | relay x BOTTOM 0.000 | fan x BOTTOM 0.000 x lid 0.000
+  Pi out with the screen off: raised 2 0.000, 12 0.000; then slid toward the baffle at 12 up: 3 0.000, 6 0.000, 9 0.000; then raised at 9 over: 20 0.000, 30 0.000, 45 0.000 (x BOTTOM) | straight up 30: 173.119
+  Pi raised 12 with the screen on: x plate 3.124 x LCD 0.000
+  power: four 4.5 mm wires up through the floor at X 25..39 Y 95..105: x BOTTOM 0.000 x plate 0.000 x LCD 0.000 x Pi 0.000 | then back under the Pi: x BOTTOM 0.000 x Pi 0.000 x plate 0.000 | tie-down x Pi 0.000
+BOTTOM as printed: [139.5 127.4  60. ] mm, on the bed 14880 mm2, other faces flatter than 45 deg 856 mm2
+LID as printed: [139.5  78.8  30.8] mm, on the bed 7295 mm2, other faces flatter than 45 deg 93 mm2
+PLATE as printed: [123.3  70.6  16.6] mm, on the bed 3644 mm2, other faces flatter than 45 deg 7 mm2

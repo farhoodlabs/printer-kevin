@@ -38,8 +38,12 @@ Kept from his supports, measured from his files, so that the hardware on the mac
 - two M6 per bracket into the extrusion's two side slots, through a plate 6 mm thick, the pairs 184 mm apart;
 - four M3 into the supply, through a plate 5 mm thick and 62 mm tall, 46.4 mm apart and 3.2 mm from the supply's
   ends;
-- the two 2.8 mm holes in the end of the rear plate, so his back cover, IEC support and side door should go on
-  as before. **Not checked:** I have not seen those three files.
+- the two 2.8 mm holes in the end of the rear plate, so his back cover, IEC support and side door go on as
+  before. Checked in the model on 2026-12-26 for the back cover and the side door
+  ([`tools/checks/psu_back_cover.py`](../../tools/checks/psu_back_cover.py)): no overlap with the new rear
+  bracket or the supply, his two long screws line up with the two holes, and the cover ends 5 mm short of the Y
+  motor cage's rear end, 11.3 mm further back than on his supports. His files are exported pulled apart along
+  the supply; that script says by how much. **Not checked:** his IEC support, which I have not seen.
 
 ## Where the supply ends up
 
@@ -164,7 +168,7 @@ PETG, no supports. Nothing in any of the four leans over the bed.
 - Nothing is printed.
 - Where the accelerometer sits and how far down it hangs; kevin's own carriage and belt against the model's.
 - Where the supply's front end is now on kevin, and what stands behind its rear end, which goes 11.3 mm back.
-- His back cover, IEC support and side door on the rear bracket.
+- His IEC support on the back cover (the cover and the side door are checked, see above).
 - The supply's thread depth for the M3 screws: the plate is 5 mm as his, so the screws in use now fit.
 - How steady the camera is. The cap sits on the end of the front bracket, a seat 9.8 mm wide, held by its two
   M3; a knock on the camera twists it there. The arm on the idler's M8 bolts is the stiffer of the two.
