@@ -73,6 +73,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   its M8×30, and keeps the same hinge for the 3DO camera's housing or the C920 adapter. The cable is zip-tied to
   the arm and goes under the front case to the baffle. (It had two pegs to wrap the spare cable round for an
   hour; the owner dropped them.) Unprinted.
+- **Power supply mount** (the owner, 2026-12-26: it hangs really low). `parts/psu-mount/` has two end brackets
+  that hold the UHP-350 15 mm further from the Y axis and 15 mm higher than Aldoale's supports do, on the same
+  M6 and M3 screws, and a front cap in the Y idler's manner. The supply's underside goes from 10 mm below the
+  extrusions' underside to 5 mm above it. Not checked against the accelerometer on the carriage. Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
