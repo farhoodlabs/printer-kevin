@@ -1,15 +1,17 @@
-"""kevin screen plate: the back plate of the Waveshare 4.3inch DSI LCD. It lies on the console of the front case
-(parts/front-case), tilted back 45 degrees, and closes it. The LCD's four standoffs screw to the plate from behind
-(M2.5 x 6, heads recessed); the front frame (bezel) printed earlier for this screen sits on its rim; four M3 x 25
-countersunk screws go in from the front through the bezel and the plate into hex nuts in the console's cheeks.
+"""kevin screen plate: the back plate of the Waveshare 4.3inch DSI LCD. It closes the open front of the front case
+(parts/front-case), leaning back 25 degrees between the case's two side walls. The LCD's four standoffs screw to the
+plate from behind (M2.5 x 6, heads recessed); the front frame (bezel) printed earlier for this screen sits on its rim;
+four M3 x 25 countersunk screws go in from the front through the bezel and the plate into hex nuts in four blocks on
+the case's side walls. A wedge along the plate's top edge carries the plane of the bezel's top face back down to the
+lid, whose top stops against it.
 
-Three separate mounts were drawn and dropped on 2026-12-25 (two brackets on the case, an arm on the Y idler's bolts):
-see the README.
+Until 2026-12-26 the plate lay at 45 degrees on a console in front of the case; before that three separate mounts
+were drawn and dropped (two brackets on the case, an arm on the Y idler's bolts): see the README.
 
 Coordinates. Case frame as parts/front-case/build.py: X from the bed extrusion outward, Y from the cross piece toward
-the printer's front (the case's front wall is Y = W), Z up. Screen frame as the front frame's own script: x to the
-viewer's right, y into the printer (the plate is y 0..6, the LCD in front of it at y < 0), z up the plate; the DSI
-connector is at -x. Screen frame -> case frame: X = XC - x, Y = Y0 - (y + z) k, Z = Z0 + (z - y) k, k = cos 45.
+the printer's front, Z up. Screen frame as the front frame's own script: x to the viewer's right, y into the printer
+(the plate is y 0..6, the LCD in front of it at y < 0), z up the plate; the DSI connector is at -x. Screen frame ->
+case frame, with ca, sa the cosine and sine of the tilt: X = XC - x, Y = Y0 - y ca - z sa, Z = Z0 - y sa + z ca.
 usage: build.py outdir
 """
 import sys, numpy as np, trimesh
@@ -19,17 +21,20 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from shapely import affinity
 SEG=64
-# ---- the front case
-W,H,SEAM,CT=104.0,60.0,29.16,12.17    # front wall plane, height, seam, lid chamfer (the plate lies parallel to it)
+# ---- the front case (the same numbers as parts/front-case/build.py)
+L,H,WALL,LID=138.0,60.0,5.0,3.0       # length, height, wall, lid thickness
+NOSE_Y=79.0                           # the lid's end wall reaches this far forward
+ZIN=H-LID
 # ---- where the screen sits
-XC=68.0                               # SC_X in the case script: 1.5 clear of the Y idler (X <= 5)
-Z0=30.0                               # top of the bezel at Z 65.6, under the top of the Y idler (66.5); lowest point Z -3.9
-GAP=6.0                               # between the plate's back and the lid's chamfer, for the air into the lid's slots
-k=np.sqrt(0.5)
-Y0=W+(H-CT)+GAP*np.sqrt(2)+12*k-Z0    # 138.8
-M=np.array([[-1,0,0,XC],[0,-k,-k,Y0],[0,-k,k,Z0]],float)
-def P(z,y=6.0): return (Y0-(y+z)*k, Z0+(z-y)*k)          # case (Y, Z) of a screen-frame point
-def Q(Y,Z): return (((Y0-Y)-(Z-Z0))/(2*k), ((Y0-Y)+(Z-Z0))/(2*k))   # screen (y, z) of a case point
+TILT=25.0                             # degrees back from upright
+XC=73.0                               # the plate's edge is 0.5 clear of the head of the Y idler's upper M6 bolt (X 11)
+Y0=99.0                               # the back of the LCD's board 1.7 in front of jumper plugs on the Pi's GPIO header
+Z0=34.0                               # as low as it goes with 1.1 mm of floor under the plate
+SKIN=1.1
+ca,sa=np.cos(np.radians(TILT)),np.sin(np.radians(TILT))
+M=np.array([[-1,0,0,XC],[0,-ca,-sa,Y0],[0,-sa,ca,Z0]],float)
+def P(y,z): return (Y0-y*ca-z*sa, Z0-y*sa+z*ca)          # case (Y, Z) of a screen-frame (y, z)
+def YP(Z,y): return P(y,(Z-Z0+y*sa)/ca)[0]               # case Y of the plane y = const at height Z
 # ---- the screen and its bezel (Waveshare's model and the front frame's script)
 OUT=(61.5,-34.6,36.0,3.0)             # bezel outline: half width, bottom, top, corner chamfer
 LCD_HOLES=[(sx*49.65,sz*30.90) for sx in(-1,1) for sz in(-1,1)]   # M2.5 standoffs, 4 tall
@@ -37,7 +42,7 @@ BEZEL=[(sx*56.5,sz*24.0) for sx in(-1,1) for sz in(-1,1)]         # the bezel's 
 BEZEL_FRONT=-14.34                    # the bezel's face: an M3 x 25 flat head ends at y 10.7
 DSI=(-52.0,-47.2,11.2,1.68)           # connector: x range, half length along z, how far it stands behind the plate's face
 T=6.0                                 # plate thickness
-NUT_Y=(7.8,10.5)                      # hex nut slot in the cheeks: 1.8 of plastic in front of the nut
+NUT_Y=(7.8,10.5)                      # the case's lower nuts (M3 x 25); the upper pair are M3 x 30, nuts at y 12.8..15.5
 
 def cs(poly):
     out=[]
@@ -65,18 +70,29 @@ rim=chamf(-w,zb,w,zt,c).difference(sbox(-52.4,zb-1,52.4,-34.05))      # the LCD'
 window=chamf(-45.5,-26.0,45.5,26.0,8.0)                                # wider than the old mount's four windows together
 notch=sbox(DSI[0]-1.0,-DSI[2]-0.6,-45.4,DSI[2]+0.6)                    # round the DSI connector, open to the window: the
                                                                        # ribbon leaves backward and turns inward
-plate=prism_y(rim.difference(window).difference(notch),0,T)
+plugs=sbox(45.4,-8.0,51.0,14.0)                                        # the same on the other side, open to the window, where
+                                                                       # jumper plugs stand on the first pins of the Pi's GPIO header
+plate=prism_y(rim.difference(window).difference(notch).difference(plugs),0,T)
 for x,z in LCD_HOLES:
     head=Point(x,z).buffer(2.75,32)
     if z<0: head=unary_union([head,sbox(x-2.75,z-6,x+2.75,z)])        # 0.4 from the bottom edge: the pocket opens through it
     plate=plate-cyl_y(x,z,-1,T+1,1.45)-prism_y(head,3.0,T+1)
 for x,z in BEZEL: plate=plate-cyl_y(x,z,-1,T+1,1.7)
 
+# ---------------- in the case: the wedge on the top edge, and the lower back edge cut level
+Minv=np.linalg.inv(np.vstack([M,[0,0,0,1]]))[:3]
+zt=OUT[2]; ROOF_Y=P((Z0+zt*ca-H)/sa,zt)[0]               # where the plane of the bezel's top face meets the lid's top (Z = H)
+ya=ROOF_Y+0.25; roofZ=lambda Y: P((Y0-zt*sa-Y)/ca,zt)[1]
+wedge=prism_x(Polygon([(ya,ZIN+0.3),(ya,roofZ(ya)),P(T-0.5,zt),(YP(ZIN+0.3,T-0.5),ZIN+0.3)]),XC-OUT[0]-0.3,L-WALL-0.7).transform(Minv)   # 0.2 from the lid's top on either side
+for x,z in LCD_HOLES:
+    if z>0: wedge=wedge-cyl_y(x,z,T-0.6,T+14,2.9)        # the two upper standoff screws are reached through the wedge
+plate=(((plate+wedge).transform(M)^halfspace((0,0,-1),-(SKIN+0.3)))             # nothing lower than 0.3 above the floor skin
+       -box(L-WALL-0.2,0,0,L,NOSE_Y+0.05,100)).transform(Minv)                     # and nothing over the top of the lid's end wall
+
 def Tm(m):
     g=m.to_mesh(); return trimesh.Trimesh(np.asarray(g.vert_properties)[:,:3],np.asarray(g.tri_verts),process=True)
 out=sys.argv[1]
-Minv=np.linalg.inv(np.vstack([M,[0,0,0,1]]))[:3]
-flat=lambda dy: np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,-dy]],float)   # screen frame -> on the bed: x, -z, y - dy
+flat=lambda dy: np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,-dy]],float)   # screen frame -> on the bed: x, -z, y - dy (the plate's front face down)
 for name,m,dy in(('plate',plate.transform(M),0.0),):
     t=Tm(m); print(f'{name:8s} watertight {t.is_watertight} bodies {len(t.split(only_watertight=False))} vol {t.volume/1000:.1f} cm3 '
                    f'case-frame bounds {np.round(t.bounds,2).tolist()}')
@@ -89,4 +105,4 @@ def fb(x0,y0,z0,x1,y1,z1): return Tm(box(x0,y0,z0,x1,y1,z1).transform(M))
 lcd={'pcb':fb(-53,-5.6,-34.0,53,-4.0,34.0),'panel':fb(-53,-12.14,-34.36,53,-5.6,33.9),'dsi':fb(DSI[0],-4.0,-DSI[2],DSI[1],DSI[3],DSI[2])}
 for i,(x,z) in enumerate(LCD_HOLES): lcd['standoff%d'%i]=Tm(cyl_y(x,z,-4.0,0.0,2.5).transform(M))
 import pickle
-pickle.dump(dict(lcd=lcd,M=M,XC=XC,Y0=Y0,Z0=Z0,BEZEL=BEZEL,T=T,NUT_Y=NUT_Y,BEZEL_FRONT=BEZEL_FRONT),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(lcd=lcd,M=M,XC=XC,Y0=Y0,Z0=Z0,TILT=TILT,BEZEL=BEZEL,T=T,NUT_Y=NUT_Y,BEZEL_FRONT=BEZEL_FRONT,ROOF_Y=ROOF_Y),open(f'{out}/ref.pkl','wb'))

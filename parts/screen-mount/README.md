@@ -1,58 +1,74 @@
-# Screen plate for the front case's console
+# Screen plate for the front case
 
-The back plate of kevin's Waveshare 4.3" DSI screen. It lies on the console of the [front case](../front-case/),
-tilted back 45°, and closes it. **Unprinted.** Checked in the model only.
+The back plate of kevin's Waveshare 4.3" DSI screen. With the screen and its front frame it closes the open front
+of the [front case](../front-case/), leaning back 25° between the case's two side walls. **Unprinted.** Checked in
+the model only.
 
 | File | What |
 |---|---|
-| `kevin-screen-plate.stl` | The plate, as it prints (screen side on the bed), 123 × 70.6 × 6 mm |
-| `preview.png` | The case with its console and the screen on it |
+| `kevin-screen-plate.stl` | The plate, as it prints (screen side on the bed), 123.3 × 70.6 × 16.6 mm |
+| `preview.png` | The plate from both sides, and the plate, screen and front frame in front of the case |
 | `build.py` | Draws it: `build.py outdir` (needs `manifold3d`, `shapely`, `trimesh`) |
 
 ![preview](preview.png)
 
 ## How it goes together
 
-- The screen's four standoffs screw to the plate from behind (4 × M2.5×6, heads recessed).
+- The screen's four standoffs screw to the plate from behind (4 × M2.5×6, heads recessed). The upper two are
+  reached through two 5.8 mm holes in the wedge.
 - The front frame (bezel) already printed for this screen sits on the plate's rim. It is not in this repository.
-- 4 × M3×25 countersunk screws (×30 also fits) go in from the front, through the frame and the plate, into
-  4 × M3 hex nuts in the console's cheeks. They replace the frame's M3×20 screws and square nuts.
-- Nuts: the two in the cheek away from the idler slide in from outside. The two in the cheek by the idler slide in
-  from the middle of the plate's height, before the plate goes on.
+- The three go into the case's open front together, square to the screen's face, onto four blocks on the case's
+  side walls. Countersunk screws go in from the front, through the frame and the plate, into M3 hex nuts in the
+  blocks: 2 × M3×25 in the lower pair, 2 × M3×30 in the upper pair. They replace the frame's M3×20 screws and
+  square nuts.
+- Nuts first: the lower two slide into their blocks sideways, from the middle of the open front; the upper two
+  drop into their blocks from the top. The wedge covers the upper slots once the plate is on.
+
+## The plate
+
+- 6 mm thick, the front frame's outline, with a window behind the LCD's board for air and the ribbon.
+- A notch each side of the window: one round the DSI connector, one where jumper plugs stand on the first pins
+  of the Pi's GPIO header.
+- A wedge along the top edge, on the back. Its top is in the plane of the front frame's top face and comes down
+  to the lid's top 29 mm behind the frame's face; the lid's top stops against it. It prints as a ramp on the
+  plate's back, no supports.
+- The lower back edge is cut level, 1.4 mm above the extrusions' underside, over a 1.1 mm skin of the case's
+  floor.
 
 ## Where the screen ends up
 
 | | |
 |---|---|
-| Tilt | 45°, read from the mount on the machine now |
-| Top of the front frame | 64.2 mm above the extrusions' underside: 4.2 mm above the lid, 2.3 mm below the Y idler's top |
-| Lower edge of the front frame | 5.5 mm above the extrusions' underside, 22 mm above the table on his 16.5 mm feet |
-| Lowest point | the console's floor, level with the case's floor |
-| Front of the frame | 68 mm in front of the case's front wall, 44 mm past the Y idler |
-| Beside the Y idler | 1.5 mm (the frame), 2.5 mm (the console's cheek) |
+| Tilt | 25° back from upright. The mount on the machine now is 45° |
+| Top of the front frame | 71.8 mm above the extrusions' underside: 11.8 mm above the lid, 5.3 mm above the Y idler's top, 21 mm under the bed |
+| Lower front edge of the front frame | 8.7 mm above the extrusions' underside, 25 mm above the table on his 16.5 mm feet |
+| Lowest point | the case's floor |
+| Front | the case's foot, under the frame, is 0.6 mm behind the Y idler's face and 23.4 mm in front of where the case's front wall was |
+| Beside the Y idler | the frame is 6.5 mm from it, behind the case's side wall |
+| Beside the head of the idler's upper M6 bolt | 0.5 mm (the plate's edge) |
 
 ## The DSI ribbon
 
-- **In the console:** out of the screen's connector, a turn inward along the back of the plate, a 45° fold, and
-  25 mm across to a notch in the lower edge of the lid's front wall, 91 to 111 mm from the bed extrusion.
-- **In the case:** over the Pi's Ethernet socket (the notch is 6 mm tall for that), back to the middle of the
-  board, a second 45° fold, along the board above the USB sockets, and down into the Pi's display socket.
-- **Length:** about 210 mm by that route, so a 250 or 300 mm ribbon (15 conductors, 1 mm pitch).
+All inside the case: out of the screen's connector, along the back of the LCD's board inside the plate's window,
+back over the Pi across GPIO pins 13 to 26, then across to the Pi's display socket. About 155 mm, so a 200 mm
+ribbon (15 conductors, 1 mm pitch).
 
-The ribbon itself is not modelled, only the openings and the space it passes through. Which way its contacts end
-up facing after two folds has not been worked out.
+The ribbon itself is not modelled, only the space it passes through. Which way its contacts end up facing after
+the folds has not been worked out.
 
 ## What was tried first
 
-All on 2026-12-25, none printed: a bracket on a 14 mm bar on the case's front wall ("not designed around the
-load", the owner); a heavier bracket wrapping under the case ("chonky"); an arm on the Y idler's two bolts
-(rejected with the case round it). Each treated the screen as something to hang on a finished case. The console
-makes it part of the case.
+None printed. On 2026-12-25: a bracket on a 14 mm bar on the case's front wall ("not designed around the load",
+the owner); a heavier bracket wrapping under the case ("chonky"); an arm on the Y idler's two bolts (rejected
+with the case round it); a console on the case's bottom, with the screen at 45° on it, 44 mm past the idler
+("hanging way off the front like that is gross", 2026-12-26). Each kept the case's front wall and put the screen
+in front of it. Now the screen is the front wall.
 
 ## Not checked
 
 Fit on the printed front frame and the screen (the plate's holes and outline are taken from the scripts that drew
-the mount and frame in use now); the ribbon's folds on the real parts; kevin's own feet.
+the mount and frame in use now); the 0.5 mm each side between the frame and the case's side walls; the ribbon's
+folds on the real parts; kevin's own feet.
 
 ## Licence
 

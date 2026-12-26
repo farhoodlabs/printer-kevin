@@ -59,6 +59,15 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   lies on it at 45°. No arm, no bracket, nothing on the idler, nothing below the case's floor. Power comes up
   through the console's floor at the front corner by the bed extrusion. The case beside the idler is back where it
   was. Unprinted.
+- **Screen set into the front case** (the owner, 2026-12-26: the console was "hanging way off the front"). The
+  case has no front wall now. Its two side walls run forward from where the Y idler starts, and the screen's
+  plate, the LCD and the front frame close the front between them, leaning back 25° where the mount in use is
+  45°. The case's foot is 0.6 mm behind the idler's face (the console reached 44 mm past it), the screen's top is
+  11.8 mm above the lid, and nothing is lower than the case's floor. The lid's row of fifteen slots went with its
+  front edge: the air comes in through twelve slots in the floor under the screen's foot. The power opening is
+  in the floor in front of the Pi's edge. The upper pair of the front frame's screws are M3×30. The DSI ribbon
+  stays inside the case and lies across GPIO pins 13 to 26, which is clear of what kevin has on the header as
+  long as the filament sensor's 3.3 V is on pin 1 and a relay stays off GPIO27. Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
