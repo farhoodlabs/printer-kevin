@@ -4,9 +4,9 @@ An arm that holds a webcam in front of the bed from the two M8 bolts in the fron
 optional: the front case and the screen do not need it. Drawn 2026-12-26. **Unprinted.** Checked in the model only.
 
 Later the same day the power supply's front cap got an arm of its own
-([`../psu-mount/`](../psu-mount/), `kevin-psu-front-cap-camera.stl`), which the owner asked for as the more
-seamless way. This arm stays as the other way to hold the camera: bolted to the frame, and 12 mm from the bed's
-centre line where that one is 81 mm. Use one or the other.
+([`../psu-mount/`](../psu-mount/), `kevin-psu-cap-camera-arm.stl`, on two screws in the cap's face), which the
+owner asked for as the more seamless way. This arm stays as the other way to hold the camera: bolted to the
+frame, and 12 mm from the bed's centre line where that one is 69 mm. Use one or the other.
 
 | File | What |
 |---|---|
