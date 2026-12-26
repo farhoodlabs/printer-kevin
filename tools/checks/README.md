@@ -16,6 +16,7 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build "Back cover.stl" "Side door whit logo RatRig.stl"` | Aldoale's back cover and side door on the new rear bracket | His two files, Printables 298752 |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
 | `camera_arm.py` | `camera_arm.py out/camera-arm-build out/front-case-build out/screen-mount-build bezel-frame.stl parts/psu-mount/ratrig-y_idler.stl` | The arm on the idler against the idler, the front case, the screen and the bed; both M8; a C920 at each tilt | The screen's printed front frame |
+| `case_on_frame.py` | `case_on_frame.py out/front-case-build out/rear-case-build out/screen-mount-build [his-case.model]` | Each bottom moved 6 mm from its place in the six directions, and the front bottom along its way on, against the corner plate and its bolt heads, the extrusions, the joining plate, the cast bracket, the side leg and the idler; each lid raised 45 mm against the same; the cable baffle seated and pulled out; its four screws in their holes. Exits non-zero if a lid is held by anything but the seated baffle or the front bottom's way on meets anything | Nothing for the frame. Squirrelbrain's case file for the baffle; without it that part is reported as skipped |
 | `front_case_nuts.py` | `front_case_nuts.py out/front-case-build [older-assembled-bottom.stl]` | Pushes a nut into each of the bottom's fifteen seats (lid, screen, Pi, relay), along the floor for the relay's four; lifts it out; tries to turn it and pull it through once seated; measures each slot's depth and its mouth in the file; says which nuts lie under a board. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare: `assembled-bottom.stl` from an older `build.py` |
 | `rear_case_nuts.py` | `rear_case_nuts.py out/rear-case-build [older-build-frame-bottom.stl]` | Pushes an M3 nut into each of the bottom's eight seats, along the floor for the board's four, and tries to turn it once seated. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare, built from an older `build.py` |
 | `rear_case_fans.py` | `rear_case_fans.py out/rear-case-build` | The three lid fans against lid, bottom, board and drivers; lid removal; distances to heatsinks and plugs | The `rtree` package for the distance lines |
@@ -30,7 +31,7 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
   92 parts from it.
 - **The screen's front frame** is `waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl`, the frame already printed
   for kevin's screen. It is not in this repository.
-- **Squirrelbrain's case file**, for `frame_artefacts.py` only: `3D/3dmodel.model` unzipped from his
+- **Squirrelbrain's case file**, for `frame_artefacts.py` and for the baffle in `case_on_frame.py`: `3D/3dmodel.model` unzipped from his
   `V-Minion_Case_1.0.3mf` ([Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure)).
 
 `psu_mount.py` uses neither: its frame is a handful of boxes with the numbers of
@@ -60,6 +61,10 @@ Lines that are not zero, and why:
 - `psu-back-cover`: the cover against the supply and the plate grown by 0.2 mm and more. It is a sliding fit;
   the line shows how close.
 - `rear-case-fans`: stops after the overlap lines, for want of `rtree`.
+- `case-on-frame`: the lines marked "expected" are meant: the baffle in its seat holds both lids, which is why
+  it comes out first, and the Y endstop switch would hold the rear lid if kevin still has one. The front
+  bottom meets something in every direction, and its way on with the idler's bolts left in meets them: that is
+  why they come out. Its way on with them out shares nothing.
 - `front-case-nuts`: "the same way with the Pi and relay fitted" is not zero for the relay's nuts and three of
   the Pi's: those lie under their boards and go in first. The second half is the bottom built from the script
   before the slots were redrawn; its four relay seats fail on purpose, a nut on the floor meets the post.

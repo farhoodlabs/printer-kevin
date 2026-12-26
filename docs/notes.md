@@ -98,6 +98,12 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **Front case, the same nut slots** (2026-12-26, the owner's instruction). All fifteen slots of the bottom (lid,
   relay, Pi, screen) are deeper and open out toward their mouths, and the relay's sit on the floor, which makes
   its screws M3×8. Unprinted, as the whole front case is.
+- **Cases against the frame's own hardware** (2026-12-26, issue #28). `tools/checks/case_on_frame.py` moves each
+  bottom from its place and lifts each lid against the corner plate, its bolt heads, the extrusions, the cast
+  bracket and the idler. Three things changed: the front lid is notched round the corner plate's two upper bolt
+  heads, which held it down; the front bottom's wall steps out 7 mm behind the idler, without which it could not
+  be put on; the rear case's two rear baffle insert holes are cut through the lid-screw block that closed them
+  (the printed bottom has the closed one: M3×6 there). Both lids need the cable baffle out of its seat first.
 - **Power supply: nuts and leads** (2026-12-26, the audit's issues #24 and #25). The UHP-350's mountings are open
   slots, not threads (Mean Well's drawing): the plates now hold a hex nut at each, slid in from the plate's end,
   and the screws are M3×8 from the supply's cover side. Its DC leads leave through its front end, which the

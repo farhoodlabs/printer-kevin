@@ -159,6 +159,24 @@ Now, in all eight seats of the bottom:
 model, and says of the printed bottom that its four board seats fail: the nut meets the step 3 mm out.
 **Not printed in this form.** Whether it is now easy with real nuts is not known.
 
+## Getting it on the frame, the lid off, and the baffle's screws (2026-12-26)
+
+From [`tools/checks/case_on_frame.py`](../../tools/checks/case_on_frame.py), which tests both cases against the
+frame's own hardware:
+
+- **The bottom** slides on and off rearward, away from the cross piece, with every frame bolt in place.
+- **The lid** lifts straight up once the cable baffle is out of its seat (its four screws out, the baffle pulled
+  3.5 mm outward): its flange is keyed into the seat in both halves, as on his. The corner plate's upper bolt
+  heads are in the owner's cable cutout and do not hold it.
+- **The Y endstop switch**, in Squirrelbrain's model, stands over the lid's corner by the bed extrusion and
+  stops the lid 4 mm up. kevin homes without it. Whether the switch is still on the machine is not known; if it
+  is, it comes off first.
+- **The baffle's two rear insert holes were closed at their inner ends.** The lid-screw block at the baffle end
+  stands 1.5 mm in front of them and was drawn after they were cut, so an M3×8 through the baffle's flange
+  bottomed out 1.5 mm early: one hole in the bottom, one in the lid. They are cut through the block's edge now.
+  **The bottom printed on 2026-12-26 has the closed hole** (the lower one nearer the rear wall): use an M3×6
+  there, or drill it 1.5 mm deeper.
+
 ## Print
 
 PETG, no supports. The fan shelves and their boxes print as 45° overhangs, as the lid's chamfer already does.

@@ -201,6 +201,40 @@ machine**)
   opened-out roofs.
 - Not done: the relay's posts are still drawn for the HiLetgo module (issues #22 and #29 question it).
 
+**C9. Front lid notched round the corner plate's upper bolts** (2026-12-26, issue #28, **model only**)
+- The audit found that the head of the corner plate's upper bolt (130 mm out, 45 mm up) held the lid down from
+  2 mm of lift. The lid had a closed 12 mm hole over it, as his has; it had only ever been lifted against my own
+  parts. The owner: "do 28".
+- Lifting it against all of the frame's hardware found a second head, 75 mm up on the same plate, which stopped
+  it at 11 mm.
+- Decided: the lid's corner is notched through its whole height round both heads. The lid cannot leave any other
+  way: the bottom's nose and the screen stand in front of it.
+- Rejected: opening the hole down to the seam only, which the issue proposed and which was tried first; the
+  upper head still held the lid.
+- Kept as his: the cable baffle's flange is keyed into the seat in both halves, so the baffle comes out of its
+  seat before the lid comes off. Documented, not changed.
+- Evidence: [`case-on-frame`](../tools/checks/results/2026-12-26-case-on-frame.txt).
+
+**C10. Front bottom: the step round the idler moved back, so that it can be put on** (2026-12-26, **model only**)
+- Not asked for. The same check moved the bottom from its place and found it shut in on all six sides, with
+  the bolts in or out: it had never been tested for going on. As drawn it could not be fitted to the frame.
+- Decided, by me: the wall steps out round the idler 7 mm behind it, not 1 mm. The bottom can then stand 6 mm
+  forward of its place beside the idler and slide back onto the corner plate's three lower bolt heads. The
+  idler's two M6 on that side come out first and go back through their holes. The README has the five steps.
+- **Weak:** on the way in the bottom passes between the idler's flange and the side leg with 0.3 and 0.2 mm.
+  The case is his length, 139.5 mm, in a 140 mm gap. Tipping the outer end over the 20 mm leg avoids it; that is
+  not modelled.
+- Not done: a way on that leaves every bolt in place. It would need the walls opened under each head.
+
+**C11. Rear case: the baffle's rear insert holes cut through the lid-screw block** (2026-12-26, **model only**)
+- Not asked for. The check puts the baffle's four M3×8 in their holes: in the rear case two met plastic. The
+  lid-screw block at the baffle end (C5) stands 1.5 mm in front of the seat's two rear insert holes and was
+  added after they were cut.
+- Decided: cut the four holes again after the blocks.
+- **The bottom printed on 2026-12-26 has the closed hole.** An M3×6 fits it, or 1.5 mm more with a drill.
+- Also recorded there: the rear bottom slides on with every bolt in place; the rear lid needs the baffle out,
+  and the Y endstop switch off if kevin still has it.
+
 ## Driver cooling
 
 **F1. A clip on the heatsinks, friction only** (2026-12-25, **printed and on the machine**)
@@ -362,6 +396,9 @@ Listed together because an audit should find them easily.
 
 | What | Corrected in |
 |---|---|
+| The front lid was only ever lifted against my own parts: two of the frame's bolt heads held it down (C9) | #39 |
+| The front bottom was never tested for going on, and as drawn it could not (C10) | #39 |
+| Rear case: the lid-screw block closed the inner ends of two of the baffle's insert holes (C11) | #39 |
 | X direction inverted on a wrong diagnosis | `printer-configs` #19 |
 | Notes and README said the extruder was a Sherpa Mini; it is an Orbiter 2 | #9 |
 | Nut pockets turned 30° the wrong way; three nut slots with no way in | #7 |
@@ -391,6 +428,8 @@ the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter
 - The height of kevin's feet (the models use Squirrelbrain's 16.5 mm).
 - How tall the jumper plugs on the Pi's header are, and how the screen's ribbon folds (S5).
 - What went wrong assembling the printed rear case bottom (C6).
+- Whether the Y endstop switch is still on kevin: in the model it stands over the rear lid's corner (C11).
+- Whether the front bottom goes on by hand; its way on has 0.3 and 0.2 mm at one point (C10).
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
 
 **Not decided by the owner:**
@@ -444,6 +483,7 @@ changes").
 | #36 | Rear case: nut slots redrawn after the first print | C7 |
 | #37 | Supply held by nuts in the plates; a chamber in the cap for the DC leads | P10, P11 |
 | #38 | Front case: the same nut slots | C8 |
+| #39 | Cases on the frame: front lid notch, front bottom's way on, rear baffle insert holes | C9, C10, C11 |
 
 `printer-configs`, this period:
 

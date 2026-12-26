@@ -1,14 +1,14 @@
 == front-case/build.py: exit 0, 1 s
-   kevin-front-case-bottom.stl                identical bytes  faces 21870 vol 143067.1 mm3 size [139.5, 127.42, 60.0]
-   kevin-front-case-top.stl                   identical bytes  faces 5218 vol 45724.3 mm3 size [139.5, 78.8, 30.84]
+   kevin-front-case-bottom.stl                identical bytes  faces 21878 vol 142638.9 mm3 size [139.5, 127.42, 60.0]
+   kevin-front-case-top.stl                   identical bytes  faces 5026 vol 44178.7 mm3 size [139.5, 78.8, 30.84]
 == rear-case/build.py: exit 0, 1 s
-   kevin-rear-case-bottom.stl                 identical bytes  faces 8982 vol 151823.4 mm3 size [136.0, 139.5, 57.0]
-   kevin-rear-case-top.stl                    identical bytes  faces 35102 vol 87827.5 mm3 size [136.0, 139.5, 30.84]
+   kevin-rear-case-bottom.stl                 identical bytes  faces 9098 vol 151805.9 mm3 size [136.0, 139.5, 57.0]
+   kevin-rear-case-top.stl                    identical bytes  faces 35216 vol 87810.0 mm3 size [136.0, 139.5, 30.84]
 == screen-mount/build.py: exit 0, 0 s
    kevin-screen-plate.stl                     identical bytes  faces 4220 vol 27509.8 mm3 size [123.3, 70.6, 16.6]
 == camera-arm/build.py: exit 0, 0 s
    kevin-camera-arm.stl                       identical bytes  faces 3154 vol 39433.6 mm3 size [34.65, 106.0, 65.0]
-== psu-mount/build.py: exit 0, 0 s
+== psu-mount/build.py: exit 0, 1 s
    kevin-psu-bracket-front.stl                identical bytes  faces 2846 vol 23687.6 mm3 size [47.0, 63.75, 28.0]
    kevin-psu-bracket-rear.stl                 identical bytes  faces 2774 vol 25804.0 mm3 size [47.0, 63.75, 36.3]
    kevin-psu-cap-camera-arm.stl               identical bytes  faces 3438 vol 27035.7 mm3 size [22.0, 103.95, 16.98]

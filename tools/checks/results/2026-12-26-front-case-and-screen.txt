@@ -1,4 +1,4 @@
-BOTTOM: bodies 1, 143.1 cm3, X 0.0..139.5, Y 0.0..127.4, Z 0.0..60.0 | LID: bodies 1, Y to 78.8 | PLATE: bodies 1, Z 1.4..66.6
+BOTTOM: bodies 1, 142.6 cm3, X 0.0..139.5, Y 0.0..127.4, Z 0.0..60.0 | LID: bodies 1, Y to 78.8 | PLATE: bodies 1, Z 1.4..66.6
 overlaps mm3: BOTTOM x lid 0.000 x plate 0.000 x front frame 0.000 x LCD 0.000 | lid x plate 0.000 x front frame 0.000 x LCD 0.000 | plate x LCD -0.000 | Pi x plate 0.000 x front frame 0.000 x LCD 0.000
   lid raised  1: x BOTTOM 0.000 x plate 0.000 x front frame 0.000
   lid raised 10: x BOTTOM 0.000 x plate 0.000 x front frame 0.000
@@ -27,6 +27,6 @@ CASE: Pi parts worst x BOTTOM 0.000 x lid 0.000 x relay 0.000 | relay x BOTTOM 0
   Pi out with the screen off: raised 2 0.000, 12 0.000; then slid toward the baffle at 12 up: 3 0.000, 6 0.000, 9 0.000; then raised at 9 over: 20 0.000, 30 0.000, 45 0.000 (x BOTTOM) | straight up 30: 172.001
   Pi raised 12 with the screen on: x plate 3.124 x LCD 0.000
   power: four 4.5 mm wires up through the floor at X 25..39 Y 95..105: x BOTTOM 0.000 x plate 0.000 x LCD 0.000 x Pi 0.000 | then back under the Pi: x BOTTOM 0.000 x Pi 0.000 x plate 0.000 | tie-down x Pi 0.000
-BOTTOM as printed: [139.5 127.4  60. ] mm, on the bed 14880 mm2, other faces flatter than 45 deg 883 mm2
-LID as printed: [139.5  78.8  30.8] mm, on the bed 7295 mm2, other faces flatter than 45 deg 93 mm2
+BOTTOM as printed: [139.5 127.4  60. ] mm, on the bed 14844 mm2, other faces flatter than 45 deg 916 mm2
+LID as printed: [139.5  78.8  30.8] mm, on the bed 7191 mm2, other faces flatter than 45 deg 44 mm2
 PLATE as printed: [123.3  70.6  16.6] mm, on the bed 3644 mm2, other faces flatter than 45 deg 7 mm2

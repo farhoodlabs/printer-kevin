@@ -188,6 +188,13 @@ for x,y,ang,back,z0,front in POSTS:
     bottom=bottom-cyl(x,y,48.5,ZIN+1,1.7)-nut_trap(x,y,50.1,ang,front+0.1,up=0.8,down=0.8,what='lid')      # roof of the slot where it was, at 53.1
     top=top-lid_boss(x,y,ang,back,z0,grow=0.3,front=front)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
 bottom=bottom-prism_z(riser,SEAM,H+1)             # the block by the riser cutout stops at the cutout
+# The lid-screw block at the baffle end stands 1.5 mm in front of the baffle seat's two rear insert holes, and it was added after
+# they were cut, so it closed their inner ends: an M3 x 8 through the baffle's 3 mm flange bottomed out 1.5 mm early. The four
+# holes are cut again here, through the block's edge. (Found 2026-12-26 by tools/checks/case_on_frame.py; the BOTTOM printed that
+# day has the closed hole: use an M3 x 6 there, or drill 1.5 mm deeper.)
+for sy in(-16,16):
+    for sz in(-16,16):
+        ih=cyl_x(GLAND_Y+sy,GLAND_Z+sz,L-6.5,L+3,2.0); bottom=bottom-ih; top=top-ih
 
 # ---------------- lid: three 25 mm fans behind the vent slots, aimed at the drivers (the owner, 2026-12-25)
 # The slotted chamfer is at 45 degrees straight above the driver row, so a fan lying against it points at the heatsinks.

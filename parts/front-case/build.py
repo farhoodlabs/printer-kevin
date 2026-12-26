@@ -46,7 +46,10 @@ CUT=[(0,0),(37.5,0),(36,1.5),(36,8.5),(33.41,8.5),(8,33.91),(8,36.5),(1.5,36.5),
                                     # the bracket above the seam; below the seam the corner stays square, as his
 SETX,SET=54.0,4.0                   # corner plate on the stem's face from X 55, 3 thick: wall stands 4 off (as his)
 PLATE_BOLTS=[(70.0,0),(100.0,0),(130.0,0),(130.0,1)]   # M6 heads on that plate, reaching 9 from the stem
-IDY,IDX=79.0,IDX0                   # Y idler from Y 80, 5 proud of the bed extrusion
+IDY,IDX=73.0,IDX0                   # Y idler from Y 80, 5 proud of the bed extrusion. The wall steps out round it 7 behind its rear
+                                    # face, so that the BOTTOM can stand 6 forward of its place beside the idler and then slide back
+                                    # onto the corner plate's bolt heads. Until 2026-12-26 the step was 1 behind the idler (79), and
+                                    # the BOTTOM could not be put on: tools/checks/case_on_frame.py
 IDLER_BOLTS=[(90.0,0),(90.0,1)]     # its M6 heads, reaching 11 from the bed extrusion
 M5_STEM=[(41.0,0)]                  # M5 into the stem's lower slot, where his is
 M5_BASE=[(23.0,0),(70.0,0)]         # two into the bed extrusion's lower slot (his: 23 and 93; the idler is in the way of 93)
@@ -195,7 +198,8 @@ for y,i in IDLER_BOLTS:
     c_=cyl_x(y,T_SLOTS[i],IDX-1,IDX+WALL+0.3,6.0); case=case-c_; holes=holes+c_
 
 # ---------------- split: the two frame-side walls and the diagonal are full height on the BOTTOM
-full_plan=unary_union([sbox(MOON[1],0,123.0,SET+WALL),sbox(0,38+WALL,IDX+WALL,NOSE_Y)])   # each stops short of the frame-bolt hole in the upper slot, so no lip is left over it   # the stem-side wall is the BOTTOM's only past the half-moon; the short piece before it hangs from the lid, as his
+FULL_X1=123.0                        # where the BOTTOM's full-height wall on the cross piece ends
+full_plan=unary_union([sbox(MOON[1],0,FULL_X1,SET+WALL),sbox(0,38+WALL,IDX+WALL,NOSE_Y)])   # each stops short of the frame-bolt hole in the upper slot, so no lip is left over it   # the stem-side wall is the BOTTOM's only past the half-moon; the short piece before it hangs from the lid, as his
 low=box(-5,-5,-5,L+10,YF+10,SEAM)
 def nose(g): return box(-5,NOSE_Y-g,SEAM-0.01,L+10,YF+10,H+40)     # everything from NOSE_Y forward is the BOTTOM's, to the top
 bottom=case^(low+prism_z(full_plan,SEAM-0.01,ZIN)+nose(0))
@@ -203,6 +207,14 @@ top=case-(low+prism_z(full_plan.buffer(CL,join_style=2),SEAM-0.01,ZIN)+nose(CL))
 top=top+box(SC_X-hw+1.0,ROOF_Y-2.0,ZIN-5.0,L-WALL-1.0,ROOF_Y,ZIN+0.01)   # a rib 2 x 5 under the lid's free front edge
 top=top-box(L-WALL-0.6,ROOF_Y+0.3,SEAM-1,L-WALL+1.5,NOSE_Y,ZIN)            # the lid's end wall is 1.5 thinner (and without the pad behind
                                                                           # the baffle seat) beside the screen's upper block
+
+# The corner plate's upper bolts (X 130, Z 45 and 75) stand 9 off the cross piece, over the lid's wall, and the lid can only come
+# off upward: the nose and the screen are in front of it. So the lid has no wall and no top there: a notch through its whole
+# height from the end of the BOTTOM's full-height wall to 0.6 past the heads, 1 deeper than the wall. The 2.4 mm left at the
+# corner closes the end face. (Until 2026-12-26 the lid had a closed 12 mm hole over the lower head, as his: that head held
+# the lid down from 2 mm of lift and the one above it from 11 mm. Issue #28. The rear lid has the owner's cable cutout there.)
+NOTCH=(FULL_X1-1.0,PLATE_BOLTS[-1][0]+5.6,SET+WALL+1.0)        # X from, X to, Y to
+top=top-box(NOTCH[0],-5,SEAM-1,NOTCH[1],NOTCH[2],H+5)
 
 # ---------------- BOTTOM fittings
 # lid screws: three, where his are, each in a block with 3.6 mm of plastic either side of its nut and 4 above it. A and B are corbels
@@ -311,4 +323,4 @@ relay=trimesh.util.concatenate([trimesh.creation.box(bounds=[[RX-25,RY-13,FLOOR+
                                 trimesh.creation.box(bounds=[[RX+12,RY-11,FLOOR+7.6],[RX+24,RY+11,FLOOR+18]])])
 relay.export(f'{out}/ref-relay.stl')
 fan=trimesh.creation.box(bounds=[[FAN[0]-20,FAN[1]-20,ZIN-10.5],[FAN[0]+20,FAN[1]+20,ZIN-0.05]]); fan.export(f'{out}/ref-fan.stl')
-pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,IDX0=IDX0,SC=(SC_X,SC_Y0,SC_Z0,SC_T),TILT=TILT,MC=MC,SC_OUT=SC_OUT,SC_GAP=SC_GAP,SKIN=SKIN,ROOF_Y=ROOF_Y,NOSE_Y=NOSE_Y,LIP=LIP,SC_BEZEL=SC_BEZEL,SC_NUT_LO=SC_NUT_LO,SC_NUT_UP=SC_NUT_UP,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE,NUTS=NUTS,FLOOR=FLOOR),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,IDX0=IDX0,SC=(SC_X,SC_Y0,SC_Z0,SC_T),TILT=TILT,MC=MC,SC_OUT=SC_OUT,SC_GAP=SC_GAP,SKIN=SKIN,ROOF_Y=ROOF_Y,NOSE_Y=NOSE_Y,LIP=LIP,SC_BEZEL=SC_BEZEL,SC_NUT_LO=SC_NUT_LO,SC_NUT_UP=SC_NUT_UP,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE,NUTS=NUTS,FLOOR=FLOOR,NOTCH=NOTCH),open(f'{out}/ref.pkl','wb'))
