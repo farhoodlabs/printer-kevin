@@ -142,11 +142,12 @@ With the current hotend the filament's flow limit, not these numbers, sets the s
 | EVA 3 FBS/Narrow, front fixed: the hotend is held from the front of the toolhead, not through its sides | Squirrelbrain | [Printables 301153](https://www.printables.com/model/301153-eva-3_fbsnarrow-front-fixed-mod) | CC BY-NC-SA |
 | Spool holder, front mounted: two M6 screws into 3030 T-nuts, spools up to 76 mm wide, leaves the side of the extrusion free for the belted Z | DJ_Designs | [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA |
 | Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
+| Filament guide for the top of the belted Z: an arm on the Z cap with an M10 push-fit for the filament tube | Marcin Miszewski | [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC |
 | Neopixel holder that sits inside a 3030 slot | andre2000 | [Printables 343959](https://www.printables.com/model/343959-3030-extrusion-neopixel-inline-holder) | CC BY-SA |
 | PanzerObserver housing for an OV5640 strip camera (tray and cover; his mount for the X motor cage is replaced by `parts/riser-camera-mount/`). **Not fitted yet** | Biny, after Slidr | [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain |
 | Light diffuser for a 3030 slot, printed in clear filament | Biny | [Printables 294993](https://www.printables.com/model/294993-3030-slot-light-difuser) | CC BY |
 
-Licences are as each page showed them on 2026-12-25. None of these files are in this repository: get them from
+Licences are as each page showed them on 2026-12-25 (the filament guide: 2026-12-26). None of these files are in this repository: get them from
 their pages. CC BY-ND means the power supply support may be passed on only unchanged.
 
 The case fitted now is Squirrelbrain's lid, with a cable cutout added in the corner by the Z riser, on a taller
@@ -166,8 +167,8 @@ running log it draws on.
 | [`parts/rear-case/`](parts/rear-case/) | His rear case redrawn for the SKR 2 alone: driver row under the vent slots, three 25 mm fans behind the slots aimed at the drivers, a 40 mm fan in the lid | Bottom **printed** 2026-12-26 in an earlier form; its nut slots were redrawn after that. As it is now: checked in the model, **unprinted** |
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | Drawn, checked in the model, **unprinted** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **Fitted**; the 1.7 A test passed with one of the two on the drivers |
-| [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e | Drawn, **unprinted** |
-| [`parts/psu-mount/`](parts/psu-mount/) | Two end brackets that hold the UHP-350 15 mm further out and 15 mm higher than Aldoale's supports, a front cap made from Rat Rig's Y idler, solid, 15 mm from the idler, and a camera arm that screws onto the cap | Drawn, checked in the model, **unprinted** |
+| [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e. Nothing on kevin holds a GoPro-style arm since the arm on the supply's cap was removed | Drawn, **unprinted** |
+| [`parts/psu-mount/`](parts/psu-mount/) | Two end brackets that hold the UHP-350 15 mm further out and 15 mm higher than Aldoale's supports, a front cap made from Rat Rig's Y idler, solid, 15 mm from the idler and cut down to 4.5 mm beyond the supply | Drawn, checked in the model, **unprinted** |
 | [`parts/riser-camera-mount/`](parts/riser-camera-mount/) | A strip on the Z riser's front face that holds an OV5640 strip camera upright in its PanzerObserver housing at the riser's corner nearer the bed, behind a spool on the spool holder, turning about its long axis to face the bed | Drawn, checked in the model, **unprinted** |
 | [`parts/x-motor-cage-9mm/`](parts/x-motor-cage-9mm/) | Dan Cernogorsky's X motor cage for a 9 mm belt, with the two holes and nut slots that Squirrelbrain's drag chain base bolts to | Drawn, checked in the model, **unprinted** |
 | [`tools/`](tools/) | `stepbox.py`, a small STEP reader used to measure the frame; `render.py`, the renderer for the previews; `verify.py`, which rebuilds every part and compares it with the committed file; [`checks/`](tools/checks/), the clash checks and their results | |
@@ -186,7 +187,7 @@ files, with the dimensions and where each came from at the top.
 
 ## Licence
 
-- This repository's own work (notes, scripts, the fan clip, the webcam adapter, the power supply mount with its camera arm, the screen mount): GPL-3.0, see `LICENSE`.
+- This repository's own work (notes, scripts, the fan clip, the webcam adapter, the power supply mount, the screen mount): GPL-3.0, see `LICENSE`.
 - `parts/psu-mount/`'s front cap is a remix of Rat Rig's Y idler and carries their licence, CC BY-NC-SA 4.0; the
   brackets beside it are this repository's own work.
 - `parts/x-motor-cage-9mm/` is a remix of Dan Cernogorsky's 9 mm X motor cage and carries its licence, CC BY-NC-SA 4.0.

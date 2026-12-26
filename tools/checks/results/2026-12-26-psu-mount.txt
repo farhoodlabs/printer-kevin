@@ -1,22 +1,16 @@
 front bracket  x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
 rear bracket   x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
 cap            x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
-camera arm     x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
 supply         x extrusion 0.000 x idler 0.000 x Y motor cage 0.000 x its pulley 0.000 x belt 0.000 x belt mount 0.000 x carriage and its screws 0.000 x bed and prints 0.000
-between parts: front bracket x supply 0.000, rear bracket x supply 0.000, cap x supply 0.000, cap x front bracket 0.000, arm x cap 0.000, arm x supply 0.000
-cap: X -124.4..-67.2, Y 80.0..128.0, Z 0.0..66.5; clear between it and the idler 15.0 mm
-lane for the accelerometer, X -67.2..-52.2 above Z 33, supply's rear end to the cap's front: x front bracket 0.000 x rear bracket 0.000 x cap 0.000 x arm 0.000 x supply 0.000
+between parts: front bracket x supply 0.000, rear bracket x supply 0.000, cap x supply 0.000, cap x front bracket 0.000
+cap: X -112.5..-67.2, Y 80.0..128.0, Z 0.0..66.5; clear between it and the idler 15.0 mm; its outer face 4.5 mm beyond the supply's (their idler's shape: 16.4)
+cap's front face: a section 0.25 mm behind it is 1 outline(s): 0 hole(s) in the face
+lane for the accelerometer, X -67.2..-52.2 above Z 33, supply's rear end to the cap's front: x front bracket 0.000 x rear bracket 0.000 x cap 0.000 x supply 0.000
    front bracket  nearest moving part over the whole Y travel: belt mount, 1.95 mm; nearest a print can come: 31.40 mm
    rear bracket   nearest moving part over the whole Y travel: belt mount, 1.95 mm; nearest a print can come: 31.40 mm
    cap            nearest moving part over the whole Y travel: belt mount, 8.76 mm; nearest a print can come: 31.70 mm
-   camera arm     nearest moving part over the whole Y travel: bed plate, 6.27 mm; nearest a print can come: 11.70 mm
    supply         nearest moving part over the whole Y travel: belt clamp screw M3 x 25, front, 15.68 mm; nearest a print can come: 31.40 mm
    (bed plate front edge at Y 157.4 at firmware Y 185; until 2026-12-26 this check had it at 143)
-  arm pulled  1 forward off the cap: x cap 0.000
-  arm pulled 10 forward off the cap: x cap 0.000
-  arm pulled 40 forward off the cap: x cap 0.000
-  arm screw at Z 43 (M3 x 16): shank x arm 0.000, 12.0 mm of it in the cap; head x arm 0.000; a hex key 120 long in front of it x arm 0.000 x cap 0.000 x idler 0.000; the cap's hole lies in solid: 3 mm round it missing 0.111 mm3
-  arm screw at Z 55 (M3 x 16): shank x arm 0.000, 12.0 mm of it in the cap; head x arm 0.000; a hex key 120 long in front of it x arm 0.000 x cap 0.000 x idler 0.000; the cap's hole lies in solid: 3 mm round it missing 0.111 mm3
   cap screw at Z 24.75 (M3 x 35 through the bracket): shank x bracket 0.000, 10.0 mm in the cap; head x bracket 0.000 x supply 0.000; hex key behind it x supply 0.000 x brackets 0.000
   cap screw at Z 36.20 (M3 x 35 through the bracket): shank x bracket 0.000, 10.0 mm in the cap; head x bracket 0.000 x supply 0.000; hex key behind it x supply 0.000 x brackets 0.000
   brackets: four M6 (head, straight key from outside, L-key between the plates): total overlap 0.000
@@ -36,18 +30,11 @@ DC leads: chamber in the cap X -108.5..-78.5, 28 mm deep in front of the supply'
    leads 5 mm wide, out of the end and forward 16                                 x cap 0.000 x front bracket 0.000 x supply 0.000 x idler 0.000 x extrusion 0.000
    leads 10 x 10 down through the chamber                                         x cap 0.000 x front bracket 0.000 x supply 0.000 x idler 0.000 x extrusion 0.000
    leads 10 x 10 along under the cap, the lane, the idler and the extrusion to X 32 x cap 0.000 x front bracket 0.000 x supply 0.000 x idler 0.000 x extrusion 0.000
-   cap left round the chamber: outer side 15.9 mm, bracket side 11.3 mm, in front 20.0 mm, above 4.0 mm at the rear; the arm's two holes end 7.5 mm in front of it
-camera: pivot X -84.2 (69 from the bed's centre line), Y 201 (73 in front of the face), Z 112 (bed surface 98.2); a C920 spans X -131.2..-37.2
-    C920 on the adapter at -60 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at -45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at -30 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at -15 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at  +0 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at +15 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at +20 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at +25 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at +30 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 0.000 x idler 0.000
-    C920 on the adapter at +45 deg (+ = leaning toward the bed): adapter x arm 0.000, camera x arm 0.000 x cap 0.000 x bed and prints 3108.848 x idler 0.000
+   cap left round the chamber: outer side 4.0 mm, bracket side 11.3 mm, in front 20.0 mm, above 4.0 mm
+   the chamber is shut on its outer side, 2 mm:        of cap missing there: 0.000 mm3 (must be 0; it is open to the rear and below only)
+   the chamber is shut on its roof, 2 mm:              of cap missing there: 0.000 mm3 (must be 0; it is open to the rear and below only)
+   the chamber is shut on its front, 2 mm:             of cap missing there: 0.000 mm3 (must be 0; it is open to the rear and below only)
+   the chamber is shut on its bracket's side, 1.5 mm:  of cap missing there: 0.000 mm3 (must be 0; it is open to the rear and below only)
 AS PRINTED bracket-front   [47.  63.8 28. ] mm, on the bed 971 mm2; faces off the bed that are flatter than 30 deg: 87, 40 deg: 122, 45 deg: 139, 50 deg: 206 mm2
       49.7 mm2, 45 deg from flat, x 5.0..7.0 y 3.2..58.0 z 17.2..19.2
        7.2 mm2,  0 deg from flat, x 0.0..47.0 y 21.5..51.8 z 15.7..16.0
@@ -62,13 +49,6 @@ AS PRINTED bracket-rear    [47.  63.8 36.3] mm, on the bed 928 mm2; faces off th
        5.3 mm2, 45 deg from flat, x 0.0..47.0 y 9.2..9.9 z 14.7..15.2
        4.3 mm2, 29 deg from flat, x 0.0..47.0 y 10.4..43.9 z 15.2..34.8
        3.6 mm2, 29 deg from flat, x 0.0..47.0 y 40.0..40.4 z 15.2..15.6
-AS PRINTED front-cap       [57.2 66.5 48. ] mm, on the bed 2561 mm2; faces off the bed that are flatter than 30 deg: 12, 40 deg: 12, 45 deg: 12, 50 deg: 360 mm2
-     347.9 mm2, 45 deg from flat, x 4.0..53.2 y 61.5..66.5 z 0.0..5.0
-      12.3 mm2,  0 deg from flat, x 38.8..41.6 y 41.6..56.4 z 12.5..12.5
-AS PRINTED cap-camera-arm  [ 22.  113.6  19. ] mm, on the bed 1780 mm2; faces off the bed that are flatter than 30 deg: 0, 40 deg: 0, 45 deg: 189, 50 deg: 990 mm2
-     270.2 mm2, 45 deg from flat, x 0.0..2.0 y 0.0..97.9 z 0.0..2.0
-     270.2 mm2, 45 deg from flat, x 20.0..22.0 y 0.0..97.9 z 0.0..2.0
-      62.2 mm2, 45 deg from flat, x 0.0..22.0 y 79.6..81.7 z 8.7..10.6
-      62.2 mm2, 45 deg from flat, x 0.0..22.0 y 51.7..53.6 z 9.3..11.4
-      62.2 mm2, 45 deg from flat, x 0.0..22.0 y 49.6..51.7 z 9.4..11.4
-      62.2 mm2, 45 deg from flat, x 0.0..22.0 y 81.7..83.6 z 8.6..10.6
+AS PRINTED front-cap       [45.3 66.5 48. ] mm, on the bed 2069 mm2; faces off the bed that are flatter than 30 deg: 0, 40 deg: 0, 45 deg: 0, 50 deg: 388 mm2
+     281.4 mm2, 45 deg from flat, x 1.5..41.3 y 61.5..66.5 z 0.0..5.0
+     106.8 mm2, 45 deg from flat, x 0.0..1.5 y 10.0..61.5 z 0.0..1.5

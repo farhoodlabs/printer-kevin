@@ -121,6 +121,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   the lens.
 - **The camera arm on the idler is gone** (2026-12-26, the owner: "ditch the one that mounts to the Y idler").
   The camera's mount is the arm on the power supply's cap. `parts/camera-arm/` is in the history.
+- **The arm on the supply's cap is gone too, and the cap is narrower** (2026-12-26, the owner: "remove the old
+  camera mount off the front of the uhp350, cleanup unnecesary holes!" and "why is the block in front of that
+  uhp350 so chonky?"). The camera is the OV5640 on the Z riser. The cap has no hole in its face, ends 4.5 mm
+  beyond the supply (it was 16.4) and is 45.3 mm wide (57.2). Its chamber for the DC leads, which was open at
+  the top over a strip beside the supply's end, has a roof.
 - **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm
   cage with the two holes and square-nut slots Squirrelbrain's drag chain base bolts to, and a 0.5 mm pad under
   it. Unprinted. The rest of Dan's mod (back plate, belt grabber, idlers) is used as it comes.
