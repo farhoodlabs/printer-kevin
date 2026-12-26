@@ -54,6 +54,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   bolts, 30 mm apart: a 5.8 mm side plate between the idler and the case, two rails behind the plate. Both brackets
   that hung the screen on the case are dropped, with their screws in the case. The case steps in 11.3 mm beside the
   idler for the arm's root and the power entry moved 10 mm back. Unprinted.
+- **Front case started over round the screen** (the owner rejected the arm too). The screen is no longer a
+  separate mount: the case's bottom has a console at the front, two cheeks and a floor, and the screen's plate
+  lies on it at 45°. No arm, no bracket, nothing on the idler, nothing below the case's floor. Power comes up
+  through the console's floor at the front corner by the bed extrusion. The case beside the idler is back where it
+  was. Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for

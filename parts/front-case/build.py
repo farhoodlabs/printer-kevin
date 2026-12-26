@@ -20,8 +20,7 @@ from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from shapely import affinity
 SEG=64
-IDX0=11.3                           # the end wall stands 11.3 off the bed extrusion beside the Y idler: 5 for the idler, 6.3 for the root of
-                                    # the screen's arm, which sits between them on the idler's own two bolts (it stood 6 off until 2026-12-25)
+IDX0=6.0                            # the end wall stands 6 off the bed extrusion beside the Y idler
 # ---- Squirrelbrain's profile
 L,W,H=138.0,104.0,60.0       # his length (139.5 with the baffle rim): it stops 5.5 short of the side leg
 SEAM=29.16; FLOOR=4.0; LID=3.0; WALL=5.0
@@ -40,8 +39,7 @@ SLOT_W,SLOT_P=3.0,6.0
 SLOT_X=[27.2+SLOT_P*i for i in range(15)]   # the rear case's fifteen slots, at the same distances from the bed extrusion,
                                     # so the two rows face each other across the stem (the owner, 2026-12-25)
 # ---- Raspberry Pi 4, right side up: u along the board from the SD end, v across it from the side ports to the GPIO edge
-PI_X,PI_Y=17.2,38.5                 # case X of the SD-end edge (0.9 from the end wall beside the idler; USB socket faces 27.8 from the
-                                    # other end wall, his are 29), case Y of the
+PI_X,PI_Y=15.6,38.5                 # case X of the SD-end edge (USB socket faces 29 from the end wall, as his), case Y of the
                                     # side-port edge (1.5 clear of the relay board)
 PI_ZT=18.9                          # board top: USB and Ethernet sockets at the height they have in his case (18.9..34.9)
 PI_HOLES=[(3.5,3.5),(61.5,3.5),(3.5,52.5),(61.5,52.5)]   # 2.7 holes, 58 x 49
@@ -54,7 +52,7 @@ CUT=[(0,0),(37.5,0),(36,1.5),(36,8.5),(33.41,8.5),(8,33.91),(8,36.5),(1.5,36.5),
 SETX,SET=54.0,4.0                   # corner plate on the stem's face from X 55, 3 thick: wall stands 4 off (as his)
 PLATE_BOLTS=[(70.0,0),(100.0,0),(130.0,0),(130.0,1)]   # M6 heads on that plate, reaching 9 from the stem
 IDY,IDX=79.0,IDX0                   # Y idler from Y 80, 5 proud of the bed extrusion
-IDLER_BOLTS=[(90.0,0),(90.0,1)]     # its M6 bolts; over the arm's root their button heads reach 14.6 from the bed extrusion, inside this wall
+IDLER_BOLTS=[(90.0,0),(90.0,1)]     # its M6 heads, reaching 11 from the bed extrusion
 M5_STEM=[(41.0,0)]                  # M5 into the stem's lower slot, where his is
 M5_BASE=[(23.0,0),(70.0,0)]         # two into the bed extrusion's lower slot (his: 23 and 93; the idler is in the way of 93)
 LEG=(min(143.5,L),31.5)             # side leg: X from 145, Y to 30 (20 tall). Only a case longer than his has to step back round it
@@ -64,12 +62,17 @@ MOON=(45.5,65.5,8.73,10.0)          # cable opening matching the rear lid's: slo
 FAN=(88.0,31.0); FAN_PITCH=32.0    # 40 x 40 x 10 exhaust fan (5 V, off the Pi's supply) under a honeycomb grille in the lid, at the
                                     # back over the relay: air comes in at the front slots, crosses the Pi's component side
                                     # and leaves at the back (the owner, 2026-12-25)
-# ---- screen (parts/screen-mount): its arm bolts to the frame, not to this case. The DSI ribbon leaves through the lid
-POWER=(12.0,26.0,62.0,72.0)         # power comes in through the floor by the bed extrusion, as near the front corner as the wall round the idler
-                                    # lets it (that wall's inner corner is at X 16.3, Y 74) (the owner, 2026-12-25:
-                                    # 24 V and 5 V feeds in heavy silicone): an oval 14 x 10, room for four 4.5 mm wires, edges chamfered
-POWER_TIE=(19.0,52.5)               # and a tie-down bridge on the floor behind it, as the rear lid's, to take the pull off the plugs
-RIBBON=(93.0,113.0,6.0)             # notch in the lower edge of the lid's front wall: X range, height above the seam (the Pi's
+# ---- console: the BOTTOM carries the screen. Two cheeks and a floor run forward from the front wall; the screen's back plate
+# (parts/screen-mount) lies on the cheeks' sloped edges at 45 degrees and closes the console. Nothing is lower than the case's floor.
+# Screen frame as in parts/screen-mount/build.py: x to the viewer's right, y into the printer, z up the plate.
+SC_X,SC_Z0,SC_GAP,SC_T=68.0,30.0,6.0,6.0   # screen centre X (1.5 clear of the idler), height of its centre, plate to the lid's chamfer, plate thickness
+SC_BEZEL=[(sx*56.5,sz*24.0) for sx in(-1,1) for sz in(-1,1)]   # the front frame's four M3 x 25, into hex nuts in the cheeks
+SC_NUT_Y=(7.8,10.5)
+POWER=(18.0,32.0,118.0,128.0)       # power comes up through the console's floor at the front corner by the bed extrusion (the owner,
+                                    # 2026-12-25: 24 V and 5 V feeds in heavy silicone): an oval 14 x 10, room for four 4.5 mm wires
+POWER_WIN=(25.0,41.0,5.0,15.0)      # and passes into the case under the Pi through a window in the front wall's foot: X range, Z range
+POWER_TIE=(33.0,80.0)               # a tie-down bridge on the floor just inside, as the rear lid's
+RIBBON=(91.0,111.0,6.0)             # notch in the lower edge of the lid's front wall: X range, height above the seam (the Pi's
                                     # Ethernet socket stands 3.2 above the seam just inside it; the ribbon passes over it)
 CL=0.2
 def cs(poly):
@@ -190,14 +193,41 @@ for n,(x,y,ang,back,z0) in POSTS.items():
     top=top-lid_boss(x,y,ang,back,z0,grow=0.3)-cyl(x,y,ZIN-1,H+1,1.7)-Manifold.cylinder(1.6,1.7,3.3,SEG).translate([x,y,H-1.6+0.01])
 # the notch for the screen's ribbon in the lid
 top=top-prism_y(sbox(SEAM-3,RIBBON[0],SEAM+RIBBON[2],RIBBON[1]).buffer(-1.5,join_style=2).buffer(1.5,quad_segs=16),W-WALL-1,W+1)
-# power entry and its tie-down
-x0,x1,y0,y1=POWER; rr=(y1-y0)/2; oval=stadium(x0+rr,(y0+y1)/2,x1-rr,(y0+y1)/2,rr)
+# ---------------- console
+kc=np.sqrt(0.5); SC_Y0=W+(H-CT)+SC_GAP*np.sqrt(2)+2*SC_T*kc-SC_Z0
+MC=np.array([[-1,0,0,SC_X],[0,-kc,-kc,SC_Y0],[0,-kc,kc,SC_Z0]],float)          # screen frame -> case frame
+def PC(z,y=SC_T): return (SC_Y0-(y+z)*kc, SC_Z0+(z-y)*kc)
+def QC(Y,Z): return (((SC_Y0-Y)-(Z-SC_Z0))/(2*kc), ((SC_Y0-Y)+(Z-SC_Z0))/(2*kc))
+def swap(poly):
+    f=lambda ring:[(b_,a_) for a_,b_ in ring.coords]
+    return unary_union([Polygon(f(q.exterior),[f(h) for h in q.interiors]) for q in getattr(poly,'geoms',[poly])])
+cheek=Polygon([(W-4.0,0.0),(W-4.0,SEAM-0.36),(W+0.6,SEAM-0.36),PC(30.0,11.0),PC(30.0),PC(-34.6),(PC(-34.6)[0],0.0)])   # side view: rooted in
+                                    # the front wall below the seam, 0.6 clear of the lid above it, its sloped edge the back of the plate
+cheek_f=Polygon([QC(*q) for q in cheek.exterior.coords[:-1]])
+ends_f=cheek_f.intersection(unary_union([sbox(0,18.5,26,40),sbox(0,-40,26,-18.5)]))    # 2.5 thicker inward round the nuts
+con_f=Manifold()
+for sx in(-1,1):
+    x0,x1=sorted((sx*52.5,sx*60.5)); con_f=con_f+prism_x(cheek_f,x0,x1)
+    x0,x1=sorted((sx*50.0,sx*52.6)); con_f=con_f+prism_x(ends_f,x0,x1)
+lip=Polygon([(153.0,0.0),(PC(-34.6)[0],0.0),PC(-34.6),(PC(-34.6)[0]-(FLOOR-PC(-34.6)[1]),FLOOR),(153.0,FLOOR)])           # under the plate's lower edge
+console=con_f.transform(MC)+box(SC_X-60.5,W-15.0,0.0,SC_X+60.5,153.01,FLOOR)+prism_x(lip,SC_X-60.5,SC_X+60.5)
+rr=5.8/np.sqrt(3)
+for x,z in SC_BEZEL:
+    if x<0: trap=unary_union([affinity.translate(hexagon(rr,0),x,z),sbox(-62.0,z-2.9,x,z+2.9)])      # outward cheek: the nut goes in from outside
+    else:                                                               # cheek by the idler: from the middle of the plate's height
+        zi=np.sign(z)*8.0; trap=unary_union([affinity.translate(hexagon(rr,90),x,z),sbox(x-2.9,min(z,zi),x+2.9,max(z,zi))])
+    console=console-(Manifold.cylinder(18.0-SC_T+1,1.7,1.7,SEG).rotate([-90,0,0]).translate([x,SC_T-1,z])+prism_y(swap(trap),*SC_NUT_Y)).transform(MC)
+console=console-(halfspace((0,1,0),W)^halfspace((0,0,-1),0.0)^halfspace((0,1,-1),W-CB)^halfspace((0,0,1),SEAM))   # stay out of the BOTTOM's own outline
+console=console^halfspace((0,1,1),SC_Y0+SC_Z0-2*SC_T*kc)            # nothing in front of the plate's back
+bottom=bottom+console
+# power: up through the console's floor, into the case through the front wall's foot, tied down inside
+x0,x1,y0,y1=POWER; rr_=(y1-y0)/2; oval=stadium(x0+rr_,(y0+y1)/2,x1-rr_,(y0+y1)/2,rr_)
 bottom=bottom-prism_z(oval,-1,FLOOR+1)
-for z0,z1,a,b in((-0.01,0.8,0.8,0.0),(FLOOR-0.8,FLOOR+0.01,0.0,0.8)):     # 0.8 chamfer on both edges, for the silicone
-    bottom=bottom-Manifold.batch_hull([prism_z(oval.buffer(a),z0,z0+0.001),prism_z(oval.buffer(b),z1-0.001,z1)])
+for z0,z1,a_,b_ in((-0.01,0.8,0.8,0.0),(FLOOR-0.8,FLOOR+0.01,0.0,0.8)):     # 0.8 chamfer on both edges, for the silicone
+    bottom=bottom-Manifold.batch_hull([prism_z(oval.buffer(a_),z0,z0+0.001),prism_z(oval.buffer(b_),z1-0.001,z1)])
+bottom=bottom-prism_y(sbox(POWER_WIN[2],POWER_WIN[0],POWER_WIN[3],POWER_WIN[1]).buffer(-2.0,join_style=2).buffer(2.0,quad_segs=12),W-18.0,W+1.0)
 tx,ty=POWER_TIE
 bottom=bottom+box(tx-2.0,ty-4.3,FLOOR+2.2,tx+2.0,ty+4.3,FLOOR+3.8)+box(tx-2.0,ty-4.3,FLOOR-0.01,tx+2.0,ty-2.3,FLOOR+3.8)+box(tx-2.0,ty+2.3,FLOOR-0.01,tx+2.0,ty+4.3,FLOOR+3.8)
-top=top-prism_y(sbox(SEAM-3,RIBBON[0],SEAM+RIBBON[2],RIBBON[1]).buffer(-1.5,join_style=2).buffer(1.5,quad_segs=16),W-WALL-1,W+1)
 # Raspberry Pi: four posts, each a 9 x 9 pillar with a 6 mm boss 3 tall under the board (the Pi's keep-out round its
 # holes is 6 mm), an M2.5 screw from above and an M2.5 hex nut in a slot under the pillar's shoulder
 PI_ZB=PI_ZT-1.6
@@ -218,12 +248,13 @@ for sx in(-1,1):
 def T(m):
     g=m.to_mesh(); return trimesh.Trimesh(np.asarray(g.vert_properties)[:,:3],np.asarray(g.tri_verts),process=True)
 out=sys.argv[1]
-env=box(-1,-1,-1,L-1.0,W+1,H+1)
-stray=(bottom^env)-outer
+env=box(-1,-1,-1,L-1.0,W+80,H+1)
+allow=outer+box(L-0.02,-1,-1,L+3,W+1,H+1)+box(SC_X-60.5,W-15.0,-1,SC_X+60.5,W+80,H+1)   # the shell, the baffle seat's rim beyond L, the console
+stray=(bottom^env)-allow
 for piece in stray.decompose():
     v=np.asarray(piece.to_mesh().vert_properties)[:,:3]; print('  outside the shell before trimming: %.2f mm3 at X %.1f..%.1f Y %.1f..%.1f Z %.1f..%.1f'%(piece.volume(),*np.c_[v.min(0),v.max(0)].ravel()))
-bottom=bottom^(outer+box(L-0.02,-1,-1,L+3,W+1,H+1))        # nothing inside may stand out through the shell (the baffle seat's rim is beyond L)
-print('outside the shell (should be 0): bottom %.3f mm3, top %.3f mm3'%(((bottom^env)-outer).volume(),((top^env)-outer).volume()))
+bottom=bottom^allow        # nothing inside may stand out through the shell (the baffle seat's rim is beyond L)
+print('outside the shell and the console (should be 0): bottom %.3f mm3, top %.3f mm3'%(((bottom^env)-allow).volume(),((top^env)-outer).volume()))
 for name,m in (('bottom',bottom),('top',top)):
     t=T(m)
     print(f'{name:7s} watertight {t.is_watertight} bodies {len(t.split(only_watertight=False))} vol {t.volume/1000:.1f} cm3 bounds {np.round(t.bounds,2).tolist()}')
@@ -242,4 +273,4 @@ relay=trimesh.util.concatenate([trimesh.creation.box(bounds=[[RX-25,RY-13,FLOOR+
                                 trimesh.creation.box(bounds=[[RX+12,RY-11,FLOOR+7.6],[RX+24,RY+11,FLOOR+18]])])
 relay.export(f'{out}/ref-relay.stl')
 fan=trimesh.creation.box(bounds=[[FAN[0]-20,FAN[1]-20,ZIN-10.5],[FAN[0]+20,FAN[1]+20,ZIN-0.05]]); fan.export(f'{out}/ref-fan.stl')
-pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,RIBBON=RIBBON,IDX0=IDX0,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE),open(f'{out}/ref.pkl','wb'))
+pickle.dump(dict(parts=parts,POSTS=POSTS,L=L,W=W,H=H,FAN=FAN,PI=(PI_X,PI_Y,PI_ZT),PI_HOLES=PI_HOLES,SLOT_X=SLOT_X,RIBBON=RIBBON,IDX0=IDX0,SC=(SC_X,SC_Y0,SC_Z0,SC_T),MC=MC,SC_BEZEL=SC_BEZEL,SC_NUT_Y=SC_NUT_Y,POWER_WIN=POWER_WIN,SEAM=SEAM,POWER=POWER,POWER_TIE=POWER_TIE),open(f'{out}/ref.pkl','wb'))

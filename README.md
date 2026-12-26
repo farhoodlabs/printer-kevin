@@ -155,9 +155,9 @@ version of his bottom, with the Pi and the SKR 2 sharing it.
 
 | Folder | What | State |
 |---|---|---|
-| [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on four fixed posts, the relay, a 5 V exhaust fan | Drawn, checked in the model, **unprinted** |
+| [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on four fixed posts, the relay, a 5 V exhaust fan, and a console at the front that carries the screen | Drawn, checked in the model, **unprinted** |
 | [`parts/rear-case/`](parts/rear-case/) | His rear case redrawn for the SKR 2 alone: driver row under the vent slots, three 25 mm fans behind the slots aimed at the drivers, a 40 mm fan in the lid | Drawn, checked in the model, **unprinted** |
-| [`parts/screen-mount/`](parts/screen-mount/) | An arm on the Y idler's two bolts and a back plate that hold the Waveshare screen in front of the front case, tilted back 45° | Drawn, checked in the model, **unprinted** |
+| [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which lies on the front case's console at 45° | Drawn, checked in the model, **unprinted** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **Fitted**; the 1.7 A test passed with one of the two on the drivers |
 | [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e | Drawn, **unprinted** |
 | [`tools/`](tools/) | `stepbox.py`, a small STEP reader used to measure the frame; `render.py`, the renderer for the previews | |
