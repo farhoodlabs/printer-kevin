@@ -1,0 +1,37 @@
+1. The part
+  closed True, bodies 1, 11.38 cm3, [19.6, 24.45, 122.7] mm in the case frame
+  as printed (riser face down): flat overhang 36.6 mm2 (the window's top is 8.5 x 4.0 = 34.0, a bridge 8.5 long); steeper than 45 deg 28.2 mm2 (the tops of the 3.3 and 6.5 holes on their side)
+2. Plastic left round the holes (a shell of that thickness round each hole, less the part: 0 means the shell is all plastic)
+  2.0 mm round the lower counterbore                                         0.000 mm3
+  2.0 mm round the upper counterbore                                         0.000 mm3
+  2.0 mm round both 3.3 mm holes                                             0.000 mm3
+  3.0 mm round the M6 hole at Z 99.0                                         0.000 mm3
+  3.0 mm round the M6 hole at Z 207.7                                        0.000 mm3
+  under each M3 head 2.0 mm of lug; between the window and the counterbore 2.05 mm; between the window and the plate 2.70 mm
+3. On the frame (numbers of docs/frame-geometry.md)
+  x the riser                                                                0.000 mm3
+  x the corner plate                                                         0.000 mm3
+  x the corner plate's five M6 heads                                         0.000 mm3
+  x the front case and screen plate (as a box to Z 66.6)                     0.000 mm3
+  x the Z cap                                                                0.000 mm3
+  lies on the riser's face: Y 0.00; on the face's width X 115..175: X 120.2..139.8; above the corner plate by 2.0 mm; below the Z cap by 80.3 mm
+  slot at X 130 (the corner plate's two upper screws are in it): both M6 at X 130.0; an M6 x 12 through the 4.0 mm plate goes 8.0 mm into the slot
+  the two M6 heads (10 x 6) x the mount                                      0.000 mm3
+  each M6 head's edge to its lug: 4.0 mm; to the plate's end: 2.0 mm; an M3 x 8 from beyond each lug passes 4.8 mm in front of the M6 head
+  NOT KEVIN'S: Squirrelbrain's own spool arm in his machine model (X 120..201, Y 0..18, Z 158..198) x the mount as drawn: 3874.2 mm3. kevin has DJ_Designs' holder; where it sits on this face is not known
+4. The housing turning between the lugs
+  Biny's files: cover 82.50 long between lugs 82.70 apart (0.10 each end); tray 78.50 long between ears 78.70 apart
+  cover and tray, turned through 360 deg in 5 deg steps, x mount, M6 heads and riser (largest) 0.000 mm3
+  nearest they come to any of them: 0.10 mm
+  cable end down, lens towards the bed: cover Z 112.10..194.60 between lug faces Z 112.00 and 194.70
+5. What moves near it
+  the bed reaches X 77.5 and the toolhead's parts stay behind Y -2.3 and below X 115 (his model at X max); the mount is at X >= 120.2, Y >= 0.0: nothing that moves comes to it
+6. What the lens sees (cable end down; lens 9.75 mm in front of the axis; bed surface Z 98.2; nozzle line Y -29.9; print space X -104.5..75.5, Z to 278.2)
+  lens centre at Z 151.9, 53.7 mm above the bed
+  the bed under the nozzle, middle of X        turned  18.2 deg back from square to the riser,  -20.7 deg from level,   142 mm away
+  the bed's near edge on the nozzle line       turned  41.0 deg back from square to the riser,  -40.7 deg from level,    62 mm away
+  the bed's far edge on the nozzle line        turned  11.4 deg back from square to the riser,  -13.2 deg from level,   229 mm away
+  the top of the print space, middle of X      turned  18.2 deg back from square to the riser,  +41.6 deg from level,   142 mm away
+  a 50 mm tall print's top, middle of X        turned  18.2 deg back from square to the riser,   -1.5 deg from level,   142 mm away
+
+0 faults

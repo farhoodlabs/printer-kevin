@@ -362,6 +362,25 @@ Five designs. The first three were rejected for the same reason: each hung the s
   and its results are removed, and the cap's arm (P8, K5) is the camera mount.
 - Issue #34 (the idler arm's M8 load path and bolt sequence) has nothing left to apply to.
 
+**K7. A second camera on the Z riser's front face** (2026-12-26, PR #44, **model only**)
+- Asked: a camera "kind of like" Biny's Webcam mount for V-minion (Printables 763681), "same ov5640 camera standard
+  but maybe a different mount point, i was thinking the front side of the 3060 Z riser vertically pointing at the bed".
+- Done: `parts/riser-camera-mount/`. Biny's tray and cover (Slidr's PanzerObserver) are printed unchanged; only his
+  mount, which bolts to the X motor cage, is replaced, by a strip on one T-slot of the riser's front face with the
+  housing upright between two lugs.
+- Copied from his file: the lugs' spacing (82.7 mm), thickness, width, hole, counterbore and the cable's window.
+- Changed, with the reason: the axis 13.5 mm from the plate instead of 10.0, because the housing has to face along
+  the plate and its corners turn on 12.55 mm; the window 0.76 mm further from the hole, for 2.0 mm of plastic round
+  the counterbore instead of 1.3; the two M6 beyond the lugs, where the housing does not pass over them.
+- Print orientation: lying on the riser's face, lugs up. One 8.5 mm bridge (the window's top, as on his lug).
+- Rejected: leaning the housing to look down. The owner asked for it upright; it turns about its own axis only, so the
+  view is level. Said to the owner.
+- The cap's arm for the C920 (P8) stays: the owner said "add".
+- Evidence: [`riser-camera-mount`](../tools/checks/results/2026-12-26-riser-camera-mount.txt). 0 faults.
+- **Not known:** where kevin's spool holder sits on that face (the mount needs 123 mm of free slot; the machine model
+  has Squirrelbrain's own arm there, which the mount as drawn runs through), which slot the LED strip is in, and the
+  camera's lens.
+
 ## Power supply mount
 
 All 2026-12-26, all **model only**. Evidence for P1 to P8:
@@ -500,7 +519,7 @@ Listed together because an audit should find them easily.
 
 ## Open and unverified
 
-**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, both supply brackets, the cap, the cap's camera arm, the 9 mm X motor cage, the C920 adapter.
+**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, both supply brackets, the cap, the cap's camera arm, the riser's camera mount, the 9 mm X motor cage, the C920 adapter.
 
 **Not known about kevin:**
 - Where kevin's Y range really sits on the rail. R4 takes it to be the whole rail, which fits to 0.3 mm in the
@@ -515,6 +534,7 @@ Listed together because an audit should find them easily.
 - Whether the Y endstop switch is still on kevin: in the model it stands over the rear lid's corner (C11).
 - Whether the front bottom goes on by hand; its way on has 0.3 and 0.2 mm at one point (C10).
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
+- Where the spool holder sits on the riser's front face, which slot the LED strip is in, and the OV5640's lens (K7).
 
 **Not decided by the owner:**
 - The look of the screen set into the case (S5).
@@ -572,6 +592,7 @@ changes").
 | #41 | Both camera arms: pivot 15 mm further forward | K5 |
 | #42 | X motor cage for the 9 mm belt, with the chain base's mount | X1 |
 | #43 | The camera arm on the idler removed | K6 |
+| #44 | Camera mount on the Z riser for an OV5640 in Biny's housing | K7 |
 
 `printer-configs`, this period:
 
