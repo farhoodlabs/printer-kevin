@@ -113,8 +113,12 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **Camera mount on the Z riser** (2026-12-26, the owner: a camera like Biny's Webcam mount for V-minion, Printables
   763681, "the front side of the 3060 Z riser vertically pointing at the bed"). `parts/riser-camera-mount/` is a strip
   on one T-slot of the riser's front face; Biny's OV5640 tray and cover stand upright between its two lugs and turn
-  to face the bed. Two M6 into T-nuts, two M3 × 8 into the tray's inserts. Unprinted. Not known: where the spool
-  holder sits on that face, which slot the LED strip is in, the lens.
+  to face the bed. Two M6 into T-nuts, two M3 × 8 into the tray's inserts. Unprinted.
+  Redrawn the same day, when the owner named the spool holder (DJ_Designs', on the face's other slot) and the LED
+  strip's place (the riser's side slot facing the bed): a spool on that holder hangs with its flange 21.2 mm in front
+  of the riser's face and covers this slot, and the first drawing stood 24 to 30 mm out. The housing now stands
+  beside the plate, at the riser's corner nearer the bed, 16.9 mm out at most. Not known: how high the holder sits,
+  the lens.
 - **The camera arm on the idler is gone** (2026-12-26, the owner: "ditch the one that mounts to the Y idler").
   The camera's mount is the arm on the power supply's cap. `parts/camera-arm/` is in the history.
 - **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm

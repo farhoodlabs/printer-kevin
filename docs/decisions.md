@@ -362,7 +362,7 @@ Five designs. The first three were rejected for the same reason: each hung the s
   and its results are removed, and the cap's arm (P8, K5) is the camera mount.
 - Issue #34 (the idler arm's M8 load path and bolt sequence) has nothing left to apply to.
 
-**K7. A second camera on the Z riser's front face** (2026-12-26, PR #44, **model only**)
+**K7. A second camera on the Z riser's front face** (2026-12-26, PR #44, **model only**; its shape is replaced by K8)
 - Asked: a camera "kind of like" Biny's Webcam mount for V-minion (Printables 763681), "same ov5640 camera standard
   but maybe a different mount point, i was thinking the front side of the 3060 Z riser vertically pointing at the bed".
 - Done: `parts/riser-camera-mount/`. Biny's tray and cover (Slidr's PanzerObserver) are printed unchanged; only his
@@ -377,9 +377,36 @@ Five designs. The first three were rejected for the same reason: each hung the s
   view is level. Said to the owner.
 - The cap's arm for the C920 (P8) stays: the owner said "add".
 - Evidence: [`riser-camera-mount`](../tools/checks/results/2026-12-26-riser-camera-mount.txt). 0 faults.
-- **Not known:** where kevin's spool holder sits on that face (the mount needs 123 mm of free slot; the machine model
-  has Squirrelbrain's own arm there, which the mount as drawn runs through), which slot the LED strip is in, and the
-  camera's lens.
+- **Not known then:** where kevin's spool holder sits on that face, and which slot the LED strip is in. Both were
+  answered the same day and the first drawing did not survive the answer: K8.
+
+**K8. The riser camera moved beside its plate, behind the spool** (2026-12-26, PR #45, **model only**)
+- The owner, answering K7's two questions: the spool holder is DJ_Designs' front-mounted one (Printables 548546), and
+  "the led strip is in the side slot of the 3060 facing the bed".
+- Read from DJ_Designs' file, which is in the machine's own frame: two M6 in the front face's other slot (X 160), the
+  spool on two rods centred on X 185, its flange stopping against the holder 21.2 mm in front of the riser's face. A
+  200 mm spool covers the slot at X 130 for 83.5 mm above and below its centre, wherever the holder is set.
+- **K7's drawing was wrong for kevin:** lugs 24.45 mm from the face, housing up to 30. A spool would have hit it. It
+  had been checked against the frame only; the holder's file had not been read.
+- Done: same strip, same slot, same lug spacing, hole, counterbore and window. The lugs now reach sideways, towards
+  the bed, and the housing stands beside the plate with its back to it: axis 9.0 mm in front of the face, 2.0 mm
+  beyond the face's edge. Lugs 15.95 mm from the face, housing 16.90 at most over 0° to 25° of turn: 4.30 mm short
+  of a spool's flange.
+- Given up: the turn all the way round (K7). It turns free from square to the riser to 43° back; the bed under the
+  nozzle is 17° back.
+- Cost: the lens is 17 mm nearer the bed (the bed's near edge on the nozzle line is 44 mm away, 51° below level; K7:
+  62 mm, 41°). Said to the owner.
+- Rejected: keeping the housing on the riser's face (axis at X 127.5). For the same turn, 2.7 mm to the spool instead
+  of 4.3, the plate cut away behind the housing, and the cable over an M6 head.
+- Rejected: below the spool. With the holder as high as the Z cap allows (a 52 mm bore assumed), the spool's lower
+  edge at this slot is at Z 179; above the corner plate the lugs need Z 108 to 199.
+- The LED strip: its slot is in the riser's side face at Y -19 to -11; mount and housing stay at Y -1.0 and forward.
+- Print orientation: as K7, lying on the riser's face, lugs up. One 5.5 mm bridge.
+- Evidence: [`riser-camera-mount`](../tools/checks/results/2026-12-26-riser-camera-mount.txt), run with Biny's and
+  DJ_Designs' files. 0 faults. The check now tests a spool at any height, the holder, and the toolhead's parts at the
+  carriage's X limit.
+- **Not known:** how high the holder sits (the fit does not depend on it), the spool's size and flatness (200 mm and
+  flat assumed), what stands out of the LED strip's slot, and the camera's lens.
 
 ## Power supply mount
 
@@ -534,7 +561,7 @@ Listed together because an audit should find them easily.
 - Whether the Y endstop switch is still on kevin: in the model it stands over the rear lid's corner (C11).
 - Whether the front bottom goes on by hand; its way on has 0.3 and 0.2 mm at one point (C10).
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
-- Where the spool holder sits on the riser's front face, which slot the LED strip is in, and the OV5640's lens (K7).
+- How high the spool holder sits on the riser, what stands out of the LED strip's slot, and the OV5640's lens (K8).
 
 **Not decided by the owner:**
 - The look of the screen set into the case (S5).
@@ -593,6 +620,7 @@ changes").
 | #42 | X motor cage for the 9 mm belt, with the chain base's mount | X1 |
 | #43 | The camera arm on the idler removed | K6 |
 | #44 | Camera mount on the Z riser for an OV5640 in Biny's housing | K7 |
+| #45 | The riser camera mount redrawn to stand behind a spool on DJ_Designs' holder | K8 |
 
 `printer-configs`, this period:
 

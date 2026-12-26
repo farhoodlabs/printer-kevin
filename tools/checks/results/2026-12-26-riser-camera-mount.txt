@@ -1,37 +1,52 @@
 1. The part
-  closed True, bodies 1, 11.38 cm3, [19.6, 24.45, 122.7] mm in the case frame
-  as printed (riser face down): flat overhang 36.6 mm2 (the window's top is 8.5 x 4.0 = 34.0, a bridge 8.5 long); steeper than 45 deg 28.2 mm2 (the tops of the 3.3 and 6.5 holes on their side)
+  closed True, bodies 1, 11.88 cm3, [33.75, 15.95, 122.7] mm in the case frame
+  as printed (riser face down): flat overhang 24.6 mm2 (the window's top is 5.5 x 4.0 = 22.0, a bridge 5.5 long); steeper than 45 deg 28.2 mm2 (the tops of the 3.3 and 6.5 holes on their side)
 2. Plastic left round the holes (a shell of that thickness round each hole, less the part: 0 means the shell is all plastic)
-  2.0 mm round the lower counterbore                                         0.000 mm3
-  2.0 mm round the upper counterbore                                         0.000 mm3
-  2.0 mm round both 3.3 mm holes                                             0.000 mm3
-  3.0 mm round the M6 hole at Z 99.0                                         0.000 mm3
-  3.0 mm round the M6 hole at Z 207.7                                        0.000 mm3
-  under each M3 head 2.0 mm of lug; between the window and the counterbore 2.05 mm; between the window and the plate 2.70 mm
+  2.0 mm round the lower counterbore                                                     0.000 mm3
+  2.0 mm round the upper counterbore                                                     0.000 mm3
+  2.0 mm round both 3.3 mm holes                                                         0.000 mm3
+  3.0 mm round the M6 hole at Z 99.0                                                     0.000 mm3
+  3.0 mm round the M6 hole at Z 207.7                                                    0.000 mm3
+  2.0 mm round the cable's window                                                        0.000 mm3
+  under each M3 head 2.0 mm of lug; between the window and the counterbore 2.05 mm; lug above the window 2.70 mm, below it 4.75 mm
 3. On the frame (numbers of docs/frame-geometry.md)
-  x the riser                                                                0.000 mm3
-  x the corner plate                                                         0.000 mm3
-  x the corner plate's five M6 heads                                         0.000 mm3
-  x the front case and screen plate (as a box to Z 66.6)                     0.000 mm3
-  x the Z cap                                                                0.000 mm3
-  lies on the riser's face: Y 0.00; on the face's width X 115..175: X 120.2..139.8; above the corner plate by 2.0 mm; below the Z cap by 80.3 mm
+  x the riser                                                                            0.000 mm3
+  x the corner plate                                                                     0.000 mm3
+  x the corner plate's five M6 heads                                                     0.000 mm3
+  x the front case and screen plate (as a box to Z 66.6)                                 0.000 mm3
+  x the Z cap                                                                            0.000 mm3
+  lies on the riser's face: Y 0.00; the plate on the face X 120.2..139.8; the lugs reach X 106.05, 8.95 mm beyond the face's edge nearer the bed (X 115); above the corner plate by 2.0 mm; below the Z cap by 80.3 mm
   slot at X 130 (the corner plate's two upper screws are in it): both M6 at X 130.0; an M6 x 12 through the 4.0 mm plate goes 8.0 mm into the slot
-  the two M6 heads (10 x 6) x the mount                                      0.000 mm3
-  each M6 head's edge to its lug: 4.0 mm; to the plate's end: 2.0 mm; an M3 x 8 from beyond each lug passes 4.8 mm in front of the M6 head
-  NOT KEVIN'S: Squirrelbrain's own spool arm in his machine model (X 120..201, Y 0..18, Z 158..198) x the mount as drawn: 3874.2 mm3. kevin has DJ_Designs' holder; where it sits on this face is not known
-4. The housing turning between the lugs
+  the two M6 heads (10 x 6) x the mount                                                  0.000 mm3
+  each M6 head's edge to its lug: 4.0 mm; to the plate's end: 2.0 mm; each M3 is 9.2 mm to the side of its M6 head
+4. The spool in front (DJ_Designs' holder, Printables 548546, read from his file)
+  his holder: two M6 20 mm apart in the face's other slot (X 160); it covers X 147.0..200.0 of the face and beyond, 49.5 mm of height; the spool rides two rods centred on X 185.0,
+  between a face at Y 21.2 and a lip 76 mm further out. A 200 mm spool so covers X 85..285 from Y 21.2 forward: at X 130, 83.5 mm above and below its centre. How high the holder sits is not known
+  mount and M6 heads x a spool at any height (Y >= 21.2 over X 85..285)                  0.000 mm3
+  the housing, turned 0..25 deg in 1 deg steps, x a spool at any height (largest)        0.000 mm3
+  to a spool's flange: from the lugs 5.25 mm, from the M6 heads 11.20 mm, from the housing 4.30 mm (turned 0..25 deg)
+  his file in the case frame: X 146.97..199.97, Y -1.98..102.02
+  his holder at the mount's own height x mount, M6 heads and housing (largest)           0.000 mm3
+  between his holder and the mount at the same height: 7.17 mm
+5. The housing turning between the lugs (0 deg: the lens square to the riser, along its face towards the bed; + turns it back, towards the nozzle's line)
   Biny's files: cover 82.50 long between lugs 82.70 apart (0.10 each end); tray 78.50 long between ears 78.70 apart
-  cover and tray, turned through 360 deg in 5 deg steps, x mount, M6 heads and riser (largest) 0.000 mm3
-  nearest they come to any of them: 0.10 mm
-  cable end down, lens towards the bed: cover Z 112.10..194.60 between lug faces Z 112.00 and 194.70
-5. What moves near it
-  the bed reaches X 77.5 and the toolhead's parts stay behind Y -2.3 and below X 115 (his model at X max); the mount is at X >= 120.2, Y >= 0.0: nothing that moves comes to it
-6. What the lens sees (cable end down; lens 9.75 mm in front of the axis; bed surface Z 98.2; nozzle line Y -29.9; print space X -104.5..75.5, Z to 278.2)
+  cover and tray, turned 0..25 deg in 1 deg steps, x mount, M6 heads and riser (largest) 0.000 mm3
+  it turns free from at least -45 deg (the test stops there), to 43 deg, where it meets the riser or the plate
+  over 0..25 deg, nearest to the riser 1.10 mm, to the plate's edge 0.91 mm, to the M6 heads 13.09 mm; the housing fills X 101.67..119.29, Y -1.03..16.90
+  cable end down: cover Z 112.10..194.60 between lug faces Z 112.00 and 194.70; nearest the cover comes to the lugs 0.10 mm, the gap at each end
+6. What moves near it (Squirrelbrain's model with the carriage at X max; every part taken at every height and at every X below that)
+  mount and housing (turned 0..25 deg) x the toolhead's parts                            0.000 mm3
+  mount and housing x the bed and all under it (X to 77.5, Z to 98.2)                    0.000 mm3
+  nearest to the toolhead's parts 11.08 mm; to the bed 30.14 mm
+  the LED strip's slot, in the riser's side facing the bed, is Y -19..-11 (8 mm about Y -15): mount and housing stay at Y >= -1.03, 9.97 mm in front of it
+7. What the lens sees (cable end down; lens 9.75 mm in front of the axis; bed surface Z 98.2; nozzle line Y -29.9; print space X -104.5..75.5, Z to 278.2)
   lens centre at Z 151.9, 53.7 mm above the bed
-  the bed under the nozzle, middle of X        turned  18.2 deg back from square to the riser,  -20.7 deg from level,   142 mm away
-  the bed's near edge on the nozzle line       turned  41.0 deg back from square to the riser,  -40.7 deg from level,    62 mm away
-  the bed's far edge on the nozzle line        turned  11.4 deg back from square to the riser,  -13.2 deg from level,   229 mm away
-  the top of the print space, middle of X      turned  18.2 deg back from square to the riser,  +41.6 deg from level,   142 mm away
-  a 50 mm tall print's top, middle of X        turned  18.2 deg back from square to the riser,   -1.5 deg from level,   142 mm away
+  the bed under the nozzle, middle of X        turned  17.0 deg back from square to the riser,  -23.5 deg from level,   124 mm away
+  the bed's near edge on the nozzle line       turned  46.0 deg back from square to the riser,  -50.5 deg from level,    44 mm away
+  the bed's far edge on the nozzle line        turned  10.1 deg back from square to the riser,  -14.3 deg from level,   211 mm away
+  the top of the print space, middle of X      turned  17.0 deg back from square to the riser,  +45.6 deg from level,   124 mm away
+  a 50 mm tall print's top, middle of X        turned  17.0 deg back from square to the riser,   -1.7 deg from level,   124 mm away
+  turned to the bed under the nozzle (17.0 deg) the lens is at X 103.7, Y 6.2: 11.3 mm beyond the riser's side face, so the riser is behind it;
+  a spool's flange, where it is nearest (X 85, at the spool's own height), is 39 deg forward of square: 56 deg off the lens's line
 
 0 faults
