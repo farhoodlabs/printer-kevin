@@ -18,7 +18,8 @@ front end and their leads leave through that end, so the cap has a chamber in it
 The front cap is Rat Rig's own Y idler (PP000044 y_idler, CC BY-NC-SA 4.0), moved sideways, solid: its logo, every screw
 hole, the belt's slot, the pulley's pocket and the slot for the extrusion are filled (the last as if the extrusion were in it).
 It stands in front of the supply's end, beside the idler, the same height, front faces level. The camera's arm is a part of
-its own, drawn from scratch, on two screws in the cap's front face, with the three-finger hinge of parts/camera-arm.
+its own, drawn from scratch, on two screws in the cap's front face, with the three-finger hinge of DJ_Designs' 3DO camera arm
+(Printables 608858).
 
 Frame as parts/front-case/build.py: X from the bed extrusion's side face on the front-case side (the supply's side face is
 X = -30), Y toward the printer's front, Z up from the extrusions' underside.
@@ -78,7 +79,7 @@ ARM_SCREW_Z=(43.0,55.0)              # two M3 x 16 through its root into 2.8 mm 
 ARM_SEAT=4.0                         # plastic under each screw head
 ARM_HOLE=12.5                        # depth of those holes
 HEEL=50.0                            # as it prints, the hinge's round end leaves the bed at this angle and not at none
-FR=7.0; FING=((-7.6,-4.6),(-1.45,1.45),(4.6,7.6)); PIVOT=5.4      # the hinge of parts/camera-arm: fingers 14 across, 3.15 gaps at 6.05, M5
+FR=7.0; FING=((-7.6,-4.6),(-1.45,1.45),(4.6,7.6)); PIVOT=5.4      # the hinge of DJ_Designs' arm: fingers 14 across, 3.15 gaps at 6.05, M5
 TIE=(25.0,55.0)                      # two zip-tie slots through the arm, this far back from the pivot
 CH=2.0
 

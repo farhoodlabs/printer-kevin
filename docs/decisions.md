@@ -314,10 +314,11 @@ Five designs. The first three were rejected for the same reason: each hung the s
 - Asked: something like DJ_Designs' arm, optional, for either camera, on the idler's front holes, with a place
   for the wire. His arm bolts to the idler's side, where the front case now stands.
 - Two pegs for spare cable were asked for, drawn, then dropped by the owner ("ugly", PR #16).
-- Evidence: [`camera-arm`](../tools/checks/results/2026-12-26-camera-arm.txt).
+- **Dropped by the owner on 2026-12-26: see K6.** Its folder, its check and its results are in the history
+  (last in the merge of PR #42).
 
 **K3. The camera on the power supply's cap instead** (2026-12-26, see P7 and P8)
-- K2 is kept in the repository as the other way. Which one the owner will use is not decided.
+- K2 was kept as the other way until the owner chose: K6.
 
 **K4. Both camera arms were placed for a bed that stops 14.8 mm short** (2026-12-26, found by R4, **fixed by K5**)
 - With the bed's travel corrected, at firmware Y 185:
@@ -353,6 +354,13 @@ Five designs. The first three were rejected for the same reason: each hung the s
   [`camera-arm`](../tools/checks/results/2026-12-26-camera-arm.txt),
   [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt). Both still print as before: the idler arm
   with its idler face on the bed, the cap's arm lying on its lower edge.
+
+**K6. The arm on the idler is dropped; the camera goes on the cap** (2026-12-26, **done**)
+- The owner, seeing both arms drawn on the printer: "you have both camera mounts on here? why? ditch the one
+  that mounts to the Y idler".
+- They were both there because K3 had left the choice open. It is made: `parts/camera-arm/`, `camera_arm.py`
+  and its results are removed, and the cap's arm (P8, K5) is the camera mount.
+- Issue #34 (the idler arm's M8 load path and bolt sequence) has nothing left to apply to.
 
 ## Power supply mount
 
@@ -492,8 +500,7 @@ Listed together because an audit should find them easily.
 
 ## Open and unverified
 
-**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, the camera arm on
-the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter.
+**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, both supply brackets, the cap, the cap's camera arm, the 9 mm X motor cage, the C920 adapter.
 
 **Not known about kevin:**
 - Where kevin's Y range really sits on the rail. R4 takes it to be the whole rail, which fits to 0.3 mm in the
@@ -511,7 +518,7 @@ the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter
 
 **Not decided by the owner:**
 - The look of the screen set into the case (S5).
-- Camera on the idler (K2) or on the cap (P8), and straight or turned 20° (P8).
+- The camera arm on the cap: straight or turned 20° (P8).
 - Which repository is the home of the notes (R1).
 
 **Known weaknesses left as they are:**
@@ -564,6 +571,7 @@ changes").
 | #40 | One model of the bed's travel; its forward limit corrected; the clearances that changed | R4, K4 |
 | #41 | Both camera arms: pivot 15 mm further forward | K5 |
 | #42 | X motor cage for the 9 mm belt, with the chain base's mount | X1 |
+| #43 | The camera arm on the idler removed | K6 |
 
 `printer-configs`, this period:
 

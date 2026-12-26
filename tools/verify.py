@@ -5,7 +5,7 @@ import sys, os, subprocess, hashlib, glob, numpy as np, trimesh, time
 repo=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); out=os.path.abspath(sys.argv[1]); py=sys.executable
 ALIAS={'skr2-fan-clip.stl':'fan-clip-print.stl','skr2-fan-duct.stl':'fan-duct-print.stl'}   # the fan clip's scripts write other names
 SOURCE={'ratrig-y_idler.stl','x_motor_cage-9mm-dan-cernogorsky.stl'}                                                              # an input, not an output
-JOBS=[('front-case','build.py',['{o}']),('rear-case','build.py',['{o}']),('screen-mount','build.py',['{o}']),('camera-arm','build.py',['{o}']),
+JOBS=[('front-case','build.py',['{o}']),('rear-case','build.py',['{o}']),('screen-mount','build.py',['{o}']),
       ('psu-mount','build.py',['{o}','{p}/ratrig-y_idler.stl']),('x-motor-cage-9mm','build.py',['{o}','{p}/x_motor_cage-9mm-dan-cernogorsky.stl']),('c920-webcam-adapter','build.py',['{o}/c920-gopro-adapter.stl']),
       ('skr2-driver-fan-clip','clip.py',['{o}']),('skr2-driver-fan-clip','duct.py',['{o}'])]
 def sig(f):

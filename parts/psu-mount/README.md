@@ -161,7 +161,7 @@ level, both with their thick cheek on the supply's side. Changed from their part
 `kevin-psu-cap-camera-arm.stl` is a part of its own, drawn from scratch. Its foot, 22 × 26 mm, sits on the flat of
 the cap's front face, as near the bed as that flat goes, and two **M3×16** go through it from the front into the
 cap's two holes (12 mm of thread, no nuts; 4 mm of plastic under each head). It ends in the three-finger hinge
-of [`../camera-arm/`](../camera-arm/): fingers 14 mm across, 3.15 mm gaps 6.05 mm apart, a 5.4 mm pivot hole
+of DJ_Designs' 3DO camera arm (Printables 608858): fingers 14 mm across, 3.15 mm gaps 6.05 mm apart, a 5.4 mm pivot hole
 for an M5×20 and nut. The 3DO camera's housing and the [C920 adapter](../c920-webcam-adapter/) fit it.
 
 | | |
@@ -188,8 +188,9 @@ for an M5×20 and nut. The 3DO camera's housing and the [C920 adapter](../c920-w
 - **Cable.** Two slots through the arm take a zip tie up to 3.6 mm wide. From there: under the front edges of
   the cap and the idler, along under the front case, and up the case's outward end into the baffle, about 0.5 m
   by my tally.
-- **The other way to hold the camera** is the arm in `../camera-arm/`, on the idler's two M8 bolts: 12 mm from
-  the bed's centre line and bolted to the frame. Use one or the other.
+- **This is the only camera mount.** An arm on the Y idler's two M8 bolts was drawn as the other way to hold
+  the camera; the owner dropped it on 2026-12-26 ("ditch the one that mounts to the Y idler"). It is in the
+  repository's history.
 
 ## Print
 
@@ -223,7 +224,7 @@ PETG, no supports. Nothing in any of the four leans over the bed.
   scaled from Mean Well's drawing, not measured.
 - The leads kevin has: their size, their lugs, and where they leave Aldoale's front cover now.
 - How steady the camera is. The cap sits on the end of the front bracket, a seat 9.8 mm wide, held by its two
-  M3; a knock on the camera twists it there. The arm on the idler's M8 bolts is the stiffer of the two.
+  M3; a knock on the camera twists it there.
 - How often the arm can come off and go back on before the two threads in the cap wear. They are threads cut in
   plastic by the screws.
 
