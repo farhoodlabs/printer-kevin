@@ -408,6 +408,13 @@ Five designs. The first three were rejected for the same reason: each hung the s
 - **Not known:** how high the holder sits (the fit does not depend on it), the spool's size and flatness (200 mm and
   flat assumed), what stands out of the LED strip's slot, and the camera's lens.
 
+**K9. The camera arm on the supply's cap removed** (2026-12-26, PR #46)
+- The owner: "remove the old camera mount off the front of the uhp350, cleanup unnecesary holes!"
+- Done: the arm (P8, K5), its print file, its two 2.8 mm holes in the cap's front face and every check line about
+  it are removed. The cap's face has no hole. The riser mount (K8) is the camera mount; K7's "the cap's arm
+  stays" no longer holds.
+- Left alone: `parts/c920-webcam-adapter/`. It fits any GoPro-style arm; nothing on kevin holds one now.
+
 ## Power supply mount
 
 All 2026-12-26, all **model only**. Evidence for P1 to P8:
@@ -478,8 +485,9 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
   further back. The supports are where they belong.
 - Placed so, the cover and door do not overlap the new bracket or the supply, and his two long screws line up
   with the holes in the plate's end. The cover ends 5 mm short of the Y motor cage's rear end.
-- Evidence: [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt). **Not seen:** his IEC
-  support, which would not download.
+- Evidence: [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt). His IEC support was read later the same day (PR #46): a plate
+  4.9 mm thick on the cover's rear end, 70.6 mm behind the supply's mains terminals. It shares no volume with
+  the cover, the door, the bracket, the supply or the Y motor.
 
 **P10. The supply is held by nuts in the plates, not by threads in the supply** (2026-12-26, issue #24)
 - The audit found that the supply's mountings are open 3.3 mm slots; the README had the screws going into
@@ -498,6 +506,29 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
   cap toward the front case. The owner's "exact same shape" holds from the front, the top and both sides.
 - Rejected: moving the supply further back (it has already gone 11.3 mm), and an opening in a visible face.
 - **Assumed:** the terminals' places, scaled from the drawing; leads no thicker than 4.5 mm.
+
+**P12. The cap cut down on its outer side, and its chamber given a roof** (2026-12-26, PR #46, **model only**)
+- Asked: "why is the block in front of that uhp350 so chonky? it doesnt' have to be that wide if on reason for it
+  to be".
+- Why it was: P3 made the cap the idler's whole shape at the owner's word ("even if it is bigger than it needs to
+  be"). That shape is 57.2 mm wide and reached 16.4 mm beyond the supply's outer face. With the camera arm gone
+  (K9) nothing used that part: it was their thick cheek, its notch and its chamfers.
+- Done: the cap ends flat 4 mm beyond the chamber for the leads, 4.5 mm beyond the supply. 45.3 mm wide, 84 cm³
+  (was 113). The cut goes through the span of their cheek that has one section from end to end (X -115.4 to
+  -102.2), so the flat face is that section; its edges are taken off by 1.5 mm. The side towards the idler, the
+  height, the depth and the front face's level are the idler's, as before.
+- What sets the width now: the seat on the front bracket's end and the 15 mm lane (9.8 mm), the supply (31 mm),
+  the chamber's outer wall and 0.5 mm of air (4.5 mm).
+- **Found while measuring, and fixed:** P11's chamber was open at the top. Their thick cheek is 48.5 to 57 mm
+  tall at the rear and the chamber is 56; over X -108.5 to -102.2, Y 80 to 97.5 there was no cap above the leads
+  (88 mm² seen from above), while P11 and the README said the top was untouched. The cheek that is left is filled
+  to 60 mm, level with the block beside it.
+- Rejected: taking out only the 6.9 mm that keeps the outer notch (50.3 mm wide, 9.5 mm beyond the supply): the
+  notch would then be the only reason for 5 mm of width. Rejected: a thinner outer wall by narrowing the chamber:
+  where the terminals are across the supply's thickness is not measured.
+- Evidence: [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt): no hole in the front face; the
+  chamber shut on its outer side, roof, front and the bracket's side (all 0.000); every earlier line unchanged.
+  [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt): only the arm's row is gone.
 
 ## X axis
 
@@ -543,10 +574,12 @@ Listed together because an audit should find them easily.
 | The printed rear bottom's board nut slots started 0.5 mm above the floor | #36 |
 | README had the supply's screws going into threads; it has open slots | #37 |
 | No way out for the supply's DC leads behind the solid cap | #37 |
+| The chamber cut for those leads was open at the top over 6.3 × 17.5 mm, where the idler's cheek is lower than the chamber; P11 and the README said the top was untouched (P12) | #46 |
+| The first riser camera mount stood 24 to 30 mm out where a spool's flange hangs 21.2 mm out: the spool holder's file had not been read (K8) | #45 |
 
 ## Open and unverified
 
-**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, both supply brackets, the cap, the cap's camera arm, the riser's camera mount, the 9 mm X motor cage, the C920 adapter.
+**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, both supply brackets, the cap, the riser's camera mount, the 9 mm X motor cage, the C920 adapter.
 
 **Not known about kevin:**
 - Where kevin's Y range really sits on the rail. R4 takes it to be the whole rail, which fits to 0.3 mm in the
@@ -565,7 +598,6 @@ Listed together because an audit should find them easily.
 
 **Not decided by the owner:**
 - The look of the screen set into the case (S5).
-- The camera arm on the cap: straight or turned 20° (P8).
 - Which repository is the home of the notes (R1).
 
 **Known weaknesses left as they are:**
@@ -621,6 +653,7 @@ changes").
 | #43 | The camera arm on the idler removed | K6 |
 | #44 | Camera mount on the Z riser for an OV5640 in Biny's housing | K7 |
 | #45 | The riser camera mount redrawn to stand behind a spool on DJ_Designs' holder | K8 |
+| #46 | Camera arm off the supply's cap; the cap narrowed and its chamber roofed | K9, P12 |
 
 `printer-configs`, this period:
 

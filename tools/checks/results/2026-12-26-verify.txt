@@ -11,8 +11,7 @@
 == psu-mount/build.py: exit 0, 1 s
    kevin-psu-bracket-front.stl                identical bytes  faces 2846 vol 23687.6 mm3 size [47.0, 63.75, 28.0]
    kevin-psu-bracket-rear.stl                 identical bytes  faces 2774 vol 25804.0 mm3 size [47.0, 63.75, 36.3]
-   kevin-psu-cap-camera-arm.stl               identical bytes  faces 3442 vol 32684.9 mm3 size [22.0, 113.6, 18.97]
-   kevin-psu-front-cap.stl                    identical bytes  faces 1232 vol 113176.6 mm3 size [57.2, 66.5, 48.0]
+   kevin-psu-front-cap.stl                    identical bytes  faces 686 vol 83613.7 mm3 size [45.3, 66.5, 48.0]
 == x-motor-cage-9mm/build.py: exit 0, 0 s
    kevin-x-motor-cage-9mm.stl                 identical bytes  faces 6910 vol 42187.3 mm3 size [42.0, 48.0, 49.0]
 == c920-webcam-adapter/build.py: exit 0, 0 s

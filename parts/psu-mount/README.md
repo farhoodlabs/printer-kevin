@@ -1,8 +1,7 @@
 # Power supply mount
 
 Two end brackets and a front cap for kevin's Mean Well UHP-350, which hangs beside the bed extrusion on the side
-away from the front case, and a camera arm that screws onto the cap. Drawn 2026-12-26. **Unprinted.** Checked in
-the model only.
+away from the front case. Drawn 2026-12-26. **Unprinted.** Checked in the model only.
 
 The owner (2026-12-26), in the order it was said:
 
@@ -13,15 +12,18 @@ The owner (2026-12-26), in the order it was said:
 3. 15 mm between the cap and the idler, for the accelerometer and its wire. Fill the unused side holes and the
    idler's cutouts. Build the camera's mount into the cap.
 4. Not as one piece ("gross", and its printability "criminal"): make the arm removable, and no supports.
+5. "remove the old camera mount off the front of the uhp350, cleanup unnecesary holes!" The camera now stands on
+   the Z riser ([`parts/riser-camera-mount/`](../riser-camera-mount/)).
+6. "why is the block in front of that uhp350 so chonky? it doesnt' have to be that wide if on reason for it to be".
+   It was that wide because it was the idler's whole shape (2. above). See "Front cap".
 
 | File | What | As printed |
 |---|---|---|
 | `kevin-psu-bracket-front.stl` | Front bracket. The cap screws to its front end | rear end on the bed, 47 × 63.8 × 28 mm |
 | `kevin-psu-bracket-rear.stl` | Rear bracket | front end on the bed, 47 × 63.8 × 36.3 mm |
-| `kevin-psu-front-cap.stl` | Front cap: Rat Rig's Y idler, solid, with two small holes in its face for the arm | front face on the bed, as their idler prints, 57.2 × 66.5 × 48 mm |
-| `kevin-psu-cap-camera-arm.stl` | Camera arm, on two screws in the cap's face. Leave it off and the cap is complete | lying on its lower edge, 22 × 113.6 × 19 mm |
+| `kevin-psu-front-cap.stl` | Front cap: Rat Rig's Y idler, solid, cut off flat on its outer side. No holes in its face | front face on the bed, as their idler prints, 45.3 × 66.5 × 48 mm |
 | `ratrig-y_idler.stl` | Rat Rig's `PP000044-y_idler_V01_20230628.stl`, unchanged: what the cap is made from | |
-| `preview.png` | From the front and the side with a C920; the cap with the arm off; the arm and its screws; the arm as printed; the cap's chamber for the DC leads; the nut slots in a bracket's plate |
+| `preview.png` | From the front, the side and above; the cap beside the idler; the cap before and after it was narrowed; its chamber for the DC leads; the nut slots in a bracket's plate; the cap as printed |
 | `build.py` | Draws them: `build.py outdir ratrig-y_idler.stl` (needs `manifold3d`, `shapely`, `trimesh`) |
 
 ![preview](preview.png)
@@ -43,7 +45,8 @@ Kept from his supports, measured from his files, so that the hardware on the mac
   ([`tools/checks/psu_back_cover.py`](../../tools/checks/psu_back_cover.py)): no overlap with the new rear
   bracket or the supply, his two long screws line up with the two holes, and the cover ends 5 mm short of the Y
   motor cage's rear end, 11.3 mm further back than on his supports. His files are exported pulled apart along
-  the supply; that script says by how much. **Not checked:** his IEC support, which I have not seen.
+  the supply; that script says by how much. His IEC support, the plate the mains inlet snaps into, was added to the check
+  later the same day: it lies on the cover's rear end and touches nothing else.
 
 ## Where the supply ends up
 
@@ -53,7 +56,7 @@ Kept from his supports, measured from his files, so that the hardware on the mac
 | Supply's underside, from the extrusions' underside | 10.2 mm below | 4.8 mm above |
 | Supply's top | 51.8 mm | 66.8 mm |
 | Lowest point of the mount | 10.5 mm below | level with it (the cap, as the idler) |
-| Highest point, without the camera arm | 52 mm | 66.8 mm (the supply; the cap and the idler are 66.5) |
+| Highest point | 52 mm | 66.8 mm (the supply; the cap and the idler are 66.5) |
 | Supply's front end | 11 mm in front of the idler's rear face | 0.3 mm behind it, against the cap's rear face |
 
 The "now" column is my reading of his supports: the plate on the extrusion stands inside the Y belt with its top
@@ -81,7 +84,7 @@ Frame, belt and carriage are from Squirrelbrain's machine model, not from kevin.
   extrusion ends 2.6 mm under it, as on his supports. The supply starts 47 mm out and the cap 37.2 mm out, both
   outside the clamp's path.
 - **Bed.** 26 mm above the supply's top. The supply's outer face is 1.5 mm outside the bed's edge, the cap's
-  18 mm.
+  6 mm (18 mm until it was narrowed).
 
 ## How it goes together
 
@@ -95,8 +98,6 @@ Frame, belt and carriage are from Squirrelbrain's machine model, not from kevin.
 3. The supply onto the brackets: a hex nut into each of the four slots in the plates' ends, then four **M3×8**
    from the supply's cover side, through its slots. See "How the supply is held".
 4. Or the other way round: brackets on the supply first, then the M6 with a 5 mm L-key between the plates.
-5. The camera arm, at any time: its foot on the cap's face, two M3×16 from the front. A hex key reaches both
-   heads straight from the front, through the tunnels in the arm's root.
 
 ## How the supply is held
 
@@ -134,103 +135,78 @@ The cap now has a chamber in its rear face, which the supply hides:
 | In front of the supply's end | 28 mm |
 | Height | from the cap's underside to 56 mm; the terminals are between 21 and 51 mm whichever way up the supply hangs |
 | Open | to the rear and below |
-| Cap left round it | 15.9 mm on the outer side, 11.3 mm on the bracket's side, 20 mm in front, 4 mm above |
+| Cap left round it | 4 mm on the outer side, 11.3 mm on the bracket's side, 20 mm in front, 4 mm above |
 
 The leads come out of the supply's end, turn down inside the chamber, leave under the cap and run under the
 15 mm gap, the idler and the bed extrusion to the front case's power entry in its floor. Checked with a bundle
-10 × 10 mm (four 4.5 mm leads): it touches nothing. From the front, the top and both sides the cap is unchanged.
+10 × 10 mm (four 4.5 mm leads): it touches nothing.
+
+**A fault in the cap as it was until this change:** the chamber was open at the top. On the outer side the idler's
+cheek is lower than the chamber is tall, so over a strip 6.3 mm wide and 17.5 mm long, next to the supply's end,
+there was no cap above it, and this README said the top was untouched. The cheek is now filled level with the
+block beside it, 60 mm tall, and the check tests that the chamber is shut on its outer side, its roof, its front
+and the bracket's side.
 
 Connect the leads with the cap off, then push the cap on over them.
 
 ## Front cap
 
-It is Rat Rig's Y idler itself, moved sideways to stand 15 mm from the idler: the same height, front faces
-level, both with their thick cheek on the supply's side. Changed from their part:
+It is Rat Rig's Y idler itself, moved sideways to stand 15 mm from the idler: the same height, the same depth,
+front faces level. Changed from their part:
 
 - **filled:** the logo; the two M8 holes through the front; the four M6 holes through the cheeks; the pulley
   bolt's hole from side to side, its nut's slot and the two pockets beside it; the belt's slot along its whole
   length; the pulley's pocket; and the slot for the end of the 30 × 60 extrusion, filled as the extrusion fills
-  it in the idler (60 mm tall between the 51 mm cheeks);
-- **left:** the notch in each side, 5 mm deep, which is its outline;
+  it in the idler;
+- **left:** the side towards the idler as it is, with its notch 5 mm deep;
+- **cut off:** the outer side. Their shape went on 16.4 mm beyond the supply's outer face, for nothing: that part
+  was only their thick cheek, its notch and its chamfers. The cap now ends flat, 4 mm beyond the chamber and
+  4.5 mm beyond the supply's outer face. The cut goes through the part of their cheek that has one section from
+  end to end, so the flat face is that section; its edges are taken off by 1.5 mm. What is left of the low cheek
+  is filled level with the block beside it (see "DC leads");
 - **added:** in its rear face, two 2.8 mm holes for its screws, two grooves 3.3 mm deep for the bracket's
-  tongues, and a chamber for the supply's DC leads ("DC leads", below); in its front face, two 2.8 mm holes 12.5 mm deep for the camera arm, 12 mm apart, one above the
-  other, 11.6 mm to the bed's side of its middle.
+  tongues, and the chamber for the supply's DC leads. **Nothing in its front face.**
 
-## Camera arm
+| | Until 2026-12-26 | Now |
+|---|---|---|
+| Width | 57.2 mm | 45.3 mm |
+| Beyond the supply's outer face | 16.4 mm | 4.5 mm |
+| Volume | 113 cm³ | 84 cm³ |
+| Holes in the front face | 2 (for the camera arm) | 0 |
 
-`kevin-psu-cap-camera-arm.stl` is a part of its own, drawn from scratch. Its foot, 22 × 26 mm, sits on the flat of
-the cap's front face, as near the bed as that flat goes, and two **M3×16** go through it from the front into the
-cap's two holes (12 mm of thread, no nuts; 4 mm of plastic under each head). It ends in the three-finger hinge
-of DJ_Designs' 3DO camera arm (Printables 608858): fingers 14 mm across, 3.15 mm gaps 6.05 mm apart, a 5.4 mm pivot hole
-for an M5×20 and nut. The 3DO camera's housing and the [C920 adapter](../c920-webcam-adapter/) fit it.
+What sets each part of the 45.3 mm: 9.8 mm is the seat on the end of the front bracket, which also keeps the
+15 mm lane to the idler; 31 mm is the supply; 4.5 mm is the chamber's outer wall and its 0.5 mm of air.
+The height and the depth are still the idler's, as asked.
 
-| | |
-|---|---|
-| Pivot in front of the idler's and the cap's face | 73 mm |
-| Pivot above the bed's surface | 14 mm |
-| Pivot from the bed's centre line | 69 mm, toward the power supply |
+## No camera mount
 
-- **Room.** A C920 upright on the adapter, or leaning up to 30° toward the bed, stays clear of the bed through
-  its whole travel and of anything printed on it. At 45° its body reaches into the space a print at the bed's
-  front edge can fill. The arm itself passes 6.3 mm from the bed plate's front lower edge at firmware Y 185,
-  and 11.7 mm from a print; with 2 mm more travel than the firmware allows, 5.0 mm.
-  **The pivot went 15 mm forward on 2026-12-26** (the owner: "yes move the pivot the 15mm, if i hate it i'll take
-  the camera off"). The arm had been placed for a bed whose front edge stops 143 mm forward of the cross piece;
-  it goes to 157.4 mm (issue #30; `docs/frame-geometry.md`, "The bed's travel"). With the pivot 58 mm in front
-  of the face the arm was 0.8 mm from the bed plate and a C920 was clear only to 15°.
-- **Where the camera looks.** Straight back, from 69 mm to one side (DJ_Designs' arm looks straight back from
-  53 mm to the other side). At the nozzle's line, 231 mm from the pivot in Squirrelbrain's model, a
-  C920 (70° across) sees 163 mm to each side: the bed's whole width, with 1 mm to spare on the far side, and
-  the bed takes up a little over half of the picture. The first drawing of this arm, when it was part
-  of the cap, had its hinge turned 20° toward the bed. A turned hinge cannot lie flat on the bed, so it is gone.
-  An arm that stands on the cap 20° askew would look at the bed's middle and print the same way; it is not
-  drawn.
-- **Cable.** Two slots through the arm take a zip tie up to 3.6 mm wide. From there: under the front edges of
-  the cap and the idler, along under the front case, and up the case's outward end into the baffle, about 0.5 m
-  by my tally.
-- **This is the only camera mount.** An arm on the Y idler's two M8 bolts was drawn as the other way to hold
-  the camera; the owner dropped it on 2026-12-26 ("ditch the one that mounts to the Y idler"). It is in the
-  repository's history.
+Until 2026-12-26 an arm for the camera screwed to the cap's face (`kevin-psu-cap-camera-arm.stl`, decisions P8
+and K5). The owner had it removed: the camera is the OV5640 on the Z riser. The arm and its two holes in the cap
+are in the repository's history.
 
 ## Print
 
-PETG, no supports. Nothing in any of the four leans over the bed.
+PETG, no supports. Nothing in any of the three leans over the bed.
 
 - **Brackets:** on their ends, so every plate and rib is a wall; the round holes across them are the only
   overhangs.
 - **Cap:** front face down, as their idler. Its holes stand upright, and the chamber is open upward and to one
   side, so it is walls only. Nothing on the cap is flatter than their own 5 mm chamfer along the top of the
   front face, at 45°.
-- **Camera arm:** lying on its lower edge, the one that faces forward and down on the machine, with the hinge's
-  pin level. It is 19 mm tall. From the side it is one outline with a straight lower edge, so every other face
-  is a wall or faces up: the foot, the upper edge, the fingers and their gaps. What is left:
-  - the 2 mm chamfer along the two bed edges, at 45°;
-  - the pivot hole, 5.4 mm, which lies level and has a pointed top so that it does not sag onto the bolt;
-  - the two screw tunnels, 6.2 mm, which rise from the bed at 49°;
-  - the two screw seats inside the tunnels, rings 1.4 mm wide;
-  - the zip-tie slots, whose roofs are pointed (two 45° walls) so that they are not bridges;
-  - the hinge's round end, which leaves the bed at 50° on a small heel and not as the underside of a cylinder.
-  The heel is on the side the camera never swings to (it would have to lean 105° away from the bed).
-  The lower edge is the one seen from the front, so it gets the bed's finish, as the cap's face does.
 
 ## Not checked
 
 - Nothing is printed.
 - Where the accelerometer sits and how far down it hangs; kevin's own carriage and belt against the model's.
 - Where the supply's front end is now on kevin, and what stands behind its rear end, which goes 11.3 mm back.
-- His IEC support on the back cover (the cover and the side door are checked, see above).
 - The supply itself: its base's thickness (2 mm assumed, for the screw length), the room for an M3 head in
   each corner, which way up it hangs, and where exactly its four DC terminals are. The terminals' places are
   scaled from Mean Well's drawing, not measured.
 - The leads kevin has: their size, their lugs, and where they leave Aldoale's front cover now.
-- How steady the camera is. The cap sits on the end of the front bracket, a seat 9.8 mm wide, held by its two
-  M3; a knock on the camera twists it there.
-- How often the arm can come off and go back on before the two threads in the cap wear. They are threads cut in
-  plastic by the screws.
 
 ## Licence
 
-The brackets, the camera arm and the script: GPL-3.0, as the rest of this repository's own work.
+The brackets and the script: GPL-3.0, as the rest of this repository's own work.
 
 The cap is a remix of Rat Rig's `y_idler` (© Rat Rig), so it and the copy of their idler here are under their
 licence, **CC BY-NC-SA 4.0**: see `LICENSE-CC-BY-NC-SA-4.0`.
