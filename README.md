@@ -143,6 +143,7 @@ With the current hotend the filament's flow limit, not these numbers, sets the s
 | Spool holder, front mounted: two M6 screws into 3030 T-nuts, spools up to 76 mm wide, leaves the side of the extrusion free for the belted Z | DJ_Designs | [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA |
 | Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
 | Neopixel holder that sits inside a 3030 slot | andre2000 | [Printables 343959](https://www.printables.com/model/343959-3030-extrusion-neopixel-inline-holder) | CC BY-SA |
+| PanzerObserver housing for an OV5640 strip camera (tray and cover; his mount for the X motor cage is replaced by `parts/riser-camera-mount/`). **Not fitted yet** | Biny, after Slidr | [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain |
 | Light diffuser for a 3030 slot, printed in clear filament | Biny | [Printables 294993](https://www.printables.com/model/294993-3030-slot-light-difuser) | CC BY |
 
 Licences are as each page showed them on 2026-12-25. None of these files are in this repository: get them from
@@ -167,6 +168,7 @@ running log it draws on.
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **Fitted**; the 1.7 A test passed with one of the two on the drivers |
 | [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e | Drawn, **unprinted** |
 | [`parts/psu-mount/`](parts/psu-mount/) | Two end brackets that hold the UHP-350 15 mm further out and 15 mm higher than Aldoale's supports, a front cap made from Rat Rig's Y idler, solid, 15 mm from the idler, and a camera arm that screws onto the cap | Drawn, checked in the model, **unprinted** |
+| [`parts/riser-camera-mount/`](parts/riser-camera-mount/) | A strip on the Z riser's front face that holds an OV5640 strip camera upright in its PanzerObserver housing, turning about its long axis to face the bed | Drawn, checked in the model, **unprinted** |
 | [`parts/x-motor-cage-9mm/`](parts/x-motor-cage-9mm/) | Dan Cernogorsky's X motor cage for a 9 mm belt, with the two holes and nut slots that Squirrelbrain's drag chain base bolts to | Drawn, checked in the model, **unprinted** |
 | [`tools/`](tools/) | `stepbox.py`, a small STEP reader used to measure the frame; `render.py`, the renderer for the previews; `verify.py`, which rebuilds every part and compares it with the committed file; [`checks/`](tools/checks/), the clash checks and their results | |
 
