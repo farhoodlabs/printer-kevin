@@ -3,7 +3,8 @@
 They take the place of the two supports and the front cover of Aldoale's "UHP-350 Power supply for RatRing V-Minion Slim
 Support" (Printables 298752, CC BY-ND, not included here). The owner, 2026-12-26: the supply hangs too low and too near the
 Y axis: 15 mm further out, 15 mm up, clear of the Y carriage; 15 mm between the cap and the Y idler for the accelerometer
-and its wire; the cap the same shape as the Y idler, without its logo, holes and cutouts; the camera's arm built into it.
+and its wire; the cap the same shape as the Y idler, without its logo, holes and cutouts; the camera's arm on the cap,
+removable, and printable without supports.
 
 The brackets are drawn from scratch. What is kept from his supports so that the owner's hardware and his other covers carry
 over: two M6 into the extrusion's side slots through a 6 mm plate, four M3 into the supply through a 5 mm plate 62 tall, the M3
@@ -11,8 +12,8 @@ holes 46.4 apart and 3.2 from the supply's ends, and his two 2.8 mm holes in the
 
 The front cap is Rat Rig's own Y idler (PP000044 y_idler, CC BY-NC-SA 4.0), moved sideways, solid: its logo, every screw
 hole, the belt's slot, the pulley's pocket and the slot for the extrusion are filled (the last as if the extrusion were in it).
-It stands in front of the supply's end, beside the idler, the same height, front faces level. With the arm it also carries
-the camera on the same three-finger hinge as parts/camera-arm.
+It stands in front of the supply's end, beside the idler, the same height, front faces level. The camera's arm is a part of
+its own, drawn from scratch, on two screws in the cap's front face, with the three-finger hinge of parts/camera-arm.
 
 Frame as parts/front-case/build.py: X from the bed extrusion's side face on the front-case side (the supply's side face is
 X = -30), Y toward the printer's front, Z up from the extrusions' underside.
@@ -57,16 +58,16 @@ CAP_DX=XC1-IDLER_X[1]                # their idler moved this far: -72.2
 CAP_SCREW_Z=(24.75,36.2)             # two M3 x 35 through the front bracket's length into the cap, one either side of its middle rib
 XL=(XP+XC1)/2                        # on this line: -72.1
 TONGUE_Z=((6.5,19.5),(41.0,49.0))    # two tongues on the end of the bracket's plate, into grooves in the cap's rear face
-# ---- camera arm on the cap (as parts/camera-arm: three fingers 14 across, gaps 3.15 at 6.05 centres, M5 pivot)
-ARM_XI=(-34.6,-12.6)                 # across the cap, in their idler's X: its middle
-YAW=20.0                             # the hinge is turned this far toward the bed: from 81 to the side of the bed's centre line the
-                                     # camera then looks at the point where that line crosses the nozzle's line (Y about -39)
-NECK=(-24.0,-20.0)                   # where the turn begins, along the arm from the pivot
-HINGE=(192.0,117.0)                  # pivot (Y, Z): 64 in front of the cap's face, so that a C920 turned 20 degrees can lean 30 degrees
-                                     # toward the bed and stay in front of it; 19 above the bed's surface, so that the arm stands at 45 degrees
-FR=7.0; FING=((-7.6,-4.6),(-1.45,1.45),(4.6,7.6)); PIVOT=5.4
-ARM_ROOT=((128.0,34.0),(124.0,66.5)) # where its front and rear edges leave the cap: on the front face, on the top
-TIE=((166.0,90.7),(138.0,62.4))      # two zip-tie slots through the arm, on its middle line
+# ---- camera arm: a part of its own on the cap's front face (the owner, 2026-12-26: removable, and no supports)
+ARM_X=(-95.2,-73.2)                  # across the cap's front face: as near the bed as the flat of that face goes
+HINGE=(186.0,112.0)                  # pivot (Y, Z): 58 in front of the face and 14 above the bed's surface
+ARM_FOOT=(34.0,60.0)                 # where it sits on the face (Z); the flat of the face ends at 61.5
+ARM_SCREW_Z=(43.0,55.0)              # two M3 x 16 through its root into 2.8 mm holes in the cap
+ARM_SEAT=4.0                         # plastic under each screw head
+ARM_HOLE=12.5                        # depth of those holes
+HEEL=50.0                            # as it prints, the hinge's round end leaves the bed at this angle and not at none
+FR=7.0; FING=((-7.6,-4.6),(-1.45,1.45),(4.6,7.6)); PIVOT=5.4      # the hinge of parts/camera-arm: fingers 14 across, 3.15 gaps at 6.05, M5
+TIE=(25.0,55.0)                      # two zip-tie slots through the arm, this far back from the pivot
 CH=2.0
 
 def cs(poly):
@@ -130,26 +131,29 @@ cap=solid.translate([CAP_DX,0,0])
 for z in CAP_SCREW_Z: cap=cap-cyl_y(XL,z,IDLER_Y[0]-1,IDLER_Y[0]+12.0,1.4)        # 2.8 mm holes for the two long M3
 for z0,z1 in TONGUE_Z: cap=cap-box(XP+0.15,IDLER_Y[0]-1,z0-0.25,XG0-0.15,IDLER_Y[0]+3.3,z1+0.25)
 
-# ---------------- the camera's arm, out of the cap's front and top
-hy,hz=HINGE; H_=np.array([hy,hz]); F0,R0=np.array(ARM_ROOT[0]),np.array(ARM_ROOT[1])
-d=H_-(F0+R0)/2; d=d/np.linalg.norm(d); n=np.array([d[1],-d[0]])            # along the arm, and across it toward the front
-ax0,ax1=ARM_XI[0]+CAP_DX,ARM_XI[1]+CAP_DX; xm=(ax0+ax1)/2
-far=lambda a,b: tuple(H_+a*d+b*n)
-arm_p=unary_union([Polygon([tuple(F0-np.array([6.0,0])),tuple(F0),far(0,FR),far(0,-FR),tuple(R0),tuple(R0-np.array([2.0,0])),(F0[0]-6.0,R0[1]-10.0)]).convex_hull,Point(hy,hz).buffer(FR,48)]).convex_hull
-assert d[1]>=d[0], 'the arm must stand at 45 degrees or steeper: it prints leaning, whichever face is on the bed'
-straight=Manifold.batch_hull([prism_x(arm_p.buffer(-CH,join_style=2),ax0,ax1),prism_x(arm_p,ax0+CH,ax1-CH)])
-slab=lambda a0,a1: Polygon([far(a0,80),far(a0,-80),far(a1,-80),far(a1,80)])
-def yaw(m): return m.translate([-xm,-hy,-hz]).rotate([0,0,YAW]).translate([xm,hy,hz])      # about the upright through the pivot
-neck=straight^prism_x(slab(*NECK),ax0-1,ax1+1)
-arm=(straight^prism_x(slab(-400.0,NECK[1]),ax0-1,ax1+1))+Manifold.batch_hull([neck,yaw(cyl_x(hy,hz,xm+FING[0][0],xm+FING[2][1],FR))])
+# ---------------- the camera's arm: a part of its own
+# From the side it is one outline: the edge that faces forward and down runs straight from the foot on the cap to the hinge.
+# It prints lying on that edge with the hinge's pin level. Nothing leans over the bed and nothing hangs: the foot and the
+# upper edge face up, the screws' tunnels and the pin's hole are round holes, the fingers' gaps are upright slots.
+hy,hz=HINGE; P_=np.array([hy,hz]); F0=np.array([IDLER_Y[1],ARM_FOOT[0]]); R0=np.array([IDLER_Y[1],ARM_FOOT[1]])
+v=P_-F0; beta=np.arctan2(v[1],v[0])-np.arcsin(FR/np.linalg.norm(v))         # the lower edge: from the foot, touching the hinge's round end
+e=np.array([np.cos(beta),np.sin(beta)]); nb=np.array([np.sin(beta),-np.cos(beta)])      # along that edge; out of it (down, as it prints)
+h=np.radians(HEEL); Q=P_+FR*nb+(FR*np.sin(h)-FR*(1-np.cos(h))/np.tan(h))*e   # a heel under the round end: where its 50 degree tangent meets the edge
+arm_p=unary_union([Polygon([tuple(F0),tuple(R0),tuple(Q)]),Point(hy,hz).buffer(FR,96)]).convex_hull
+ax0,ax1=ARM_X; xm=(ax0+ax1)/2
+arm=Manifold.batch_hull([prism_x(arm_p.buffer(-CH,join_style=2),ax0,ax1),prism_x(arm_p,ax0+CH,ax1-CH)])
+d=P_-(F0+R0)/2; d=d/np.linalg.norm(d); n=np.array([d[1],-d[0]]); far=lambda a,b: tuple(P_+a*d+b*n)
 cut=FR+1.6
 gapp=Point(hy,hz).buffer(cut,48).union(Polygon([far(-cut,60),far(-cut,-60),far(60,-60),far(60,60)]))
-for a,b in((xm-40,xm+FING[0][0]),(xm+FING[0][1],xm+FING[1][0]),(xm+FING[1][1],xm+FING[2][0]),(xm+FING[2][1],xm+40)): arm=arm-yaw(prism_x(gapp,a,b))
-arm=arm-yaw(cyl_x(hy,hz,xm-40,xm+40,PIVOT/2))
-for y,z in TIE:
-    q=Polygon([tuple(np.array([y,z])+a*d+b*n) for a,b in((-2.0,-1.0),(2.0,-1.0),(2.0,1.0),(-2.0,1.0))])
-    arm=arm-prism_x(q,ax0-3,ax1+3)
-cap_cam=cap+arm
+for a,b in((ax0-3,xm+FING[0][0]),(xm+FING[0][1],xm+FING[1][0]),(xm+FING[1][1],xm+FING[2][0]),(xm+FING[2][1],ax1+3)): arm=arm-prism_x(gapp,a,b)
+arm=arm-cyl_x(hy,hz,ax0-3,ax1+3,PIVOT/2)
+up=-nb; rp=PIVOT/2; s45=np.sqrt(0.5)                             # the pin's hole lies level as it prints: a pointed top, not a round one that sags
+arm=arm-prism_x(Polygon([tuple(P_+rp*s45*(e+up)),tuple(P_+rp*np.sqrt(2)*up),tuple(P_+rp*s45*(up-e))]),ax0-3,ax1+3)
+for a in TIE:                        # 4 wide, 2 tall, with a pointed roof as it prints, so the roof is two 45 degree walls and not a bridge
+    arm=arm-prism_x(Polygon([far(-a-2.0,1.0),far(-a+2.0,1.0),far(-a+2.0,-1.0),far(-a,-3.0),far(-a-2.0,-1.0)]),ax0-3,ax1+3)
+for z in ARM_SCREW_Z:                # M3 from the front: a 3.4 hole, the head on a seat 4 from the cap, in a 6.2 tunnel out to the lower edge
+    arm=arm-cyl_y(xm,z,IDLER_Y[1]-1,IDLER_Y[1]+ARM_SEAT+0.01,1.7)-cyl_y(xm,z,IDLER_Y[1]+ARM_SEAT,IDLER_Y[1]+60.0,3.1)
+    cap=cap-cyl_y(xm,z,IDLER_Y[1]-ARM_HOLE,IDLER_Y[1]+1,1.4)                  # and a 2.8 mm hole in the cap's front face
 
 out=sys.argv[1]
 psu=box(XP-PT,YS0,ZP[0],XP,YFRONT,ZP[1])
@@ -157,9 +161,8 @@ psu=box(XP-PT,YS0,ZP[0],XP,YFRONT,ZP[1])
 TURN={'bracket-front':np.array([[1,0,0],[0,0,-1],[0,1,0]],float),    # rear end on the bed
       'bracket-rear': np.array([[1,0,0],[0,0,1],[0,-1,0]],float),    # front end on the bed, the plate's long end up
       'front-cap':    np.array([[1,0,0],[0,0,1],[0,-1,0]],float),    # front face on the bed, as their idler prints
-      'front-cap-camera':np.array([[-1,0,0],[0,0,1],[0,1,0]],float)} # rear face on the bed: its two screw holes then stand upright,
-                                                                     # and the faces that lean over are the ones toward the bed and the supply
-for name,m in(('bracket-front',front),('bracket-rear',rear),('front-cap',cap),('front-cap-camera',cap_cam)):
+      'cap-camera-arm':np.array([[1,0,0],[0,np.cos(beta),np.sin(beta)],[0,-np.sin(beta),np.cos(beta)]],float)}   # lying on its lower edge
+for name,m in(('bracket-front',front),('bracket-rear',rear),('front-cap',cap),('cap-camera-arm',arm)):
     t=T(m); print(f'{name:17s} watertight {t.is_watertight} bodies {len(t.split(only_watertight=False))} vol {t.volume/1000:.1f} cm3 bounds {np.round(t.bounds,2).tolist()}')
     t.export(f'{out}/assembled-{name}.stl')
     R=TURN[name]; assert abs(np.linalg.det(R)-1)<1e-9
@@ -167,4 +170,4 @@ for name,m in(('bracket-front',front),('bracket-rear',rear),('front-cap',cap),('
     q.export(f'{out}/kevin-psu-{name}.stl'); print(f'                  as printed {np.round(q.extents,1).tolist()}')
 T(idler).export(f'{out}/ref-idler.stl'); T(psu).export(f'{out}/ref-psu.stl')
 pickle.dump(dict(XP=XP,ZP=ZP,YS0=YS0,YFRONT=YFRONT,PT=PT,M3_Z=M3_Z,M3_END=M3_END,SLOT_Z=SLOT_Z,M6_U=M6_U,LEN=LEN,Y_FB=Y_FB,Y_RB=Y_RB,XG0=XG0,XG1=XG1,XF=XF,
-                 CAP_SCREW_Z=CAP_SCREW_Z,XL=XL,XC1=XC1,CAP_DX=CAP_DX,HINGE=HINGE,xm=xm,YAW=YAW,ARM_X=(ax0,ax1),BELT_Z=BELT_Z,OLD_OUT=OLD_OUT,OLD_MID=OLD_MID,d=d,n=n,TIE=TIE),open(f'{out}/ref.pkl','wb'))
+                 CAP_SCREW_Z=CAP_SCREW_Z,XL=XL,XC1=XC1,CAP_DX=CAP_DX,HINGE=HINGE,xm=xm,ARM_X=(ax0,ax1),BELT_Z=BELT_Z,OLD_OUT=OLD_OUT,OLD_MID=OLD_MID,beta=beta,ARM_SCREW_Z=ARM_SCREW_Z,ARM_SEAT=ARM_SEAT,ARM_HOLE=ARM_HOLE,FACE=IDLER_Y[1]),open(f'{out}/ref.pkl','wb'))

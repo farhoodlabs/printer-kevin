@@ -80,11 +80,13 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   belt's slot, the pulley's pocket and the slot for the extrusion are filled. It stands 15 mm from the idler,
   which the owner asked for as room for the accelerometer and its wire, the same height, fronts level; the same
   15 mm lane runs on behind it over both brackets, clear down to 33 mm above the extrusions' underside. Because
-  the cap is solid the supply sits 11.3 mm further back than my reading of where it is now. A second cap has
-  the camera's arm growing out of it (the owner: a more seamless way than the other mounts): pivot 64 mm in
-  front of the idler's face, 19 mm above the bed, 81 mm to the supply's side of the bed's centre line, the hinge
-  turned 20° toward the bed. Where the accelerometer sits and how far down it hangs is not known to me.
-  Unprinted.
+  the cap is solid the supply sits 11.3 mm further back than my reading of where it is now. The camera can hang
+  from the cap (the owner: a more seamless way than the other mounts). I first drew the arm as one piece with
+  the cap; the owner called that gross and its printability criminal, and asked for a removable arm and no
+  supports. It is now a part of its own on two M3×16 in the cap's face, and prints lying on its lower edge,
+  17 mm tall: pivot 58 mm in front of the idler's face, 14 mm above the bed, 69 mm to the supply's side of the
+  bed's centre line, looking straight back. Where the accelerometer sits and how far down it hangs is not known
+  to me. Unprinted.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
