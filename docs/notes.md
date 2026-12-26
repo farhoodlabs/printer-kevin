@@ -40,6 +40,12 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **Fasteners looked at again** (the owner). Two faults found and fixed in the drawings: every nut pocket was
   turned 30° from the way a nut slides in, which stopped it 0.3 mm short of its hole; and three nut slots opened
   where nothing could be pushed in (one relay post, two SKR 2 posts). The READMEs of the two cases list the rest.
+- **Screen bracket redrawn round the load** (the owner: the first one was "definitely not designed around the
+  load"). It hung a screen that stands 68 mm out on a 14 mm bar with one row of three screws. Now four ribs fill the
+  wedge between the case and the plate, and the seat runs down the case's sloped foot and under its floor, with
+  three more screws through the floor. The front case gets a fourth frame screw, in the bed extrusion's upper slot.
+- **Power into the front case** (the owner): an oval hole through the floor at the front corner by the bed
+  extrusion, for 24 V and 5 V feeds in heavy silicone, with a tie-down behind it.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's
   EVA 3 front-fixed mod, Aldoale's slim support for the UHP-350 power supply, and 6d6178's fixed frame mount for
