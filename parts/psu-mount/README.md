@@ -8,11 +8,12 @@ clear of the Y carriage and the accelerometer on it, and make the front cap matc
 
 | File | What | As printed |
 |---|---|---|
-| `kevin-psu-bracket-front.stl` | Front bracket, with two blocks for the cap's screws | rear end on the bed, 47 × 63.8 × 36 mm, 40 g |
+| `kevin-psu-bracket-front.stl` | Front bracket, with a tab for the cap's screws | rear end on the bed, 47 × 63.8 × 36 mm, 41 g |
 | `kevin-psu-bracket-rear.stl` | Rear bracket | rear end on the bed, 47 × 63.8 × 25 mm, 35 g |
-| `kevin-psu-front-cap.stl` | Front cap | front face on the bed, 45.8 × 67.5 × 41 mm, 26 g |
-| `preview.png` | On the frame from the side and the front, the cap beside the idler, the parts alone, old position against new |
-| `build.py` | Draws them: `build.py outdir` (needs `manifold3d`, `shapely`, `trimesh`) |
+| `kevin-psu-front-cap.stl` | Front cap: Rat Rig's Y idler, mirrored, holes filled, slot widened | front face on the bed, as their idler prints, 57.2 × 66.5 × 48 mm |
+| `ratrig-y_idler.stl` | Rat Rig's `PP000044-y_idler_V01_20230628.stl`, unchanged: what the cap is made from | |
+| `preview.png` | The idler and the cap from the front, the pair, on the frame, from above, the cap's slot from behind |
+| `build.py` | Draws them: `build.py outdir ratrig-y_idler.stl` (needs `manifold3d`, `shapely`, `trimesh`) |
 
 ![preview](preview.png)
 
@@ -20,7 +21,7 @@ clear of the Y carriage and the accelerometer on it, and make the front cap matc
 
 kevin's supply sits in Aldoale's "UHP-350 Power supply for RatRing V-Minion Slim Support"
 ([Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup),
-CC BY-ND). That licence does not let a changed copy be passed on, so these parts are drawn from scratch and his
+CC BY-ND). That licence does not let a changed copy be passed on, so the brackets are drawn from scratch and his
 files are not here. These take the place of his `Front support`, `Back support` and `Front Cover`.
 
 Kept from his supports, measured from his files, so that the hardware on the machine carries over:
@@ -38,8 +39,8 @@ Kept from his supports, measured from his files, so that the hardware on the mac
 | From the extrusion's side face to the supply | 32 mm | 47 mm |
 | Supply's underside, from the extrusions' underside | 10.2 mm below | 4.8 mm above |
 | Supply's top | 51.8 mm | 66.8 mm |
-| Lowest point of the mount | 10.5 mm below | 2.0 mm above (the cap) |
-| Highest point | 52 mm | 69.6 mm (the cap) |
+| Lowest point of the mount | 10.5 mm below | level with it (the cap, as the idler) |
+| Highest point | 52 mm | 66.8 mm (the supply; the cap and the idler are 66.5) |
 
 The "now" column is my reading of his supports: the plate on the extrusion stands inside the Y belt with its top
 0.4 mm under the belt's lower run, which fixes its height. It agrees with the supply hanging 6 mm above the table
@@ -53,13 +54,14 @@ Frame, belt and carriage are from Squirrelbrain's machine model, not from kevin.
   it: under the belt nothing of theirs is higher than 33 mm. The plate on the extrusion stands inside the belt,
   as his does.
 - **Carriage.** Its belt clamp reaches 31.5 mm out from the extrusion and down to 54.7 mm; the carriage plate
-  reaches 27 mm out at 76 mm. The supply now starts 47 mm out. The cap's nose is the nearest thing, 3.5 mm
-  outside the clamp's reach.
-- **Bed.** 26 mm above the supply's top. The supply's outer face is 1.5 mm outside the bed's edge, the cap 4 mm.
+  reaches 27 mm out at 76 mm. The supply now starts 47 mm out. The cap's thick cheek does stand under the
+  clamp's path, 25 to 47 mm out, but it is 51 mm tall there, as the idler's, 3.7 mm under the clamp.
+- **Bed.** 26 mm above the supply's top. The supply's outer face is 1.5 mm outside the bed's edge, the cap 6 mm.
 - **Accelerometer on the carriage.** I do not know where it sits, so it is **not checked**. What is taken now:
-  from 47 to 81 mm out from the extrusion's side face, everything up to 66.8 mm above the extrusions' underside
-  along the supply's length, and up to 69.6 mm at the cap. Inside 31.5 mm out, where the carriage's clamp
-  runs, nothing of the brackets is higher than 45 mm.
+  from 47 to 78 mm out from the extrusion's side face, everything up to 66.8 mm above the extrusions' underside
+  along the supply's length; and the cap, from 25 to 83 mm out beside the idler, 51 mm tall at its rear and
+  66.5 mm from 30 mm in front of the idler's rear face. Inside 31.5 mm out, where the carriage's clamp runs,
+  nothing of the brackets is higher than 45 mm.
 
 ## How it goes together
 
@@ -69,24 +71,36 @@ Frame, belt and carriage are from Squirrelbrain's machine model, not from kevin.
    There is 36 mm between the plates (21 mm on his), and the upper pair are above the ribs, in the open. A 2.5 mm
    L-key reaches all four.
 3. Or the other way round: brackets on the supply first, then the M6 with a 5 mm L-key between the plates.
-4. The cap slides on from the front and takes 2 × M3×20 into the two blocks on the front bracket (2.8 mm holes,
-   9 mm of thread, no nuts).
+4. The cap slides on from the front, over the supply's end, until it meets the front bracket. 2 × M3×12 go in
+   from behind, through a tab on the bracket into 2.8 mm holes in the cap (8 mm of thread, no nuts). A
+   screwdriver reaches them along the gap between the supply and the extrusion, from behind the rear bracket.
 
 The brackets slide along the slots, so the supply can go where it is now along the extrusion.
 
 ## Front cap
 
-In the Y idler's manner: a flat front between 10 and 61.5 mm above the extrusions' underside, as the idler's,
-chamfered above and below it, 5 mm chamfers on its two upright edges, and two counterbored screws one above the
-other, 30 mm apart, on the side toward the idler. Its top is 3 mm above the idler's. It carries no logo.
+The owner, 2026-12-26: "copy the exact same shape minus the logo and any unnecessary screw holes", even if it is
+bigger than it needs to be.
 
-It stands where the supply's front end is, which by my reading is about 37 mm behind the idler's front face,
-20 mm to the side of it.
+It is Rat Rig's Y idler itself: mirrored, so that the two stand as a pair with their thick sides toward each
+other, 3.1 mm apart; the same height; front faces level. Changed from their part:
+
+- the logo, the two M8 holes through the front, the four M6 holes through the cheeks and the nut end of the
+  pulley bolt's hole are filled;
+- the slot that takes the end of the 30 × 60 extrusion is widened to 31.7 mm for the supply, which is 31 × 62,
+  and its thick cheek is cut back 5 mm over its rear 11.5 mm for the end of the bracket's plate;
+- the hole on the side toward the idler is opened to 10.6 mm, because the head of the idler's pulley bolt
+  stands 5 mm proud just there;
+- two 2.8 mm holes in its rear face for its screws.
+
+The belt slot and the pulley's pocket in its top are left as they are, empty. The supply's end stands 11 mm into
+the slot, between the cheeks, as the extrusion does in the idler, and shows above them.
 
 ## Print
 
 PETG, no supports. The brackets stand on their rear ends, so every plate and rib is a wall; the round holes
-across them are the only overhangs. The cap prints front face down.
+across them and the front bracket's tab, a 19 mm bridge between its two ribs, are the only overhangs. The cap
+prints front face down, as their idler does, with less overhang than it (230 against 993 mm² flatter than 45°).
 
 ## Not checked
 
@@ -97,4 +111,7 @@ across them are the only overhangs. The cap prints front face down.
 
 ## Licence
 
-GPL-3.0, as the rest of this repository's own work.
+The brackets and the script: GPL-3.0, as the rest of this repository's own work.
+
+The front cap is a remix of Rat Rig's `y_idler` (© Rat Rig), so the cap and the copy of their idler here are
+under their licence, **CC BY-NC-SA 4.0**: see `LICENSE-CC-BY-NC-SA-4.0`.
