@@ -134,6 +134,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **The supply in the checks is Mean Well's own model now** (2026-12-26, the owner: "why no actual uhp350 model?").
   Base 2.0 mm thick, four open mounting notches where the brackets' screws are, DC terminal block against the
   base's side at the front end. No clash with the brackets or Aldoale's covers.
+- **The whole machine as a SolidCraft design is in `cad/`** (2026-12-26, the owner: "you didn't save the
+  solidcraft file in the repo?"). `cad/kevin-printer.sc`, 90.6 MB, with Squirrelbrain's machine, the third-party
+  parts kevin carries and Mean Well's model inside it as they are, and the recipe that exports the print files.
+  It had been kept out because the README said no third-party file is here; that was my sentence, not the
+  owner's rule ("this is not a rule", "you're not the copyright police").
 - **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm
   cage with the two holes and square-nut slots Squirrelbrain's drag chain base bolts to, and a 0.5 mm pad under
   it. Unprinted. The rest of Dan's mod (back plate, belt grabber, idlers) is used as it comes.

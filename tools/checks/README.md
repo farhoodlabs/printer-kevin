@@ -26,15 +26,16 @@ python tools/verify.py out                 # rebuilds every part into out/<part>
 | `front_case_nuts.py` | `front_case_nuts.py out/front-case-build [older-assembled-bottom.stl]` | Pushes a nut into each of the bottom's fifteen seats (lid, screen, Pi, relay), along the floor for the relay's four; lifts it out; tries to turn it and pull it through once seated; measures each slot's depth and its mouth in the file; says which nuts lie under a board. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare: `assembled-bottom.stl` from an older `build.py` |
 | `rear_case_nuts.py` | `rear_case_nuts.py out/rear-case-build [older-build-frame-bottom.stl]` | Pushes an M3 nut into each of the bottom's eight seats, along the floor for the board's four, and tries to turn it once seated. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare, built from an older `build.py` |
 | `rear_case_fans.py` | `rear_case_fans.py out/rear-case-build` | The three lid fans against lid, bottom, board and drivers; lid removal; distances to heatsinks and plugs | The `rtree` package for the distance lines |
+| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc [export-folder]` | The SolidCraft design file, read as the zip it is: every stored file against its hash; each top-level part, the file it came from and its placement; the design's text and every stored STEP header searched for home-folder paths, e-mail and network addresses; and, with the STLs `cad/export-stls.ts` writes, each export against its print file by volume and box sizes | Nothing; the exports for the last part |
 | `frame_parts.py` | `frame_parts.py occ.pkl frame.pkl` | Makes `frame.pkl`: the frame parts round the two corners as convex hulls | `occ.pkl` |
 | `frame_artefacts.py` | `frame_artefacts.py out/front-case-build frame.pkl occ.pkl his-case.model` | Whether the two non-zero frame lines of the front case check are clashes or artefacts of the frame model | `frame.pkl`, `occ.pkl`, Squirrelbrain's case file |
 
-## The two inputs that are not here
+## The inputs, and where they are
 
 - **`occ.pkl`** is what `tools/stepbox.py` writes from Squirrelbrain's machine model,
   "RatRig_V-Minion with SB Mods 301223.step" ([Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods)):
-  `python tools/stepbox.py that.step occ.pkl`. The model is his and is not copied here. `frame_parts.py` gave
-  92 parts from it.
+  `python tools/stepbox.py that.step occ.pkl`. The same file is stored whole inside `cad/kevin-printer.sc` and
+  can be taken out of it ([how](../../cad/README.md#the-file)). `frame_parts.py` gave 92 parts from it.
 - **The screen's front frame** is `waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl`, the frame already printed
   for kevin's screen. It is not in this repository.
 - **Squirrelbrain's case file**, for `frame_artefacts.py` and for the baffle in `case_on_frame.py`: `3D/3dmodel.model` unzipped from his

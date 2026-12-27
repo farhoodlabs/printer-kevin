@@ -159,8 +159,8 @@ screw to go in from the cover side into a threaded plate behind the base.
 
 Until 2026-12-26 the supply in every check was a box of its outside sizes. The owner asked why, and gave the go to
 fetch Mean Well's own model (`UHP-350(201111).stp`, the "3D" file on
-[their UHP-350(R) page](https://www.meanwell.com/webapp/product/search.aspx?prod=UHP-350(R)); not in this
-repository). Placed with its base on the plates and its DC end forward, which fixes the way up
+[their UHP-350(R) page](https://www.meanwell.com/webapp/product/search.aspx?prod=UHP-350(R)); stored inside
+[`cad/kevin-printer.sc`](../../cad/)). Placed with its base on the plates and its DC end forward, which fixes the way up
 ([`tools/checks/psu_real_supply.py`](../../tools/checks/psu_real_supply.py)):
 
 - it fills the box: 220 × 62 × 31.0. One body of the 19 stands 0.3 mm proud of the base's outer face, between the
