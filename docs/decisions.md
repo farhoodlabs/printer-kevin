@@ -558,6 +558,22 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
 - **Not known:** how the two long screws of his front cover are reached; whether kevin's leads pass his opening
   (four 4.5 mm leads do; it is about 9.7 mm tall at its narrowest).
 
+**P14. Mean Well's own model in place of the box** (2026-12-26, PR #48, **model only**)
+- The owner: "why no actual uhp350 model?" Because none had been fetched: the supply in every check was a box of its
+  outside sizes, and Printables has mounts for it but no model of it. The owner gave the go to fetch Mean Well's
+  (`UHP-350(201111).stp`, from their UHP-350(R) page). It is not in this repository.
+- Placed with its base on the plates and its DC end forward, which fixes the way up. P10's assumptions hold: the
+  base is 2.0 mm thick; the mountings are open notches (4.3 wide, 4.6 deep from the end, 46.4 apart, 7.8 from each
+  edge), and an M3 on each bracket's line passes through its notch.
+- It shares no volume with the brackets or with Aldoale's four covers. His front and back covers each stop against
+  their end of the supply and touch it nowhere else.
+- New from it: the DC terminal block is against the base's side, 2.0 to 12.5 mm from its outer face, across 56 of
+  the 62 mm; the supply's own cover ends 12.5 mm short of each end.
+- One body of its 19 stands 0.3 mm proud of the base's outer face, between the brackets. Tested: it shares no
+  volume with either bracket.
+- Evidence: [`psu-real-supply`](../tools/checks/results/2026-12-26-psu-real-supply.txt). 0 faults.
+- **Not known:** how well kevin's own supply matches their model.
+
 ## X axis
 
 **X1. The 9 mm X motor cage gets the chain base's mount** (2026-12-26, **model only**)
@@ -684,6 +700,7 @@ changes").
 | #45 | The riser camera mount redrawn to stand behind a spool on DJ_Designs' holder | K8 |
 | #46 | Camera arm off the supply's cap; the cap narrowed and its chamber roofed | K9, P12 |
 | #47 | The cap removed: Aldoale's front cover goes on the front bracket unchanged; the supply back where it is | P13 |
+| #48 | The brackets and Aldoale's covers tested against Mean Well's own model of the supply | P14 |
 
 `printer-configs`, this period:
 

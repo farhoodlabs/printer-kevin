@@ -131,6 +131,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   tried. It clashed only with the two tongues that keyed the cap. `parts/psu-mount/` is now two brackets, his
   supports' places and plate lengths moved 15 mm out and 15 mm up; all four of his covers stay; the supply is back
   where it is today along the extrusion.
+- **The supply in the checks is Mean Well's own model now** (2026-12-26, the owner: "why no actual uhp350 model?").
+  Base 2.0 mm thick, four open mounting notches where the brackets' screws are, DC terminal block against the
+  base's side at the front end. No clash with the brackets or Aldoale's covers.
 - **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm
   cage with the two holes and square-nut slots Squirrelbrain's drag chain base bolts to, and a 0.5 mm pad under
   it. Unprinted. The rest of Dan's mod (back plate, belt grabber, idlers) is used as it comes.

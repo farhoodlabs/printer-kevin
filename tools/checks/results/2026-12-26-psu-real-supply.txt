@@ -1,0 +1,27 @@
+1. Mean Well's model: 19 bodies; all of them X -108.00..-76.70, Y -129.00..91.00, Z 4.80..66.80 (the box of the other checks: X -108.0..-77.0, Y -129.0..91.0, Z 4.8..66.8)
+   one body reaches 0.30 mm beyond that box: X -104.60..-76.70, Y -105.79..-83.29, Z 7.80..11.55
+   1 of them have a mesh that is not closed and are taken as their own boxes
+2. Its base: outer face at X -77.00, inner at -79.00: 2.0 mm thick (the screw lengths assume 2)
+   mounting notch: Y -129.00..-124.38, Z 10.45..14.75 (4.62 deep from the end, 4.30 wide); its middle is 7.8 mm from the nearer edge
+   mounting notch: Y -129.00..-124.38, Z 56.85..61.15 (4.62 deep from the end, 4.30 wide); its middle is 7.8 mm from the nearer edge
+   mounting notch: Y 86.38..91.00, Z 10.45..14.75 (4.62 deep from the end, 4.30 wide); its middle is 7.8 mm from the nearer edge
+   mounting notch: Y 86.38..91.00, Z 56.85..61.15 (4.62 deep from the end, 4.30 wide); its middle is 7.8 mm from the nearer edge
+  an M3 on the front bracket's line at Z 12.6, 3.0 mm from the supply's end, x the base (it passes through the notch) 0.000 mm3
+  an M3 on the front bracket's line at Z 59.0, 3.0 mm from the supply's end, x the base (it passes through the notch) 0.000 mm3
+  an M3 on the rear bracket's line at Z 12.6, 3.0 mm from the supply's end, x the base (it passes through the notch) 0.000 mm3
+  an M3 on the rear bracket's line at Z 59.0, 3.0 mm from the supply's end, x the base (it passes through the notch) 0.000 mm3
+3. On the brackets
+  supply x front bracket (their faces meet at X -77.0: a skin of 0.001 mm does not count) 0.000 mm3
+  supply x rear bracket                                                                0.000 mm3
+4. Its DC terminal block: X -89.5..-79.0 (2.0 to 12.5 mm from the base's outer face), Y 69.5..91.0, Z 7.9..64.2; its own cover ends 12.5 mm short of this end
+5. Aldoale's covers on it
+  his front cover x Mean Well's model                                                  0.000 mm3
+     touches it. The supply moved 0.05 mm each way shares with it: forward 0.40, back 0.00, up 0.00, down 0.00, outward 0.00, towards the brackets 0.00 mm3 (the cover stops against that end of the supply; nothing else touches)
+  his back cover x Mean Well's model                                                   0.000 mm3
+     touches it. The supply moved 0.05 mm each way shares with it: forward 0.00, back 1.15, up 0.00, down 0.00, outward 0.00, towards the brackets 0.00 mm3 (the cover stops against that end of the supply; nothing else touches)
+  his IEC support x Mean Well's model                                                  0.000 mm3
+     nearest: 70.60 mm
+  his side door x Mean Well's model                                                    0.000 mm3
+     nearest: 3.28 mm
+
+0 faults
