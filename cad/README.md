@@ -79,8 +79,10 @@ may write to and run it with the design open.
   compares the exports with the print files.
   [Result](../tools/checks/results/2026-12-26-solidcraft-design.txt).
 - It is 90.6 MB, saved with SolidCraft's smallest compression and with the built solids inside. It holds no
-  display meshes, so SolidCraft meshes every body again when it opens: more than a quarter of an hour on ten
+  display meshes, so SolidCraft meshes every body again when it opens: about a quarter of an hour on ten
   threads on 2026-12-26. Each new version adds its whole size to this repository's history.
-- **Not confirmed:** that it opens to the end. That one test-open had not finished when this was written.
+- Opened once, on 2026-12-26, from a folder with none of the source files beside it: 46 features, no errors,
+  417 components, and the two bodies measured (`riser-camera-mount`, `psu-bracket-front`) have the volumes they
+  have in the working design.
 - The copy here is the design as it stood on 2026-12-26 after pull request #48. The design is worked on outside
   the repository (SolidCraft's MCP server writes only to its own folder) and copied here.
