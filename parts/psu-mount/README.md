@@ -155,6 +155,26 @@ screw to go in from the cover side into a threaded plate behind the base.
 - **Order:** nuts in, the supply against the plates, screws from outside with a 2.5 mm hex key. Nothing has to
   be reached between the plates.
 
+## The supply itself
+
+Until 2026-12-26 the supply in every check was a box of its outside sizes. The owner asked why, and gave the go to
+fetch Mean Well's own model (`UHP-350(201111).stp`, the "3D" file on
+[their UHP-350(R) page](https://www.meanwell.com/webapp/product/search.aspx?prod=UHP-350(R)); not in this
+repository). Placed with its base on the plates and its DC end forward, which fixes the way up
+([`tools/checks/psu_real_supply.py`](../../tools/checks/psu_real_supply.py)):
+
+- it fills the box: 220 × 62 × 31.0. One body of the 19 stands 0.3 mm proud of the base's outer face, between the
+  brackets, where nothing is;
+- **the base is 2.0 mm thick**, as the screw lengths assumed;
+- **the four mountings are open notches** 4.3 mm wide and 4.6 mm deep from each end, their middles 46.4 mm apart and
+  7.8 mm from each edge. An M3 on each bracket's line, 3.0 mm from the supply's end, passes through its notch;
+- the supply shares no volume with either bracket or with any of Aldoale's four covers. His front and back covers
+  each stop against their end of the supply and touch it nowhere else;
+- **the DC terminal block** fills the front end from 2.0 to 12.5 mm from the base's outer face, 56 mm of the
+  supply's 62 mm height, 21.5 mm back from the end. The supply's own cover stops 12.5 mm short of each end, so the
+  terminals are open until his covers are on;
+- the mains terminal block is at the rear end, in the middle of the height.
+
 ## Print
 
 PETG, no supports. Both brackets stand on an end, so every plate and rib is a wall; the round holes across them are
@@ -165,9 +185,7 @@ uppermost.
 
 - Nothing is printed.
 - Where the accelerometer sits and how far down it hangs; kevin's own carriage and belt against the model's.
-- The supply itself: its base's thickness (2 mm assumed, for the screw length), the room for an M3 head in
-  each corner, which way up it hangs, and where its terminals are across its thickness. The supply in the checks is
-  a box of its outside sizes.
+- kevin's own supply against Mean Well's model of it, and the room for an M3 head in each corner inside it.
 - How the two long screws of his front cover are reached. Their line is clear through the cover and into the
   plate; I have not worked out his way to the heads.
 - The leads kevin has: their size and their lugs. Four 4.5 mm leads pass his opening; thicker ones may not.
