@@ -126,6 +126,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   uhp350 so chonky?"). The camera is the OV5640 on the Z riser. The cap has no hole in its face, ends 4.5 mm
   beyond the supply (it was 16.4) and is 45.3 mm wide (57.2). Its chamber for the DC leads, which was open at
   the top over a strip beside the supply's end, has a roof.
+- **The cap is gone: Aldoale's front cover goes on the new front bracket unchanged** (2026-12-26, the owner: "you
+  didn't use any of the front (dc) part of aldoales mount why? it would be better to combine"). It had never been
+  tried. It clashed only with the two tongues that keyed the cap. `parts/psu-mount/` is now two brackets, his
+  supports' places and plate lengths moved 15 mm out and 15 mm up; all four of his covers stay; the supply is back
+  where it is today along the extrusion.
 - **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm
   cage with the two holes and square-nut slots Squirrelbrain's drag chain base bolts to, and a 0.5 mm pad under
   it. Unprinted. The rest of Dan's mod (back plate, belt grabber, idlers) is used as it comes.

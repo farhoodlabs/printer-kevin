@@ -10,6 +10,5 @@ rear case lid            | carriage block                        4.00       -6 |
 supply bracket, front    | belt mount                            1.95      149 |    1.95    |   31.40      |   31.40
 supply bracket, rear     | belt mount                            1.95       -6 |    1.95    |   31.40      |   31.40
 supply (stand-in)        | belt clamp screw M3 x 25, front      15.68       -6 |   15.68    |   31.40      |   31.40
-supply front cap         | belt mount                            8.76      179 |    8.76    |   31.70      |   31.70
 closest pair inside the firmware's range: supply bracket, front and belt mount, 1.95 mm, at Y 149
 0 fixed parts share volume with the bed, the carriage or the belt mount

@@ -8,10 +8,9 @@
    kevin-screen-plate.stl                     identical bytes  faces 4220 vol 27509.8 mm3 size [123.3, 70.6, 16.6]
 == riser-camera-mount/build.py: exit 0, 0 s
    kevin-riser-camera-mount.stl               identical bytes  faces 2984 vol 11882.5 mm3 size [122.7, 33.75, 15.95]
-== psu-mount/build.py: exit 0, 1 s
-   kevin-psu-bracket-front.stl                identical bytes  faces 2846 vol 23687.6 mm3 size [47.0, 63.75, 28.0]
-   kevin-psu-bracket-rear.stl                 identical bytes  faces 2774 vol 25804.0 mm3 size [47.0, 63.75, 36.3]
-   kevin-psu-front-cap.stl                    identical bytes  faces 686 vol 83613.7 mm3 size [45.3, 66.5, 48.0]
+== psu-mount/build.py: exit 0, 0 s
+   kevin-psu-bracket-front.stl                identical bytes  faces 2772 vol 25711.0 mm3 size [47.0, 63.75, 36.0]
+   kevin-psu-bracket-rear.stl                 identical bytes  faces 2766 vol 22290.6 mm3 size [47.0, 63.75, 25.0]
 == x-motor-cage-9mm/build.py: exit 0, 0 s
    kevin-x-motor-cage-9mm.stl                 identical bytes  faces 6910 vol 42187.3 mm3 size [42.0, 48.0, 49.0]
 == c920-webcam-adapter/build.py: exit 0, 0 s
