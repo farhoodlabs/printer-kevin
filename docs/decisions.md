@@ -125,11 +125,13 @@ These came from the owner over the period and were applied to every part.
   header; the nine parts' exports match the print files (the riser mount by 0.005 %, its holes being round in the
   design and polygons in the script; the other eight to the last digit shown). The exports are the ones made from
   these bodies earlier the same day, not new ones.
-- **Not verified:** that the saved file opens to the end. I started a test-open of this copy in the owner's
-  SolidCraft without warning. The file holds the built solids but no display meshes, so SolidCraft began meshing
-  every body again on ten threads, and was still at it after more than a quarter of an hour, with no way for me
-  to cancel it. The owner had ruled out exactly this kind of load on 2026-12-25. Its outcome was not known when
-  this was written.
+- The saved file opens (PR #50): from a folder with none of the source files beside it, 46 features, no errors,
+  417 components, and the two bodies measured (`riser-camera-mount` 11,882.07 mm³, `psu-bracket-front`
+  25,711.01 mm³) as in the working design. It was the first time the saved design had been opened again.
+- What that test cost: I started it in the owner's SolidCraft without warning. The file holds the built solids
+  but no display meshes, so SolidCraft meshed every body again on ten threads for about a quarter of an hour,
+  with no way for me to cancel it. The owner had ruled out exactly this kind of load on 2026-12-25. When #49 was
+  merged the outcome was not yet known, and R5 said so.
 
 ## Electronics and firmware
 
@@ -650,7 +652,7 @@ Listed together because an audit should find them easily.
 | The chamber cut for those leads was open at the top over 6.3 × 17.5 mm, where the idler's cheek is lower than the chamber; P11 and the README said the top was untouched (P12) | #46 |
 | A front cap was drawn, moved, hollowed and narrowed over six entries without Aldoale's own front cover ever being tried on the new bracket. It fits unchanged (P13) | #47 |
 | The first riser camera mount stood 24 to 30 mm out where a spool's flange hangs 21.2 mm out: the spool holder's file had not been read (K8) | #45 |
-| A test-open of the 90 MB design was started in the owner's SolidCraft without warning and ran on all its cores for more than a quarter of an hour (R5). The check for the file reads it as a zip instead | #49 |
+| A test-open of the 90 MB design was started in the owner's SolidCraft without warning and ran on all its cores for about a quarter of an hour (R5). The check for the file reads it as a zip instead | #49 |
 | "Parts of unknown licence stay out; a CC BY-ND part may not be passed on changed" stood among the owner's standing instructions, and the README said no third-party file is in this repository. Both were mine. The SolidCraft design was kept out for a day on the strength of them, and a copy with two parts swapped out was begun unasked (R5) | #49 |
 
 ## Open and unverified
@@ -733,6 +735,7 @@ changes").
 | #47 | The cap removed: Aldoale's front cover goes on the front bracket unchanged; the supply back where it is | P13 |
 | #48 | The brackets and Aldoale's covers tested against Mean Well's own model of the supply | P14 |
 | #49 | The SolidCraft design of the whole machine in `cad/`, with its export recipe; a rule that was never the owner's taken out | R5 |
+| #50 | The outcome of the design file's test-open | R5 |
 
 `printer-configs`, this period:
 
