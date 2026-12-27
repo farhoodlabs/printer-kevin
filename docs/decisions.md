@@ -530,6 +530,34 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
   chamber shut on its outer side, roof, front and the bracket's side (all 0.000); every earlier line unchanged.
   [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt): only the arm's row is gone.
 
+**P13. Aldoale's front cover, unchanged, in place of the cap; the supply back where it is** (2026-12-26, PR #47, **model only**)
+- The owner: "you didn't use any of the front (dc) part of aldoales mount why? it would be better to combine from
+  what im' seeing. also the outside contour on that front block for the uhp350 is lazy bullshit now".
+- Why it had not been used: P3 took "match the Y idler" as the whole brief for the front, and his parts are CC BY-ND,
+  which I read as "leave them alone" when it only forbids passing on a changed copy. His front cover was never put
+  on the new bracket to see. P9 did exactly that for his back cover, and it fitted.
+- Tried now: his front cover clashed with the front bracket only at the two tongues that keyed the cap (226 mm³).
+  Without them it shares no volume with the bracket, the supply, the idler, the extrusion or the belt.
+- Done: the cap (P3 to P7, P11, P12) is removed. The front bracket's plate ends level with the supply's front end
+  and has his two 2.8 mm holes in that end, as the rear plate has; tongues, the two long cap screws and the
+  thickening they ran through are gone. His front cover, back cover, IEC support and side door go on unchanged.
+- **Also undone:** P3 had moved the supply 11.3 mm back along the extrusion to make room for the cap. It is back
+  where his supports hold it. The brackets are now his supports' places and plate lengths (front 36 mm, rear 25),
+  moved 15 mm out and 15 mm up, with the nut slots of P10.
+- What his cover does that the cap did not: covers the DC terminal screws; shuts the leads' space on five sides with
+  one way out; 24 cm³ against 84; the same section as his back cover.
+- On the contour: P12's flat outer side took width off without giving the side a shape. It is not reshaped; the
+  block it belonged to has no job left.
+- Rejected: his front cover with an idler-shaped piece in front of it, to bring the front level with the idler's
+  (15.8 mm). It would be there for looks only, which is what the owner objected to in the cap's width. Not drawn;
+  the owner has not been asked.
+- Evidence: [`psu-front-cover`](../tools/checks/results/2026-12-26-psu-front-cover.txt), 0 faults;
+  [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt) and
+  [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt) rerun at the new positions;
+  [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt) without the cap's row.
+- **Not known:** how the two long screws of his front cover are reached; whether kevin's leads pass his opening
+  (four 4.5 mm leads do; it is about 9.7 mm tall at its narrowest).
+
 ## X axis
 
 **X1. The 9 mm X motor cage gets the chain base's mount** (2026-12-26, **model only**)
@@ -575,11 +603,12 @@ Listed together because an audit should find them easily.
 | README had the supply's screws going into threads; it has open slots | #37 |
 | No way out for the supply's DC leads behind the solid cap | #37 |
 | The chamber cut for those leads was open at the top over 6.3 × 17.5 mm, where the idler's cheek is lower than the chamber; P11 and the README said the top was untouched (P12) | #46 |
+| A front cap was drawn, moved, hollowed and narrowed over six entries without Aldoale's own front cover ever being tried on the new bracket. It fits unchanged (P13) | #47 |
 | The first riser camera mount stood 24 to 30 mm out where a spool's flange hangs 21.2 mm out: the spool holder's file had not been read (K8) | #45 |
 
 ## Open and unverified
 
-**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, both supply brackets, the cap, the riser's camera mount, the 9 mm X motor cage, the C920 adapter.
+**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, both supply brackets, the riser's camera mount, the 9 mm X motor cage, the C920 adapter.
 
 **Not known about kevin:**
 - Where kevin's Y range really sits on the rail. R4 takes it to be the whole rail, which fits to 0.3 mm in the
@@ -654,6 +683,7 @@ changes").
 | #44 | Camera mount on the Z riser for an OV5640 in Biny's housing | K7 |
 | #45 | The riser camera mount redrawn to stand behind a spool on DJ_Designs' holder | K8 |
 | #46 | Camera arm off the supply's cap; the cap narrowed and its chamber roofed | K9, P12 |
+| #47 | The cap removed: Aldoale's front cover goes on the front bracket unchanged; the supply back where it is | P13 |
 
 `printer-configs`, this period:
 
