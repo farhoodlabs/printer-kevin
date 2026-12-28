@@ -580,7 +580,7 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   3 mm fillets. The brace fits below the 15 mm sensor lane. This supersedes P4. Stiffness in
   printed PETG remains unmeasured.
 - The cap aligns at Z 0 and 66.5 with the idler. The supply sits inside it at Z 2.1–64.1, 47 mm out
-  from the extrusion. Moving it forward to Y 91 restores its earlier fore-aft position. The M6
+  from the extrusion. Moving it forward to Y 91 restores its earlier fore-aft position. The frame screw
   axes stay at Z 15 and 45. The outer plates have four end-fed M3 nut pockets.
 
 **P16. One-piece removable cap and recessed mark.**
@@ -634,7 +634,7 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 **P21. Reserve 50 mm between the PSU and the 3060, 2026-12-28.**
 - The owner selected the spacing while looking for a suitable heat sink. This supersedes
   P20's 47 mm placement. The two arms gain 3 mm at their frame seats. The upper seat is
-  relieved and bevelled for the belt. The lower one is counterbored. Each M6 grip remains
+  relieved and bevelled for the belt. The lower one is counterbored. Each M5 grip remains
   6 mm. The two cap STLs are unchanged. No heat sink is included in the print set.
 - The owner sets the wire length and specified 53 mm for inlet and leads combined. The
   [flange seat](../parts/psu-mount/#short-rear-housing) gives 55 mm from the reference

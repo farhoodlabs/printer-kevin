@@ -62,7 +62,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for exact gaps |
+| `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build` | Short rear housing, closed return, removable inlet panel, snap lip and insert pilots | Both generated bodies |
 | `pi_mounts.py` | `pi_mounts.py out/front-case-build [alternate-base.stl]` | Continuous floor at the old post locations, M3 bores, Pi height, nut and screw insertion, slim hex key access. Also runs in `verify.py`. | None after the build |
@@ -141,12 +141,11 @@ the bracket at 11 positions. Wiring, the actual tool and the full removal route 
 
 `psu_mount.py` uses the [frame dimensions](../../docs/frame-geometry.md) as box envelopes and
 the supplied idler mesh. Its terminal tool paths use the UHP-350 assembly screw positions.
-The #26 check always uses the owner's Z50 lower edge with the modeled X span. This
-is a static envelope. The other limits are screening assumptions. Contact fails even
-when there is no overlap volume. The existing plastic clearance target is >1.5 mm.
-The current arms **fail** at both upper M6 heads and both plastic seats, so this
-standalone check exits 1 after reporting the remaining checks. The separate rebuild in
-`tools/verify.py` covers mesh reproduction, nuts and inlet fit and excludes belt clearance.
+For #26 the owner confirmed M5 arm screws and belt clearance. Check the four shanks,
+Ø6.4 mm bores, 6 mm bearing thickness and tool paths. Compare the upper pads with
+the X−36 outer face of the printed pair at and above Z50. The owner's belt height
+combined with the CAD X span is a screening envelope. The check reports distances
+from plastic and excludes the unmodeled screw heads. No installed gap is inferred.
 
 For comparison, export `Belt 650mm 9mm` from the aligned SolidCraft assembly in world
 coordinates (mm, 0.004 mm chord). Pass that STL via `--y-belt`. The CAD comparison

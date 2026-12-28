@@ -16,7 +16,7 @@ PSU_GAP = 50.
 XP = -30. - PSU_GAP
 CAD_TO_FRAME_X = XP - (-77.)
 YFRONT, YREAR = 91., -129.
-# Extrusion plate start, M6 centre, PSU mounting hole, face meeting the cover.
+# Extrusion plate start, M5 centre, PSU mounting hole, face meeting the cover.
 FRONT = (55., 69.5, 88., YFRONT)
 REAR = (-129., -114.5, -126., YREAR)
 

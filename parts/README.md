@@ -69,8 +69,8 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 If the geometry changes, record a new revision and keep the printed revision below.
 The [revised cap joint](psu-mount/#cap-fastening-hold) uses M3×16 screws and side-fed
 square nuts at both ends. Both revised arms are unprinted. The owner started the matching recessed front cap on Gru (P1S).
-The printed arms with smooth pilots belong to the prior revision. Both 50 mm arm revisions
-[fail the Z50 belt check](../docs/frame-geometry.md#y-belt-beside-the-psu) at their upper M6 heads.
+The printed arms with smooth pilots belong to the prior revision. Both 50 mm arms keep the
+[M5 frame mounting locations](../docs/frame-geometry.md#y-belt-beside-the-psu) of the printed pair.
 No reprint is scheduled.
 
 | Part and revision | Print status | STL SHA-256 |

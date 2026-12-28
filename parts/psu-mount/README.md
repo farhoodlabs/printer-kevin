@@ -72,7 +72,7 @@ Y = 128.024. The bracket faces and supply positions use the following nominal di
 |---|---|
 | UHP-350 envelope | X −111 to −80, Y −129 to 91, Z 2.1 to 64.1 |
 | Cap next to the Y idler | X −127.4 to −70.2, Y 68 to 128.024, Z 0 to 66.5 |
-| M6 pairs on the two slot lines | Y 69.5 and −114.5, Z 15 and 45 |
+| M5 pairs on the two slot lines | Y 69.5 and −114.5, Z 15 and 45 |
 | Supply M3 centres | Y 88 and −126, Z 9.9 and 56.3 |
 | Supply fasteners | Four M3×8 socket heads through Ø3.4 bores into thin M3 DIN 562 square nuts |
 | Cap joints at both ends | M3×16 on X −75.8 at Z 20 and 46. Both arms use square nuts. |
@@ -86,8 +86,10 @@ The earlier 47 mm arms are superseded. The hollow nose overlaps the supply by 23
 puts the supply 11.3 mm forward and 2.7 mm lower than the superseded solid-cap design.
 
 Both brackets have a 4 × 4 diagonal between the lower and middle ribs on the end that prints first.
-A 1.75 mm bevel clears the belt at the upper frame seat. The lower seat has an Ø11.2 mm
-counterbore. The grip under each M6 head stays at 6 mm despite the wider frame pad.
+A 1.75 mm bevel trims the upper frame seat. The lower seat has an Ø11.2 mm
+counterbore. The grip under each M5 head stays at 6 mm despite the wider frame pad.
+The four Ø6.4 mm through holes match the printed pair. The old M6 feature names in the
+SolidCraft source describe the original bore sizing. The owner uses M5 frame hardware.
 The middle rib has 3 mm root fillets. The 15 mm lane from X −67.2 to −52.2 stays open above Z 33
 for the bed accelerometer and its wire. The idler's 5 mm top bevel, lower bevel rising 10 over 13,
 and tapered cheeks carry across to the cap. The screw-side relief is 3 mm deep to preserve the
@@ -127,11 +129,10 @@ checks can be made on the existing arms with the actual hardware.
   curve, orientation, cooling and load before relying on any margin. The proposed
   [side-contact heat sink](../../docs/frame-geometry.md#heat-sink-trial) is an envelope check only.
   A 50 mm wide sink leaves no space for adhesive. No product or higher rating has been selected.
-- **Belt clearance ([#26](https://git.farh.net/farhoodlabs/printer-kevin/issues/26)) fails.**
-  At the [reported Z50 belt underside](../../docs/frame-geometry.md#y-belt-beside-the-psu),
-  both nominal Ø10 mm upper M6 heads have zero clearance. Both arms have 0.70 mm to the
-  belt at its modeled lateral position. Revise the upper seats before reprinting the arms.
-  This joint is independent of the front cap.
+- **Y belt.** The owner confirms clearance at the M5 arm screws and the separate rear
+  motor mount M6. The [printed and revised arms](../../docs/frame-geometry.md#y-belt-beside-the-psu)
+  share the same frame screw locations. [#26](https://git.farh.net/farhoodlabs/printer-kevin/issues/26)
+  was closed as a false positive. No countersink or arm reprint is required for the belt.
 - **Y drag chain ([#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65)).**
   The [bed bracket](../y-chain/) comes closest at 39.21 mm from each reinforced arm.
   The estimated rear travel exceeds the ten-link reference's reach. Verify the installed
@@ -139,8 +140,8 @@ checks can be made on the existing arms with the actual hardware.
 
 ## Proposed assembly sequence to validate
 
-1. Fit each bracket to the extrusion with two M6 screws and T-nuts. The four M6 bearing seats are 6 mm thick.
-   Use the Ø7 access holes in the supply plate before installing the PSU. The M6 pairs are 184 mm apart.
+1. Fit each bracket to the extrusion with two M5 screws and T-nuts. The four M5 bearing seats are 6 mm thick.
+   Use the Ø7 access holes in the supply plate before installing the PSU. The M5 pairs are 184 mm apart.
 2. With both covers off, slide two thin M3 square nuts into the front bracket from the front and two
    into the rear bracket from the rear. Hold each in position until its screw engages.
 3. Start all four M3×8 socket heads from the supply side through the 2 mm flange into the brackets.
