@@ -14,6 +14,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-28
 
+- **Y belt.** The owner reports the lower belt 50 mm above the bottom of the 3060.
+  [Both upper M6 heads reach that height](frame-geometry.md#y-belt-beside-the-psu).
+  Hold the arm reprints for #26. The front cap interface stays unchanged.
+
 - **UHP update.** The owner started the matched recessed front cap on Gru (P1S).
   Completion and assembly are pending. The rear has a flush, removable IEC panel, two
   diagonal fasteners and an integral return facing the middle of the supply. The unprinted

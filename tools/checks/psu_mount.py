@@ -59,9 +59,14 @@ PSU = solid(trimesh.load(d / 'ref-psu.stl'))
 I = solid(trimesh.load(d / 'ref-idler.stl'))
 F = r['FACE']
 ext=box(-30,-170,0,0,100,60); cage=box(-50,-216,0,0,-130,80); pulley=box(-54,-199,51,-35,-185,66)
-# Retain the earlier low envelope for the parts test and report its conflict
-# with the hardware separately. Its 49.4 mm lower bound is unverified.
-belt=box(-45.7,-192,49.4,-36.7,116,52.8)+box(-45.7,-192,63.9,-36.7,116,65.3)
+# Owner's lower edge, measured up from the underside of the 3060. Use the
+# assembly X span and retain the other envelope bounds as screening limits.
+lower_edge = 50.
+belt = (box(-45.7, -192, lower_edge, -36.7, 116, 52.8)
+        + box(-45.7, -192, 63.9, -36.7, 116, 65.3))
+print(f'Y belt lower edge Z{lower_edge:g} from 3060 underside. Assumed X -45.7 to -36.7 mm.')
+belt_failures = []
+modeled_belt = None
 if args.y_belt:
     # Align the extrusion's right face and underside with the bracket frame.
     modeled_belt = solid(trimesh.load(args.y_belt)).translate([.032136873, 0, .048833795])
@@ -70,8 +75,7 @@ if args.y_belt:
           np.allclose([bounds[0], bounds[3]], [-45.7, -36.7], atol=.01)
           and bounds[1] < -120 and bounds[4] > 75 and 45 < bounds[2] < 55)
 else:
-    print('SKIP exact Y belt clearance (no --y-belt). Using Z51.75 lower bound from CAD.')
-    modeled_belt = box(-45.7, -192, 51.75, -36.7, 116, 65.25)
+    print('SKIP optional SolidCraft belt comparison. Checking the reported belt height.')
 motion = travel.swept()
 lane = box(-67.2, -141, 33.01, -52.2, 129, 300)
 frame = [ext, I, cage, pulley, belt, lane, *(m for _, _, m in motion)]
@@ -91,15 +95,23 @@ check('idler gap', np.isclose(I.bounding_box()[0]-bounds[3], 18))
 check('50 mm clear span', np.isclose(ext.bounding_box()[0]-PSU.bounding_box()[3], 50))
 for name, arm in [('front', BF), ('rear', BR)]:
     check(name+' span', np.allclose(np.array(arm.bounding_box())[[0, 3]], [-80, -30], atol=.001))
-    gap = modeled_belt.min_gap(arm, 20)
-    check(name+' arm to belt', gap > 1.5)
-    print(f'{name} arm to belt {gap:.3f} mm')
+    gap = belt.min_gap(arm, 20)
+    print(f'{name} arm to belt envelope {gap:.3f} mm')
+    if gap <= 1.5:
+        belt_failures.append(f'{name} arm below the existing >1.5 mm design target')
+    if modeled_belt is not None:
+        cad_gap = modeled_belt.min_gap(arm, 20)
+        print(f'{name} arm to CAD belt {cad_gap:.3f} mm')
+        if cad_gap <= 1.5:
+            belt_failures.append(f'{name} arm too close to CAD belt')
 # In each trial the 50 mm span includes both interface layers. The boxes
 # reserve space only. They do not qualify a particular sink or heat load.
 for height, bottom in ((20, 5), (30, .5)):
     trial = box(-80, -69, bottom, -30, 31, bottom+height)
-    clear('heat sink envelope', trial, *parts.values(), lane, modeled_belt, *(m for _, _, m in motion))
-    print(f'100 x 50 x {height} mm envelope at Z{bottom:g}. Belt {trial.min_gap(modeled_belt, 50):.2f} mm, '
+    clear('heat sink envelope', trial, *parts.values(), lane, belt, *(m for _, _, m in motion))
+    if modeled_belt is not None:
+        clear('heat sink vs CAD belt', trial, modeled_belt)
+    print(f'100 x 50 x {height} mm envelope at Z{bottom:g}. Belt {trial.min_gap(belt, 50):.2f} mm, '
           f'motion {min(trial.min_gap(m, 50) for _, _, m in motion):.2f} mm, '
           f'sensor lane {trial.min_gap(lane, 50):.2f} mm.')
 # Retain the part-local wall probes independently of the installation.
@@ -132,17 +144,17 @@ for name, bracket, y, mount, end, sign in [('front', BF, 69.5, 88, 91, 1), ('rea
         head = cyl_x(y, z, -42, -36, 5)
         shank = cyl_x(y, z, -37, -29, 3)
         clear(name+' M6 shank/head/key', bracket, shank, head, cyl_x(y, z, -130, -42, 3))
-        clear(name+' M6 against modeled Y belt', modeled_belt, head, shank)
         bearing = (bracket ^ cyl_x(y, z, -36, -35.95, 5)).volume()/.05
         check(name+' M6 head bearing', bearing > 46)
-        gap = modeled_belt.min_gap(head, 100)
-        check(name+' M6 touches modeled Y belt', gap > 0)
-        print(f'{name} M6 at Z{z}: model gap {gap:.3f} mm')
-        overlap = abs((head ^ belt).volume())
-        if overlap > .001:
-            print(f'HOLD #26: {name} head overlaps legacy Z49.4 envelope by {overlap:.2f} mm³. '
-                  'Installed clearance unverified.')
-print('Both 4 × 4 diagonals present. Four M6 paths clear.')
+        # A tangent head has zero overlap volume and still has no running gap.
+        for label, run in [('belt envelope', belt), ('CAD belt', modeled_belt)]:
+            if run is None:
+                continue
+            gap = min(run.min_gap(piece, 100) for piece in (head, shank))
+            print(f'{name} M6 at Z{z} to {label} {gap:.3f} mm')
+            if gap <= 1e-6:
+                belt_failures.append(f'{name} M6 at Z{z} touches or intersects {label}')
+print('Both 4 × 4 diagonals present. Four M6 tool paths clear through the plastic.')
 check_nuts(d)
 check('rear cap position', np.allclose(REAR.bounding_box(), [-127.4,-181,-1,-70.2,-106,67.2]))
 clear('rear withdrawal past supply', REAR, box(-111,-129,2.1,-80,171,64.1))
@@ -197,4 +209,6 @@ for name, body in parts.items():
             print(f'Farhood Labs mark: floor {area:.1f} mm² at 0.8 mm, 2.4 mm backing, one solid.')
         else:
             check('expected a plain standard face', area < .001)
+if belt_failures:
+    sys.exit('FAIL #26. PRINT HOLD. ' + '. '.join(belt_failures) + '.')
 print('PSU geometry checks complete. PRINT HOLD applies to every part.')
