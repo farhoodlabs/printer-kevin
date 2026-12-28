@@ -1,4 +1,4 @@
-PRINT HOLD. Both arms revised, one-piece front and short rear caps.
+PRINT HOLD. 50 mm arms and closed rear return with flush removable panel.
 Y-chain reference (HOLD). SolidCraft read 30 closed bodies including ten moving links.
 PRINT HOLD. CAD reference only. Wires, sag and installed hardware remain unverified.
 Bed centre Y-7.037, nozzle Y-29.931. Assumed display position Y112.895.

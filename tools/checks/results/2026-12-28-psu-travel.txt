@@ -1,4 +1,4 @@
-PRINT HOLD. Both arms revised, one-piece front and short rear caps.
+PRINT HOLD. 50 mm arms, paired caps and flush removable panel.
 firmware Y -6 to 185; bed plate front edge at Y 157.4 at most, carriage plate front at 107.9, the M4 nearest the front case at X 23 Y 65.4
 screen front frame: SKIPPED, its file was not given
 fixed part               | nearest moving part                 gap mm     at Y | 2 mm over  | print space  | print, 2 mm over
@@ -10,8 +10,9 @@ rear case bottom         | carriage block                        7.00       -6 |
 rear case lid            | carriage block                        4.00       -6 |    4.00    |   38.20      |   38.20
 supply bracket, front    | belt mount                            1.95      149 |    1.95    |   34.10      |   34.10
 supply bracket, rear     | belt mount                            1.95       -6 |    1.95    |   34.10      |   34.10
-supply (stand-in)        | belt clamp screw M3 x 25, front      16.32       -6 |   16.32    |   34.10      |   34.10
-front-cap                | belt mount                            8.70      185 |    8.70    |   31.70      |   31.70
-rear-cap                 | belt clamp screw M3 x 25, rear        6.96       -6 |    6.96    |   31.00      |   31.00
+supply (stand-in)        | belt clamp screw M3 x 25, front      19.19       -6 |   19.19    |   34.10      |   34.10
+front-cap                | belt mount                           11.70      185 |   11.70    |   31.70      |   31.70
+rear-cap                 | belt clamp screw M3 x 25, rear        9.58       -6 |    9.58    |   31.00      |   31.00
+iec-panel                | bed plate                            27.70       -6 |   27.70    |   33.10      |   33.10
 closest pair inside the firmware's range: supply bracket, front and belt mount, 1.95 mm, at Y 149
 0 fixed parts share volume with the bed, the carriage or the belt mount

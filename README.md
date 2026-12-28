@@ -23,7 +23,7 @@ V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor
 
 Build notes and part revisions through 2026-12-28. The owner has printed [both cases](parts/README.md#case-print-history)
 and [both earlier PSU arms](parts/README.md#psu-print-history). Both revised arms would be reprints.
-A stop was advised on the earlier recessed cap. The new [cap joints](parts/psu-mount/#cap-fastening-hold)
+A stop was advised on the earlier recessed cap. The matching recessed front cap is now printing on Gru (P1S). The new [cap joints](parts/psu-mount/#cap-fastening-hold)
 require the matching new arms and remain untested.
 
 ## The machine
@@ -153,7 +153,7 @@ All listed parts are on **HOLD** for printing. Links document provenance only.
 | Electronics enclosure and its Pi mounts | Squirrelbrain | [Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure) | CC BY-NC-SA 4.0 |
 | EVA 3 FBS/Narrow, front fixed: the hotend is held from the front of the toolhead, not through its sides | Squirrelbrain | [Printables 301153](https://www.printables.com/model/301153-eva-3_fbsnarrow-front-fixed-mod) | CC BY-NC-SA |
 | Spool holder, front mounted: two M6 screws into 3030 T-nuts, spools up to 76 mm wide, leaves the side of the extrusion free for the belted Z | DJ_Designs | [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA |
-| Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. Only the original IEC support remains in the current assembly. See `parts/psu-mount/`. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
+| Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. The current design replaces the IEC support and both covers. See `parts/psu-mount/`. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
 | Filament guide for the top of the belted Z: an arm on the Z cap with an M10 push-fit for the filament tube | Marcin Miszewski | [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC |
 | Neopixel holder that sits inside a 3030 slot | andre2000 | [Printables 343959](https://www.printables.com/model/343959-3030-extrusion-neopixel-inline-holder) | CC BY-SA |
 | PanzerObserver housing for an OV5640 strip camera (tray and cover; his mount for the X motor cage is replaced by `parts/riser-camera-mount/`). **Selected for this build. Fit unverified.** | Biny, after Slidr | [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain |
@@ -188,7 +188,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [Z riser camera mount](parts/riser-camera-mount/) | OV5640 camera in the PanzerObserver housing beside the spool | **HOLD — DO NOT PRINT** |
 | [X motor cage](parts/x-motor-cage-9mm/) | 9 mm X belt and ZX chain base | **HOLD — DO NOT PRINT** |
 | [SolidCraft machine](cad/) | Historical 2026-12-26 assembly. Use the individual part folders for current revisions. | **HOLD — DO NOT PRINT** |
-| [`parts/psu-mount/`](parts/psu-mount/) | Paired UHP-350 brackets and removable one-piece caps. Front aligned with the Y idler. Rear shortened 20 mm with a separate IEC support. | **HOLD — DO NOT PRINT** |
+| [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion and removable one-piece caps. Front aligned with the Y idler. Rear shortened 20 mm with a flush, removable snap-inlet panel. | **HOLD — DO NOT PRINT** |
 | [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-y-chain.txt) | **HOLD — DO NOT PRINT** |
 | [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
 

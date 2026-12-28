@@ -1,27 +1,36 @@
-PRINT HOLD. Digital checks only. No job sent.
+PRINT HOLD. Digital checks only. No job sent by this check. Owner reports the recessed front cap printing on Gru (P1S).
 Bambu Studio 02.09.02.65, 0.20 mm Standard, 0.4 mm nozzle, Generic PETG, textured PEI, no supports.
-Estimated total per part from the G-code header. No reported slicer warnings.
-The cap meshes are the private single-colour recessed versions. The public faces are plain.
+Estimated totals from G-code. No reported slicer warnings. Verify the underside of the recessed panel seat and the snap lip before printing.
 
-kevin-psu-bracket-front.stl  SHA-256 36a68da8adae29739cbe295cc8794a56a8b7a4dd23d17f6cca348f1a28c28ce8
-  Bambu Lab A1 mini       58m 48s  16.97 g
-  Bambu Lab P1S           52m 47s  16.98 g
+kevin-psu-bracket-front.stl  SHA-256 2cff35ccb20954011d680340bf3937de8ac5f387c59dad7e6272bd69a0a2349d
+  Bambu Lab A1 mini      1h 1m 7s  18.12 g
+  Bambu Lab P1S           53m 51s  18.13 g
 
-kevin-psu-bracket-rear.stl  SHA-256 508f370e583f541127786e9455e853887128074cf724154d16ea7c0fbbf3115e
-  Bambu Lab A1 mini       49m 45s  15.09 g
-  Bambu Lab P1S           42m 41s  15.09 g
+kevin-psu-bracket-rear.stl  SHA-256 de3fe0c782db242a14b58ece33998ddc7cac525d43e7311c3dc118fe2ebf75e8
+  Bambu Lab A1 mini        52m 4s  16.07 g
+  Bambu Lab P1S           43m 49s  16.08 g
 
 kevin-psu-front-cap-farhood.stl  SHA-256 e419bbe750bf492a8304ec4bf16e76a5ef20fc9b09980a57cf61e62e13fe4d3e
   Bambu Lab A1 mini    1h 52m 51s  41.06 g
   Bambu Lab P1S        1h 31m 18s  41.07 g
 
-kevin-psu-rear-cap-farhood.stl  SHA-256 0dc926c6a39e3cb9d6377f4b830baaca591d973016f013a277cf39c547db97c8
-  Bambu Lab A1 mini    2h 13m 53s  46.60 g
-  Bambu Lab P1S        1h 48m 30s  46.61 g
+kevin-psu-iec-panel.stl  SHA-256 985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256
+  Bambu Lab A1 mini       15m 13s  2.88 g
+  Bambu Lab P1S           13m 44s  2.89 g
+
+kevin-psu-rear-cap-farhood.stl  SHA-256 2a0142b8ada3dc9468fb599683aa867c4672cd45f83ec1b869572f5ba9ec45d5
+  Bambu Lab A1 mini    2h 19m 20s  50.15 g
+  Bambu Lab P1S        1h 51m 39s  50.15 g
+
+Additional rear housing slices with normal automatic supports on the build plate only.
+The slicer places support interface below the 3.6 mm recessed seat. Check removal and flatness physically.
+  Bambu Lab A1 mini    2h 29m 55s  52.37 g
+  Bambu Lab P1S         1h 57m 8s  52.38 g
 
 PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
 Ideal sections only, 0.20 mm layers. Zero starts gives no release.
 HOLD kevin-psu-bracket-front.stl: 0 isolated starts
 HOLD kevin-psu-bracket-rear.stl: 0 isolated starts
 HOLD kevin-psu-front-cap-farhood.stl: 0 isolated starts
+HOLD kevin-psu-iec-panel.stl: 0 isolated starts
 HOLD kevin-psu-rear-cap-farhood.stl: 0 isolated starts

@@ -1,5 +1,6 @@
-PRINT HOLD. Both arms revised, one-piece front and short rear caps.
-IEC seat Y-179.6. 50.6 mm to PSU plane, 20.0 mm shorter.
-Unchanged IEC plate shifted 5 mm out and 20 mm forward. Cap screws accessible.
-Four Ø4.2 × 6.5 mm insert seats with at least 1.45 mm radial wall checked.
-HOLD. Inlet, boots, lead bend, slack for removal and actual insert fit unverified.
+PRINT HOLD. 50 mm arms, paired caps and flush removable panel.
+Closed 5 mm return. 0.8 mm nominal side gap to PSU.
+Flush bevelled IEC panel. 1.0 mm snap lip, R2 corners, clip relief and withdrawal checked.
+Two recessed M3 buttons, two 4.2 x 6.5 mm insert pilots. Check actual insert fit and screw reach.
+55.0 mm face to supply, 24.5 mm past bare tabs, 2.0 mm beyond the 53 mm wired depth.
+HOLD. Confirm printed seat, clip retention, bearing, insulation and connected inlet removal.

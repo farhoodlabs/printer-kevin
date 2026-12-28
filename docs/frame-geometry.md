@@ -46,7 +46,7 @@ Slot centres are 15 and 45 mm above the underside.
 The `Belt 650mm 9mm` body in the aligned assembly spans X −45.7 to −36.7 mm in the
 bracket frame. Its lower run is 0.63 mm thick in the model. Relative to the bed
 extrusion underside, the bottom of the run is Z51.775 at Y69.5 and Z51.842 at Y−114.5.
-The two modeled Ø10 mm upper M6 heads reach Z50. See the [recorded gaps](../tools/checks/results/2026-12-27-psu-mount.txt).
+The two modeled Ø10 mm upper M6 heads reach Z50. The 50 mm arm bevels leave [1.535 and 1.583 mm](../tools/checks/results/2026-12-28-psu-caps.txt) at the front and rear.
 
 Issue #26 stays open. The earlier check envelope starts at Z49.4, which overlaps both
 heads by 0.6 mm vertically. Its original allowance is undocumented. The actual belt profile
@@ -54,24 +54,33 @@ and minimum gap during carriage travel have not been measured.
 
 ### Heat sink trial
 
-The current arms leave **47 mm** between the PSU and the side of the Y extrusion. No heat sink
-is installed in the design. The proposed [Awxlumv sink](https://www.amazon.com/dp/B0FQ5CXS6K)
-would run from Y−69 to Y31, with its 50 mm dimension across the gap. Both 100 × 20 mm
-sides would need thermal contact. The [drawing](https://m.media-amazon.com/images/I/41IF6tDzM7L.jpg)
-shows a 3 mm base and slotted outer fins. The supplied adhesive faces the underside in this orientation.
+The revised arms leave **50 mm** between the PSU at X−80 and the 3060 at X−30.
+Both thermal interfaces count toward this span. For example, two 0.25 mm layers of
+[3M 8810](https://multimedia.3m.com/mws/media/122119O/3m-thermally-conductive-adhesive-transfer-tape-88xx-series-tds.pdf)
+leave 49.5 mm nominal for the metal. A 50 mm wide part alone fills the gap. Check actual
+bond line and sink dimensions before choosing the product. The installed CAD has no sink.
 
-With a nominal 0.25 mm tape layer at each side, the required spacing is 50.5 mm. This example
-uses [3M 8810 thickness](https://multimedia.3m.com/mws/media/122119O/3m-thermally-conductive-adhesive-transfer-tape-88xx-series-tds.pdf).
-Measure the actual width and bond lines before changing either arm. The screening box at
-X−80.25 to −30.25 and Z5 to 25 leaves 26.79 mm to the modelled belt, 29 mm to the moving
-belt mount and 8.01 mm to the reserved accelerometer lead space. The bottom datum is the
-underside of the 3060. With fins up, the solid base sits at Z5 to 8, against flat metal at both sides.
+The [screening run](../tools/checks/results/2026-12-28-psu-caps.txt) covers the entire span
+for 100 mm of length from Y−69 to Y31. Heights are relative to the underside of the 3060.
 
-The 3060 side lands span Z2 to 10.9, 19.1 to 40.9 and 49.1 to 58. At the proposed height
-the lower T-slot removes 8.2 mm of contact height. The gross overlap is 1,180 mm² on the
-3060 before fin cuts and corner radii. Keep the slot free of tape. This is a geometric screen only.
+| Trial | Z range | Y belt | Moving hardware | Sensor wire envelope |
+|---|---|---|---|---|
+| Slotted fins, 20 mm | 5 to 25 | 26.79 | 29.00 | 8.01 |
+| Continuous fins, 30 mm | 0.5 to 30.5 | 21.29 | 23.50 | 2.51 |
+
+On the [20 mm part](https://m.media-amazon.com/images/I/41IF6tDzM7L.jpg) the two 100 × 20 mm
+sides include slotted fins. The 3 mm base would sit at Z5 to 8 with the fins up. The
+[30 mm candidate](https://m.media-amazon.com/images/I/51fK1+lS1XL._AC_SL1100_.jpg)
+appears to have continuous side fins. The drawing gives conflicting length labels of 100 mm
+and 3.74 inches. The private review model uses 100 mm, with a schematic fin section and
+the solid web on top. This places the web against the broad middle land on the extrusion.
+Fin orientation and heat transfer remain untested.
+
+The 3060 side lands span Z2 to 10.9, 19.1 to 40.9 and 49.1 to 58. The lower T-slot interrupts
+the contact area. The 30 mm trial overlaps about 2,030 mm² of flat extrusion face before
+corner radii and tolerances. Check the real accelerometer cable and mount through travel.
 Do not assign the [Mean Well reference plate rating](https://www.meanwell.com/Upload/PDF/UHP-350%28R%29/UHP-350-spec.pdf#page=6)
-to this installation. Verify assembled clearance and load temperatures separately under #23.
+to this installation. Verify actual combined load and steady temperatures under #23.
 
 ## The two corners beside the cross piece
 

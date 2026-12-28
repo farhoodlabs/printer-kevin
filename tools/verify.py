@@ -10,6 +10,7 @@ from checks.pi_mounts import check as check_pi_mounts
 from checks.skr_mounts import check as check_skr_mounts
 from checks.rear_case_fans import check as check_rear_fans
 from checks.psu_nuts import check as check_psu_nuts
+from checks.psu_back_cover import check as check_psu_inlet
 from pathlib import Path
 print(NOTICE)
 problems = audit()
@@ -52,6 +53,7 @@ for part,script,args in JOBS:
     if part == 'psu-mount':
         try:
             check_psu_nuts(Path(o))
+            check_psu_inlet(Path(o))
         except (ValueError, OSError) as error:
             print(f'   PSU mounting check failed: {error}')
             failed = True
