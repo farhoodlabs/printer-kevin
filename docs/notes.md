@@ -15,8 +15,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 ## 2026-12-28
 
 - **Y belt.** The owner reports the lower belt 50 mm above the bottom of the 3060.
-  [Both upper M6 heads reach that height](frame-geometry.md#y-belt-beside-the-psu).
-  Hold the arm reprints for #26. The front cap interface stays unchanged.
+  The owner confirms clearance for the M5 arm screws and the separate rear motor mount M6.
+  [The earlier conflict](frame-geometry.md#y-belt-beside-the-psu) came from a hardware assumption.
+  The front cap interface stays unchanged.
 
 - **UHP update.** The owner started the matched recessed front cap on Gru (P1S).
   Completion and assembly are pending. The rear has a flush, removable IEC panel, two
@@ -34,7 +35,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   would be reprints. The matching [one-piece caps](../parts/psu-mount/#cap-fastening-hold)
   use two M3×16 screws each and side-loaded square nuts. The rear cap is 20 mm shorter.
   Fit of the joint, inlet and harness remains open. The owner requested **50 mm** clear from the PSU to the 3060.
-  The revised arms move the PSU and caps out 3 mm and preserve the M6 grip. The reference inlet
+  The revised arms move the PSU and caps out 3 mm and preserve the 6 mm frame grip. The reference inlet
   face is 55 mm from the supply end, leaving 2 mm beyond the owner's 53 mm wired allowance.
 - **Frame check.** The printed front lid lacks the December 26 clearance at the corner plate (#28).
   The printed base also clashes with the idler on the earlier installation path (#67).
