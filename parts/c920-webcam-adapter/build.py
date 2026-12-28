@@ -2,6 +2,11 @@
 # Print seat-down (Z=0 is the camera seat), fingers up. Hinge axis along X.
 import sys, numpy as np, trimesh
 from manifold3d import Manifold, CrossSection
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from print_hold import export_held
+
 SEG=96
 FW=2.9            # finger width; the arm's gaps measure 3.15
 FC=3.025          # finger centre from mid; the arm's gap centres are 6.05 apart
@@ -33,4 +38,4 @@ m=part.to_mesh()
 t=trimesh.Trimesh(m.vert_properties[:,:3],m.tri_verts)
 print('watertight',t.is_watertight,'vol',round(t.volume,1),'bounds',t.bounds.round(2).tolist(),'axis_z',axis_z)
 # hex orientation check: X extent of pocket should be the across-flats
-t.export(sys.argv[1])
+export_held(t, sys.argv[1])

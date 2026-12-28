@@ -20,6 +20,11 @@ from shapely.geometry import Polygon, Point, box as sbox
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
 from shapely import affinity
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from print_hold import export_held
+
 SEG=64
 # ---- the front case (the same numbers as parts/front-case/build.py)
 L,H,WALL,LID=138.0,60.0,5.0,3.0       # length, height, wall, lid thickness
@@ -96,10 +101,10 @@ flat=lambda dy: np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,-dy]],float)   # screen fr
 for name,m,dy in(('plate',plate.transform(M),0.0),):
     t=Tm(m); print(f'{name:8s} watertight {t.is_watertight} bodies {len(t.split(only_watertight=False))} vol {t.volume/1000:.1f} cm3 '
                    f'case-frame bounds {np.round(t.bounds,2).tolist()}')
-    t.export(f'{out}/assembled-{name}.stl')
+    export_held(t, f'{out}/assembled-{name}.stl')
     p=Tm(m.transform(Minv).transform(flat(dy))); p.apply_translation([-p.bounds[0][0],-p.bounds[0][1],0])
     print(f'         as printed {np.round(p.bounds[1]-p.bounds[0],2).tolist()} mm, lowest z {p.bounds[0][2]:.3f}')
-    p.export(f'{out}/kevin-screen-{name}.stl')
+    export_held(p, f'{out}/kevin-screen-{name}.stl')
 # reference bodies in the case frame, for checks and pictures: the LCD as boxes
 def fb(x0,y0,z0,x1,y1,z1): return Tm(box(x0,y0,z0,x1,y1,z1).transform(M))
 lcd={'pcb':fb(-53,-5.6,-34.0,53,-4.0,34.0),'panel':fb(-53,-12.14,-34.36,53,-5.6,33.9),'dsi':fb(DSI[0],-4.0,-DSI[2],DSI[1],DSI[3],DSI[2])}

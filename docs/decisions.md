@@ -1,9 +1,15 @@
 # Decision record
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../parts/README.md)
+
 What was decided for kevin, who asked for it, why it went the way it did, what was rejected on the way, and what
-each claim rests on. Written 2026-12-26 for an outside audit of the work. It covers 2026-12-22 to 2026-12-26: the
-move to the SKR 2, the two electronics cases, the screen, the driver cooling, the camera and the power supply
-mount. Earlier work on kevin is in [`notes.md`](notes.md) and is listed in the table at the end, not argued again
+each claim rests on. Started 2026-12-26 for an outside audit and updated through 2026-12-28. It covers the
+move to the SKR 2, the two electronics cases, the screen, the driver cooling, the camera, the power supply
+mount and the combined FBS backplate. Earlier work on kevin is in [`notes.md`](notes.md) and is listed in the table at the end, not argued again
 here.
 
 Dates are local, as in the commits. "The owner" is the machine's owner; words in quotation marks are theirs.
@@ -11,25 +17,32 @@ Almost everything here was drawn and checked by Claude (an AI model) working wit
 pictures and printed parts. Treat every "checked" as "checked in a model by the same hand that drew it" unless
 the entry says the machine itself was looked at.
 
+## Print hold for all parts, 2026-12-27
+
+The owner reported front Pi screw and nut fit failures, difficult rear nut insertion and about ten hours of wasted printing.
+The prior recommendation for the lid is withdrawn. The [register](../parts/README.md) covers every
+design, including parts that have already been fitted. Historical status words below describe past
+work only. Future design work should use editable SolidCraft features. Keep the existing scripts
+for reproduction, checks and export metadata.
+
 ## How to audit this
 
-**1. The print files are what the scripts make.** `python tools/verify.py <out-dir>` rebuilds every part and
-compares it with the committed STL. Run on 2026-12-26: all 13 are byte for byte the same
-([result](../tools/checks/results/2026-12-26-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
+**1. Rebuild the held files.** `python tools/verify.py <out-dir>` rebuilds every part using
+`solidcraft-cli` and Python. All 22 outputs matched their local STLs byte for byte on 2026-12-27
+([result](../tools/checks/results/2026-12-27-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
 manifold3d 4.0.0, shapely 2.2.0. Another manifold3d or trimesh version may give the same shape with other bytes;
 the script then says "same mesh".
 
 **2. The clash checks can be run again.** The scripts behind every "checked in the model" are in
-[`tools/checks/`](../tools/checks/), with what each needs and their output from 2026-12-26. Two of the inputs
-are not in this repository: Squirrelbrain's machine model and the screen's printed front frame. The power supply
-check needs neither.
+[`tools/checks/`](../tools/checks/), with dated results and input requirements. The main PSU check runs from
+the repository alone. The separate rear fit check uses the original external cover and optional accessories.
 
 **3. The reasons were written down at the time.** Each change went in as its own pull request with the reason in
 the commit message and the PR text: here #1 to #21, in `farhoodliquor/printer-configs` #16 to #30 for this
 period, in `farhoodliquor/printers` #10 and #11. The table at the end maps them to the entries below.
 
-**4. What this record cannot show.** Whether a printed part fits. Only the fan clip and the rear case's bottom
-have been printed; see "Open and unverified".
+**4. What this record cannot show.** Printing a part alone does not establish fit.
+See [Open and unverified](#open-and-unverified) for the remaining checks.
 
 ### Status words
 
@@ -43,10 +56,18 @@ have been printed; see "Open and unverified".
 ### What every model check rests on
 
 The frame, belt, carriage and bed are from Squirrelbrain's machine model (Printables 310673), read with
-`tools/stepbox.py` and written up in [`frame-geometry.md`](frame-geometry.md). It is his machine, not kevin:
-kevin's Y drag chain and spool holder are not in it, and nothing was measured on kevin except what the owner
-reported. A clash check here means "the volume common to two solids is zero". It says nothing about printed
+`tools/stepbox.py` and written up in [`frame-geometry.md`](frame-geometry.md). Kevin's SolidCraft
+assembly adds the spool holder and, on 2026-12-28, the [three-hole Y chain](../parts/y-chain/).
+The source carrier has ten links. Keep this as a reference pose pending confirmation of the actual
+count and rear reach (#65).
+Only the owner has measured the hardware. A clash check here measures shared volume. It says nothing about printed
 tolerances, wire bend radius or stiffness unless the entry says so.
+
+### Rear lid access, 2026-12-28
+
+The owner accepted the obstruction to a straight lid lift to keep the printer's footprint
+small. [#66](https://git.farh.net/farhoodlabs/printer-kevin/issues/66) is closed. Keep the
+existing mount and lid. Revisit seating if the physical parts show a fit problem.
 
 ## Standing instructions that shaped the rest
 
@@ -56,10 +77,10 @@ These came from the owner over the period and were applied to every part.
 |---|---|---|
 | The repository is public: "nothing secret" | 2026-12-25, on creating it | No host names, addresses, user names or credentials in any file |
 | Parts of unknown licence stay out; a CC BY-ND part may not be passed on changed | Each Printables page, read 2026-12-25 | The camera's old arm, the DIN holders and Aldoale's supply supports are named, not included. New parts are drawn from scratch round them |
-| Hex nuts first, then square nuts or self-tapping screws, heat-set inserts last | 2026-12-20; confirmed 2026-12-26 ("leave them hex") | Nut pockets in the cases; screws into plastic only where a nut cannot be reached |
+| Prefer thin square nuts for side insertion and hex nuts when loaded from the opposite face. Use heat-sets selectively when they solve a real access, retention or service problem. | Owner, clarified 2026-12-27 | Check the loading path, tool access and retention on each joint. Keep simple joints simple. |
 | kevin's own parts are PETG | 2026-12-21 | No ABS shrink allowance in any part here |
 | No supports | Throughout; sharpest on 2026-12-26 | Every part is drawn for one print orientation; see P8 |
-| Match the neighbours: Squirrelbrain's and Rat Rig's style | 2026-12-25 ("quality matching aesthetics") | Cases copy his outside; the supply's cap is Rat Rig's own idler |
+| Match the neighbours: Squirrelbrain's and Rat Rig's style | 2026-12-25 ("quality matching aesthetics") | Cases follow his exterior. The PSU cap follows the idler's front facets |
 | kevin is black and yellow | 2026-12-24 | Pictures, KlipperScreen theme |
 | Measure in the files before asking | 2026-12-24 ("if i have to answer all these questions from the same files") | Frame positions are read from the model, and said to be so |
 
@@ -95,9 +116,19 @@ machine**)
   changes", "Wiring, per config".
 
 **E2. No power relay** (2026-12-24, PR #17, **on the machine**)
-- The owner removed it. Moonraker's power device and the button's power-on went with it; the shared power-off
-  macro now acts only where a printer says it has a relay. The front case still has a place for a relay because
-  the owner asked for one there on 2026-12-25 ("the pi and maybe a relay").
+- The owner removed it. The Moonraker power device and button power-on action were removed at the same time.
+  The shared power-off macro acts only on printers configured with a relay.
+- **2026-12-27.** The owner dropped the proposed relay. The front base now has a continuous 4 mm floor
+  in place of the four posts and blind bores. The Pi, lid, cable entry and tie-down are unchanged.
+  No relay hardware, GPIO assignment or remote power command is required. The SKR 2 input and supply
+  load checks remain open independently of the switching decision.
+
+**DC distribution** (2026-12-27, planned)
+- The owner wants 24 V at both cases. The front case will house a 24 V to 5 V buck converter
+  for the Pi. Its 5 V output stays inside the front case. The rear SKR 2 takes 24 V.
+- Allow one supply and return pair at each case for the clearance checks. The branch point,
+  harness and protection are still open in [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25).
+  The converter mount is deferred. The case geometry stays unchanged.
 
 **E3. X direction: changed, then put back** (2026-12-24, PRs #18 and #19, **on the machine**)
 - A mistake and its correction. X looked as if it homed the wrong way, so its direction pin was inverted. The real
@@ -142,7 +173,7 @@ machine**)
 **C1. A second case at the front for the Pi; the rear case for the SKR 2 alone** (2026-12-25, **model only**)
 - Asked: "could you design a case like the squirrelbrain one that mounts in the front of the frame for the pi?
   leaving the whole rear case for the skr2?"
-- Why two: the owner's layout, the Pi (and perhaps a relay) at the front and the SKR 2 alone at the rear. The
+- Why two: the owner's layout, the Pi at the front and the SKR 2 alone at the rear. The
   corner in front of the cross piece is the mirror of the corner behind it, so his outside fits there.
 - Copied exactly from his parts: outside, seam height, bevels, the three M5 positions, the baffle seat. Measured
   from his files, nothing of his mesh reused. Licence follows his, CC BY-NC-SA.
@@ -152,6 +183,23 @@ machine**)
 - Also from the owner the same day: no divider between relay and Pi ("it's just 24v dc"); no bump-out past the
   leg; a 5 V fan at the back fed from the Pi's supply; air in through the floor, so no vent slots in the front
   lid (PR #2); the thin corner by the idler squared and bevelled.
+
+**C2a. M3 fasteners for the owner's reamed Pi** (2026-12-27, **HOLD**)
+- The owner confirmed that both the screws and nuts failed to fit the printed Pi posts. The print
+  revision is unknown. The front base at `37947a3` still has M2.5 mounts. [#53](https://git.farh.net/farhoodlabs/printer-kevin/issues/53)
+  tracks the change to M3 and physical checks.
+- The four posts retain their 58 × 49 mm pattern and 17.3 mm board seat. The base has Ø3.4 mm
+  passages for M3×10 socket screws. Side entry calls for thin M3 DIN 562 square nuts. One upper screen
+  block restricts overhead access. See the [fit checks and insertion sequence](../parts/front-case/README.md#pi-m3-mounts).
+- The native SolidCraft file embeds the earlier shell. The build exports that design directly.
+  Confirm the actual board, screw heads, nut slots and driver access before any release.
+- [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62) covers the four Pi pockets and three
+  lid fasteners in the front base. All seven reuse the rear split-post seat, stop, flare and stepped roof.
+  The straight entrance extends another 3.1 mm on the Pi and 1.1 mm on the lid blocks. Removing the Pi lip lets the nuts
+  slide in flat. Keep the base level until the screws engage. The lid and tilted screen mounts are unchanged.
+- The Pi mounts follow the SKR 2 design with 13 mm square feet, 1.5 mm corner bevels and Ø6.8 mm
+  integral washers. The Pi keeps its 3 mm spacing above the shoulder. The foot at X19.1 Y91 joins
+  the lower screen support. All four original screen screw and hex nut paths clear in the model.
 
 **C3. Rear case: openings the first drawing lost** (2026-12-25, PR #7, **model only**)
 - The owner: the corner cutout by the Z riser is needed for cables; the lid fan belongs nearer the Z motor; the
@@ -168,10 +216,48 @@ machine**)
 - Each lid nut now sits in a 13 mm block with 3.6 mm of plastic either side.
 
 **C6. Rear case bottom printed** (2026-12-26, **printed**)
-- The file printed is the committed `kevin-rear-case-bottom.stl`. On assembly the owner found hex nuts in the
-  slots hard to place and said a piece was wasted by a "lack of understanding of assembly". Square nuts were asked
-  for, then withdrawn ("leave them hex"). **What failed is not known**; in the model every slot has 26 mm or more
-  of open room in front of it. Ask before the next case print.
+- The owner reported difficult hex nut insertion in the rear base at `eca67fa`. All eight bores
+  measure Ø3.4 mm. The four board slots have a 0.5 mm entry step. The revision at `37947a3`
+  removes that step and still needs a physical check in [#31](https://git.farh.net/farhoodlabs/printer-kevin/issues/31).
+
+**C6a. Wider SKR 2 mounts with raised washers** (2026-12-27, **HOLD**)
+- The owner requested wider supports with integral rings. The four board mounts grew from 10 to
+  13 mm square with bevelled corners. The washer contact stays Ø6.8 mm at Z9. The M3×8 screws
+  reach thin DIN 562 square nuts loaded along the floor. A flat stop replaces each pointed end.
+- The two bridge steps follow the 0.20 mm slice. Test the [one-post sample](../parts/rear-case/#skr-2-post-sample)
+  for [#52](https://git.farh.net/farhoodlabs/printer-kevin/issues/52).
+  The nut has room to slide out until the screw starts. Check that on the physical sample.
+
+**C6b. Rear base lid seats** (2026-12-27, **HOLD**)
+- [#61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61) found circular paths starting
+  before the bridges over all four side slots. The revised base uses four DIN 562 M3 square
+  nuts, flat stops and two 0.20 mm bridge steps. The lid and screw locations stay fixed.
+  The [split-post sample](../parts/rear-case/#lid-nut-seats-in-the-rear-bottom) covers the
+  narrowest entry. The owner confirmed the printed sample fits the nut. Full case assembly remains open.
+
+**C7. Earlier rear lid review, superseded by F3.**
+- The original STL had six unsupported starts at 12.2 mm. The lower fan nut pads now meet the wall.
+  The slot cut stops above the nut seats. The last insert bore is cleared after the split post is built.
+  That lid revision did not change the bottom or its four lid mounting positions.
+- The old checks included fan hardware and nut insertion paths. They missed broken vent ribs.
+  C6 remains unresolved on the physical part.
+  Standard @Kevin in OrcaSlicer with supports off gave 154 layers with no warnings.
+- With the baffle off, the lid clears the case and board during a lift. The reference mechanical Y
+  switch intersects the lid at 3 mm lift and its bracket at 10 mm. Check whether these remain on
+  the sensorless machine. The slotted lid replaces the fan clip.
+
+## X carriage
+
+**X1. FBS 1.1 and 9 mm GT2** (2026-12-27, **model only**)
+- The owner traced the apparent fan duct mismatch to the backplate. The wide plate grew to
+  57.2 mm across the FBS interface and intersected the cable covers. The FBS plate retained the
+  44 mm duct interface but obstructed the wider belt and grabber.
+- The [combined part](../parts/eva-fbs-9mm/) keeps the existing FBS duct and blower housing.
+  A new middle section carries the belt return, rack and sliding grabber. Both covers are relieved.
+  The M3×40 and square nut move 1.65 mm toward the rear. The upper M3×35 heads seat 0.5 mm farther back.
+- [Fit results](../tools/checks/results/2026-12-27-eva-fbs-9mm.txt) cover the machine exports and
+  the rerouted belt backing. The no-support target for the grabber pocket remains unresolved.
+  Belt teeth, physical tension, motion limits and input shaping remain to be checked.
 
 ## Driver cooling
 
@@ -182,14 +268,36 @@ machine**)
   were not captive (they sat on the fan's own face). A ducted version followed ("you could have made a better
   channel").
 
-**F2. Three 25 mm fans inside the rear lid, aimed at the drivers** (2026-12-25, PRs #4 to #6, **model only**)
+**F2. Three 25 mm fans inside the rear lid, superseded by F3** (2026-12-25, PRs #4 to #6)
 - Asked: "i want something more custom built than the clip on, we have the fresh air source right there, we cant
   mount 2-3 2510 fans there in the lid pointing at the steppers?"
-- Why it works: the slotted chamfer is at 45° straight above the driver row. Each fan sits on a 45° shelf with a
-  closed box behind it, so it draws outside air. All four lid fans go to one header (the owner), so the lid has
-  tie-down bridges and one plug.
-- It replaces F1 once the lid is printed: the clip does not fit under it.
+- The earlier design used three 45° shelves behind a slotted chamfer with one lid harness.
+  The aperture and upper bore cuts extended through the roof. The layer-start check missed
+  severed ribs that began on the bed. See [#58](https://git.farh.net/farhoodlabs/printer-kevin/issues/58).
 - The model's heatsink height was corrected from 20 to 23.6 mm above the board in doing this.
+
+**F3. Four upright 2510s on the base** (2026-12-27, **model and slice only**)
+- The owner proposed a carrier rising from the floor, diagonal screws from the board side,
+  rear-loading hex nuts and a black centre section. The base now carries a ledge, five
+  dividers, four seven-cell grilles and eight hex seats. The lid clears the clipped upper
+  corners and keeps the exhaust.
+- On 2026-12-28 the owner reported marks where the old vents were filled. The centre bevel
+  started 0.43 mm early along the top. Both faces now match the adjacent sections in SolidCraft.
+  The owner is keeping the printed lid. The corrected revision remains unprinted.
+  [#64](https://git.farh.net/farhoodlabs/printer-kevin/issues/64)
+  tracks the finish on the next needed lid.
+- Moving the SKR 2 12 mm toward the cross piece kept the outside envelope and gave the
+  modelled plugs 6 mm to the nearest head. Wire turns, real frame tolerances, two-screw
+  retention and cooling need testing. See [assembly order](../parts/rear-case/#hardware-and-proposed-assembly-order)
+  and [checks](../tools/checks/results/2026-12-28-rear-case-fans.txt).
+
+**F4. Matching hex grilles on both 4010 lids** (2026-12-27, **HOLD**)
+- The corner hexes recess the nuts by 2 mm. They remain accessible from outside. Each
+  M3×16 socket screw now starts inside. Its nominal tip sits 1 mm below the exterior.
+- A 4 mm internal land provides room for a 2.6 mm bearing wall under the nut in a
+  4.4 mm recess. Both fan positions move 4 mm inward. The 32 mm hole patterns stay put.
+- See the [paired grilles](../parts/rear-case/#lid-exhaust) and
+  [fit limits](../tools/checks/README.md#front-and-rear-lid-fans).
 
 ## Screen
 
@@ -234,12 +342,55 @@ Five designs. The first three were rejected for the same reason: each hung the s
 - Two pegs for spare cable were asked for, drawn, then dropped by the owner ("ugly", PR #16).
 - Evidence: [`camera-arm`](../tools/checks/results/2026-12-26-camera-arm.txt).
 
-**K3. The camera on the power supply's cap instead** (2026-12-26, see P7 and P8)
+**K3. The camera on the power supply's cap instead** (2026-12-26, see P7, P8 and P12)
 - K2 is kept in the repository as the other way. Which one the owner will use is not decided.
 
 ## Power supply mount
 
-All 2026-12-26, all **model only**. Evidence for P1 to P8:
+**Current design, 2026-12-27, model only.** See [parts and assembly](../parts/psu-mount/).
+
+**P10. Reinforce both arms and align the visible endcaps.**
+- The owner questioned the arms' stiffness and asked for the PSU to start level with the Y endcap.
+  Each bracket now has a 4 × 4 mm diagonal in its first 4 mm of print height. The middle rib has
+  3 mm fillets. The brace fits below the 15 mm sensor lane. This supersedes P4. Stiffness in
+  printed PETG remains unmeasured.
+- The cap aligns at Z 0 and 66.5 with the idler. The supply sits inside it at Z 2.1–64.1, 47 mm out
+  from the extrusion. Moving it forward to Y 91 restores its earlier fore-aft position. The M6
+  axes stay at Z 15 and 45. The outer plates have four end-fed M3 nut pockets.
+
+**P11. One-piece removable cap and recessed mark.**
+- The owner wanted the adjacent idler's chamfers and side access like the rear. The hollow cap mounts
+  with two M3×18 screws from the front. The owner chose the removable nose to eliminate
+  the door's 1.27 mm corner (#60). On 2026-12-28 both cap variants moved to a continuous
+  3.8 mm side, a 45° inner ramp and the same 7 mm exterior bevel. Pull the nose forward
+  25 mm for terminal access. The separate front panel and its four M3×10 screws are retired.
+- The rear panel stays plain yellow to match the cap. The owner specified the Farhood Labs F-side mark in place of the earlier gears.
+  It is cut 0.8 mm into the 3.2 mm front wall to keep the face flat on the bed, all one colour.
+  The public build omits the private artwork. The personal build takes a local monochrome SVG.
+- The [rear fit check](../tools/checks/results/2026-12-27-psu-back-cover.txt) now includes the IEC
+  support and the independent plain rear panel. The stock cover has a 0.4 mm web across each screw
+  passage. Its back edge is 16.4 mm ahead of the cage's rear end. This updates P9.
+
+**P12. Keep the removable arm as an option.**
+- The original arm needs 12 mm of thread in the cap. Only the alternate cap has the two bosses
+  to support that thread. The standard face stays clear. Both variants come off as one piece.
+  The [mount check](../tools/checks/results/2026-12-28-removable-cap.txt) exercises both caps, the
+  fasteners, the tool paths, the sensor lane, the camera sweep and print orientation.
+
+**P13. Replace the four end-fed hex pockets on the reinforced brackets.**
+- [#51](https://git.farh.net/farhoodlabs/printer-kevin/issues/51) found 0.128 mm³ of interference
+  at each upper nut. The old pointed stops also obstruct a square nut. Flat stops and flared
+  entries now accept 5.5 × 5.5 × 1.8 mm M3 DIN 562 nuts at the original four axes. The covers
+  stay unchanged. Each M3×8 screw passes through the 2 mm flange and 2 mm bearing wall.
+- The [assembly checks](../tools/checks/results/2026-12-27-psu-nuts.txt) give a 0.25 mm gap at
+  every centred nut. The [sample](../parts/psu-mount/#square-nut-sample) isolates the upper front
+  slot for physical validation. Loose nuts can slide out. Verify fit, clamping, access with actual
+  wiring, cover removal and creep before release.
+
+### Earlier mount decisions
+
+P1–P9 describe the 2026-12-26 design. Its solid cap, offsets, bracket details and hardware have been
+superseded. Evidence for P1 to P8:
 [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt).
 
 **P1. New brackets, not changed copies of Aldoale's** (PR #17)
@@ -255,7 +406,7 @@ All 2026-12-26, all **model only**. Evidence for P1 to P8:
 |---|---|---|
 | 1 | A cap of my own with the idler's facets | "do a better job copying the ratrig style" |
 | 2 | Rat Rig's idler itself, mirrored, logo and screw holes filled, 3.1 mm from the idler | "15mm clearance between the two ends is needed for the adxl/wire"; "why didn't you fill the unused side holes and idler cutouts?" |
-| 3 | **The same, not mirrored, 15 mm from the idler, every cut-out filled** | Current |
+| 3 | The same, not mirrored, 15 mm from the idler, every cut-out filled | Replaced by the hollow cap in P11 |
 
 - The lesson in try 1: "match that part" means start from that part's file. In try 2 I read "minus the logo and
   any unnecessary screw holes" too narrowly and kept the belt slot, the pulley pocket and the extrusion slot.
@@ -331,28 +482,32 @@ Listed together because an audit should find them easily.
 
 ## Open and unverified
 
-**Not printed, so no fit is known:** both front case halves, the rear lid, the screen's plate, the camera arm on
-the idler, both supply brackets, the cap, the cap's camera arm, the C920 adapter.
+The [case print history](../parts/README.md#case-print-history) records both bottoms and both lids,
+including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
+both arms printed and the personal one-piece cap in progress. Changing the front arm pilots
+would require a revision and a reprint.
+**Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the camera arm on
+the idler, both supply brackets, both front cap variants, the rear panel, the cap's camera arm, the C920 adapter,
+the FBS backplate and the two cable covers.
 
 **Not known about kevin:**
 - Where the accelerometer sits on the carriage and how far down it hangs (P4).
-- Where the supply's front end is now, and what stands behind its rear end (P1, P3).
+- The actual PSU location, rear wiring and terminal clearances on the machine (P10, P11).
 - The height of kevin's feet (the models use Squirrelbrain's 16.5 mm).
 - How tall the jumper plugs on the Pi's header are, and how the screen's ribbon folds (S5).
-- What went wrong assembling the printed rear case bottom (C6).
+- The physical cause of the rear case nut pocket failure (C6).
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
 
 **Not decided by the owner:**
 - The look of the screen set into the case (S5).
-- Camera on the idler (K2) or on the cap (P8), and straight or turned 20° (P8).
+- Camera on the idler (K2) or the alternate cap (P12).
 - Which repository is the home of the notes (R1).
 
 **Known weaknesses left as they are:**
 - The C920 adapter does not fix which way the camera faces (K1).
 - The Pi's SD card cannot be slid out in the front case: the Pi comes off its four screws to change it (front
   case README).
-- The cap's 9.8 mm seat on the bracket (P5).
-- Screws into plastic where the arm comes off and goes back on (P6).
+- Repeated use of the threads in plastic on the removable front cap and optional camera mount (P11, P12).
 
 **Planned by the owner, not fitted:** a 9 mm X belt and a Dragon HF hotend ([notes](notes.md), "Planned hardware
 changes").
@@ -363,8 +518,9 @@ changes").
   for it.
 
 **Limits of the checks:**
-- `rear_case_fans.py` needs the `rtree` package for its distance lines; on 2026-12-26 only its overlap lines were
-  run again.
+- `rear_case_fans.py` checks the four rear intakes, roof and lid travel with simplified heatsink
+  and plug envelopes. [Assembly limits](../tools/checks/README.md#skr-2-sample-and-assembly)
+  include the baffle, M6 head and wiring.
 - Check scripts for designs that were replaced (S1 to S4, the first two caps, the one-piece cap) were not kept.
   Their conclusions are in the commit messages of the PRs that added them.
 - Stiffness, vibration and heat are not modelled anywhere. Where a README gives a load it is simple statics.

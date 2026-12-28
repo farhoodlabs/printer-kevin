@@ -46,3 +46,4 @@ for i in np.nonzero(down&~onbed)[0]:
     k=(tuple(np.round(n[i],1)),round(float(n[i]@c[i]),0)); keys.setdefault(k,[]).append(i)
 rows=sorted(((a[np.array(ii)].sum(),k[0],p.triangles[np.array(ii)].reshape(-1,3)) for k,ii in keys.items()),key=lambda r:-r[0])
 for ar,nn,vv in rows[:6]: print('   %.0f mm2 normal %s at x %.1f..%.1f y %.1f..%.1f z %.1f..%.1f'%(ar,tuple(float(q) for q in nn),vv[:,0].min(),vv[:,0].max(),vv[:,1].min(),vv[:,1].max(),vv[:,2].min(),vv[:,2].max()))
+print('PRINT HOLD - geometry checks only. No part is cleared for printing.')

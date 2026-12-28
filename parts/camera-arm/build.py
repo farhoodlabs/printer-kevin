@@ -17,6 +17,11 @@ from manifold3d import Manifold, CrossSection
 from shapely.geometry import Polygon, Point, box as sbox
 from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from print_hold import export_held
+
 SEG=64
 # ---- the Y idler's front face (RatRig PP000044 y_idler): flat from Z 10 to 61.5; two M8 x 30 into the extrusion's end, heads in
 # 13.5 mm counterbores 15 deep
@@ -91,8 +96,8 @@ def T(m):
     g=m.to_mesh(); return trimesh.Trimesh(np.asarray(g.vert_properties)[:,:3],np.asarray(g.tri_verts),process=True)
 out=sys.argv[1]
 t_=T(body); print('arm watertight',t_.is_watertight,'bodies',len(t_.split(only_watertight=False)),'vol %.1f cm3'%(t_.volume/1000),'case-frame bounds',np.round(t_.bounds,1).tolist())
-t_.export(f'{out}/assembled-arm.stl')
+export_held(t_, f'{out}/assembled-arm.stl')
 P=np.array([[1,0,0,0],[0,0,-1,0],[0,1,0,-FACE_Y]],float)          # as printed: x, -z, y - 128 (the idler face on the bed)
-p=T(body.transform(P)); p.apply_translation([-p.bounds[0][0],-p.bounds[0][1],0]); p.export(f'{out}/kevin-camera-arm.stl')
+p=T(body.transform(P)); p.apply_translation([-p.bounds[0][0],-p.bounds[0][1],0]); export_held(p, f'{out}/kevin-camera-arm.stl')
 print('as printed',np.round(p.extents,1).tolist(),'lowest z %.3f'%p.bounds[0][2])
 pickle.dump(dict(HINGE=HINGE,X=(X0,X1),OFF=OFF,k=k,Ys=Ys,xm=xm,d=d,n=n,BOLT_X=BOLT_X,BOLT_Z=BOLT_Z,FACE_Y=FACE_Y,SEAT=SEAT,FING=FING,FR=FR,TIE=TIE),open(f'{out}/ref.pkl','wb'))

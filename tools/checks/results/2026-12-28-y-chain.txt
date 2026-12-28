@@ -1,0 +1,59 @@
+Kevin Y chain | 2026-12-28 | SolidCraft 0.73.0
+PRINT HOLD — ALL PARTS. DO NOT PRINT.
+
+Source SHA-256
+78acefabb2e0a38295e90402ad306167d1e645c8ffe9c844aef1049e7f8e75f0  V-Minion Y Chain V2 v10.step (155232)
+67b586b9c470fe626766d3d4e314e495b47eda8e0eff2e726f0373ca4c9948f4  y_chain_mount_frame_fix.step (445573)
+7779d0b28358584991aa0abbea6658f155feb290e749952a56eef2a7b6aa887a  kevin-y-chain.sc
+
+SolidCraft review
+The original check had 902 bodies and nine resolved links. The current one-piece
+PSU assembly has 901 bodies and ten resolved links. Both include 30 closed carrier solids.
+Unmodified three-hole frame foot against the column corner, approximately 72.97 mm³ overlap (mesh).
+Corrected foot against the same corner, zero overlap. Original M3×8 pair hidden at the bed.
+Installed interference check on chain vs selected printer solids in the saved pose
+  18.972 mm³ at the foot / rear lid, Z59.951 to 60.000. See #66.
+  0.063 mm³ on each M3×12 / locknut thread pair.
+  The separate spool holder is a mesh skipped by the solid check. Its X begins at 146.97 mm.
+Internal source hardware
+  SolidCraft reports insert / plastic, screw / insert and screw head / end overlaps.
+  The source flat heads overlap the end fittings by 7.635 mm³ each. Check the seats on the actual chain.
+  Nominal thread and pin shapes cannot qualify real hardware, tolerances or insertion.
+Joint trials in an unsaved copy
+  Adjacent links, 55° clear and 56° overlap 0.773 mm³.
+  Bed fitting and final link, ±1° overlap 0.862 mm³ and 15.438° overlap 13.256 mm³.
+
+python3 tools/checks/y_chain.py "$HOME/Downloads/Kevin-Y-Chain/CAD/Review/kevin-printer-removable-cap.sc" --bezel "$HOME/Downloads/printables-waveshare-4.3-dsi-v-minion/waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl"
+Y-chain reference (HOLD). SolidCraft read 30 closed bodies including ten moving links.
+PRINT HOLD. CAD reference only. Wires, sag and installed hardware remain unverified.
+Bed centre Y-7.037, nozzle Y-29.931. Assumed display position Y112.895.
+front arm to bed bracket minimum 39.210 mm, e.g. Y165.846. Links alone at least 41.001 mm away in X.
+rear arm to bed bracket minimum 39.210 mm, e.g. Y25.729. Links alone at least 41.001 mm away in X.
+Bed bracket above lid tops by at least 5.951 mm. Link undersides by 6.151 mm.
+Bed bracket to screen plate YZ lower bound 2.729 mm.
+End fitting to screen plate YZ lower bound 13.330 mm.
+Final moving link to screen plate YZ lower bound 28.287 mm.
+Y185 bed bracket to back plate 2.729 mm.
+Y185 bed bracket to bezel 7.679 mm.
+Corrected foot clears cast corner. Foot / rear lid overlap in mm³
+  lift 0 mm -> 18.972
+  lift 1 mm -> 435.478
+10 links. Rear reach upper bound 97.484 mm, required 104.135 mm.
+  180/192 one-mm stations fit the trial bend. Max turn 52.50°. Worst fixed-end mismatch 15.44°.
+11 links. Rear reach upper bound 114.484 mm, required 104.135 mm.
+  192/192 one-mm stations fit the trial bend. Max turn 52.50°. Worst fixed-end mismatch 0.00°.
+OPEN #65 rear travel and cable routing. CLOSED #66 rear lid access accepted for compact footprint.
+
+Method and limits
+Klipper Y−6..185, assuming usable centre Y90 at the Dragon nozzle centreline.
+Screen checks use the 25° case placement. The 123 mm bezel is an external reference.
+The final link stays straight with the end fitting. All earlier links clear the plate by
+over 28 mm in Y at valid sampled stations. The 45° legacy mount is outside this check.
+Minimum bed-bracket distance from each arm uses XZ convex hulls. A pair of actual
+mesh vertices aligns at the reported Y and attains the projected bound. The link
+bound assumes an ordinary U with no reverse bend. The loaded wire bundle is absent.
+The 55° reach bound works backwards from a straight bed end and maximises each
+link's rearward projection even before satisfying lateral spacing. A sampled trial
+uses straight runs with equal turns in the bend. A failed trial alone does not prove
+an unreachable position. The eleven-link comparison is numerical only.
+No measured home datum, physical link count or fastener clearance sign-off.

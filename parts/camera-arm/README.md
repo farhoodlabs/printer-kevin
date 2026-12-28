@@ -1,17 +1,23 @@
 # Camera arm on the Y idler
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../README.md)
+
 An arm that holds a webcam in front of the bed from the two M8 bolts in the front face of the Y idler. It is
 optional: the front case and the screen do not need it. Drawn 2026-12-26. **Unprinted.** Checked in the model only.
 
-Later the same day the power supply's front cap got an arm of its own
-([`../psu-mount/`](../psu-mount/), `kevin-psu-cap-camera-arm.stl`, on two screws in the cap's face), which the
-owner asked for as the more seamless way. This arm stays as the other way to hold the camera: bolted to the
-frame, and 12 mm from the bed's centre line where that one is 69 mm. Use one or the other.
+This arm works with the standard [PSU front cap](../psu-mount/). For a camera on the PSU instead, use
+`kevin-psu-front-cap-camera.stl` with `kevin-psu-cap-camera-arm.stl`. Only the alternate cap has the
+two internal mounting bosses. The idler arm is 12 mm from the bed's centre line and the PSU arm is
+69 mm from it. Use one arm at a time.
 
 | File | What |
 |---|---|
-| `kevin-camera-arm.stl` | The arm, as it prints (the face that sits on the idler on the bed), 34.6 × 106 × 65 mm, about 50 g |
-| `preview.png` | On the machine with a C920, from the side, from the front, the cable's way to the Pi, as it prints |
+| **HOLD** `kevin-camera-arm.stl` | The arm, proposed orientation (the face that sits on the idler on the bed), 34.6 × 106 × 65 mm, about 50 g |
+| `preview.png` | On the machine with a C920, from the side, from the front, the cable's way to the Pi, proposed orientation |
 | `build.py` | Draws it: `build.py outdir` (needs `manifold3d`, `shapely`, `trimesh`) |
 
 ![preview](preview.png)
@@ -65,9 +71,9 @@ and of anything printed on it. At 45° its body reaches over the bed's front edg
 - **Spare cable.** There is no place for it on the arm. Until later on 2026-12-26 the arm had two pegs on its
   side to wrap it round; the owner dropped them ("ugly"). A C920's cable is 1.5 m, so about a metre is left over.
 
-## Print
+## Print assumptions under review
 
-PETG, the idler face on the bed, no supports. Every face stands at 45° or steeper.
+Unvalidated assumptions include PETG, the idler face on the bed, no supports. Every face stands at 45° or steeper.
 
 ## Not checked
 

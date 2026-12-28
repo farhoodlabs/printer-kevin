@@ -1,0 +1,7 @@
+backplate: one closed part, 24947.8 mm3, bed contact 2302.5 mm2
+panel-left: one closed part, 1088.9 mm3, bed contact 528.7 mm2
+panel-right: one closed part, 1088.9 mm3, bed contact 528.7 mm2
+FBS duct and upper mount match reference outside the belt band
+Four M3 seats, tension screw, 9 mm return and sliding grabber envelope clear
+Assembly exports checked against duct, blower, chain, brace, spacer and top
+Pairwise fit passed (0.001 mm3 tolerance): backplate, panel-left, panel-right, grabber, nut, screw, belt

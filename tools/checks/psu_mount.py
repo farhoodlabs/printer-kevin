@@ -1,63 +1,210 @@
-"""Power supply brackets, front cap and the camera arm on the cap: clashes, screws and tool access, camera tilt, overhangs.
-Booleans only, one thread, about a minute.
-usage: psu_mount.py build-dir      (build-dir is what parts/psu-mount/build.py wrote)
-The frame, belt, carriage and bed are boxes with the numbers of docs/frame-geometry.md and parts/psu-mount/README.md."""
-import os; REPO=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import sys, pickle, numpy as np, trimesh, warnings
-warnings.filterwarnings('ignore')
+"""Check rebuilt UHP-350 parts, in assembled and print coordinates.
+Usage: python tools/checks/psu_mount.py OUT/psu-mount-build [--y-belt assembly-belt.stl]
+Run on a trusted build directory. Frame envelopes are from docs/frame-geometry.md.
+The belt and accelerometer lead are separate from the Y carrier. Check that in y_chain.py.
+"""
+import argparse
+import itertools
+import pickle
+import sys
+from pathlib import Path
+
+import numpy as np
+import trimesh
 from manifold3d import Manifold, Mesh
-def M_(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
-def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
-def cyl_x(y,z,x0,x1,r): return Manifold.cylinder(x1-x0,r,r,48).rotate([0,90,0]).translate([x0,y,z])
-def cyl_y(x,z,y0,y1,r): return Manifold.cylinder(y1-y0,r,r,48).rotate([-90,0,0]).translate([x,y0,z])
-V=lambda a,c:(a^c).volume()
-d=sys.argv[1]+'/'; r=pickle.load(open(d+'ref.pkl','rb'))
-tF=trimesh.load(d+'assembled-bracket-front.stl'); tR=trimesh.load(d+'assembled-bracket-rear.stl'); tC=trimesh.load(d+'assembled-front-cap.stl'); tA=trimesh.load(d+'assembled-cap-camera-arm.stl')
-BF,BR,CAP,ARM,PSU=M_(tF),M_(tR),M_(tC),M_(tA),M_(trimesh.load(d+'ref-psu.stl')); I=M_(trimesh.load(d+'ref-idler.stl'))
+
+REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO / 'parts/psu-mount'))
+from endcap import box, cyl_x, cyl_y
+from psu_nuts import check as check_nuts
+
+
+def solid(t):
+    if not t.is_volume:
+        raise ValueError('Expected a closed mesh')
+    m = Manifold(Mesh(vert_properties=np.asarray(t.vertices, np.float32),
+                      tri_verts=np.asarray(t.faces, np.uint32)))
+    if m.is_empty():
+        raise ValueError(f'Mesh conversion failed: {m.status()}')
+    return m
+
+
+def check(label, condition):
+    if not condition:
+        raise ValueError(label)
+
+
+def clear(label, a, *others):
+    volumes = [abs((a ^ b).volume()) for b in others]
+    check(f'{label}: overlaps in mm³ {volumes}', max(volumes) < .001)
+
+
+def filled(label, probe, body):
+    check(f'{label}: missing material', abs((probe-body).volume()) < .001)
+
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('build', type=Path)
+parser.add_argument('--y-belt', type=Path, help='SolidCraft world-space STL of Belt 650mm 9mm')
+args = parser.parse_args()
+d = args.build
+with (d / 'ref.pkl').open('rb') as f:
+    r = pickle.load(f)
+names = ['bracket-front', 'bracket-rear', 'front-cap', 'rear-panel',
+         'front-cap-camera', 'cap-camera-arm']
+parts = {n: solid(trimesh.load(d / f'assembled-{n}.stl')) for n in names}
+BF, BR, CAP, REAR, CAMERA_CAP, ARM = parts.values()
+PSU = solid(trimesh.load(d / 'ref-psu.stl'))
+I = solid(trimesh.load(d / 'ref-idler.stl'))
+F = r['FACE']
 ext=box(-30,-170,0,0,100,60); cage=box(-50,-216,0,0,-130,80); pulley=box(-54,-199,51,-35,-185,66)
+# Retain the earlier low envelope for the parts test and report its conflict
+# with the hardware separately. Its 49.4 mm lower bound is unverified.
 belt=box(-45.7,-192,49.4,-36.7,116,52.8)+box(-45.7,-192,63.9,-36.7,116,65.3)
+if args.y_belt:
+    # Align the extrusion's right face and underside with the bracket frame.
+    modeled_belt = solid(trimesh.load(args.y_belt)).translate([.032136873, 0, .048833795])
+    bounds = modeled_belt.bounding_box()
+    check('Expected the 9 mm Y belt in assembly coordinates',
+          np.allclose([bounds[0], bounds[3]], [-45.7, -36.7], atol=.01)
+          and bounds[1] < -120 and bounds[4] > 75 and 45 < bounds[2] < 55)
+else:
+    print('SKIP exact Y belt clearance (no --y-belt). Using Z51.75 lower bound from CAD.')
+    modeled_belt = box(-45.7, -192, 51.75, -36.7, 116, 65.25)
 clamp=box(-61.5,-150,54.7,-30,93,84); plate=box(-57,-150,67,25.2,93,84)
 bedfwd=box(-106.5,-290,92.8,77.5,143,300)        # the bed at its most forward with a print of any height on it
-for n,m in(('front bracket',BF),('rear bracket',BR),('cap',CAP),('camera arm',ARM),('supply',PSU)):
-    print('%-14s x extrusion %.3f x idler %.3f x Y motor cage %.3f x its pulley %.3f x belt %.3f x carriage clamp %.3f x carriage plate %.3f x bed forward %.3f'%(n,V(m,ext),V(m,I),V(m,cage),V(m,pulley),V(m,belt),V(m,clamp),V(m,plate),V(m,bedfwd)))
-print('between parts: front bracket x supply %.3f, rear bracket x supply %.3f, cap x supply %.3f, cap x front bracket %.3f, arm x cap %.3f, arm x supply %.3f'%(V(BF,PSU),V(BR,PSU),V(CAP,PSU),V(CAP,BF),V(ARM,CAP),V(ARM,PSU)))
-print('cap: X %.1f..%.1f, Y %.1f..%.1f, Z %.1f..%.1f; clear between it and the idler %.1f mm'%(*np.c_[tC.bounds[0],tC.bounds[1]].ravel(),-52.2-tC.bounds[1][0]))
-lane=box(-67.2,-141,33.01,-52.2,128,300)
-print('lane for the accelerometer, X -67.2..-52.2 above Z 33, supply\'s rear end to the cap\'s front: x front bracket %.3f x rear bracket %.3f x cap %.3f x arm %.3f x supply %.3f'%(V(lane,BF),V(lane,BR),V(lane,CAP),V(lane,ARM),V(lane,PSU)))
-for k in(5,10,15,16,17,18): print('   bed at its most forward grown %2d mm all round x arm: %.2f'%(k,V(box(-106.5-k,-290,92.8-k,77.5+k,142.6+k,300),ARM)))
-for dy in(1,10,40): print('  arm pulled %2d forward off the cap: x cap %.3f'%(dy,V(ARM.translate([0,dy,0]),CAP)))
-xm=r['xm']; F=r['FACE']; S=r['ARM_SEAT']
+
+lane = box(-67.2, -141, 33.01, -52.2, 129, 300)
+frame = [ext, I, cage, pulley, belt, clamp, plate, bedfwd, lane]
+for name, body in [*parts.items(), ('supply', PSU)]:
+    clear(name+' vs frame, idler, belt, carriage, bed, sensor lane', body, *frame)
+for pair in itertools.combinations([*parts.items(), ('supply', PSU)], 2):
+    (n, a), (m, b) = pair
+    if (n, m) != ('front-cap', 'front-cap-camera'):
+        clear(n+' vs '+m, a, b)
+print('Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.')
+print('Y drag chain travel and lid access are separate. See y_chain.py and issues #65 and #66.')
+print('No overlap between assembled parts (two alternative caps).')
+check('PSU placement', np.allclose(PSU.bounding_box(), [-108, -129, 2.1, -77, 91, 64.1]))
+for cap in (CAP, CAMERA_CAP):
+    bounds = np.array(cap.bounding_box())
+    check('cap position', np.allclose(bounds, [-124.4, 68, 0, -67.2, 128.024093, 66.5]))
+    check('idler alignment', np.allclose(bounds[[2, 4, 5]], np.array(I.bounding_box())[[2, 4, 5]], atol=.001))
+    check('idler gap', np.isclose(I.bounding_box()[0]-bounds[3], 15))
+    # The lower idler bevel rises to Z3.62 at Y105. Stay on the flat.
+    filled('continuous side', box(-124.39, 75.01, 4, -120.61, 104.99, 64.4), cap)
+    filled('closed return', box(-117, 68.1, 4, -109.2, 72.9, 62), cap)
+    filled('inner return ramp', box(-120.5, 75, 6.1, -116.5, 80, 60.4), cap)
+    # The exterior bevel and the ramp are parallel. Gauge nearly the full
+    # diagonal thickness across the 7 × 7 bevel between the edge bands.
+    gauge = box(.01, .005, 6.01, 7*np.sqrt(2)-.01, 9.385, 60.49)
+    filled('9.38 mm through the bevel', gauge.rotate((0, 0, -45)).translate((-124.4, 75, 0)), cap)
+    clear('pocket beyond ramp', cap, box(-120.5, 84.6, 6.1, -109.2, 104.9, 60.4))
+    # Full relative travel of the supply envelope as the cover moves forward.
+    swept = box(-108, -209, 2.1, -77, 91, 64.1)
+    clear('PSU during withdrawal', cap, swept)
+    check('flange relief', cap.min_gap(swept, 1) >= .33)
+    for dy in range(81):
+        clear('nose withdrawal', cap.translate([0, dy, 0]), BF, I)
+print('Supply X=-108..-77 Y=-129..91 Z=2.1..64.1. Both caps level with idler, gap 15 mm.')
+
+for name, bracket, y, mount, end, sign in [('front', BF, 69.5, 88, 91, 1), ('rear', BR, -114.5, -126, -129, -1)]:
+    # Sample the centre and both feet of the diagonal on the print-bed end.
+    outer = 55 if sign == 1 else -104
+    for x in [-68, -54, -40]:
+        z = 6.1 + (x+72)*19.2/36
+        y0, y1 = sorted([outer+sign*.02, outer+sign*3.98])
+        filled(name+' diagonal', box(x-.12, y0, z-2.1, x+.12, y1, z+2.1), bracket)
+    for z in (15, 45):
+        head = cyl_x(y, z, -42, -36, 5)
+        shank = cyl_x(y, z, -37, -29, 3)
+        clear(name+' M6 shank/head/key', bracket, shank, head, cyl_x(y, z, -130, -42, 3))
+        clear(name+' M6 against modeled Y belt', modeled_belt, head, shank)
+        gap = modeled_belt.min_gap(head, 100)
+        check(name+' M6 touches modeled Y belt', gap > 0)
+        print(f'{name} M6 at Z{z}: model gap {gap:.3f} mm')
+        overlap = abs((head ^ belt).volume())
+        if overlap > .001:
+            print(f'HOLD #26: {name} head overlaps legacy Z49.4 envelope by {overlap:.2f} mm³. '
+                  'Installed clearance unverified.')
+    for z in (18.1, 48.1):
+        a, b = sorted((end-sign*9.9, end))
+        clear(name+' M3 pilot', bracket, cyl_y(-74.5, z, a, b, 1.38))
+print('Both 4 x 4 diagonals present. Four M6 paths and end pilots clear.')
+check_nuts(d)
+
+for cap in (CAP, CAMERA_CAP):
+    for z in (18.1, 48.1):
+        clear('cap M3x18 head, shank and driver', cap, cyl_y(-74.5, z, 91, 100.2, 1.5),
+              cyl_y(-74.5, z, 100.2, 103.2, 2.75), cyl_y(-74.5, z, 103.2, 210, 1.5))
+    # The supply envelope is solid. Use the actual STEP screw centres for tools.
+    opened = cap.translate([0, 25, 0])
+    for z in (19.147, 27.647, 38.547, 47.047):
+        driver = cyl_x(85.25, z, -200, -90, 4)
+        clear('terminal access at +25', driver, opened, BF)
+        check('terminal tool margin', driver.min_gap(opened, 5) >= 3.74)
+        check('terminal covered when closed', (driver ^ cap).volume() > 90)
+print('One-piece caps. 9.38 mm bevel gauge, M3x18 seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.')
+
+# #25. Allow for both 24 V pairs at the exit if they split at the PSU.
+# These short straight gauges stop before the turn down alongside the idler.
+for y in (97.5, 102.5):
+    for z in (4.7, 9.3):
+        clear('DC exit', cyl_x(y, z, -99, -60, 2.25), BF, PSU, I)
+        span = Manifold.batch_hull([cyl_x(y+off, z, -99, -60, 2.25) for off in (-80, 0)])
+        clear('lead withdrawal', span, CAP, CAMERA_CAP)
+print('Both cap exits clear two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.')
+
+xm = r['xm']
 for z in r['ARM_SCREW_Z']:
-    sh=cyl_y(xm,z,F+S-16.0,F+S,1.5); hd=cyl_y(xm,z,F+S,F+S+3.0,2.75); key=cyl_y(xm,z,F+S+3.0,F+S+3.0+120.0,1.5)
-    hole=cyl_y(xm,z,F-r['ARM_HOLE'],F,1.4); wall=cyl_y(xm,z,F-r['ARM_HOLE'],F,4.4)
-    print('  arm screw at Z %.0f (M3 x 16): shank x arm %.3f, %.1f mm of it in the cap; head x arm %.3f; a hex key 120 long in front of it x arm %.3f x cap %.3f x idler %.3f; the cap\'s hole lies in solid: 3 mm round it missing %.3f mm3'%(z,V(sh,ARM),16.0-S,V(hd,ARM),V(key,ARM),V(key,CAP),V(key,I),(wall-hole).volume()-V(wall-hole,CAP)))
-yb=r['Y_FB']
-for z in r['CAP_SCREW_Z']:
-    x=r['XL']; sh=cyl_y(x,z,yb,yb+35.0,1.5); hd=cyl_y(x,z,yb-3.0,yb,2.75); key=cyl_y(x,z,yb-3.0-110.0,yb-3.0,1.5)
-    print('  cap screw at Z %.2f (M3 x 35 through the bracket): shank x bracket %.3f, %.1f mm in the cap; head x bracket %.3f x supply %.3f; hex key behind it x supply %.3f x brackets %.3f'%(z,V(sh,BF),yb+35.0-80.0,V(hd,BF),V(hd,PSU),V(key,PSU),V(key,BF)+V(key,BR)))
-bad=0
-for nm,B,y0,ym in(('front',BF,r['Y_FB'],r['YFRONT']-r['M3_END']),('rear',BR,r['Y_RB'],r['YS0']+r['M3_END'])):
-    for z in r['SLOT_Z']:
-        y=y0+r['M6_U']; bad+=V(cyl_x(y,z,r['XG1']-6.0,r['XG1'],5.0),B)+V(cyl_x(y,z,-130,r['XG1']-6.0,2.6),B)+V(box(r['XG1']-6.0-28.0,y-2.6,z-2.6,r['XG1']-6.0,y+2.6,z+2.6),B)
-    for z in r['M3_Z']:
-        lk=cyl_x(ym,z,r['XG0']+3.0,r['XG0']+21.0,2.2); bad+=V(cyl_x(ym,z,r['XG0'],r['XG0']+3.0,2.75),B)+V(lk,B)+V(lk,belt)+V(lk,I)
-print('  brackets: four M6 (head, straight key, L-key) and four M3 (head, L-key): total overlap %.3f'%bad)
-hy,hz=r['HINGE']
-adp=trimesh.load(REPO+'/parts/c920-webcam-adapter/c920-gopro-adapter.stl'); adp.apply_translation([0,0,-23.1])
+    clear('arm mount', ARM, cyl_y(xm, z, F, F+4, 1.5), cyl_y(xm, z, F+4, F+7, 2.75),
+          cyl_y(xm, z, F+7, F+127, 1.5))
+    clear('arm pilot', CAMERA_CAP, cyl_y(xm, z, F-12, F, 1.38))
+    wall = cyl_y(xm, z, F-12, F, 4.4) - cyl_y(xm, z, F-12, F, 1.41)
+    filled('camera boss', wall, CAMERA_CAP)
+for dy in (1, 10, 40):
+    clear('arm removal', ARM.translate([0, dy, 0]), CAMERA_CAP)
+print('Camera cap only: two M3x16 seats, 12 mm pilot engagement, 3 mm surrounding walls and arm removal checked.')
+
+hy, hz = r['HINGE']
+adp = trimesh.load(REPO/'parts/c920-webcam-adapter/c920-gopro-adapter.stl')
+adp.apply_translation([0, 0, -23.1])
 def placed(mesh,ang):
     q=mesh.copy(); q.apply_transform(trimesh.transformations.rotation_matrix(np.pi+np.radians(ang),[1,0,0])); q.apply_translation([xm,hy,hz]); return q
 cam=trimesh.util.concatenate([trimesh.creation.box(bounds=[[-20,-15,-33.1],[20,15,-23.1]]),trimesh.creation.box(bounds=[[-47,-12,-62.1],[47,12,-33.1]])])
-print('camera: pivot X %.1f (%.0f from the bed\'s centre line), Y %.0f (%.0f in front of the face), Z %.0f (bed surface 98.2); a C920 spans X %.1f..%.1f'%(xm,-15-xm,hy,hy-128,hz,xm-47,xm+47))
-for ang in(-60,-45,-30,-15,0,15,30,45):
-    a=M_(placed(adp,ang)); c=M_(placed(cam,ang))
-    print('    C920 on the adapter at %+3d deg (+ = leaning toward the bed): adapter x arm %.3f, camera x arm %.3f x cap %.3f x bed forward %.3f x idler %.3f'%(ang,V(a,ARM),V(c,ARM),V(c,CAP),V(c,bedfwd),V(c,I)))
-for nm in('bracket-front','bracket-rear','front-cap','cap-camera-arm'):
-    p=trimesh.load(d+'kevin-psu-%s.stl'%nm); n=p.face_normals; a=p.area_faces; c=p.triangles_center
-    onbed=c[:,2]<0.02
-    row=['%2d deg: %.0f'%(t,a[(n[:,2]<-np.cos(np.radians(t))-1e-4)&~onbed].sum()) for t in(30,40,45,50)]
-    print('AS PRINTED %-15s %s mm, on the bed %.0f mm2; faces off the bed that are flatter than '%(nm,np.round(p.extents,1),a[(n[:,2]<-0.99)&onbed].sum())+', '.join(row)+' mm2')
-    down=(n[:,2]<-np.cos(np.radians(50))-1e-4)&~onbed; keys={}
-    for i in np.nonzero(down)[0]:
-        k=(tuple(np.round(n[i],1)),round(float(n[i]@c[i])/2,0)); keys.setdefault(k,[]).append(i)
-    rows=sorted(((a[np.array(ii)].sum(),k[0],p.triangles[np.array(ii)].reshape(-1,3)) for k,ii in keys.items()),key=lambda q:-q[0])
-    for ar,nn,vv in rows[:6]: print('     %5.1f mm2, %2.0f deg from flat, x %.1f..%.1f y %.1f..%.1f z %.1f..%.1f'%(ar,np.degrees(np.arccos(min(1.0,-nn[2]/np.linalg.norm(nn)))),vv[:,0].min(),vv[:,0].max(),vv[:,1].min(),vv[:,1].max(),vv[:,2].min(),vv[:,2].max()))
+
+for angle in (-60, -45, -30, -15, 0, 15, 30, 45):
+    adapter, camera = [solid(placed(t, angle)) for t in (adp, cam)]
+    clear('C920 mount', ARM, adapter, camera)
+    clear('camera', camera, CAMERA_CAP, I)
+    overlap = (camera ^ bedfwd).volume()
+    print(f'C920 at {angle:+3d}° vs bed and print: {overlap:.3f} mm³')
+    if angle <= 30:
+        check('C920 tilt', abs(overlap) < .001)
+
+parts['nut-sample'] = solid(trimesh.load(d / 'assembled-nut-sample.stl'))
+for name, body in parts.items():
+    p = trimesh.load(d / f'kevin-psu-{name}.stl')
+    check(name+' print mesh', p.is_volume and p.body_count == 1 and abs(p.bounds[0, 2]) < .001)
+    check(name+' print volume', np.isclose(p.volume, body.volume(), rtol=1e-5))
+    down = p.face_normals[:, 2]
+    bed = p.triangles[:, :, 2].max(axis=1) < .001
+    contact = p.area_faces[bed & (down < -.999)].sum()
+    shallow = p.area_faces[~bed & (down < -np.sqrt(.5)-1e-4)].sum()
+    print(f'{name:19s} bed contact {contact:6.1f} mm², downward faces below 45° off bed {shallow:6.1f} mm²')
+    if name == 'rear-panel':
+        check(name+' flat panel face', np.allclose([p.extents[2], contact], [2.7, 4160.], atol=.1))
+    if name in ('front-cap', 'front-cap-camera'):
+        check(name+' flat front on bed', contact > 1600 and abs(p.extents[2]-(F-68)) < .001)
+        if name == 'front-cap':
+            floor = (down < -.999) & (abs(p.triangles_center[:, 2]-.8) < .001)
+            area = p.area_faces[floor].sum()
+            if r['ENGRAVING']:
+                footprint = p.triangles[floor].reshape(-1, 3)
+                check('Farhood Labs F mark floor', abs(area-636.865) < .05)
+                check('F mark size', np.allclose(np.ptp(footprint, axis=0), [30.4, 30.4, 0], atol=.001))
+                filled('wall behind engraving', box(-113.8, F-3.19, 20.7, -83.42, F-.801, 51.1), CAP)
+                print(f'Farhood Labs mark: floor {area:.1f} mm² at 0.8 mm, 2.4 mm backing, one solid.')
+            else:
+                check('expected a plain standard face', area < .001)
+print('PSU geometry checks complete. PRINT HOLD applies to every part.')

@@ -1,0 +1,82 @@
+Kevin UHP-350 | 2026-12-28 | SolidCraft 0.73.0
+PRINT HOLD — ALL PARTS. DO NOT PRINT. CAD and slicer evidence only.
+
+Replaces the two-piece nose. #60 is closed for the old thin corner.
+Front cap plus optional camera boss features in kevin-uhp350-cap.sc.
+Main assembly uses the private single-colour recessed version. All ten design
+links resolve. The prior door is absent. The rear panel is unchanged.
+
+Measured at mid-height in bracket coordinates
+Outer bevel (-124.4,75) to (-117.4,68), x + y = -49.4.
+Inner ramp (-120.6,84.482) to (-109.118,73), x + y = -36.118.
+Normal thickness 13.282 / sqrt(2) = 9.392 mm, previously 1.273 mm.
+A 9.38 mm thick gauge fits within the material from Z6.01 to Z60.49.
+Flat side 3.8 mm, return 5 mm, top and bottom edge bands 6 mm.
+No physical strength testing.
+
+Remove the optional camera arm before moving the camera cap. Keep the
+M3×8 PSU fasteners installed. The two M3×18 cap screws engage 8.8 mm.
+At +25 mm the four Ø8 mm tool cylinders clear the cap by 3.75 mm.
+Minimum nominal supply envelope gap 0.34 mm, seated nut gap 0.25 mm.
+Supply, nut, screw and lead gauge checks cover the 80 mm withdrawal.
+Idler and bracket checked at 1 mm increments. Check actual fit, leads,
+cooling and repeated pilot use before release (#25, #51, #57).
+
+Bambu Studio 02.09.02.65, 0.4 mm nozzle, 0.20 mm Standard, Generic PETG,
+Textured PEI Plate, two walls, supports off. Front flat to plate.
+Variant           A1 mini time    grams    P1S time    grams
+Recessed F        1h50m42s        40.67    1h30m00s    40.68
+Plain             1h48m53s        40.61    1h28m16s    40.62
+Camera bosses     1h53m02s        41.76    1h31m38s    41.77
+All six slices returned success with empty warning messages. No printer jobs.
+Inspect the first-layer mark and bridge on the personal version. Time and weight
+are estimates. Existing camera-arm interference at 45 degrees is unchanged.
+
+Public geometry and layer checks
+Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.
+Y drag chain travel and lid access are separate. See y_chain.py and issues #65 and #66.
+No overlap between assembled parts (two alternative caps).
+Supply X=-108..-77 Y=-129..91 Z=2.1..64.1. Both caps level with idler, gap 15 mm.
+front M6 at Z15: model gap 31.775 mm
+front M6 at Z45: model gap 1.775 mm
+HOLD #26: front head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+rear M6 at Z15: model gap 31.842 mm
+rear M6 at Z45: model gap 1.842 mm
+HOLD #26: rear head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+Both 4 x 4 diagonals present. Four M6 paths and end pilots clear.
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap-camera Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap-camera Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+One-piece caps. 9.38 mm bevel gauge, M3x18 seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.
+Both cap exits clear two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.
+Camera cap only: two M3x16 seats, 12 mm pilot engagement, 3 mm surrounding walls and arm removal checked.
+C920 at -60° vs bed and print: 0.000 mm³
+C920 at -45° vs bed and print: 0.000 mm³
+C920 at -30° vs bed and print: 0.000 mm³
+C920 at -15° vs bed and print: 0.000 mm³
+C920 at  +0° vs bed and print: 0.000 mm³
+C920 at +15° vs bed and print: 0.000 mm³
+C920 at +30° vs bed and print: 0.000 mm³
+C920 at +45° vs bed and print: 6087.591 mm³
+bracket-front       bed contact 1118.0 mm², downward faces below 45° off bed  140.2 mm²
+bracket-rear        bed contact 1118.0 mm², downward faces below 45° off bed  140.2 mm²
+front-cap           bed contact 2566.3 mm², downward faces below 45° off bed   44.1 mm²
+rear-panel          bed contact 4160.0 mm², downward faces below 45° off bed    0.0 mm²
+front-cap-camera    bed contact 2554.0 mm², downward faces below 45° off bed   56.4 mm²
+cap-camera-arm      bed contact 1615.2 mm², downward faces below 45° off bed  167.2 mm²
+nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.2 mm²
+PSU geometry checks complete. PRINT HOLD applies to every part.
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+Ideal sections only, 0.20 mm layers. Zero starts gives no release.
+HOLD kevin-psu-front-cap-camera.stl: 0 isolated starts
+HOLD kevin-psu-front-cap.stl: 0 isolated starts
+
+Private version, selected results
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+One-piece caps. 9.38 mm bevel gauge, M3x18 seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.
+front-cap           bed contact 1929.4 mm², downward faces below 45° off bed  681.0 mm²
+Farhood Labs mark: floor 636.9 mm² at 0.8 mm, 2.4 mm backing, one solid.
+HOLD kevin-psu-front-cap.stl: 0 isolated starts

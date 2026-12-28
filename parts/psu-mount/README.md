@@ -1,183 +1,213 @@
-# Power supply mount
+# UHP-350 power supply mount
 
-Two end brackets and a front cap for kevin's Mean Well UHP-350, which hangs beside the bed extrusion on the side
-away from the front case, and a camera arm that screws onto the cap. Drawn 2026-12-26. **Unprinted.** Checked in
-the model only.
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../README.md)
 
-The owner (2026-12-26), in the order it was said:
+**HOLD.** The proposed assembly combines two brackets, one removable front cap and
+a plain rear side panel. The supply sits alongside the Y extrusion. Keep Aldoale's original back cover
+and IEC support from [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup).
+Those parts are external inputs.
 
-1. The supply hangs really low. Move it 15 mm away from the Y axis and 15 mm up, keep it clear of the Y carriage
-   and the accelerometer on it, and make the front cap match the Y idler beside it.
-2. "Copy the exact same shape minus the logo and any unnecessary screw holes", even if it is bigger than it
-   needs to be.
-3. 15 mm between the cap and the idler, for the accelerometer and its wire. Fill the unused side holes and the
-   idler's cutouts. Build the camera's mount into the cap.
-4. Not as one piece ("gross", and its printability "criminal"): make the arm removable, and no supports.
+**[Print history](../README.md#psu-print-history), 2026-12-28.** Both reinforced arms
+are printed. The personal one-piece cap with the recessed F mark is printing. The front
+arm still has Ø2.8 mm pilots. A change for thread-forming screws would be a front arm
+revision and reprint. No change or reprint has been requested.
 
-| File | What | As printed |
+![The cap beside the idler, the cap pulled forward, the braced ends, print orientations and the optional camera arm](preview.png)
+
+## Files under review
+
+All sizes are in mm in print orientation. The third dimension is the print height. The STLs already sit
+on Z = 0. The PETG assumptions, first layers and short bridges need validation.
+
+| Held design | Bed face | Size |
 |---|---|---|
-| `kevin-psu-bracket-front.stl` | Front bracket. The cap screws to its front end | rear end on the bed, 47 × 63.8 × 28 mm |
-| `kevin-psu-bracket-rear.stl` | Rear bracket | front end on the bed, 47 × 63.8 × 36.3 mm |
-| `kevin-psu-front-cap.stl` | Front cap: Rat Rig's Y idler, solid, with two small holes in its face for the arm | front face on the bed, as their idler prints, 57.2 × 66.5 × 48 mm |
-| `kevin-psu-cap-camera-arm.stl` | Camera arm, on two screws in the cap's face. Leave it off and the cap is complete | lying on its lower edge, 22 × 103.9 × 17 mm |
-| `ratrig-y_idler.stl` | Rat Rig's `PP000044-y_idler_V01_20230628.stl`, unchanged: what the cap is made from | |
-| `preview.png` | From the front and the side with a C920; the cap with the arm off; the arm and its screws; the arm as printed |
-| `build.py` | Draws them: `build.py outdir ratrig-y_idler.stl` (needs `manifold3d`, `shapely`, `trimesh`) |
+| **HOLD** [Front bracket](kevin-psu-bracket-front.stl) | Rear end with diagonal | 47 × 63.75 × 36 |
+| **HOLD** [Rear bracket](kevin-psu-bracket-rear.stl) | Front end with diagonal | 47 × 63.75 × 25 |
+| **HOLD** [Upper seat sample](kevin-psu-nut-sample.stl) | Cut end down, slot opening up | 7 × 11.6 × 10 |
+| **HOLD** [Standard front cap](kevin-psu-front-cap.stl) | Flat front face, cavity up | 57.2 × 66.5 × 60.02 |
+| **HOLD** [Rear side panel](kevin-psu-rear-panel.stl) | Flat inside down, counterbores up | 61.6 × 68.2 × 2.7 |
+| **HOLD** [Alternate cap for the camera](kevin-psu-front-cap-camera.stl) | Front down, two screw bosses up | 57.2 × 66.5 × 60.02 |
+| **HOLD** [Optional camera arm](kevin-psu-cap-camera-arm.stl) | Straight lower edge, pivot level | 22 × 103.95 × 16.98 |
 
-![preview](preview.png)
+The standard cap has two recessed fixing holes and no camera holes. Its public STL is plain. The
+[personal build](#personal-build) **also remains on HOLD** and cuts the Farhood Labs F-side mark **0.8 mm into** the front, leaving 2.4 mm
+of the 3.2 mm wall underneath. The whole cap takes one filament. The mark faces the build plate and
+nothing projects below it. The proposed colour for the cap and rear panel is yellow PETG. The SolidCraft colour is
+`#f2c40d`. The brackets and optional camera arm are black. STL files carry geometry only, so select
+the filament in the slicer.
 
-## What they replace
+**For the camera**, substitute `kevin-psu-front-cap-camera.stl` for the standard cap. Its internal bosses
+support the two M3×16 screws that attach the arm. The foot would cover part of the mark, so that
+variant always has a plain face. The [idler arm](../camera-arm/) remains an independent option with the
+standard PSU cap.
 
-kevin's supply sits in Aldoale's "UHP-350 Power supply for RatRing V-Minion Slim Support"
-([Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup),
-CC BY-ND). That licence does not let a changed copy be passed on, so the brackets are drawn from scratch and his
-files are not here. These take the place of his `Front support`, `Back support` and `Front Cover`.
+## Fit and alignment
 
-Kept from his supports, measured from his files, so that the hardware on the machine carries over:
+The frame follows [the case drawing](../../docs/frame-geometry.md). The bottom of the Y idler is Z = 0,
+positive Y points forward and the extrusion's PSU side is X = −30. The STEP idler's front is at
+Y = 128.024. The bracket faces and supply positions use the following nominal dimensions.
 
-- two M6 per bracket into the extrusion's two side slots, through a plate 6 mm thick, the pairs 184 mm apart;
-- four M3 into the supply, through a plate 5 mm thick and 62 mm tall, 46.4 mm apart and 3.2 mm from the supply's
-  ends;
-- the two 2.8 mm holes in the end of the rear plate, so his back cover, IEC support and side door go on as
-  before. Checked in the model on 2026-12-26 for the back cover and the side door
-  ([`tools/checks/psu_back_cover.py`](../../tools/checks/psu_back_cover.py)): no overlap with the new rear
-  bracket or the supply, his two long screws line up with the two holes, and the cover ends 5 mm short of the Y
-  motor cage's rear end, 11.3 mm further back than on his supports. His files are exported pulled apart along
-  the supply; that script says by how much. **Not checked:** his IEC support, which I have not seen.
-
-## Where the supply ends up
-
-| | Now, on his supports | On these |
-|---|---|---|
-| From the extrusion's side face to the supply | 32 mm | 47 mm |
-| Supply's underside, from the extrusions' underside | 10.2 mm below | 4.8 mm above |
-| Supply's top | 51.8 mm | 66.8 mm |
-| Lowest point of the mount | 10.5 mm below | level with it (the cap, as the idler) |
-| Highest point, without the camera arm | 52 mm | 66.8 mm (the supply; the cap and the idler are 66.5) |
-| Supply's front end | 11 mm in front of the idler's rear face | 0.3 mm behind it, against the cap's rear face |
-
-The "now" column is my reading of his supports: the plate on the extrusion stands inside the Y belt with its top
-0.4 mm under the belt's lower run, which fixes its height. It agrees with the supply hanging 6 mm above the table
-on his 16.5 mm feet.
-
-The last row is new with the solid cap. The cap is as deep as the idler and its front is level with the idler's,
-so the supply's end can no longer stand inside it: **the supply sits 11.3 mm further back** along the extrusion
-than my reading of where it is now. The brackets stay where they are on the extrusion; the rear bracket's plate
-is 11.3 mm longer to reach the supply's rear screws.
-
-## Clearances
-
-Frame, belt and carriage are from Squirrelbrain's machine model, not from kevin.
-
-- **The cap and the idler** are 15.0 mm apart, top to bottom, front to rear.
-- **Accelerometer and its wire.** The same 15 mm wide lane, 22.2 to 37.2 mm out from the extrusion's side face,
-  runs on behind the cap along the whole supply: nothing of the brackets, the cap or the supply is in it above
-  33 mm from the extrusions' underside. Below that each bracket's two ribs cross it. I do not know where on the
-  carriage the accelerometer sits or how far down it hangs.
-- **Y belt.** It runs 6.7 to 15.7 mm out from the extrusion, lower run at about 51.4 mm. The brackets pass under
-  it: under the belt nothing of theirs is higher than 33 mm. The plate on the extrusion stands inside the belt,
-  as his does.
-- **Carriage.** Its belt clamp reaches 31.5 mm out from the extrusion and down to 54.7 mm. The plate on the
-  extrusion ends 2.6 mm under it, as on his supports. The supply starts 47 mm out and the cap 37.2 mm out, both
-  outside the clamp's path.
-- **Bed.** 26 mm above the supply's top. The supply's outer face is 1.5 mm outside the bed's edge, the cap's
-  18 mm.
-
-## How it goes together
-
-1. The cap onto the front bracket, on the bench: the two tongues on the bracket's front end go into the two
-   grooves in the cap's rear face, then 2 × **M3×35** from the bracket's rear end, through its length, into
-   2.8 mm holes in the cap (10 mm of thread, no nuts). With the bracket already on the machine a 2.5 mm hex key
-   reaches them from behind, along the supply.
-2. Brackets onto the extrusion, each with its two M6 and the T-nuts already there. A straight hex key reaches
-   each head through a 7 mm hole in the plate on the supply's side. Slide the front one until the cap's front
-   is level with the idler's.
-3. The supply onto the brackets with its four M3 from between the plates, heads on the back of the 5 mm plate.
-   There is 36 mm between the plates (21 mm on his), and the upper pair are above the ribs, in the open. A 2.5 mm
-   L-key reaches all four.
-4. Or the other way round: brackets on the supply first, then the M6 with a 5 mm L-key between the plates.
-5. The camera arm, at any time: its foot on the cap's face, two M3×16 from the front. A hex key reaches both
-   heads straight from the front, through the tunnels in the arm's root.
-
-## Front cap
-
-It is Rat Rig's Y idler itself, moved sideways to stand 15 mm from the idler: the same height, front faces
-level, both with their thick cheek on the supply's side. Changed from their part:
-
-- **filled:** the logo; the two M8 holes through the front; the four M6 holes through the cheeks; the pulley
-  bolt's hole from side to side, its nut's slot and the two pockets beside it; the belt's slot along its whole
-  length; the pulley's pocket; and the slot for the end of the 30 × 60 extrusion, filled as the extrusion fills
-  it in the idler (60 mm tall between the 51 mm cheeks);
-- **left:** the notch in each side, 5 mm deep, which is its outline;
-- **added:** in its rear face, two 2.8 mm holes for its screws and two grooves 3.3 mm deep for the bracket's
-  tongues; in its front face, two 2.8 mm holes 12.5 mm deep for the camera arm, 12 mm apart, one above the
-  other, 11.6 mm to the bed's side of its middle.
-
-## Camera arm
-
-`kevin-psu-cap-camera-arm.stl` is a part of its own, drawn from scratch. Its foot, 22 × 26 mm, sits on the flat of
-the cap's front face, as near the bed as that flat goes, and two **M3×16** go through it from the front into the
-cap's two holes (12 mm of thread, no nuts; 4 mm of plastic under each head). It ends in the three-finger hinge
-of [`../camera-arm/`](../camera-arm/): fingers 14 mm across, 3.15 mm gaps 6.05 mm apart, a 5.4 mm pivot hole
-for an M5×20 and nut. The 3DO camera's housing and the [C920 adapter](../c920-webcam-adapter/) fit it.
-
-| | |
+| Feature | Position or size |
 |---|---|
-| Pivot in front of the idler's and the cap's face | 58 mm |
-| Pivot above the bed's surface | 14 mm |
-| Pivot from the bed's centre line | 69 mm, toward the power supply |
+| UHP-350 envelope | X −108 to −77, Y −129 to 91, Z 2.1 to 64.1 |
+| Cap next to the Y idler | X −124.4 to −67.2, Y 68 to 128.024, Z 0 to 66.5 |
+| M6 pairs on the two slot lines | Y 69.5 and −114.5, Z 15 and 45 |
+| Supply M3 centres | Y 88 and −126, Z 9.9 and 56.3 |
+| Supply fasteners | Four M3×8 socket heads through Ø3.4 bores into thin M3 DIN 562 square nuts |
+| Cover pilots at both ends | X −74.5, Z 18.1 and 48.1, Ø2.8 × 10 deep |
+| Front cap side | Integral 3.8 mm wall, 5 mm return, 45° internal ramp, 7 mm exterior bevel |
+| Original rear cover and IEC support | Cover ends at Y −199.6, IEC support at −204.5, lower edge Z −1 |
 
-- **Room.** A C920 upright on the adapter, or leaning up to 30° toward the bed, stays in front of the bed at its
-  most forward and of anything printed on it. At 45° its body reaches over the bed's front edge. The arm passes
-  11 mm from the bed's front lower edge.
-- **Where the camera looks.** Straight back, from 69 mm to one side (DJ_Designs' arm looks straight back from
-  53 mm to the other side). At the nozzle's line, which is my estimate from the bed's travel in the model, a
-  C920 sees the bed's whole width but about its last 12 mm on the far side, and the bed takes up a little over
-  half of the picture. The first drawing of this arm, when it was part
-  of the cap, had its hinge turned 20° toward the bed. A turned hinge cannot lie flat on the bed, so it is gone.
-  An arm that stands on the cap 20° askew would look at the bed's middle and print the same way; it is not
-  drawn.
-- **Cable.** Two slots through the arm take a zip tie up to 3.6 mm wide. From there: under the front edges of
-  the cap and the idler, along under the front case, and up the case's outward end into the baffle, about 0.5 m
-  by my tally.
-- **The other way to hold the camera** is the arm in `../camera-arm/`, on the idler's two M8 bolts: 12 mm from
-  the bed's centre line and bolted to the frame. Use one or the other.
+The cap and idler start and finish at the same height. Their front faces line up with a 15 mm gap.
+The PSU case itself sits 2.1 mm above the datum. Its inner face is 47 mm from the extrusion, 15 mm
+farther out than the estimated original position. The hollow nose overlaps the supply by 23 mm. This
+puts the supply 11.3 mm forward and 2.7 mm lower than the superseded solid-cap design.
 
-## Print
+Both brackets have a 4 × 4 diagonal between the lower and middle ribs on the end that prints first.
+The middle rib has 3 mm root fillets. The 15 mm lane from X −67.2 to −52.2 stays open above Z 33
+for the bed accelerometer and its wire. The idler's 5 mm top bevel, lower bevel rising 10 over 13,
+and tapered cheeks carry across to the cap. The screw-side relief is 3 mm deep to preserve the
+upper fixing, the outer one 5 mm.
 
-PETG, no supports. Nothing in any of the four leans over the bed.
+### Square nut sample
 
-- **Brackets:** on their ends, so every plate and rib is a wall; the round holes across them are the only
-  overhangs.
-- **Cap:** front face down, as their idler. Its holes stand upright. Nothing on it is flatter than their own
-  5 mm chamfer along the top of the front face, at 45°.
-- **Camera arm:** lying on its lower edge, the one that faces forward and down on the machine, with the hinge's
-  pin level. It is 17 mm tall. From the side it is one outline with a straight lower edge, so every other face
-  is a wall or faces up: the foot, the upper edge, the fingers and their gaps. What is left:
-  - the 2 mm chamfer along the two bed edges, at 45°;
-  - the pivot hole, 5.4 mm, which lies level and has a pointed top so that it does not sag onto the bolt;
-  - the two screw tunnels, 6.2 mm, which rise from the bed at 49°;
-  - the two screw seats inside the tunnels, rings 1.4 mm wide;
-  - the zip-tie slots, whose roofs are pointed (two 45° walls) so that they are not bridges;
-  - the hinge's round end, which leaves the bed at 50° on a small heel and not as the underside of a cylinder.
-  The heel is on the side the camera never swings to (it would have to lean 105° away from the bed).
-  The lower edge is the one seen from the front, so it gets the bed's finish, as the cap's face does.
+**HOLD** for [#51](https://git.farh.net/farhoodlabs/printer-kevin/issues/51). The old upper hex
+corners intersected the covers. The new slots take a **5.5 × 5.5 × 1.8 mm** square nut from the
+open end. Each 6 × 2.4 mm slot flares to 7.2 × 2.9 over the outer 1.5 mm. The flat stop is
+2.85 mm past the screw axis, giving 0.10 mm of travel past centre. A centred nut sits **0.25 mm**
+inside the end face. A loose nut can slide out before the screw starts.
 
-## Not checked
+The sample is a section of the actual upper front seat. It keeps the bracket's build direction.
+The 0.20 mm PETG slice with supports off estimated 0.62 g and about five minutes. The following
+checks can be made on the existing arms with the actual hardware.
 
-- Nothing is printed.
-- Where the accelerometer sits and how far down it hangs; kevin's own carriage and belt against the model's.
-- Where the supply's front end is now on kevin, and what stands behind its rear end, which goes 11.3 mm back.
-- His IEC support on the back cover (the cover and the side door are checked, see above).
-- The supply's thread depth for the M3 screws: the plate is 5 mm as his, so the screws in use now fit.
-- How steady the camera is. The cap sits on the end of the front bracket, a seat 9.8 mm wide, held by its two
-  M3; a knock on the camera twists it there. The arm on the idler's M8 bolts is the stiffer of the two.
-- How often the arm can come off and go back on before the two threads in the cap wear. They are threads cut in
-  plastic by the screws.
+1. Verify the nut dimensions. Check that it slides in by hand, sits flat and comes back out.
+2. Use a 2 mm spacer with a clearance hole to represent the supply flange on the flat outer face.
+   Start the M3×8 through the spacer and the 2 mm plastic wall. Check that the nut stays square,
+   the screw engages its full thickness and the tip stays about 1 mm inside the opposite face.
+3. Lay a straightedge across the slot opening. Measure the gap to the nut and check again after
+   loosening and tightening. Reject any proud corner, spinning nut, cracking or wall deformation.
+   The sample cannot establish real cover clearance, long-term clamping or arm strength.
 
-## Licence
+### Outstanding installation checks
 
-The brackets, the camera arm and the script: GPL-3.0, as the rest of this repository's own work.
+- **DC leads ([#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25)).** Both cases receive
+  24 V. The Pi's 5 V converter goes inside the front case. Allow for two pairs through the lower
+  slot if the feeds split at the supply. Check the actual terminals, bend space, strain relief
+  and both routes with the covers and feet installed. The earlier straight 9 × 9 mm bundle
+  under the Y extrusion overlaps the front foot in the assembly model.
+- **Power and heat (#23).** Kevin uses a UHP-350-24 on 120 VAC with printed brackets and no
+  heat-spreading plate. The [Mean Well data sheet, pp. 2–3 and 6](https://www.meanwell.com/Upload/PDF/UHP-350%28R%29/UHP-350-spec.pdf#page=3)
+  gives a 70% limit through 45 °C on the 110 VAC curve without a plate. That example leaves
+  10.22 A total, or 2.72 A after the stated 7.5 A bed load. Confirm the applicable input
+  curve, orientation, cooling and load before relying on any margin.
+- **Belt clearance (#26).** The [model](../../docs/frame-geometry.md#y-belt-beside-the-psu)
+  gives 1.775 and 1.842 mm above the front and rear upper M6 heads. The older check
+  envelope intersects both. Verify actual clearance over travel before release.
+- **Y drag chain ([#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65)).**
+  The [bed bracket](../y-chain/) comes closest at 39.21 mm from each reinforced arm.
+  The estimated rear travel exceeds the ten-link reference's reach. Verify the installed
+  count and loose cable exits separately from the drive belt and accelerometer lead.
 
-The cap is a remix of Rat Rig's `y_idler` (© Rat Rig), so it and the copy of their idler here are under their
-licence, **CC BY-NC-SA 4.0**: see `LICENSE-CC-BY-NC-SA-4.0`.
+## Proposed assembly sequence to validate
+
+1. Fit each bracket to the extrusion with two M6 screws and T-nuts. The extrusion plate is 6 mm thick.
+   Use the Ø7 access holes in the supply plate before installing the PSU. The M6 pairs are 184 mm apart.
+2. With both covers off, slide two thin M3 square nuts into the front bracket from the front and two
+   into the rear bracket from the rear. Hold each in position until its screw engages.
+3. Start all four M3×8 socket heads from the supply side through the 2 mm flange into the brackets.
+   The model uses Ø5.5 × 3 heads without washers and a slim 2.5 mm key. The tip extends 2.2 mm
+   past the clamped nut. Verify head seating, driver access and clearance to the actual terminals.
+   Check the wire route through the lower 10 mm slot and both covers with the supply fastened.
+   Fit the front cap from the front with two M3×18 socket heads. The seats leave 9.2 mm of plastic,
+   giving 8.8 mm of engagement in the bracket pilots. The former M3×35 through-bolts do not fit this design.
+4. To reach the terminals, isolate power first and remove the optional camera arm if fitted.
+   Remove both front M3×18 screws, keeping the M3×8 supply fasteners engaged.
+   Support the entire nose and move it 25 mm forward along +Y. There is no rail or catch.
+   See the SolidCraft exploded view `PSU | Terminal access +25 mm`.
+5. Refit the external back cover and IEC support, with the plain rear panel on the four existing mounts.
+   The stock cover STL has a 0.4 mm web across each rear screw bore between the counterbore and the
+   Ø3.3 passage. Check that both passages are open on the printed cover. The rear panel has Ø3.2
+   through holes with Ø6 × 1.5 counterbores.
+6. If using the camera cap, attach the arm with two M3×16 screws through its front tunnels.
+   The bosses give 12 mm of thread in plastic. The three-finger hinge takes an M5×20 and nut and the
+   [C920 adapter](../c920-webcam-adapter/). The pivot is 58 mm ahead of the cap, about 14 mm above
+   the bed surface and 69 mm off the bed centre. A C920 clears the modelled print through 30° of tilt
+   toward the bed. At 45° it enters the print envelope.
+
+### One-piece removable cap
+
+Both variants use [the same SolidCraft source](kevin-uhp350-cap.sc). The continuous wall
+and 45° inner ramp replace the 1.27 mm corner of the old door. The section measures
+9.39 mm normal to the unchanged 7 × 7 mm bevel, between the top and bottom edge bands.
+The four M3×10 side screws and separate front panel are retired. Only the
+rear access panel is separate. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60).
+
+At +25 mm each of the four Ø8 mm terminal tool gauges has 3.75 mm of clearance.
+The closed cap blocks outward slip of the loose square nuts. The front M3×8 screws
+retain them during removal. The flange relief leaves 0.34 mm minimum clearance to
+the nominal supply envelope, and the centred nuts have 0.25 mm. The checks include
+80 mm of withdrawal with four straight Ø4.5 mm lead gauges. Confirm actual bends,
+strain relief, terminal insulation, cooling, flange fit and repeated screw use on the machine.
+
+Print orientation is face down, cavity up. Check the counterbore shoulders, pilot holes
+and the bridge over the private mark. [Bambu Studio checks](../../tools/checks/results/2026-12-28-removable-cap.txt)
+cover both printers. The personal cap's print is in progress. Physical fit remains open.
+
+## Regenerate
+
+Use `solidcraft-cli` and Python with numpy, trimesh, shapely and manifold3d from the repository
+root. The preview also uses Pillow 10.1 or later. Edit the pockets in
+[the bracket design](kevin-uhp350-reinforced.sc). The saved view `UHP | Thin square nut` shows
+the upper front slot. [brackets.py](brackets.py) exports both bodies and enables the suppressed
+`UHP sample - front upper seat` feature in a temporary session for the sample. It also exports the
+[cap design](kevin-uhp350-cap.sc) twice, enabling its two suppressed boss and pilot
+pairs for the camera version. [endcap.py](endcap.py) supplies the rear panel and optional
+local mark. [build.py](build.py) handles the camera arm and print rotations.
+
+```sh
+python parts/psu-mount/build.py out/psu-mount-build parts/psu-mount/ratrig-y_idler.stl
+python tools/checks/psu_mount.py out/psu-mount-build
+python parts/psu-mount/preview.py out/psu-mount-build out/preview.png
+python tools/verify.py out
+```
+
+All `kevin-psu-*.stl` files are on hold. The `assembled-*.stl` files, `ref-*.stl` and `ref.pkl` are
+for modelling and checks. Use a separate output directory, then copy the public print STLs and preview
+here when updating the design. The [rear fit check](../../tools/checks/) also needs the original back
+cover, with optional original door and IEC support.
+
+### Personal build
+
+Use the one-colour SVG from `alternates/f-side/farhood-labs-f-mark-mono.svg` in the Farhood Labs
+logos repository. Keep the source and this output outside the public tree. The script uses the closed
+M/L/Z polygons and the even-odd fill of that specific SVG. The imprint is 30.4 mm square. The terminal
+prompt remains flush. Check that the prompt sticks to the plate and that the solid layer over the
+recess bridges cleanly. The optional `--solidcraft` switch writes `placed-*.stl` at the full STEP
+assembly coordinates. Insert these at identity in the aligned copy, with no centring or rotation.
+
+```sh
+python parts/psu-mount/build.py ../kevin-personal parts/psu-mount/ratrig-y_idler.stl --logo-svg ../farhood-labs-f-mark-mono.svg --solidcraft
+python tools/checks/psu_mount.py ../kevin-personal
+```
+
+## Evidence and limits
+
+See the [square nut and supply checks](../../tools/checks/results/2026-12-27-psu-nuts.txt),
+[current cap checks](../../tools/checks/results/2026-12-28-removable-cap.txt),
+[rear cover checks](../../tools/checks/results/2026-12-27-psu-back-cover.txt) and
+[decision record](../../docs/decisions.md#power-supply-mount). Frame and bed checks use envelopes.
+The actual accelerometer position, wiring bends, fastener lengths on the machine, material creep,
+vibration and camera steadiness remain unverified.
+
+## Credits
+
+Both front caps use the facets of Rat Rig's `PP000044-y_idler_V01_20230628.stl`.
+They and the unchanged [idler reference](ratrig-y_idler.stl) carry
+[CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0), © Rat Rig. The brackets, plain rear panel drawn to the
+existing screw pattern, arm and scripts are original work under [GPL-3.0](../../LICENSE).
+Aldoale's CC BY-ND files and the personal logo source stay outside this repository.

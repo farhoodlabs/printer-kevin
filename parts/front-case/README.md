@@ -1,11 +1,35 @@
 # Front electronics case
 
-A second case in Squirrelbrain's style, for the corner in **front** of the V-Minion's cross piece. It holds the
-Raspberry Pi 4, right side up on four fixed posts, and a 10 A relay module, so the rear case is left to the SKR 2.
-It has a 5 V exhaust fan in the lid, and its front is the screen. Drawn 2026-12-25, front redrawn 2026-12-26.
-**Not yet printed or fitted: everything below was checked in the model only.**
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../README.md)
 
-![the screen set into the front](preview-screen.png)
+A second case in Squirrelbrain's style, for the corner in **front** of the V-Minion's cross piece. It holds the
+Raspberry Pi 4, right side up on four fixed posts. The SKR 2 stays in the rear case.
+It has a 5 V exhaust fan in the lid, and its front is the screen. Drawn 2026-12-25, front redrawn 2026-12-26.
+
+**[Print history](../README.md#case-print-history), 2026-12-28.** The owner has printed the bottom
+with the wider Pi feet and the lid with recessed fan nuts. Fit on the reamed Pi and lid
+removal past the screen plate remain unverified.
+The M3 screw and nut failures were on an earlier base of unknown revision.
+
+**Front bottom [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62).**
+The earlier slice started circular walls over seven open slots. The four Pi mounts and
+three lid mounts now use the nut seat from the [rear split post](../rear-case/#lid-nut-seats-in-the-rear-bottom).
+The owner confirmed nut fit in that printed sample. All seven front pockets have a flat
+floor and stop, two 0.20 mm bridge steps, and a 6.7 mm opening. The straight entry extends
+3.1 mm farther on the widened Pi feet and 1.1 mm farther on the lid blocks than on the sample.
+The four tilted screen mounts keep their original hex nuts. Full assembly remains unverified.
+
+![Current SolidCraft front base with four Pi mounts and a flat floor along the cross piece](preview-front-base.png)
+
+Kevin uses manual power. The four relay posts, their nuts and their blind holes were removed on 2026-12-27.
+The [4010 exhaust mount](#lid-exhaust) now matches the rear lid. The cable entry is unchanged.
+Earlier assembly images show the previous base and countersunk fan screws.
+The planned 24 V input feeds a 24 V to 5 V buck converter inside this case. Only the 5 V output
+feeds the Pi. Converter placement, fit and mounting are deferred.
 
 Until the evening of 2026-12-25 the Pi sat upside down on Squirrelbrain's `Pi4_MOUNT`, in an opening in the front
 wall. The owner dropped the mount: none of the Pi's ports has to reach an outside face, since all its cabling is
@@ -19,13 +43,16 @@ like that is gross"). Those are in the history too. Now the case has no front wa
 
 | File | What it is |
 |---|---|
-| `kevin-front-case-bottom.stl` | Bottom, as it prints (floor on the bed), 139.5 × 127.4 × 60 mm |
-| `kevin-front-case-top.stl` | Lid, already turned for printing (lid face on the bed), 139.5 × 78.8 × 30.8 mm |
-| `build.py` | Source: `python build.py <out-dir>` (numpy, shapely, trimesh, manifold3d) |
+| **HOLD** `kevin-front-case-bottom.sc` | SolidCraft source with embedded shell and four editable Pi mounts. Saved views include `Front base - Pi only`, `M3 Pi posts` and `DIN 562 pocket`. |
+| **HOLD** `kevin-front-case-top.sc` | SolidCraft lid with an embedded shell, fan land, grille, hex seats and stepped bridges. |
+| **HOLD** `kevin-front-case-bottom.stl` | Bottom, proposed orientation (floor on the bed), 139.5 × 127.4 × 60 mm |
+| **HOLD** `kevin-front-case-top.stl` | Lid, proposed orientation (lid face on the bed), 139.5 × 78.8 × 30.8 mm |
+| `build.py` | `python build.py <out-dir>` exports both halves through `solidcraft-cli` and makes the reference models with numpy, trimesh and manifold3d. |
+| `preview-front-base.png`, `preview-pi-m3.png` | Current base and detail of the square nut entry and M3 clearance hole. |
 | `preview-screen.png` | The screen in the front: on the frame, from the side, exploded, the ribbon, from underneath |
 | `preview-assembly.png` | The case alone, on the frame with the rear case, both from above, lid off, the cable openings, exploded |
-| `preview-lid-and-bottom.png` | The lid's exhaust grille seen from the frame corner, the bottom from both sides, the lid's inside |
-| `preview-power-entry.png` | Power coming up through the floor at the front corner |
+| `preview-lid-and-bottom.png` | Historical view of the earlier lid and base. See the [current grilles](#lid-exhaust). |
+| `preview-power-entry.png` | Earlier four-wire layout. The floor opening is unchanged. |
 | `preview-lid-screw-blocks.png` | The lid screws' blocks, both cases |
 | `LICENSE` | CC BY-NC-SA 4.0 |
 
@@ -90,10 +117,10 @@ Checked in the model: no contact with any of these (0.5 mm to the idler's upper 
 rest), the lid lifts straight off with the screen in place, the screen comes out square to its face with the lid
 on, and his baffle seats flush.
 
-Two of kevin's parts are not in that model, so this case has **not** been checked against them: the Y drag chain
-(Squirrelbrain's Y-axis chain on 6d6178's fixed frame mount, Printables 155232 and 445573) and the spool holder
-(DJ_Designs' front-mounted one, Printables 548546), which is on the same side of the printer as this case. The
-owner's plan is to work the spool holder round the case (2026-12-25).
+At Y185 on the 25° mount, the [Y-chain bed bracket](../y-chain/) clears the back plate
+by 2.73 mm and the 123 mm bezel by 7.68 mm. The links stay over 28 mm from the plate
+at the sampled positions that fit the bend. Verify the home offset, loose wires and actual link count. DJ_Designs' spool
+holder (Printables 548546) is a separate reference on this side of the printer.
 
 ## Inside
 
@@ -109,10 +136,8 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   cabling is internal (the owner, 2026-12-25). A USB-C plug has about 32 mm before the cross-piece wall.
 - **SD card.** At the end by the bed extrusion, 8 mm from the wall. That is not enough to slide the card out:
   take the Pi off its four screws to change it.
-- **Relay.** HiLetgo 10 A module on its 45 × 20 mm M3 pattern, on 6 mm posts, 9 mm square, with nut slots that open toward each other, along the
-  cross-piece wall. It switches 24 V DC, so there is no divider.
-- **Cables.** Wires from the rear case and the Y chain come in through the half-moon and drop behind the Pi,
-  beside the relay. The outward end has no other opening than the baffle: the flat notch that was at the seam
+- **Cables.** Wires from the rear case and the Y chain come in through the half-moon and drop behind the Pi.
+  The outward end has no other opening than the baffle. The flat notch that was at the seam
   beside it was the screen ribbon's way out when the screen stood outside the case, and went on 2026-12-26.
 - **Screen.** The case has no front wall. From 79 mm forward, where the Y idler starts, both side walls are the
   bottom's, full height, and run on to the plane of the screen's face, which leans back 25° from upright. The
@@ -135,19 +160,18 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   header where it crosses, so those pins cannot carry plugs.
 - **GPIO header.** Pins 1 to 12 and 27 to 40 take plugs; pins 13 to 26 are under the ribbon. What kevin has on
   the header fits without moving a signal: the SKR 2's UART on pins 6, 8 and 10, the lid fan on 5 V (pin 4) and
-  a ground, the filament sensor's two signals on pins 29 and 31 with a ground on 30 or 34. Two things to hold
-  to: the sensor's 3.3 V comes from pin 1, not pin 17, and a relay does not go back on GPIO27, which is pin 13
-  (GPIO26 on pin 37, with the ground on pin 39, is free). The plate has a notch beside its window so that plugs
+  a ground, the filament sensor's two signals on pins 29 and 31 with a ground on 30 or 34. The sensor's 3.3 V
+  comes from pin 1. GPIO27 on pin 13 stays unused. The plate has a notch beside its window so that plugs
   on pins 1 to 4 clear it.
-- **Power** (the owner, 2026-12-25: 24 V and 5 V feeds in heavy silicone, in at the bottom front corner by the bed
-  extrusion). An oval hole 14 × 10 mm through the floor, 25 to 39 mm from the bed extrusion, in front of the Pi's
-  edge and behind the screen's foot, with both edges chamfered; it takes four wires up to 4.5 mm across, two by
-  two. They turn back under the Pi over a tie-down bridge on the floor (zip ties up to 3.6 mm wide). The corner
-  itself is taken by the block for the screen's lower screw. See `preview-power-entry.png`.
-- **Air.** A 40 × 40 × 10 mm exhaust fan (5 V, off the Pi's supply; the owner, 2026-12-25) hangs under a honeycomb
-  grille in the lid at the back, over the relay (19 mm above it, 11.6 mm above the Pi's tallest socket). Air comes
+- **Power.** One 24 V pair enters through the chamfered 14 × 10 mm oval in the floor, 25 to 39 mm
+  from the bed extrusion, between the Pi and the screen foot. The [entry check](../../tools/checks/pi_mounts.py)
+  follows two Ø4.5 mm gauges around a trial 9 mm radius bend over the tie-down under the Pi.
+  The bridge takes ties up to 3.6 mm wide. Check the actual leads, bend radius, tie and installed
+  route in [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25). The 5 V wiring stays inside.
+- **Air.** A 40 × 40 × 10 mm exhaust fan (5 V from the Pi's supply) hangs under a honeycomb
+  grille in the lid at the back, 8.1 mm above the tallest modeled socket. Air comes
   in through twelve slots in the floor under the screen's foot, 3 × 7.5 mm each, rises in front of the Pi, crosses
-  its component side, which faces up, and leaves at the back. The grille is the same as the rear case's intake.
+  its component side, which faces up, and leaves through the lid.
 - **Which half carries which wall.** Behind 79 mm the two frame-side walls are full height on the bottom only
   where they are plain, past the half-moon on the cross-piece side, and the rest hangs from the lid, as on his.
   From 79 mm forward everything is the bottom's. That puts the clearance hole for the idler's upper bolt in the
@@ -159,7 +183,7 @@ owner's plan is to work the spool holder round the case (2026-12-25).
 - 3 × M5 screws, about 10 mm, and T-nuts, all in the lower slots as his: one into the cross piece (X 41, his
   position), two into the bed extrusion (Y 23, his, and Y 70; his second is at 93, where the idler is). Heads are
   inside the case. Fit them before the Pi: the one at Y 70 is under its SD-card end.
-- Lid: 2 × M3×10 countersunk screws, 1 × M3×40 cap screw and 3 × M3 hex nuts (his has three screws too). Each nut
+- Lid hardware includes 2 × M3×10 countersunk screws, 1 × M3×40 cap screw and 3 thin M3 DIN 562 square nuts. Each nut
   slides into a block 13 mm wide. Two are corbels on the full-height walls. The one by the baffle end, where the
   bottom's wall stops at the seam, is split at the seam (the owner, 2026-12-25): the lower half is on the bottom's
   wall with the nut in it, the upper half hangs from the lid, and the M3×40 goes through both with its head flush
@@ -171,27 +195,88 @@ owner's plan is to work the spool holder round the case (2026-12-25).
   of the baffle seat's upper front insert: with M3×25 there was 0.2 mm between them. That block hangs back
   beside the lid's end wall, which is 1.5 mm thinner there so that the block has 1.9 mm of plastic outside the
   nut. The LCD's own screws are listed with the plate.
-- Pi: 4 × M2.5×8 screws and 4 × M2.5 hex nuts. The nuts slide into slots in the posts. The Pi's holes are
-  2.7 mm, so M3 does not fit.
-- 4 × M3×6 or ×8 screws and 4 × M3 hex nuts for the relay. Slide the nuts in from between the posts.
-- Fan: a 5 V 4010 fan, 4 × M3×16 countersunk from above through the grille corners and the fan, hex nuts
-  underneath.
+- Reamed Pi — 4 × M3×10 socket head screws and 4 × M3 thin square nuts (DIN 562). See [Pi M3 mounts](#pi-m3-mounts).
+- The 5 V 4010 fan uses four M3×16 socket heads from inside and four regular M3 hex nuts from outside.
 - His `CASE_CABLE_PASSTHROUGH` baffle, 4 × M3x5x4 heat-set inserts and 4 × M3×8 screws.
 
-## Print
+## Lid exhaust
 
-PETG, no supports. The largest unsupported faces are the nut slots' ceilings and the tops of the bolt holes.
-Round each lid nut there is 3.6 mm of plastic either side and 4 mm above. The relay's posts leave 2.1 mm beside
-the nut, the Pi's 1.85 mm.
+![Rear and front 4010 grilles with the nuts recessed](../rear-case/preview-hex-lids.png)
 
-## Screws, looked at again (2026-12-25)
+The front grille is on the right. Its centre stays at X88, Y31. Follow the
+[common hardware and fit checks](../rear-case/#lid-exhaust) with the lid off.
+The exterior-down front lid was sliced in Bambu Studio 02.09.02.65 for the A1 mini
+and P1S with a 0.4 mm nozzle, 0.20 mm Standard, Generic PETG, textured PEI and supports
+off. All four fan hex seats show perpendicular spans on layers 23 and 24 before the
+circular walls on layer 25. Physical fit and bridge sag remain unverified.
+The fan moves 4 mm inward. The closest modeled gap to a Pi component is 5.1 mm
+at a screw head. Check actual socket heights, plugs and leads. The buck converter
+and its wiring are still absent from the fit model.
+
+## Front bottom in Bambu Studio
+
+With the floor down and the same profiles as the lid, both slices show two perpendicular
+spans before the circular screw walls at [all seven seats](../../tools/checks/results/2026-12-27-front-bottom-bambu.txt).
+The Pi posts use layers 66–68, the split lid post 125–127 and the two tall posts 265–267.
+The full base takes an estimated 92.63 g over 300 layers, 4 h 03 min on the A1 mini or 3 h 11 min on the P1S.
+Only nut fit in the rear split-post sample has been checked physically.
+
+## Pi M3 mounts
+
+[Issue #53](https://git.farh.net/farhoodlabs/printer-kevin/issues/53) tracks both fit failures.
+The [published base at 37947a3](https://git.farh.net/farhoodlabs/printer-kevin/src/commit/37947a36560834768053ff90e13de337f9eb3ed3/parts/front-case)
+has Ø2.9 mm bores and 5.3 mm wide hex seats for M2.5 hardware. Both interfere with the intended M3
+hardware. The local revision changes all four bores and seats. Its pockets require thin square nuts.
+
+**HOLD.** These posts assume the owner's Pi already accepts M3 screws. Check the actual board holes and head
+clearance at the USB-C connector and GPIO header. The model assumes a 1.6 mm board, Ø5.5 × 3 mm screw heads,
+no loose washers and [DIN 562 thin square nuts](https://www.westfieldfasteners.co.uk/Datasheets/Nut_SqThin_M.pdf)
+measuring 5.5 × 5.5 × 1.8 mm. A thicker square nut changes the fit.
+
+![SolidCraft detail of the Pi post and side-loading nut pocket](preview-pi-m3.png)
+
+The four 13 mm square feet have 1.5 mm corner bevels and Ø6.8 mm integral washers like the SKR mounts.
+Each washer rises 3 mm above the shoulder at Z14.3, including a 0.4 mm transition at 45°. The board
+stays at Z17.3. The foot at X19.1 Y91 joins the lower screen block over 1 mm. The added plastic clears
+the modeled hex nut insertion path by 1.19 mm and the trial 24 V leads by 1.65 mm.
+
+The four Ø3.4 mm bores are 10 mm deep. Centers remain 58 × 49 mm apart.
+An M3×10 screw ends at Z8.9, leaving 1.6 mm to the blind bottom. The slot opens 6.7 × 2.4 mm.
+The 6 × 2.4 mm seat has a flat stop 2.85 mm past the screw axis. The floor stays level at Z10.6.
+
+Proposed fit check with the lid and screen off, in case coordinates (positive X toward the baffle, positive Y toward the screen)
+
+1. Before fitting the Pi, slide the nuts in flat. At X77.1 Y42 insert from −X. At the other three
+   posts insert from −Y. Slide to the stop, confirm alignment through the bore and keep the case level.
+   Loose nuts can slide out before the screws engage.
+2. Bring the Pi in 9 mm toward the baffle from its final position. At 12 mm above the posts, slide it back
+   over the posts and lower it. Check all four seats and start each screw loosely.
+3. At X19.1 Y91 the screen block restricts vertical access. Lower the screw beside the block at X28.1 Y79
+   until the tip is just above the board. Move 9 mm toward the bed extrusion, then 12 mm toward the screen.
+   Check that a slim 2.5 mm hex key can reach vertically. Confirm the screw head clears components on the actual board.
+
+The [hardware path check](../../tools/checks/pi_mounts.py) tests nominal geometry. It cannot establish
+bridge sag, nut retention, finger or tweezer access, or fit on the reamed board. Check those physically.
+The assembly and repository base have pre-existing differences in other mounting features. Use the
+standalone `.sc` as the source for the repository STL. Both versions use the same four Pi posts.
+In the assembly only, the three lid bores have a short Ø3.42 mm relief where the new seats meet
+the original shell. The standalone base keeps Ø3.40 mm bores.
+
+## Print assumptions under review
+
+Unvalidated assumptions include PETG, no supports. The largest unsupported faces are the nut slots' ceilings and the tops of the bolt holes.
+Each lid block has 3.5 mm either side of the seat and 3.15 mm at the mouth.
+Each Pi foot has 3.5 mm on each side of the seat. The corner bevels leave 1.65 mm on each side
+at the outer face of the opening. The 1.3 mm roof under the washer includes the two bridge steps.
+The first step leaves a 6 × 3.6 mm opening and the second a
+3.6 mm square before the round bore.
+
+## Earlier screw review (2026-12-25, before square nuts)
 
 The owner asked whether each fastener is where it is for a reason that still holds. What changed:
 
-- **Every nut pocket was turned 30°.** A nut slides in on its flats, corner first. The pockets had a flat at the
+- **Earlier hex pockets were turned 30°.** A hex nut slides in on its flats, corner first. The pockets had a flat at the
   far end, so the nut stopped 0.3 mm short of the screw hole. Now a corner of the pocket is at the far end.
-- **Relay posts.** The slot of the post nearest lid post B opened 1.3 mm from that post, so no nut could go in.
-  All four slots now open toward the space between the posts. The posts went from 8 to 10 mm square.
 - **Lid screw posts.** They were round posts, 8.5 and 9.5 mm across, with the nut slot cut most of the way through
   near the top (the owner: "almost no meat"). Each is now a block, as under Hardware.
 
@@ -200,15 +285,15 @@ What stayed, and why:
 - **Frame screws.** The corner plate covers the cross piece's slots from 55 mm out, and the idler and the cast
   corner bracket take the ends of the bed extrusion's, so 41, 23 and 70 mm are what is left.
 - **Lid posts.** A stands at the middle of the bed-extrusion wall. B stands between the corner plate's bolt heads
-  (100 and 130 mm), past the relay, which fills the cross-piece wall from 60 to 110 mm. E is as far forward on
+  (100 and 130 mm). E is as far forward on
   the end wall as the baffle seat and a USB 2 plug allow. The lid's front edge has no screw: it stops at the
   screen's wedge with a rib under it, and a post in the front outward corner would stand in the way of an
   Ethernet plug.
 
 ## Not done yet
 
-- Nothing is printed. The fit of the plate and the printed front frame between the side walls (0.5 mm each
-  side) is from the scripts that drew them, not from the parts.
+- Verify the revised Pi mounts with actual hardware and check the plate and screen frame between
+  the side walls. The model allows 0.5 mm per side.
 - The DSI ribbon is not modelled, only the space it passes through, and which way its contacts face after the
   folds has not been worked out.
 - kevin's own feet (the 16.5 mm is his model's), and the height of real jumper plugs on the GPIO header.

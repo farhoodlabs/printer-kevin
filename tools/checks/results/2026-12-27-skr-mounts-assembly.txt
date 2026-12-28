@@ -1,0 +1,7 @@
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+SKR 2 (28.7, 18.24)  square nut path, stop, bridge, washer and M3x8 clear
+SKR 2 (28.7, 120.09)  square nut path, stop, bridge, washer and M3x8 clear
+SKR 2 (105, 18.24)  square nut path, stop, bridge, washer and M3x8 clear
+SKR 2 (105, 120.09)  square nut path, stop, bridge, washer and M3x8 clear
+Sample  square nut path, stop, bridge, washer and M3x8 clear
+Sample matches base. Model only. Check bridges, nut handling and board fit physically.

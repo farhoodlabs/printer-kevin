@@ -1,12 +1,18 @@
 # Logitech C920 / C930e adapter for a GoPro-style arm
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../README.md)
+
 A small adapter between a three-finger GoPro-style hinge and the 1/4"-20 tripod socket under a Logitech C920 or
 C930e. kevin's camera arm ends in such a hinge, so the arm needs no change and keeps its tilt joint.
 Drawn 2026-12-25. Original to this repository, GPL-3.0. **Not printed yet.**
 
 | File | What it is |
 |---|---|
-| `c920-gopro-adapter.stl` | The adapter, as it prints: camera seat on the bed, fingers up, 18 × 22 × 30 mm |
+| **HOLD** `c920-gopro-adapter.stl` | The adapter, proposed orientation: camera seat on the bed, fingers up, 18 × 22 × 30 mm |
 | `build.py` | Source: `python build.py <out.stl>` (numpy, trimesh, manifold3d) |
 | `preview.png` | As printed, and from below showing the bolt slot |
 
@@ -21,8 +27,8 @@ Drawn 2026-12-25. Original to this repository, GPL-3.0. **Not printed yet.**
 
 Checked against the arm's model: no contact from straight out to 90° either way.
 
-The arm itself is not in this repository; its licence is not known.
+The original arm on the machine has an unknown licence. The alternatives here are the [Y idler arm](../camera-arm/) and the [PSU arm with its matching camera cap](../psu-mount/).
 
-## Print
+## Print assumptions under review
 
-PETG, seat face down, fingers up, no supports. The only bridge is the 11.5 mm roof over the bolt head.
+Unvalidated assumptions include PETG, seat face down, fingers up, no supports. The only bridge is the 11.5 mm roof over the bolt head.
