@@ -127,10 +127,11 @@ checks can be made on the existing arms with the actual hardware.
   curve, orientation, cooling and load before relying on any margin. The proposed
   [side-contact heat sink](../../docs/frame-geometry.md#heat-sink-trial) is an envelope check only.
   A 50 mm wide sink leaves no space for adhesive. No product or higher rating has been selected.
-- **Belt clearance (#26).** The [model](../../docs/frame-geometry.md#y-belt-beside-the-psu)
-  gives 1.535 and 1.583 mm to the front and rear arm bevels,
-  and 1.775 and 1.842 mm above the corresponding upper M6 heads. The older check
-  envelope intersects both. Verify actual clearance over travel before release.
+- **Belt clearance ([#26](https://git.farh.net/farhoodlabs/printer-kevin/issues/26)) fails.**
+  At the [reported Z50 belt underside](../../docs/frame-geometry.md#y-belt-beside-the-psu),
+  both nominal Ø10 mm upper M6 heads have zero clearance. Both arms have 0.70 mm to the
+  belt at its modeled lateral position. Revise the upper seats before reprinting the arms.
+  This joint is independent of the front cap.
 - **Y drag chain ([#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65)).**
   The [bed bracket](../y-chain/) comes closest at 39.21 mm from each reinforced arm.
   The estimated rear travel exceeds the ten-link reference's reach. Verify the installed

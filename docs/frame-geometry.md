@@ -43,14 +43,23 @@ Slot centres are 15 and 45 mm above the underside.
 
 ### Y belt beside the PSU
 
-The `Belt 650mm 9mm` body in the aligned assembly spans X −45.7 to −36.7 mm in the
-bracket frame. Its lower run is 0.63 mm thick in the model. Relative to the bed
-extrusion underside, the bottom of the run is Z51.775 at Y69.5 and Z51.842 at Y−114.5.
-The two modeled Ø10 mm upper M6 heads reach Z50. The 50 mm arm bevels leave [1.535 and 1.583 mm](../tools/checks/results/2026-12-28-psu-caps.txt) at the front and rear.
+The owner reports **50 mm** from the underside of the 3060 to the underside of the
+lower Y belt run. Apply Z50 at both arms. The lateral position still comes from the
+9 mm CAD belt at X −45.7 to −36.7. The two Ø10 mm upper M6 heads centred at Z45
+extend from X −42 to −36 and reach Z50. They have **zero nominal clearance**.
 
-Issue #26 stays open. The earlier check envelope starts at Z49.4, which overlaps both
-heads by 0.6 mm vertically. Its original allowance is undocumented. The actual belt profile
-and minimum gap during carriage travel have not been measured.
+| Part | Reported belt height | SolidCraft reference |
+|---|---:|---:|
+| Front arm plastic | 0.700 mm | 1.535 mm |
+| Rear arm plastic | 0.700 mm | 1.583 mm |
+| Front upper screw | 0.000 mm | 1.775 mm |
+| Rear upper screw | 0.000 mm | 1.842 mm |
+
+The [clearance check](../tools/checks/results/2026-12-28-psu-caps.txt) fails at both arms.
+The `Belt 650mm 9mm` reference has a 0.63 mm thick lower run at Z51.775 near the
+front screw and Z51.842 near the rear screw. The reported height supersedes that datum
+and the undocumented Z49.4 box for this check. Confirm the actual head profile, belt
+tracking and minimum running gap over travel under [#26](https://git.farh.net/farhoodlabs/printer-kevin/issues/26).
 
 ### Heat sink trial
 
@@ -65,8 +74,8 @@ for 100 mm of length from Y−69 to Y31. Heights are relative to the underside o
 
 | Trial | Z range | Y belt | Moving hardware | Sensor wire envelope |
 |---|---|---|---|---|
-| Slotted fins, 20 mm | 5 to 25 | 26.79 | 29.00 | 8.01 |
-| Continuous fins, 30 mm | 0.5 to 30.5 | 21.29 | 23.50 | 2.51 |
+| Slotted fins, 20 mm | 5 to 25 | 25.00 | 29.00 | 8.01 |
+| Continuous fins, 30 mm | 0.5 to 30.5 | 19.50 | 23.50 | 2.51 |
 
 On the [20 mm part](https://m.media-amazon.com/images/I/41IF6tDzM7L.jpg) the two 100 × 20 mm
 sides include slotted fins. The 3 mm base would sit at Z5 to 8 with the fins up. The
