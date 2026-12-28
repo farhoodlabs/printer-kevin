@@ -8,7 +8,9 @@
 
 **HOLD. Both 50 mm arm reprints are in progress on Stuart (A1 mini).** The owner printed the
 [earlier pair](../README.md#psu-print-history). The previous front cap was started and a stop
-was advised. Its outcome is unknown. The owner reports the matching front cap is now printing on Gru (P1S). These new caps do not fit the old arms. Do not drill
+was advised. Its outcome is unknown. The owner started the matching front cap on Gru (P1S)
+and now reports the recessed rear cap printing on Gru. The removable IEC panel is separate.
+These new caps do not fit the old arms. Do not drill
 out the printed arms to match. The new screw axes and nut pockets need different material
 around them.
 

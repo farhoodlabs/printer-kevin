@@ -19,7 +19,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   [The earlier conflict](frame-geometry.md#y-belt-beside-the-psu) came from a hardware assumption.
   The front cap interface stays unchanged.
 
-- **UHP update.** The owner started the matched recessed front cap on Gru (P1S).
+- **UHP update.** The owner started the matching recessed front cap on Gru (P1S) and now
+  reports the recessed rear cap printing on Gru. The separate IEC panel has no print report.
   Completion and assembly are pending. The rear has a flush, removable IEC panel, two
   diagonal fasteners and an integral return facing the middle of the supply. The owner started
   both 50 mm arm reprints on Stuart (A1 mini). The earlier printed arms have a different joint.

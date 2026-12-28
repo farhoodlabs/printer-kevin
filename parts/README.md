@@ -65,8 +65,9 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
-**2026-12-28.** The owner started both 50 mm arm reprints on Stuart (A1 mini) and the
-matching recessed front cap on Gru (P1S). Completion and assembly fit are pending.
+**2026-12-28.** The owner started both 50 mm arm reprints on Stuart (A1 mini) and both
+matching recessed caps on Gru (P1S). The latest reported job is the rear cap.
+Completion and assembly fit are unconfirmed.
 The [revised cap joint](psu-mount/#cap-fastening-hold) uses M3×16 screws and side-fed
 square nuts at both ends. The earlier printed arms have smooth pilots. The revisions
 keep the [M5 frame mounting locations](../docs/frame-geometry.md#y-belt-beside-the-psu).
@@ -82,15 +83,15 @@ Keep each printed revision in the table when the geometry changes.
 | Rear arm, side entry, 47 mm | Unprinted | `508f370e583f541127786e9455e853887128074cf724154d16ea7c0fbbf3115e` |
 | Front arm, side entry, 50 mm on Stuart (A1 mini) | In progress | `2cff35ccb20954011d680340bf3937de8ac5f387c59dad7e6272bd69a0a2349d` |
 | Rear arm, side entry, 50 mm on Stuart (A1 mini) | In progress | `de3fe0c782db242a14b58ece33998ddc7cac525d43e7311c3dc118fe2ebf75e8` |
-| Matching recessed front cap on Gru (P1S) | In progress | `e419bbe750bf492a8304ec4bf16e76a5ef20fc9b09980a57cf61e62e13fe4d3e` |
+| Matching recessed front cap on Gru (P1S) | Started, outcome unknown | `e419bbe750bf492a8304ec4bf16e76a5ef20fc9b09980a57cf61e62e13fe4d3e` |
 | Matching plain front cap | Unprinted | `86f8a837e4744a2851ed169c5b13edffc37653546614a1271f819b7722e2468d` |
 | Superseded short rear cap, open skirt | Unprinted | `dd75e3dd25cfe2d924641727d88e5df757a4cc53dbda1142e3f233a5153d7d86` |
 | Plain rear cap with closed return and recessed removable panel | Unprinted | `bb11eea02b1155747a120bf23b9bac4087f3352482cba72dd99a5822c04541e0` |
-| Recessed F rear cap with closed return | Unprinted | `2a0142b8ada3dc9468fb599683aa867c4672cd45f83ec1b869572f5ba9ec45d5` |
+| Recessed F rear cap with closed return on Gru (P1S) | In progress | `2a0142b8ada3dc9468fb599683aa867c4672cd45f83ec1b869572f5ba9ec45d5` |
 | Flush IEC panel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
 
 The owner started the earlier recessed cap. A stop was advised pending [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
-Cancellation, completion and fit are unconfirmed. Both new recessed versions stay private. The Gru print is the revised front cap. Completion and fit are pending.
+Cancellation, completion and fit are unconfirmed. Both new recessed versions stay private. The removable IEC panel has its own print record.
 
 ### PSU and camera checks
 
