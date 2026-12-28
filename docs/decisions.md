@@ -643,7 +643,7 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 **P22. Keep the inlet serviceable, 2026-12-28.**
 - The original ring no longer determines the rear shape. The owner wants the inlet removable
   without reaching down the deep shell. The [flush panel](../parts/psu-mount/#short-rear-housing)
-  uses two diagonal M3 buttons and a 1 mm clip seat. The front cap is printing on Gru (P1S).
+  uses two diagonal M3 buttons and a 1 mm clip seat. The owner started the front cap on Gru (P1S).
 - A full-height return closes the 12.6 mm opening at the PSU end. Any subsequent arm revision
   should preserve the actual front cap joint. The old arm shape is open to redesign.
 
@@ -862,10 +862,10 @@ Listed together because an audit should find them easily.
 The [case print history](../parts/README.md#case-print-history) records both bottoms and both lids,
 including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
 the earlier printed pair and both 50 mm arm reprints in progress on Stuart (A1 mini).
-The matching front cap started on Gru (P1S). The earlier cap's outcome is unknown.
+The matching front and rear caps both started on Gru (P1S). The rear cap is the latest reported job.
 
 **Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera
-mount, the 9 mm X motor cage, both supply brackets, the front cap, the rear panel,
+mount, the 9 mm X motor cage, both supply brackets, both caps, the rear panel,
 the FBS backplate and the two cable covers.
 
 **Not known about kevin:**
