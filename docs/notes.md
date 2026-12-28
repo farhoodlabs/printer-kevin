@@ -21,8 +21,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 - **UHP update.** The owner started the matched recessed front cap on Gru (P1S).
   Completion and assembly are pending. The rear has a flush, removable IEC panel, two
-  diagonal fasteners and an integral return facing the middle of the supply. The unprinted
-  50 mm arm pair remains under review. The earlier printed arms have a different joint.
+  diagonal fasteners and an integral return facing the middle of the supply. The owner started
+  both 50 mm arm reprints on Stuart (A1 mini). The earlier printed arms have a different joint.
 
 - **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
   is the current design. The PSU carries no camera hardware. Earlier camera options are historical.
@@ -31,8 +31,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   pieces. The rear lid is the earlier one with marks at the filled vents. The corrected
   revision remains unprinted. Physical assembly checks remain open.
 - **[Power supply](../parts/README.md#psu-print-history).** Both earlier arms are printed.
-  A stop was advised on the earlier front cap. Its outcome is unknown. The two new arms
-  would be reprints. The matching [one-piece caps](../parts/psu-mount/#cap-fastening-hold)
+  A stop was advised on the earlier front cap. Its outcome is unknown. The matching [one-piece caps](../parts/psu-mount/#cap-fastening-hold)
   use two M3×16 screws each and side-loaded square nuts. The rear cap is 20 mm shorter.
   Fit of the joint, inlet and harness remains open. The owner requested **50 mm** clear from the PSU to the 3060.
   The revised arms move the PSU and caps out 3 mm and preserve the 6 mm frame grip. The reference inlet

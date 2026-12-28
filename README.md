@@ -22,7 +22,7 @@ V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor
 `parts/kevin/v-minion/`.
 
 Build notes and part revisions through 2026-12-28. The owner has printed [both cases](parts/README.md#case-print-history)
-and [both earlier PSU arms](parts/README.md#psu-print-history). Both revised arms would be reprints.
+and [both earlier PSU arms](parts/README.md#psu-print-history). The owner started both 50 mm arm reprints on Stuart (A1 mini).
 A stop was advised on the earlier recessed cap. The matching recessed front cap is now printing on Gru (P1S). The new [cap joints](parts/psu-mount/#cap-fastening-hold)
 require the matching new arms and remain untested.
 
