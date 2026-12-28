@@ -15,8 +15,10 @@ There is no relay. The buck mount is deferred. The heat sink trial is separate.
 
 The UHP-350 sits 50 mm from the 3060. Four M5 screws clamp the arms to the frame with
 6 mm grip. Future arm prints have Ø5.5 mm bores. Keep the 50 mm pair with Ø6.4 mm bores. The removable caps and the supply use separate M3 screws and thin square nuts.
-The rear shell has a closed return and a separate external inlet panel on a flat seat. See
-[PSU assembly](../parts/psu-mount/) for the hardware and print orientations.
+The rear shell has a closed return. The removable IEC face meets the shell along the full perimeter
+on matching relieved edges. Two locating lips sit in closed grooves behind the seam. See [PSU assembly](../parts/psu-mount/) for the hardware and print orientations.
+The named views `UHP | IEC on Kevin`, `UHP | Removable IEC panel` and `UHP | IEC face and screws`
+show the whole printer, installed joint and head-on view. The bought inlet and wires are absent.
 
 The [front lid and base](../parts/front-case/#how-it-sits-on-the-frame) still have frame
 access issues. The [Y chain](../parts/y-chain/) is a reference pose with rear reach unresolved.
@@ -89,9 +91,13 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-28-flat-seat-cad.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-28-full-face-cad.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
-ten links in SolidCraft and compares fresh exports with the STLs. Omit `--export` for
+ten links in SolidCraft and compares fresh exports with the STLs. For both rear PSU parts,
+it rotates the installed bodies into print orientation and checks every vertex and triangle
+centre against the other surface in both directions. This check uses scipy and rtree.
+Other parts still require individual surface checks and [full-model review](../AGENTS.md).
+Omit `--export` for
 an archive and path check without opening SolidCraft. The [installed Y check](../tools/checks/results/2026-12-28-cad-y-chain.txt)
 also used the external screen bezel.
 

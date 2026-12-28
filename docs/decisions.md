@@ -33,7 +33,7 @@ Both public caps carry the recessed Farhood Labs mark.
 
 **1. Rebuild the held files.** `python tools/verify.py <out-dir>` rebuilds every part using
 `solidcraft-cli` and Python. All 21 outputs matched their local STLs byte for byte on 2026-12-28
-([result](../tools/checks/results/2026-12-28-flat-seat-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
+([result](../tools/checks/results/2026-12-28-full-face-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
 manifold3d 4.0.0, shapely 2.2.0. Another manifold3d or trimesh version may give the same shape with other bytes;
 the script then says "same mesh".
 
@@ -668,12 +668,23 @@ P21 and P22 supersede the original spacing, rear shell and IEC support below.
 - The owner abandoned the rear shell on Gru after the shelf printed over air. The
   [section](../parts/psu-mount/rear-seat-section.png) shows the 7.6 mm overhang. Removing
   the recessed seat and moving both cheeks puts the new shell directly on the bed.
-  The 3.6 mm panel now sits outside. Its back, inlet position and fasteners are unchanged.
+  That revision put the 3.6 mm panel outside. P24 supersedes this rear joint.
 - The owner requested the Farhood Labs F on both public caps. The marks are in
   the two SolidCraft designs. The front solid matches the earlier recessed export.
 - The earlier M5 label update left Ø6.4 mm bores. The four cut features now share
   `FrameBore` at 5.5 mm. The owner is keeping the existing 50 mm arms. Grip and
   cap fasteners are unchanged. See [evidence](../tools/checks/results/2026-12-28-flat-seat-fit.txt).
+
+**P24. Make the whole rear face removable, 2026-12-28.**
+- The owner cancelled the raised-bezel revision. Both rear prints changed. The 71 mm shell
+  starts on its flat seat and the 4 mm face carries all four bevels. The joint sits on a 1 mm land behind the main bevels.
+  A 0.4 mm break on each side relieves the mating edges. Two unequal 2 mm locating lips
+  key the face. The owner proposed a captured lip in a groove with two supported ends.
+  Both Bambu Studio profiles bridge the 2.3 mm width. [G-code check](../tools/checks/results/2026-12-28-full-face-bambu.txt) The inlet moved 2.3 mm towards the frame to centre it. The 55 mm allowance remains.
+- Two recessed buttons on 41 mm centres replace the diagonal pattern. The IEC face covers
+  the cap screws. Remove the face first. [Installed view and checks](../parts/psu-mount/#short-rear-housing)
+- Before any print recommendation show the owner every finished part in the full assembly
+  and verify the actual print geometry. Repeat on revision. [Review steps](../AGENTS.md)
 
 ### Earlier mount decisions
 

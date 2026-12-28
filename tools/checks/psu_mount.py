@@ -55,6 +55,7 @@ with (d / 'ref.pkl').open('rb') as f:
 names = ['bracket-front', 'bracket-rear', 'front-cap', 'rear-cap']
 parts = {n: solid(trimesh.load(d / f'assembled-{n}.stl')) for n in names}
 BF, BR, CAP, REAR = parts.values()
+parts['iec-panel'] = solid(trimesh.load(d / 'assembled-iec-panel.stl'))
 PSU = solid(trimesh.load(d / 'ref-psu.stl'))
 I = solid(trimesh.load(d / 'ref-idler.stl'))
 F = r['FACE']
@@ -154,7 +155,7 @@ for name, bracket, y, mount, end, sign in [('front', BF, 69.5, 88, 91, 1), ('rea
         print(f'{name} M5 at Y{y:g} Z{z} has a Ø5.5 mm bore, 6 mm grip and tool path.')
 print('Both 4 × 4 diagonals present. Neither upper pad extends beyond the printed face at Z50.')
 check_nuts(d)
-check('rear cap position', np.allclose(REAR.bounding_box(), [-127.4,-177.4,-1,-70.2,-106,67.2]))
+check('rear cap position', np.allclose(REAR.bounding_box(), [-127.4,-177,-1,-70.2,-106,67.2]))
 clear('rear withdrawal past supply', REAR, box(-111,-129,2.1,-80,171,64.1))
 for dy in range(1, 81):
     clear('rear withdrawal', REAR.translate([0,-dy,0]), BR, cage, pulley)
@@ -177,7 +178,6 @@ for y in (97.5, 102.5):
         clear('lead withdrawal', span, CAP)
 print('Cap exit clears two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.')
 
-parts['iec-panel'] = solid(trimesh.load(d / 'assembled-iec-panel.stl'))
 parts['nut-sample'] = solid(trimesh.load(d / 'assembled-nut-sample.stl'))
 for name, body in parts.items():
     p = trimesh.load(d / f'kevin-psu-{name}.stl')
@@ -189,7 +189,7 @@ for name, body in parts.items():
     shallow = p.area_faces[~bed & (down < -np.sqrt(.5)-1e-4)].sum()
     print(f'{name:19s} bed contact {contact:6.1f} mm², downward faces below 45° off bed {shallow:6.1f} mm²')
     if name == 'rear-cap':
-        check('rear cap bed face', contact > 1000 and abs(p.extents[2]-71.4)<.001)
+        check('rear cap bed face', contact > 1900 and abs(p.extents[2]-71)<.001)
         side = (p.face_normals[:, 0] < -.999) & (abs(p.triangles_center[:, 0]-.8)<.001)
         side_area = p.area_faces[side].sum()
         check('rear side mark', abs(side_area - 636.865) < .05)

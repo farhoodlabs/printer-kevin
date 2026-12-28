@@ -48,8 +48,8 @@ tile(2, 'Reinforced brackets', 'Both bed faces with 4 x 4 mm braces',
       part('kevin-psu-bracket-rear', BLACK, (57, 0, 0))], (-68, -100))
 tile(3, 'Front cap', 'Front face on the bed, cavity up',
      [part('kevin-psu-front-cap', YEL)], (42, -55))
-tile(4, 'Short rear cap', 'Flat seat   /   External IEC panel',
-     [part('assembled-rear-cap', YEL), part('assembled-iec-panel', YEL, (0, -13, 0))], (24, -125))
-tile(5, 'Rear shell on the bed', '71.4 mm tall   /   IEC seat down',
-     [part('kevin-psu-rear-cap', YEL)], (35, -145))
+tile(4, 'Full-width rear face', 'Centred inlet   /   41 mm screw spacing',
+     [part('assembled-rear-cap', YEL), part('assembled-iec-panel', YEL)], (24, -125))
+tile(5, 'Rear parts on the bed', '71 mm shell   /   6 mm with lips',
+     [part('kevin-psu-rear-cap', YEL), part('kevin-psu-iec-panel', YEL, (64, 0, 0))], (55, -105))
 sheet.save(sys.argv[2])

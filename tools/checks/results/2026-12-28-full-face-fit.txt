@@ -1,0 +1,56 @@
+Kevin rear PSU assembly, 2026-12-28. PRINT HOLD. Digital geometry only.
+SolidCraft inspected both new bodies. One pair checked, zero skipped, zero interferences.
+The installed belt reference and the CAD frame are unchanged.
+
+Negative tests
+75 mm failed shell, expected failure
+ValueError: Rear shell must print directly on the IEC seat without a suspended ledge
+Current shell with the rejected small bezel, expected failure
+ValueError: Rear shell and IEC face must share the entire faceted perimeter
+
+Y belt lower edge Z50 from 3060 underside. Assumed X -45.7 to -36.7 mm.
+Frame hardware M5. Screw head geometry and installed running gaps are not modeled.
+Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.
+Y drag chain travel and lid access are separate. See y_chain.py and issues #65 and #66.
+No overlap between assembled parts.
+front plastic to assumed belt envelope 0.700 mm (reference only)
+front plastic to CAD belt 1.535 mm
+rear plastic to assumed belt envelope 0.700 mm (reference only)
+rear plastic to CAD belt 1.583 mm
+100 x 50 x 20 mm envelope at Z5. Belt 25.00 mm, motion 29.00 mm, sensor lane 8.01 mm.
+100 x 50 x 30 mm envelope at Z0.5. Belt 19.50 mm, motion 23.50 mm, sensor lane 2.51 mm.
+Supply X=-111..-80 Y=-129..91 Z=2.1..64.1. Cap level with idler, gap 18 mm.
+front M5 at Y69.5 Z15 has a Ø5.5 mm bore, 6 mm grip and tool path.
+front M5 at Y69.5 Z45 has a Ø5.5 mm bore, 6 mm grip and tool path.
+rear M5 at Y-114.5 Z15 has a Ø5.5 mm bore, 6 mm grip and tool path.
+rear M5 at Y-114.5 Z45 has a Ø5.5 mm bore, 6 mm grip and tool path.
+Both 4 × 4 diagonals present. Neither upper pad extends beyond the printed face at Z50.
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+front cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+One-piece cap. 9.38 mm bevel gauge, Ø5.5 head paths, seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.
+HOLD #57. Hardware fit and repeated removal require physical checks.
+Cap exit clears two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.
+bracket-front       bed contact 1206.3 mm², downward faces below 45° off bed  216.5 mm²
+bracket-rear        bed contact 1206.3 mm², downward faces below 45° off bed  216.8 mm²
+front-cap           bed contact 1941.2 mm², downward faces below 45° off bed  687.1 mm²
+Farhood Labs mark: floor 636.9 mm² at 0.8 mm, 2.4 mm backing, one solid.
+rear-cap            bed contact 1907.3 mm², downward faces below 45° off bed  246.0 mm²
+Rear side recess floor 636.87 mm². At least 3 mm nominal backing.
+iec-panel           bed contact 1808.9 mm², downward faces below 45° off bed   44.1 mm²
+nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.3 mm²
+PSU geometry checks complete. PRINT HOLD applies to every part.
+Rear seat on bed 1907.33 mm². Two 2.3 mm spans, roof area 130.18 mm².
+Full perimeter matches at Y -177 mm. Shell and panel contact over 1884.77 mm².
+Both walls support each roof. Lips engage 2 mm with 0.15 mm per side and 0.6 mm roof clearance.
+Closed 5 mm return. 0.8 mm nominal side gap to PSU.
+Full IEC face. 1.0 mm snap lip, R2 corners, clip relief and withdrawal checked.
+Two recessed M3 buttons on 41 mm centres. Ø4.2 x 6.4 mm pilots, 5.8 mm reach. Face off first.
+55.0 mm face to supply, 24.5 mm past bare tabs, 2.0 mm beyond the 53 mm wired depth.
+HOLD. Confirm printed seat, clip retention, bearing, insulation and connected inlet removal.

@@ -25,10 +25,12 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   The front cap interface stays unchanged.
 
 - **UHP update.** Gru's 75 mm rear shell failed at the unsupported seat and was scrapped.
-  The revised [71.4 mm shell](../parts/psu-mount/#short-rear-housing) puts the flat IEC
-  seat directly on the bed. The panel and front cap keep their geometry. Keep the existing
+  The owner cancelled the next revision with the proud bezel. The [new pair](../parts/psu-mount/#short-rear-housing)
+  uses two locating lips in closed grooves behind the perimeter bevels. The 71 mm shell and 4 mm face are both unprinted.
+  Every print recommendation now requires showing the owner the finished part on Kevin and
+  checking the print mesh against the installed part. The front cap is unchanged. Keep the existing
   50 mm arms from Stuart. Both M5 pairs change from Ø6.4 to Ø5.5 mm for future builds.
-  The two recessed Farhood Labs marks are standard. See [P23](decisions.md#power-supply-mount).
+  The two recessed Farhood Labs marks are standard. See [P23 and P24](decisions.md#power-supply-mount).
 
 - **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
   is the current design. The PSU carries no camera hardware. Earlier camera options are historical.
@@ -37,7 +39,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   pieces. The rear lid is the earlier one with marks at the filled vents. The corrected
   revision remains unprinted. Physical assembly checks remain open.
 - **[Power supply](../parts/README.md#psu-print-history).** Both earlier arms are printed.
-  A stop was advised on the earlier front cap. Its outcome is unknown. The matching [one-piece caps](../parts/psu-mount/#cap-fastening-hold)
+  A stop was advised on the earlier front cap. Its outcome is unknown. The [cap joints](../parts/psu-mount/#cap-fastening-hold)
   use two M3×16 screws each and side-loaded square nuts. The rear cap is 20 mm shorter.
   Fit of the joint, inlet and harness remains open. The owner requested **50 mm** clear from the PSU to the 3060.
   The revised arms move the PSU and caps out 3 mm and preserve the 6 mm frame grip. The reference inlet

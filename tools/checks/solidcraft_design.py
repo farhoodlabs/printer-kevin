@@ -12,7 +12,8 @@ whole, named by its SHA-256) and cache/ (the built model). This reads the zip as
 3. The repository is public, "nothing secret": the design's own text and the header of every stored STEP file
    are searched for home-folder paths, e-mail addresses and network addresses.
 4. With an export folder (cad/export-stls.ts or a fresh SolidCraft run with --export): each against the print file in parts/, by
-   volume and bounding dimensions after undoing the screen tilt.
+   volume and bounding dimensions after undoing the screen tilt. For both rear PSU parts,
+   also compare vertices and face centres against the opposite surface in both directions.
 
 Exit status 1 on any fault."""
 import argparse
@@ -193,6 +194,35 @@ def export_assembly(path, folder):
     print("  SolidCraft checked %d links" % len(links))
 
 
+def rear_surface_error(installed, printed):
+    """Bound the distance of every vertex and triangle centroid to the other mesh.
+
+    Use the fixed rear print rotation. No best-fit alignment or reflection. A matching
+    vertex or centroid gives an upper bound. Only resolve more distant samples against
+    triangles, since the CAD mesher can split a curved surface differently on export.
+    """
+    import numpy as np
+    import trimesh
+    from scipy.spatial import cKDTree
+
+    mounted = installed.copy()
+    mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [1, -1, 1]
+    mounted.apply_translation(-mounted.bounds[0])
+    worst = 0.
+    for src, dst in ((mounted, printed), (printed, mounted)):
+        for samples, reference in ((src.vertices, dst.vertices),
+                                   (src.triangles_center, dst.triangles_center)):
+            distances = cKDTree(reference).query(samples)[0]
+            indices = np.flatnonzero(distances > .00005)
+            for start in range(0, len(indices), 512):
+                group = indices[start:start+512]
+                distances[group] = trimesh.proximity.closest_point(dst, samples[group])[1]
+                if distances[group].max() > .004:
+                    return float(distances[group].max())
+            worst = max(worst, float(distances.max()))
+    return worst
+
+
 def compare_exports(folder):
     import numpy as np
     import trimesh
@@ -218,6 +248,11 @@ def compare_exports(folder):
               % (part, a.volume, b.volume, dv * 100, ds, a.is_watertight))
         if not ok:
             fault("%s does not match %s" % (part, rel))
+        elif part in ('uhp-rear-shell', 'iec-inlet-panel'):
+            error = rear_surface_error(a, b)
+            print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')
+            if not np.isfinite(error) or error > .004:
+                fault(f'{part} differs from the print surface by more than the 0.004 mm export chord')
 
 
 if __name__ == "__main__":

@@ -1,0 +1,38 @@
+Kevin rear PSU assembly, 2026-12-28. PRINT HOLD. Bambu Studio 02.09.02.65.
+Generic PETG, 0.4 mm nozzle, 0.20 mm Standard, Textured PEI, supports off, no brim.
+Both parts in exported orientation. No job sent. No slicer warning in any result.
+First shell bridge at Z2.8 across both lip channels. Insert roofs at Z6.6.
+First cover bridges at Z2.0 over the recessed button seats with 0.20 mm steps.
+psu_bridges.py compares both ends of each bridge with the Z2.6 wall paths.
+A clean slice cannot establish sag, sliding fit, retention or wired removal.
+
+87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b  kevin-psu-iec-panel.stl
+f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c  kevin-psu-rear-cap.stl
+
+Bambu Lab A1 mini 0.4 nozzle   iec-panel
+model printing time: 19m 39s; total estimated time: 25m 53s
+total layer number: 30
+total filament weight [g] : 6.76
+Bridge layers Z (mm)  2, 2.2, 2.4, 3.2
+
+Bambu Lab A1 mini 0.4 nozzle   rear-cap
+model printing time: 2h 6m 53s; total estimated time: 2h 13m 7s
+total layer number: 355
+total filament weight [g] : 48.14
+Bridge layers Z (mm)  2.8, 6.6, 7.2, 26, 40.2, 40.4, 40.6, 46.8, 47.2, 48, 48.6, 70.2
+upper channel 34.3 x 2.3 mm, 95 passes, 0 of 190 endpoints outside prior wall paths
+lower channel 22.3 x 2.3 mm, 63 passes, 0 of 126 endpoints outside prior wall paths
+
+Bambu Lab P1S 0.4 nozzle   iec-panel
+model printing time: 16m 7s; total estimated time: 22m 23s
+total layer number: 30
+total filament weight [g] : 6.77
+Bridge layers Z (mm)  2, 2.2, 2.4, 3.2
+
+Bambu Lab P1S 0.4 nozzle   rear-cap
+model printing time: 1h 41m 1s; total estimated time: 1h 47m 17s
+total layer number: 355
+total filament weight [g] : 48.14
+Bridge layers Z (mm)  2.8, 6.6, 7.2, 26, 40.2, 40.4, 40.6, 46.8, 47.2, 48, 48.6, 70.2
+upper channel 34.3 x 2.3 mm, 95 passes, 0 of 190 endpoints outside prior wall paths
+lower channel 22.3 x 2.3 mm, 63 passes, 0 of 126 endpoints outside prior wall paths

@@ -230,7 +230,20 @@ Full printer fit and driver cooling remain open.
 
 Use an empty build directory to avoid stale outputs from retired parts.
 
-### Flat rear seat and M5 clearances, December 28
+### Full rear face, December 28
+
+Run `python3 tools/checks/psu_bridges.py PATH/plate_1.gcode` on each Bambu Studio
+0.20 mm rear shell slice in the supplied orientation. It checks that the bridge lines
+cross the short span at Z2.8 and land within the nominal wall paths at Z2.6.
+
+The [fit checks](results/2026-12-28-full-face-fit.txt) compare the entire perimeter and check the
+centred inlet, snap lip, insert pilots, button seats, access order and opening-down orientation.
+The [assembly audit](results/2026-12-28-full-face-cad.txt) tests both rear surfaces against fresh
+exports in both directions with scipy and rtree. The [rebuild](results/2026-12-28-full-face-verify.txt)
+covers all 21 STLs. [Bambu Studio](results/2026-12-28-full-face-bambu.txt) sliced both parts on
+both printers. All parts remain on hold pending [review](../../AGENTS.md).
+
+### Superseded flat rear seat and current M5 clearances, December 28
 
 The [fit checks](results/2026-12-28-flat-seat-fit.txt) cover Ø5.5 mm bores, the two marks,
 the external IEC panel, its flat seat and axial removal. The previous overhang passed

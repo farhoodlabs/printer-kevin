@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 
 # Private CAD references and generated build trees
+/cad/.~*.sc.lock
 /parts/psu-mount/*.sc
 !/parts/psu-mount/kevin-uhp350-reinforced.sc
 !/parts/psu-mount/kevin-uhp350-cap.sc

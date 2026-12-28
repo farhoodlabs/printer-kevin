@@ -24,8 +24,10 @@ V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor
 Build notes and part revisions through 2026-12-28. The owner has printed [both cases](parts/README.md#case-print-history)
 and [both earlier PSU arms](parts/README.md#psu-print-history). Keep the 50 mm pair started on Stuart.
 Future builds use Ø5.5 mm M5 clearance. Gru's 75 mm rear cap failed at the unsupported panel seat.
-The [replacement shell](parts/psu-mount/kevin-psu-rear-cap.stl) is **71.4 mm** tall. Its separate
-IEC panel mounts on the outside. Physical fit of both [cap joints](parts/psu-mount/#cap-fastening-hold) is unverified.
+The next print was cancelled because the inlet bezel projected from the rear face.
+The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.
+Both are unprinted. Review every finished part [on the full printer](cad/kevin-printer.sc)
+against its actual print mesh before recommending a print.
 
 ## The machine
 
@@ -189,7 +191,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [Z riser camera mount](parts/riser-camera-mount/) | OV5640 camera in the PanzerObserver housing beside the spool | **HOLD — DO NOT PRINT** |
 | [X motor cage](parts/x-motor-cage-9mm/) | 9 mm X belt and ZX chain base | **HOLD — DO NOT PRINT** |
 | [SolidCraft machine](cad/) | December 28 assembly with linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
-| [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion and removable one-piece caps. Front aligned with the Y idler. Rear shortened 20 mm with an external, removable snap-inlet panel. | **HOLD — DO NOT PRINT** |
+| [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **HOLD — DO NOT PRINT** |
 | [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |
 | [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
 

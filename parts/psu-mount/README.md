@@ -6,9 +6,10 @@
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../README.md)
 
-**HOLD. Gru's 75 mm rear shell was abandoned and scrapped.** Replace the old slice with the
-[71.4 mm rear shell](kevin-psu-rear-cap.stl) for fit review. The IEC seat is the bed surface.
-The [separate yellow panel](kevin-psu-iec-panel.stl) is unchanged.
+**HOLD. Both rear parts are new and unprinted.** Gru's 75 mm shell was scrapped after the
+unsupported ledge failed. The owner cancelled the next revision with a raised bezel.
+The [71 mm shell](kevin-psu-rear-cap.stl) and [4 mm full face](kevin-psu-iec-panel.stl)
+form a matched pair. The previous diagonal fasteners will not line up.
 
 Keep the 50 mm side-entry arms started on Stuart. Only their M5 through bores have changed
 for future prints. The original smooth-pilot arms lack the cap joints.
@@ -16,7 +17,7 @@ The [print history](../README.md#psu-print-history) distinguishes all three vers
 
 ## Cap fastening hold
 
-Both one-piece caps now use two front- or rear-facing **M3×16 socket heads**, each into a thin
+Both cap bodies use two front- or rear-facing **M3×16 socket heads**, each into a thin
 **M3 DIN 562 square nut** seated in the matching arm. See [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
 This joint is independent of the four M3×8 screws holding the PSU to its arms.
 
@@ -34,12 +35,12 @@ This joint is independent of the four M3×8 screws holding the PSU to its arms.
 
 The nut slides in from the extrusion side. The flat stop sits 2.85 mm off-axis.
 The two tabs cover the entries as the cap seats. The cap needs to come off to replace a nut.
-The slots and counterbores use two 0.20 mm bridge steps. The [geometry check](../../tools/checks/results/2026-12-28-flat-seat-fit.txt)
+The slots and counterbores use two 0.20 mm bridge steps. The [geometry check](../../tools/checks/results/2026-12-28-full-face-fit.txt)
 tests the approach from the open end, slide, stop, anti-rotation, retention, shank, head and
 withdrawal path. Verify real tool access, clamping, bridge sag, tolerance and repeated removal.
 The upper seat sample represents only a flange joint.
 
-![One-piece caps, brackets, clearance and removal](preview.png)
+![Caps, brackets, clearance and removal](preview.png)
 
 ## Files under review
 
@@ -52,8 +53,8 @@ on Z = 0. The PETG assumptions, first layers and short bridges need validation.
 | **HOLD** [Rear bracket](kevin-psu-bracket-rear.stl) | Front end with diagonal | 50 × 63.75 × 25 |
 | **HOLD** [Upper seat sample](kevin-psu-nut-sample.stl) | Cut end down, slot opening up | 7 × 11.6 × 10 |
 | **HOLD** [Standard front cap](kevin-psu-front-cap.stl) | Flat front face, cavity up | 57.2 × 66.5 × 60.02 |
-| **HOLD** [Short rear cap](kevin-psu-rear-cap.stl) | Flat IEC mounting face down, tabs up | 57.2 × 68.2 × 71.4 |
-| **HOLD** [IEC panel](kevin-psu-iec-panel.stl) | Bevelled outside face down | 38 × 64 × 3.6 |
+| **HOLD** [Short rear cap](kevin-psu-rear-cap.stl) | Flat IEC mounting face down, tabs up | 57.2 × 68.2 × 71 |
+| **HOLD** [IEC panel](kevin-psu-iec-panel.stl) | Bevelled outside face down | 57.2 × 68.2 × 6 including lips |
 
 Both standard caps have the Farhood Labs F recessed 0.8 mm. The front keeps 2.4 mm
 of backing and lies flat on the bed. The rear side keeps 3 mm of backing. The caps and
@@ -78,7 +79,7 @@ Y = 128.024. The bracket faces and supply positions use the following nominal di
 | Supply fasteners | Four M3×8 socket heads through Ø3.4 bores into thin M3 DIN 562 square nuts |
 | Cap joints at both ends | M3×16 on X −75.8 at Z 20 and 46. Both arms use square nuts. |
 | Front cap side | Integral 3.8 mm wall, 5 mm return, 45° internal ramp, 7 mm exterior bevel |
-| Rear cap and IEC support | Shell at Y −177.4 to −106. The external panel spans Y −181 to −177.4. Lower edge at Z −1. |
+| Rear cap and IEC support | Shell at Y −177 to −106. The face spans Y −181 to −177 and both lips reach Y −175. Lower edge at Z −1. |
 
 The cap and idler start and finish at the same height. Their front faces line up with an 18 mm gap.
 The PSU case itself sits 2.1 mm above the datum. Its inner face is **50 mm from the extrusion**,
@@ -158,42 +159,58 @@ checks can be made on the existing arms with the actual hardware.
    There is no rail. Verify the lead bends through removal and refitting.
 6. With power disconnected, test the snap-in inlet in the separate panel first. Both clips
    must engage fully. Check the harness, insulation and strain relief before seating the panel.
-   The two diagonal screws release the panel and inlet together. Support them during withdrawal.
+   The two horizontal M3×8 buttons release the face and inlet together. Support the face during withdrawal.
+   Install the M3×16 cap screws before fitting the face. Remove the face before reaching those screws.
    The cap and PSU stay attached. Do not pull on leads or work on an energized supply.
 
 ### Short rear housing
 
-The [rear SolidCraft file](kevin-uhp350-rear.sc) has two bodies. The **71.4 mm** shell
-stands on its flat panel seat, with the inlet opening down. The separate 3.6 mm panel
-sits on the outside and retains the 0.38 mm bevel. Its face, screw centres and latch
-geometry are unchanged. Both clips are accessible with the panel removed.
+The [rear SolidCraft design](kevin-uhp350-rear.sc) contains the shell and the complete end face.
+The opening sits in the centre of the face. The face and shell share the 57.2 × 68.2 mm outline.
+The 3 mm bevels finish 1 mm before the seam. Both mating edges have a 0.4 mm chamfer.
+The resulting shallow V separates the joint from the main bevels and relieves the bed edge.
+Their [measured contact area](../../tools/checks/results/2026-12-28-full-face-fit.txt) is 1,884.77 mm² at Y −177.
 
-The flat back of the IEC panel meets the shell at Y −177.4 over 640.54 mm² in the
-[assembled STL check](../../tools/checks/results/2026-12-28-flat-seat-fit.txt).
+[![Complete printer with rear cap installed](rear-on-kevin.png)](../../cad/kevin-printer.sc)
+![Installed rear face and side mark](rear-installed.png)
 
-![Cross-section through the failed shelf and its flat replacement](rear-seat-section.png)
+Both views come from the [full printer](../../cad/kevin-printer.sc). The purchased inlet,
+its leads and the panel screws are absent. The [assembly comparison](../../tools/checks/results/2026-12-28-full-face-cad.txt)
+checks the surfaces of both print meshes against fresh exports from this file.
 
-The abandoned 75 mm shell had a ledge 3.6 mm above the bed. The first layer across it
-extended up to 7.6 mm from the perimeter without plastic underneath. It passed the
-isolated-start check because it was attached at the edges. The new [seat check](../../tools/checks/psu_back_cover.py)
-rejects that export. The [Bambu Studio comparison](../../tools/checks/results/2026-12-28-flat-seat-bambu.txt)
-shows the original bridge at Z3.8 and the first bridge on the revision at Z6.6 over the insert pilots.
+#### Locating lips and bridge support
 
-The two diagonal seats take **M3×8 button heads** with a nominal 5.7 mm diameter and 1.65 mm
-head height. The Ø6.3 × 1.8 mm counterbores leave a 1.8 mm bearing wall. Two proposed M3 inserts
-use Ø4.2 × 6.5 mm pilots. The nominal screw reaches 6.2 mm into the housing. Confirm the real
-insert maker's bore, pilot depth, installed height and screw length. There is only 0.3 mm of
-nominal tip clearance. The current shell and panel were sliced without supports at
-0.20 mm. Place the panel outside face down. Inspect pilot roofs, button seats and the
-panel joint before fitting inserts.
+![Section through the upper lip and its two supporting walls](iec-lip-section.png)
+
+Two lips on the back locate the face before the buttons clamp it. The 34 mm lip goes at the top
+and the 22 mm lip at the bottom. Both are 2 mm wide and project 2 mm. The 0.4 mm entry bevel
+and 0.3 mm corner chamfers ease insertion. The shell has closed grooves 34.3 and 22.3 mm long,
+2.3 mm wide and 2.6 mm deep. Nominal clearance is 0.15 mm per side and 0.6 mm under the roof.
+Verify that both lips enter without forcing, the face seats without rocking, and the inlet
+and wiring can withdraw with the cover. The face has a 4 mm body and prints 6 mm high.
+
+The shell starts on its flat seat, inlet opening down. The separate face starts on its outside
+surface, so the bevels grow at 45° and the 1 mm clip lip rests on the bed. The [historical section](rear-seat-section.png)
+shows the first two rejected versions. The [geometry check](../../tools/checks/psu_back_cover.py)
+rejects the suspended shelf and an incomplete perimeter. The [Bambu Studio slices](../../tools/checks/results/2026-12-28-full-face-bambu.txt)
+first bridge at Z2.8 across the grooves on the shell and Z2.0 at the button seats on the face.
+The [toolpath check](../../tools/checks/psu_bridges.py) found all 316 ends of 158 transverse
+passes on the previous layer’s wall paths on each printer. This cannot measure actual sag.
+
+The two **M3×8 button heads** sit 41 mm apart at Z33.1. Their nominal Ø5.7 × 1.65 mm heads
+sit 0.15 mm below the end face in Ø6.3 × 1.8 mm counterbores. Each bearing surface has two
+0.20 mm bridge steps. The 2.2 mm stack leaves 5.8 mm of screw in a Ø4.2 × 6.4 mm insert pilot,
+with 0.6 mm nominal tip clearance. Check the actual insert specification, seating, bearing lands,
+pilot roofs and screw reach. The narrowest nominal strip beside each counterbore is 0.95 mm between the clip relief and the counterbore.
+Inspect those strips for gaps and cracks. Check that the face seats evenly without rocking.
 
 The [parent design](https://www.printables.com/model/189270-ratrig-v-minion-untethered-mod)
 names the [Adam Tech IEC-GS-1-100](https://www.rxelectronics.pt/datasheet/e6/iec-gs-1-100.pdf).
-The new panel uses a 27.9 × 47.2 mm R2 opening and a 1 mm lip. It seats the reference 3 mm
-flange at Y−181.0. The 48.4 mm extension plus 3.6 mm panel places the flat inlet face **55 mm from the PSU**,
+The face uses a 27.9 × 47.2 mm R2 opening and a 1 mm lip. It seats the reference 3 mm
+flange at Y−181.0. The 48 mm extension and 4 mm face place the flat inlet face **55 mm from the PSU**,
 20 mm closer than the original arrangement. The 30.5 mm reference depth leaves 24.5 mm past
 the bare tabs. The owner's 53 mm wired allowance leaves 2 mm nominal. The owner sets the
-wire length. The [depth check](../../tools/checks/results/2026-12-28-flat-seat-fit.txt) cannot
+wire length. The [depth check](../../tools/checks/results/2026-12-28-full-face-fit.txt) cannot
 establish physical snap fit, insulation clearance or connected lead bends.
 
 At the end facing the middle of the PSU a full-height 5 mm return and 45° internal ramp
@@ -216,7 +233,7 @@ strain relief, terminal insulation, cooling, flange fit and repeated screw use o
 
 Print orientation is face down, cavity up. Check the counterbore shoulders, through holes
 and the bridge over the recessed mark. [Bambu Studio checks](../../tools/checks/results/2026-12-28-removable-cap.txt)
-cover an earlier revision. See the [new slice record](../../tools/checks/results/2026-12-28-flat-seat-bambu.txt).
+cover an earlier revision. The [front slice](../../tools/checks/results/2026-12-28-flat-seat-bambu.txt) remains current for that part only.
 
 ## Regenerate
 
@@ -254,8 +271,8 @@ writes `placed-*.stl` at the STEP datum for comparisons.
 ## Evidence and limits
 
 See the [square nut and supply checks](../../tools/checks/results/2026-12-28-psu-hardware.txt),
-[current cap checks](../../tools/checks/results/2026-12-28-flat-seat-fit.txt),
-[IEC panel checks](../../tools/checks/results/2026-12-28-flat-seat-fit.txt) and
+[current cap checks](../../tools/checks/results/2026-12-28-full-face-fit.txt),
+[IEC panel checks](../../tools/checks/results/2026-12-28-full-face-fit.txt) and
 [decision record](../../docs/decisions.md#power-supply-mount). Frame and bed checks use envelopes.
 The actual accelerometer position, wiring bends, fastener lengths on the machine, material creep,
 and vibration remain unverified.
