@@ -65,13 +65,12 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
-**2026-12-28.** Both reinforced arms are printed. A replacement is a reprint.
-If the geometry changes, record a new revision and keep the printed revision below.
+**2026-12-28.** The owner started both 50 mm arm reprints on Stuart (A1 mini) and the
+matching recessed front cap on Gru (P1S). Completion and assembly fit are pending.
 The [revised cap joint](psu-mount/#cap-fastening-hold) uses M3×16 screws and side-fed
-square nuts at both ends. Both revised arms are unprinted. The owner started the matching recessed front cap on Gru (P1S).
-The printed arms with smooth pilots belong to the prior revision. Both 50 mm arms keep the
-[M5 frame mounting locations](../docs/frame-geometry.md#y-belt-beside-the-psu) of the printed pair.
-No reprint is scheduled.
+square nuts at both ends. The earlier printed arms have smooth pilots. The revisions
+keep the [M5 frame mounting locations](../docs/frame-geometry.md#y-belt-beside-the-psu).
+Keep each printed revision in the table when the geometry changes.
 
 | Part and revision | Print status | STL SHA-256 |
 |---|---|---|
@@ -81,8 +80,8 @@ No reprint is scheduled.
 | Earlier plain front cap | No print reported | `cab5fa4f25f8c3ef33af1727899c82d78c9ac91e675c86080c6d466a3b227f8a` |
 | Front arm, side entry, 47 mm | Unprinted | `36a68da8adae29739cbe295cc8794a56a8b7a4dd23d17f6cca348f1a28c28ce8` |
 | Rear arm, side entry, 47 mm | Unprinted | `508f370e583f541127786e9455e853887128074cf724154d16ea7c0fbbf3115e` |
-| Front arm, side entry, 50 mm | Unprinted | `2cff35ccb20954011d680340bf3937de8ac5f387c59dad7e6272bd69a0a2349d` |
-| Rear arm, side entry, 50 mm | Unprinted | `de3fe0c782db242a14b58ece33998ddc7cac525d43e7311c3dc118fe2ebf75e8` |
+| Front arm, side entry, 50 mm on Stuart (A1 mini) | In progress | `2cff35ccb20954011d680340bf3937de8ac5f387c59dad7e6272bd69a0a2349d` |
+| Rear arm, side entry, 50 mm on Stuart (A1 mini) | In progress | `de3fe0c782db242a14b58ece33998ddc7cac525d43e7311c3dc118fe2ebf75e8` |
 | Matching recessed front cap on Gru (P1S) | In progress | `e419bbe750bf492a8304ec4bf16e76a5ef20fc9b09980a57cf61e62e13fe4d3e` |
 | Matching plain front cap | Unprinted | `86f8a837e4744a2851ed169c5b13edffc37653546614a1271f819b7722e2468d` |
 | Superseded short rear cap, open skirt | Unprinted | `dd75e3dd25cfe2d924641727d88e5df757a4cc53dbda1142e3f233a5153d7d86` |

@@ -861,8 +861,8 @@ Listed together because an audit should find them easily.
 
 The [case print history](../parts/README.md#case-print-history) records both bottoms and both lids,
 including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
-both arms printed. A stop was advised on the personal one-piece cap. Its outcome is unknown.
-Changing the front arm would require a revision and a reprint.
+the earlier printed pair and both 50 mm arm reprints in progress on Stuart (A1 mini).
+The matching front cap started on Gru (P1S). The earlier cap's outcome is unknown.
 
 **Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera
 mount, the 9 mm X motor cage, both supply brackets, the front cap, the rear panel,
