@@ -1,0 +1,35 @@
+Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.
+No overlap between assembled parts (two alternative caps).
+Supply X=-108..-77 Y=-129..91 Z=2.1..64.1. Both caps level with idler, gap 15 mm.
+front M6 at Z15: model gap 31.775 mm
+front M6 at Z45: model gap 1.775 mm
+HOLD #26: front head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+rear M6 at Z15: model gap 31.842 mm
+rear M6 at Z45: model gap 1.842 mm
+HOLD #26: rear head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+Both 4 x 4 diagonals present. Four M6 paths and end pilots clear.
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap-camera Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap-camera Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+Two M3x18 cap seats, four M3x10 panel seats, panel removal to 50 mm and four Ø6 terminal paths clear.
+Both cap exits clear two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.
+Camera cap only: two M3x16 seats, 12 mm pilot engagement, 3 mm surrounding walls and arm removal checked.
+C920 at -60° vs bed and print: 0.000 mm³
+C920 at -45° vs bed and print: 0.000 mm³
+C920 at -30° vs bed and print: 0.000 mm³
+C920 at -15° vs bed and print: 0.000 mm³
+C920 at  +0° vs bed and print: 0.000 mm³
+C920 at +15° vs bed and print: 0.000 mm³
+C920 at +30° vs bed and print: 0.000 mm³
+C920 at +45° vs bed and print: 6087.591 mm³
+bracket-front       bed contact 1118.0 mm², downward faces below 45° off bed  140.2 mm²
+bracket-rear        bed contact 1118.0 mm², downward faces below 45° off bed  140.2 mm²
+front-cap           bed contact 2566.3 mm², downward faces below 45° off bed  124.6 mm²
+front-panel         bed contact 2054.8 mm², downward faces below 45° off bed   88.2 mm²
+rear-panel          bed contact 4160.0 mm², downward faces below 45° off bed    0.0 mm²
+front-cap-camera    bed contact 2554.0 mm², downward faces below 45° off bed  136.9 mm²
+cap-camera-arm      bed contact 1615.2 mm², downward faces below 45° off bed  167.2 mm²
+nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.2 mm²
+PSU geometry checks complete. PRINT HOLD applies to every part.

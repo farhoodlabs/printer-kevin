@@ -5,6 +5,11 @@
 # (the fin stack), 11 mm tall. Socket pitch 21.7 mm (scaled from BTT's drawing, so X is left loose; the grip is on the Y faces).
 import sys, numpy as np, trimesh
 from manifold3d import Manifold, CrossSection
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from print_hold import export_held
+
 SEG=96
 PITCH=21.7; HX,HY=9.0/2,8.5/2
 CX=(-PITCH/2,PITCH/2)
@@ -52,5 +57,5 @@ for sx in(-1,1):
 part=part-cut
 m=part.to_mesh(); t=trimesh.Trimesh(m.vert_properties[:,:3],m.tri_verts,process=True)
 print('watertight',t.is_watertight,'bodies',len(t.split(only_watertight=False)),'vol',round(t.volume,1),'bounds',t.bounds.round(2).tolist())
-t.export(sys.argv[1]+'/fan-clip-use.stl')
-p=t.copy(); p.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0])); p.apply_translation(-p.bounds[0]); p.export(sys.argv[1]+'/fan-clip-print.stl')
+export_held(t, sys.argv[1]+'/fan-clip-use.stl')
+p=t.copy(); p.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0])); p.apply_translation(-p.bounds[0]); export_held(p, sys.argv[1]+'/fan-clip-print.stl')

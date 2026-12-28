@@ -1,0 +1,14 @@
+SolidCraft front Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+SolidCraft front Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap-camera Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap-camera Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+SolidCraft rear Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+SolidCraft rear Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+Supply: 35 bodies, 1 open mesh(es) bounded by boxes
+Y88 Z9.9: M3x8 and driver clear, head contact about 10.98 mm²
+Y88 Z56.3: M3x8 and driver clear, head contact about 10.98 mm²
+Y-126 Z9.9: M3x8 and driver clear, head contact about 10.98 mm²
+Y-126 Z56.3: M3x8 and driver clear, head contact about 10.98 mm²

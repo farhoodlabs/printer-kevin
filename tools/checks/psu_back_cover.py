@@ -1,39 +1,92 @@
-"""Aldoale's back cover and side door (Printables 298752, not in this repository) on the new rear bracket: do they still go on?
-usage: psu_back_cover.py psu-mount-build "Back cover.stl" "Side door whit logo RatRig.stl" ["IEC support.stl"]
-His files are exported pulled apart along the supply. In his frame the two supports sit as assembled (front support z 0..36,
-back support z -184..-159, the supply between z -184 and 36). The back cover and the side door belong 43.8 mm further
-forward than their files put them: then the cover's inner ledge meets the end of the back support's plate. (The front
-cover belongs 100 mm further back: psu_front_cover.py.) His frame to the case frame on this mount: X = -60.5 - y,
-Y = 55 + z (his front support's rear end is this front bracket's), Z = 35.55 - x."""
-import sys, pickle, numpy as np, trimesh, warnings
-warnings.filterwarnings('ignore')
+"""Fit Aldoale's separate Printables 298752 files to the rebuilt rear mount.
+Usage: psu_back_cover.py BUILD BACK.stl [ORIGINAL_DOOR.stl] [--iec IEC.stl]
+The new plain rear panel is always tested. The original door is an alternate.
+"""
+import argparse
+import pickle
+import numpy as np
+import trimesh
 from manifold3d import Manifold, Mesh
-SHIFT=43.8
-d=sys.argv[1]+'/'; r=pickle.load(open(d+'ref.pkl','rb')); XP,YS0,ZP=r['XP'],r['YS0'],r['ZP']
-def aldo(f,shift):
-    m=trimesh.load(f); v=m.vertices
-    return trimesh.Trimesh(np.c_[-60.5-v[:,1],r['Y_FB']+v[:,2]+shift,35.55-v[:,0]],m.faces,process=False)
-def M_(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
-def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
-V=lambda a,c:(a^c).volume()
-bc=aldo(sys.argv[2],SHIFT); sd=aldo(sys.argv[3],SHIFT)
-print('his back cover on the new mount: X %.1f..%.1f, Y %.1f..%.1f, Z %.1f..%.1f'%tuple(np.c_[bc.bounds[0],bc.bounds[1]].ravel()))
-print('his side door:                   X %.1f..%.1f, Y %.1f..%.1f, Z %.1f..%.1f'%tuple(np.c_[sd.bounds[0],sd.bounds[1]].ravel()))
-BC,SD=M_(bc),M_(sd); BR=M_(trimesh.load(d+'assembled-bracket-rear.stl')); PSU=M_(trimesh.load(d+'ref-psu.stl'))
-cage=box(-50,-216,0,0,-130,80); pulley=box(-54,-199,51,-35,-185,66); ext=box(-30,-170,0,0,100,60); motor=box(-32,-212,33,10,-170,79); shaft=box(-54,-193,57,8,-176,60)
-print('back cover x rear bracket %.3f, x supply %.3f, x side door %.3f, x Y motor cage %.3f, x its pulley %.3f, x Y motor %.3f, x its shaft %.3f, x extrusion %.3f'%(V(BC,BR),V(BC,PSU),V(BC,SD),V(BC,cage),V(BC,pulley),V(BC,motor),V(BC,shaft),V(BC,ext)))
-for k in(0.2,0.5,1.0): print('   supply grown %.1f mm x back cover: %.2f mm3; rear bracket\'s plate grown the same x back cover: %.2f'%(k,V(BC,box(XP-r['PT']-k,YS0-k,ZP[0]-k,XP+k,r['YFRONT'],ZP[1]+k)),V(BC,box(XP-k,YS0-k,ZP[0]-k,XP+r['T_OUT']+k,r['Y_RB']+r['LEN'],ZP[1]+k))))
-for z in r["END_Z"]:
-    sc=Manifold.cylinder(60,1.5,1.5,24).rotate([-90,0,0]).translate([XP+r['T_OUT']/2,YS0-60.0,z])
-    print('   a 3 mm screw on the line of the plate\'s end hole at Z %.1f, from 60 mm behind the plate\'s end: x back cover %.2f mm3 (near 0: the cover has a hole on that line)'%(z,V(sc,BC)))
-xn=r['XP']+r['NUT_SKIN']+0.1
-for z in r['M3_Z']:
-    n=Manifold.cylinder(2.4,5.5/np.sqrt(3),5.5/np.sqrt(3),6).rotate([0,0,90]).rotate([0,90,0]).translate([xn,r['YS0']+r['M3_END']-2.0,z])
-    print('   rear bracket nut at Z %.1f, 2 mm back out of its seat: x back cover %.2f mm3 (more than 0: the cover shuts it in)'%(z,V(n,BC)))
-print('rear end of the cover is at Y %.1f; the Y motor cage ends at -216.0, the rear case at -166, the bed extrusion at -170'%bc.bounds[0][1])
-if len(sys.argv)>4:                    # the plate the mains inlet snaps into: in his file it lies against the cover's rear end
-    ie=aldo(sys.argv[4],SHIFT); IE=M_(ie)
-    print('his IEC support:                 X %.1f..%.1f, Y %.1f..%.1f, Z %.1f..%.1f'%tuple(np.c_[ie.bounds[0],ie.bounds[1]].ravel()))
-    print('IEC support x back cover %.3f, x side door %.3f, x rear bracket %.3f, x supply %.3f, x Y motor cage %.3f, x its pulley %.3f, x Y motor %.3f, x its shaft %.3f; between it and the cover %.2f mm'%(V(IE,BC),V(IE,SD),V(IE,BR),V(IE,PSU),V(IE,cage),V(IE,pulley),V(IE,motor),V(IE,shaft),IE.min_gap(BC,5.0)))
-    print('   from the supply\'s rear end (its mains terminals) to the plate: %.1f mm inside the cover for the inlet\'s body and its wires; the plate\'s rear face is at Y %.1f, %.1f mm short of the Y motor cage\'s rear end; the plug and cord stand out behind it'%(r['YS0']-ie.bounds[1][1],ie.bounds[0][1],ie.bounds[0][1]+216.0))
-else: print('his IEC support: SKIPPED, its file was not given')
+from pathlib import Path
+from psu_nuts import check_cover
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('build', type=Path)
+parser.add_argument('cover')
+parser.add_argument('door', nargs='?')
+parser.add_argument('--iec')
+args = parser.parse_args()
+with (args.build/'ref.pkl').open('rb') as f:
+    r = pickle.load(f)
+
+
+def load(path, original=False):
+    m = trimesh.load(path)
+    if original:
+        # The source puts the rear end of the supply at z=-184. The
+        # exploded cover, door and IEC support are another 43.8 mm back.
+        x, y, z = m.vertices.T
+        m.vertices = np.c_[r['XP']+16.5-y, r['YS0']+184+43.8+z, r['ZP'][0]+30.75-x]
+    body = Manifold(Mesh(vert_properties=np.asarray(m.vertices, np.float32),
+                         tri_verts=np.asarray(m.faces, np.uint32)))
+    if not m.is_volume or body.is_empty():
+        raise ValueError(f'Expected a closed solid: {path}')
+    return body
+
+
+def box(x, y, z, X, Y, Z):
+    return Manifold.cube([X-x, Y-y, Z-z]).translate([x, y, z])
+
+
+def clear(name, a, b):
+    v = abs((a ^ b).volume())
+    if v > .001:
+        raise ValueError(f'{name}: {v:.3f} mm³ interference')
+
+
+cover = load(args.cover, True)
+panel = load(args.build/'assembled-rear-panel.stl')
+bracket = load(args.build/'assembled-bracket-rear.stl')
+check_cover('Rear cover', cover, bracket, -126, -1)
+supply = load(args.build/'ref-psu.stl')
+frame = [box(-50,-216,0,0,-130,80), box(-54,-199,51,-35,-185,66),
+         box(-30,-170,0,0,100,60), box(-32,-212,33,10,-170,79), box(-54,-193,57,8,-176,60)]
+parts = {'back cover': cover, 'plain rear panel': panel}
+if args.iec:
+    parts['IEC support'] = load(args.iec, True)
+if args.door:
+    parts['original door'] = load(args.door, True)
+
+for name, body in parts.items():
+    print(name, 'bounds', np.round(body.bounding_box(), 2).tolist())
+    for other in [bracket, supply, *frame]:
+        clear(name+' vs bracket, supply, cage, pulley, extrusion, motor or shaft', body, other)
+    for key, other in parts.items():
+        if name != key and {name, key} != {'plain rear panel', 'original door'}:
+            clear(name+' vs '+key, body, other)
+
+if not np.isclose(cover.bounding_box()[1], r['YS0']-70.6, atol=.01):
+    raise ValueError('Check the input cover orientation and the exploded offset')
+for dx in (1, 3, 10, 38):
+    for other in [cover, bracket, supply] + ([parts['IEC support']] if args.iec else []):
+        clear('panel removal', panel.translate([-dx, 0, 0]), other)
+print('No assembly clashes. Plain panel pulls clear to 38 mm.')
+for z in r['END_Z']:
+    # The stock file has a 0.4 mm web between counterbore and through hole.
+    # Require the *entire* intersection to lie there, on both screw axes.
+    pin = Manifold.cylinder(60, 1.5, 1.5, 64).rotate([-90, 0, 0])
+    pin = pin.translate([r['X_BOLT'], r['YS0']-60, z])
+    web = pin ^ cover
+    bounds = web.bounding_box()
+    print(f'Ø3 probe at Z={z:.1f}, stock cover web {web.volume():.3f} mm³, Y={bounds[1]:.2f}..{bounds[4]:.2f}')
+    if not np.allclose([bounds[1], bounds[4]], [r['YS0']-15, r['YS0']-14.6], atol=.001):
+        raise ValueError('Unexpected rear fastener obstruction')
+for k in (.2, .5, 1):
+    x, y, z, X, Y, Z = supply.bounding_box()
+    grown = box(x-k, y-k, z-k, X+k, Y, Z+k)
+    plate = box(X-k, y-k, z-k, X+5+k, r['REAR'][0]+25, Z+k)
+    print(f'Cover vs supply / plate grown {k:.1f} mm: {(cover ^ grown).volume():.2f} / {(cover ^ plate).volume():.2f} mm³')
+print(f'Cover ends {cover.bounding_box()[1]+216:.1f} mm ahead of the rear of the Y motor cage.')
+if not args.iec:
+    print('IEC support not supplied, skipped.')
+print('PRINT HOLD - geometry checks only. No part is cleared for printing.')

@@ -1,0 +1,133 @@
+# PRINT HOLD — every part
+
+> [!CAUTION]
+> **Zero parts released. Do not print.** Treat every design as suspect. Every part requires extensive
+> printability and hands-on assembly validation. This includes parts previously fitted, private variants,
+> all CAD bodies, hidden alternatives, historical revisions, references, and any new or unlisted output.
+> Earlier advice to print the rear lid is withdrawn. The owner reported unusable nut pockets and
+> about ten hours of wasted printing. The exact physical failure has not been isolated.
+
+Reproducing a mesh, a zero-overlap CAD check and a slicer producing toolpaths cannot establish
+that a person can install the hardware. The same applies to one successful print of a related part.
+The notes below identify what to investigate first. **Every row also needs the full review below.**
+
+## Cases and display
+
+### Case print history
+
+**Assembly hold.** The printed front lid hits the corner plate bolts on lift (#28), and the
+front base hits the idler along the tested installation path (#67).
+[Frame check](../tools/checks/results/2026-12-28-case-on-frame.txt)
+
+**2026-12-28.** The owner has printed both lids and both bottoms. The rear lid on hand
+predates the bevel correction and is being kept. No reprint is planned for that correction.
+Only the rear split-post sample has confirmed nut fit. Full assembly checks remain open.
+
+| Part and revision | Print status | STL SHA-256 |
+|---|---|---|
+| [Front bottom #62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62), 13 mm Pi feet | Printed | `4fdc82310e6d9709c2bedac348723b093704736afa34e09c9ba2dffb62fefcad` |
+| [Rear bottom #61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61), four square lid seats | Printed | `88a51312d78e10e7cef3c866581eb47c7f20cc93f81a1035230c5b9599fb07d8` |
+| Rear lid, original bevel with visible marks | Printed | `9da13cc661c6961dddc007fc32bfe84751b2e8d71c043ba746cdf4e49297abf8` |
+| [Rear lid #64](https://git.farh.net/farhoodlabs/printer-kevin/issues/64), corrected bevel | Unprinted | `0f9c8f6713945b7e0a97e82d8243d659d83d8d1f2492c51880bd00ad45224c04` |
+| [Front lid #63](https://git.farh.net/farhoodlabs/printer-kevin/issues/63), recessed 4010 nuts | Printed | `736bb149227ccf3d48eb03777dc4f57c5e45abf8d59d86d5911821402448c766` |
+
+The hashes identify the files supplied for each reported print and the current revisions.
+The actual slicer inputs were not independently verified. A new STL has its own print history.
+
+### Case and display checks
+
+| Status | File | Printability concern | Assembly check still needed |
+|---|---|---|---|
+| **HOLD** | `rear-case/kevin-rear-case-bottom.sc` | Check the raised rear grille, four pockets and three suppressed samples. | Confirm the shifted board, leads and all four fan frames fit. |
+| **HOLD** | `rear-case/kevin-rear-case-top.sc` | Check the upper bevel, grille relief and four recessed 4010 seats. | Check lift and baffle fit with the carrier populated. |
+| **HOLD** | `rear-case/kevin-2510-pocket-sample.stl` | Inspect seven cells, the hex corners, floor, dividers and screw roofs. | Lower a 2510 onto the shelf, load two hex nuts from behind and check M3×16 pickup from the board side. |
+| **HOLD** | `rear-case/kevin-skr2-post-sample.stl` | Check the flush entry, bridge sag, square seat and washer on this 28 × 16 mm floor section. | [Test sequence](rear-case/#skr-2-post-sample) for a thin DIN 562 M3 nut and M3×8 screw. Record fit before extending the design. |
+| **HOLD** | `rear-case/kevin-rear-lid-nut-sample.stl` | Check the two bridges over the split post's side slot. | Test a 5.5 × 5.5 × 1.8 mm DIN 562 nut, M3 pickup and removal. |
+| **HOLD** | `rear-case/kevin-rear-case-bottom.stl` | [#61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61) covers four stepped square-nut seats for the lid. [#31](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) covers the separate SKR 2 posts. | Verify bridges and real nut fit. Check all three samples, screw starts, board, wiring and removal. |
+| **HOLD** | `rear-case/kevin-rear-case-top.stl` | [#64](https://git.farh.net/farhoodlabs/printer-kevin/issues/64) tracks the bevel marks. Check finish on the next needed lid, plus the 19 open cells, eight bridge steps and tie bridges. | Fit four M3×16 socket screws from inside. Check exhaust wiring, lift past the base grille, baffle and any endstop hardware. |
+| **HOLD** | `front-case/kevin-front-case-top.sc` | Check the 4010 land, four external hex seats and screw recess. | Check the lower fan position against the Pi, plugs and wire exits. |
+| **HOLD** | `front-case/kevin-front-case-bottom.sc` | Inspect the four 13 mm bevelled feet, Ø6.8 mm rings, Ø3.4 mm bores and square nut bridges. | Verify access under the screen support with the reamed Pi, actual DIN 562 nuts and M3×10 screws. Check the lower screen nut path beside the joined foot. |
+| **HOLD** | `front-case/kevin-front-case-bottom.stl` | [#53](https://git.farh.net/farhoodlabs/printer-kevin/issues/53) covers the Pi fit failure. [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62) covers the four Pi and three lid nut roofs. | Check Pi, screen and lid hardware in assembly order, including the buried M5 and SD access. Verify the 24 V pair at the tie-down. Buck converter fit and mounting are deferred. |
+| **HOLD** | `front-case/kevin-front-case-top.stl` | Check seam flatness, grille webs, two bridge layers over each 4010 nut and split post. | Fit four M3×16 socket screws from inside, check baffle, wires, plugs and screen wedge, then remove the lid. |
+| **HOLD** | `screen-mount/kevin-screen-plate.stl` | Inspect the wedge, thin edge, recessed seats and two upper tool holes. | Check bezel, all four standoffs, both screw lengths, thread engagement, DSI bend and service path. |
+
+## Toolhead and driver cooling
+
+| Status | File | Printability concern | Assembly check still needed |
+|---|---|---|---|
+| **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-backplate.stl` | Unsupported cantilever warning, 13.6 mm pocket bridge, small rack teeth. | Measure slider travel, belt grip and tracking under tension, screw seating and duct seal. |
+| **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-panel-left.stl` | Inspect clip roots and the 0.30 mm relief. | Check actual installation and removal around the chain mount, wire bundle and blower. |
+| **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl` | Inspect clip roots and the recessed edge. | Check housing engagement, screw access and moving belt clearance through travel. |
+| **HOLD** | `skr2-driver-fan-clip/skr2-fan-clip.stl` | Nominal zero clearance on the heatsink width and tight nut recesses. | Check fan screws, heatsink grip, retention when warm and cooling with this exact revision. |
+| **HOLD** | `skr2-driver-fan-clip/skr2-fan-duct.stl` | 2.6 mm nut slots between 1.2 mm skins and thin duct walls. | Check nut insertion, fin clearance, retention, fan alignment and cooling independently of the clip. |
+
+## Power supply and camera
+
+### PSU print history
+
+**2026-12-28.** Both reinforced arms are printed. A replacement is a reprint.
+If the geometry changes, record a new revision and keep the printed revision below.
+The [front cap joint](psu-mount/#cap-fastening-hold) needs review as a whole. The pilot
+diameter, screw locations and both mating parts may change. No new print is authorized.
+
+| Part and revision | Print status | STL SHA-256 |
+|---|---|---|
+| Front arm, reinforced, Ø2.8 mm cap pilots | Printed | `ca053625976f53144dfaf63face890a04e6a0d30b96d93048187ca7beaa1ef37` |
+| Rear arm, reinforced | Printed | `69e06c74078d8e973045c0998cb7e457eb592e92e54022161bcaf574bd6da949` |
+| Personal one-piece cap, recessed F mark | Started, outcome unknown | `554eebf2c02ea1586a44b268f05982ec205343e5c0753dcd6f008ac4659ef4ca` |
+| Plain one-piece cap | No print reported | `cab5fa4f25f8c3ef33af1727899c82d78c9ac91e675c86080c6d466a3b227f8a` |
+
+The owner started the recessed cap. A stop was advised pending [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
+Cancellation, completion and fit are unconfirmed. The private STL stays outside the repository.
+
+### PSU and camera checks
+
+The [OV5640 mount on the Z riser](riser-camera-mount/) is the only current camera design.
+Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
+
+| Status | File | Printability concern | Assembly check still needed |
+|---|---|---|---|
+| **HOLD** | `psu-mount/kevin-psu-bracket-front.stl` | Check both 6 × 2.4 mm square nut slots, diagonal and rib roots. | Load DIN 562 nuts, start M3×8 screws and check cap clearance, tools, sensor cable and deflection under load. |
+| **HOLD** | `psu-mount/kevin-psu-bracket-rear.stl` | Check both flat stops and flared entries at the rear end. | Check rear screw access, stock cover, IEC clearance, creep and retention under load. |
+| **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |
+| **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Resolve the joint with the front arm (#57). Check supply and idler clearances and cap removal with wiring in place. |
+| **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×18 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |
+| **HOLD** | `psu-mount/kevin-psu-rear-panel.stl` | Thin panel and counterbore floors. | Check cover seating, all holes, stock screw-bore webs and removal around IEC wiring. |
+| **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | Check layer direction, lug holes and root strength. | Confirm camera, cable, spool and bed clearances throughout travel. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Check bridges, pad, screw bores and nut slots. | Fit the chain base, verify fastener engagement and check belt tracking. |
+| **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
+
+## References, personal copies and CAD
+
+| Status | File or scope | Required review |
+|---|---|---|
+| **HOLD** | `eva-fbs-9mm/reference/plate.stl` | Source in assembly coordinates. Verify revision, units, duct and carriage interfaces. |
+| **HOLD** | `eva-fbs-9mm/reference/left.stl` | Source only. Verify left clip geometry, interference and placement. |
+| **HOLD** | `eva-fbs-9mm/reference/right.stl` | Source only. Verify right clip geometry, interference and placement. |
+| **HOLD** | `psu-mount/ratrig-y_idler.stl` | Original reference only. Check actual idler, frame datums and fastener access. |
+| **HOLD** | `psu-mount/kevin-uhp350-reinforced.sc` | Source for both brackets and the upper pocket sample. Verify all four seats with hardware and covers. |
+| **HOLD** | `y-chain/kevin-y-chain.sc` | Assembly reference only. Confirm actual link count, end fittings, full Y travel and wire bends. [Rear lid access is an accepted tradeoff](y-chain/). |
+| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 26 snapshot. Check each part in its own revision before using its geometry. |
+| **HOLD** | Personal recessed F-mark cap | Separate variant. Check the 0.8 mm recess and bridge, remaining face thickness and every standard cap interface. |
+| **HOLD** | All personal assembly packages and every component, alternate, derived file or duplicate | Check each against its own physical counterpart. Do not inherit approval from any other revision. |
+
+## Required evidence for each design
+
+1. Identify the exact file, revision, material, printer, nozzle, profile, real hardware dimensions
+   and mating parts. Record prior failures and the proposed correction.
+2. Inspect actual layers for unsupported starts, bridges, sag into pockets, wall continuity, warp,
+   first-layer spread, layer strength, hole size and any trapped support. Estimate time and material.
+3. Before committing to a whole part, validate representative tight features in their actual orientation
+   with the same local walls, roofs and obstructions. Measure the result. Demonstrate insertion by
+   hand, alignment, retention, screw engagement and removal. A loose nut in an empty CAD cavity is
+   insufficient. If it fails, stop and record where.
+4. Demonstrate full assembly and disassembly in sequence with the intended tools, components and
+   wiring. Check reach, visibility, fastener length, service access, full travel, heat, vibration and
+   sustained loads where applicable. Record the physical result for that exact revision.
+5. Keep the hold until the evidence is reviewed and the individual part is explicitly released.
+   No script or slicer clears a hold. Record sample fit separately from full assembly results.
+
+Run `python3 tools/print_hold.py` from the repository root to check the labels without rebuilding
+anything. The custom binary STLs also carry a warning in their headers. Most slicers do not display
+STL headers. The four original source meshes keep their supplied headers. This register applies even
+if a file is copied or renamed or its metadata is lost.

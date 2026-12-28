@@ -17,6 +17,9 @@ gantry from the bed extrusion's side, Y forward, Z up). The print file is in Dan
 usage: build.py outdir x_motor_cage-9mm-dan-cernogorsky.stl
 """
 import sys, pickle, numpy as np, trimesh
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from print_hold import export_held
 from manifold3d import Manifold, Mesh
 SEG=64
 # ---- where Dan's file sits on the machine: file (x, y, z) -> case (PLACE_T[0] - x, z + PLACE_T[1], y + PLACE_T[2]).
@@ -51,8 +54,8 @@ t=T(cage); d=T(dan)
 print('cage: watertight %s, bodies %d, %.1f cm3 (Dan\'s: %.1f), case-frame bounds %s'%(t.is_watertight,len(t.split(only_watertight=False)),t.volume/1000,d.volume/1000,np.round(t.bounds,2).tolist()))
 print('  added by the pad %.1f mm3, taken by the holes and slots %.1f mm3'%((cage-dan).volume(),(dan-cage).volume()))
 assert t.is_watertight and len(t.split(only_watertight=False))==1
-t.export(f'{out}/assembled-x-motor-cage.stl')
+export_held(t, Path(out) / 'assembled-x-motor-cage.stl')
 BACK=np.linalg.inv(np.vstack([TO_CASE,[0,0,0,1]]))[:3]                # into Dan's file frame again: rear face down
-p=T(cage.transform(BACK)); p.apply_translation(-p.bounds[0]); p.export(f'{out}/kevin-x-motor-cage-9mm.stl')
+p=T(cage.transform(BACK)); p.apply_translation(-p.bounds[0]); export_held(p, Path(out) / 'kevin-x-motor-cage-9mm.stl')
 print('  as printed %s mm, rear face on the bed'%np.round(p.extents,1).tolist())
 pickle.dump(dict(SCREW_X=SCREW_X,SCREW_Y=SCREW_Y,HOLE_D=HOLE_D,HOLE_Z0=HOLE_Z0,NUT_W=NUT_W,NUT_Z=NUT_Z,NUT_Y1=NUT_Y1,REAR_Y=REAR_Y,DECK_Z=DECK_Z,PAD_Y=PAD_Y,PLACE_T=PLACE_T),open(f'{out}/ref.pkl','wb'))

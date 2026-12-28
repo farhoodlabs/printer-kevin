@@ -1,18 +1,24 @@
 # Screen plate for the front case
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../README.md)
+
 The back plate of kevin's Waveshare 4.3" DSI screen. With the screen and its front frame it closes the open front
 of the [front case](../front-case/), leaning back 25° between the case's two side walls. **Unprinted.** Checked in
 the model only.
 
 | File | What |
 |---|---|
-| `kevin-screen-plate.stl` | The plate, as it prints (screen side on the bed), 123.3 × 70.6 × 16.6 mm |
+| **HOLD** `kevin-screen-plate.stl` | The plate, proposed orientation (screen side on the bed), 123.3 × 70.6 × 16.6 mm |
 | `preview.png` | The plate from both sides, and the plate, screen and front frame in front of the case |
 | `build.py` | Draws it: `build.py outdir` (needs `manifold3d`, `shapely`, `trimesh`) |
 
 ![preview](preview.png)
 
-## How it goes together
+## Proposed assembly to validate
 
 - The screen's four standoffs screw to the plate from behind (4 × M2.5×6, heads recessed). The upper two are
   reached through two 5.8 mm holes in the wedge.
@@ -30,8 +36,8 @@ the model only.
 - A notch each side of the window: one round the DSI connector, one where jumper plugs stand on the first pins
   of the Pi's GPIO header.
 - A wedge along the top edge, on the back. Its top is in the plane of the front frame's top face and comes down
-  to the lid's top 29 mm behind the frame's face; the lid's top stops against it. It prints as a ramp on the
-  plate's back, no supports.
+  to the lid's top 29 mm behind the frame's face; the lid's top stops against it. The proposed unsupported ramp on the
+  back still needs validation.
 - The lower back edge is cut level, 1.4 mm above the extrusions' underside, over a 1.1 mm skin of the case's
   floor.
 
@@ -46,6 +52,15 @@ the model only.
 | Front | the case's foot, under the frame, is 0.6 mm behind the Y idler's face and 23.4 mm in front of where the case's front wall was |
 | Beside the Y idler | the frame is 6.5 mm from it, behind the case's side wall |
 | Beside the head of the idler's upper M6 bolt | 0.5 mm (the plate's edge) |
+
+## Y-chain clearance
+
+With the **25° case mount** at modeled Y185, the moving bed bracket is 2.73 mm
+from the back plate and 7.68 mm from the 123 mm wide Waveshare bezel. The end fitting
+stays over 13 mm from the plate and the links over 28 mm at valid sampled positions.
+The [travel check](../../tools/checks/results/2026-12-28-y-chain.txt) assumes Y90
+at the bed centre. Verify the actual home offset and wire slack. These measurements
+do not cover the earlier 45° screen mount.
 
 ## The DSI ribbon
 

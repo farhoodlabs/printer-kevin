@@ -1,4 +1,6 @@
-"""Can a hex nut be pushed into each of the front case bottom's fifteen nut seats, and does the seat still hold it?
+"""Historical check for 37947a3 (2026-12-26). Use the matching assembly and builds.
+
+Can a hex nut be pushed into each of the front case bottom's fifteen nut seats, and does the seat still hold it?
 usage: front_case_nuts.py front-case-build [older-assembled-bottom.stl]
 The seats are the ones build.py cut (ref.pkl): three for the lid, four for the screen, four for the Pi (M2.5: 5.0 across
 flats, 2.0 thick) and four for the relay (M3: 5.5 across flats, 2.4 thick). For each one:

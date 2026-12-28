@@ -1,10 +1,16 @@
 # kevin in SolidCraft
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** This is the December 26 assembly snapshot.
+> It predates the revised cases, UHP arms and cap, and installed Y chain. Its part descriptions
+> and exports apply to that revision only. Use the [part register](../parts/README.md) for
+> the current individual designs, print reports and outstanding checks.
+
 `kevin-printer.sc` is the whole machine as one SolidCraft design: Squirrelbrain's
 V-Minion with kevin's differences, the third-party parts kevin carries, Mean Well's model of the power supply, and
 the parts drawn in this repository, each where it sits on the machine.
 
-It is used to look at a part on the machine, to measure against the real neighbours, and to export print files.
+Use it to inspect historical geometry. The current personal assembly is separate.
 
 ## Frame
 
@@ -55,7 +61,7 @@ groove-mount collar for the Dragon (hidden).
 ## Print files
 
 Eight of the nine parts are the Python scripts' meshes turned into solids: closed and the right size, but faceted
-and without features. The scripts in `parts/` are their source. `riser-camera-mount` alone is drawn in the design,
+and without features. Their source is in the December 26 revision at `37947a3`. `riser-camera-mount` alone is drawn in the design,
 and its script draws the same shape.
 
 [`export-stls.ts`](export-stls.ts) exports all nine, each lying on the face it prints on. SolidCraft does not keep

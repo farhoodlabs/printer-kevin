@@ -1,10 +1,85 @@
 # Running notes
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../parts/README.md)
+
 The working log for kevin, oldest decisions first within each section. It was kept as `docs/kevin.md` in
 [farhoodliquor/printers](https://git.farh.net/farhoodliquor/printers) and copied here on 2026-12-25. Where an entry
 and the README disagree, the README is the newer. "printer-configs #NN" means a pull request in
 [farhoodliquor/printer-configs](https://git.farh.net/farhoodliquor/printer-configs). File names such as
 `printer-kevin.cfg` are in that repository; `parts/kevin/...` paths are in `printers`.
+
+## 2026-12-28
+
+- **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
+  is the current design. The PSU carries no camera hardware. Earlier camera options are historical.
+
+- **[Case print history](../parts/README.md#case-print-history).** The owner has all four case
+  pieces. The rear lid is the earlier one with marks at the filled vents. The corrected
+  revision remains unprinted. Physical assembly checks remain open.
+- **[Power supply](../parts/README.md#psu-print-history).** Both reinforced arms are printed.
+  Any new arm print is a reprint. Changes to the cap pilots would create a new front arm
+  revision. The owner started the one-piece cap with the recessed mark. A stop was advised.
+  The outcome is unknown. Review both sides of the [cap joint](../parts/psu-mount/#cap-fastening-hold)
+  before choosing fasteners or another print.
+- **Frame check.** The printed front lid lacks the December 26 clearance at the corner plate (#28).
+  The printed base also clashes with the idler on the earlier installation path (#67).
+  [Full test](../tools/checks/results/2026-12-28-case-on-frame.txt).
+
+## 2026-12-27
+
+- **SKR 2 base trial.** The [four wider posts](../parts/rear-case/#skr-2-post-sample) have raised
+  washers, flush entries and flat stops for thin M3 square nuts. A two-layer bridge replaced a
+  circular perimeter that started over the empty slot. The one-post sample still needs a physical
+  fit test. A subsequent [rear-base revision](../parts/rear-case/#lid-nut-seats-in-the-rear-bottom)
+  replaces the four lid nut slots with stepped square seats. The lid stays unchanged.
+
+- **DC routing plan.** Both cases will receive 24 V. The Pi's 24 V to 5 V buck converter will
+  go inside the front case. The rear SKR 2 gets 24 V only. The converter mount is deferred.
+  [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25) tracks the cable paths.
+
+- **All parts on print hold.** The owner reported about ten hours of wasted printing. Both M3
+  screws and nuts failed to fit the printed [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
+  The [rear case](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) had a separate nut
+  insertion problem. All earlier print recommendations are withdrawn, including the
+  rear lid. See the [register](../parts/README.md) for the open tests. Earlier slice and rebuild
+  records predate the STL hold headers. No part has been cleared by these results.
+
+- **Manual power.** The owner dropped the planned relay. The front base no longer has relay posts
+  or mounting holes. This supersedes the historical relay layout and hardware notes below. The
+  existing Moonraker configuration already omits power switching.
+- **Front base, model only.** The [four Pi posts](../parts/front-case/#pi-m3-mounts) take M3×10
+  screws and side-loaded DIN 562 thin square nuts for the owner's reamed board. The base exports
+  from SolidCraft. The lid is unchanged. The [check](../tools/checks/pi_mounts.py) tests nominal
+  hardware paths. Check the real nut slots, board clearances and access under the screen support.
+
+- **EVA 3 FBS and 9 mm X belt, model only.** Kept Squirrelbrain's FBS 1.1 duct. The
+  [combined backplate and two covers](../parts/eva-fbs-9mm/) mate with the 9 mm grabber.
+  The assembly splits the belt at its two clamps. See [X1](decisions.md#x-carriage).
+- **Rear cooling revision.** [#58](https://git.farh.net/farhoodlabs/printer-kevin/issues/58)
+  supersedes the earlier lid trial. The [new base](../parts/rear-case/) carries all four upright
+  2510s, four honeycombs and the SKR 2 shifted 12 mm toward the cross piece. The yellow lid
+  clears the black panel. Both flat faces stay on the bed. Cooling and hardware fit remain open.
+- **4010 lid hardware.** Both [exhaust grilles](../parts/rear-case/#lid-exhaust) now carry
+  recessed hex seats, with four socket screws per fan installed from inside. This supersedes
+  the earlier countersunk fan hardware. The closest modeled gap at the Pi is 5.1 mm.
+  [#59](https://git.farh.net/farhoodlabs/printer-kevin/issues/59) tracks hardware and wiring checks.
+- **UHP-350 mount, model only.** The [current files](../parts/psu-mount/) replace the solid-cap
+  version below. Both brackets have a 4 × 4 mm diagonal below the sensor lane and filleted rib roots.
+  The PSU runs from Y −129 to 91, Z 2.1 to 64.1. The hollow cap lines up with the Y idler at both ends
+  of its 66.5 mm height, with 15 mm between them. Two M3×18 screws enter from the front.
+  Four M3×8 screws secure the supply to thin square nuts. The [upper seat sample](../parts/psu-mount/#square-nut-sample)
+  isolates the fit check for #51. Each centred nut clears its cover by 0.25 mm in CAD.
+- **Access and finish.** The front cap now comes off as one unit. Moving it forward 25 mm
+  opens four terminal paths. The rear panel and cap sides remain plain yellow. The public standard face has no logo. The owner's build uses
+  the Farhood Labs F-side SVG recessed 0.8 mm in the single-colour bed face. The separate camera version
+  was retired on December 28. See [P15–P19](decisions.md#power-supply-mount).
+- **Checks.** The earlier 22-file rebuild predates the one-piece cap. The rear cover, IEC support and plain
+  panel fit the model. The original cover has 0.4 mm of plastic across both screw bores.
+  [Rebuild and fit results](../tools/checks/README.md#results).
 
 ## 2026-12-25
 
@@ -44,8 +119,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   load"). It hung a screen that stands 68 mm out on a 14 mm bar with one row of three screws. Now four ribs fill the
   wedge between the case and the plate, and the seat runs down the case's sloped foot and under its floor, with
   three more screws through the floor. The front case gets a fourth frame screw, in the bed extrusion's upper slot.
-- **Power into the front case** (the owner): an oval hole through the floor at the front corner by the bed
-  extrusion, for 24 V and 5 V feeds in heavy silicone, with a tie-down behind it.
+- **Power into the front case.** An oval hole through the floor at the front corner by the bed
+  extrusion, with a tie-down behind it. The two-voltage feed plan was superseded on 2026-12-27.
 - **Lid screw posts made solid** (the owner: "posts for screws sticking off in to neverland with almost no meat and
   a nut insert slot"). In both cases the slim round posts are now 13 mm blocks on the walls, or a column from the
   floor where the bottom half's wall stops at the seam; relay and board posts are 10 mm square.
@@ -73,7 +148,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   its M8×30, and keeps the same hinge for the 3DO camera's housing or the C920 adapter. The cable is zip-tied to
   the arm and goes under the front case to the baffle. (It had two pegs to wrap the spare cable round for an
   hour; the owner dropped them.) Unprinted. The power supply's front cap can hold the camera instead, see below.
-- **Power supply mount** (the owner, 2026-12-26: it hangs really low). `parts/psu-mount/` has two end brackets
+- **Earlier power supply mount** (2026-12-26, superseded on 2026-12-27). That design had two end brackets
   that hold the UHP-350 15 mm further from the Y axis and 15 mm higher than Aldoale's supports do, on the same
   M6 and M3 screws. The supply's underside goes from 10 mm below the extrusions' underside to 5 mm above it. The
   front cap is Rat Rig's Y idler itself (the owner: "the exact same shape"), solid: logo, every screw hole, the
@@ -87,7 +162,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   17 mm tall: pivot 58 mm in front of the idler's face, 14 mm above the bed, 69 mm to the supply's side of the
   bed's centre line, looking straight back. Where the accelerometer sits and how far down it hangs is not known
   to me. Unprinted.
-- **Rear view and his back cover** (the owner, 2026-12-26). Aldoale's back cover and side door were placed on the
+- **Earlier rear fit** (2026-12-26, superseded on 2026-12-27). Aldoale's back cover and side door were placed on the
   new rear bracket in the model: they go on, and the cover ends 5 mm short of the Y motor cage's rear end. His
   files are exported pulled apart along the supply (cover and door 43.8 mm, front cover 100 mm);
   `tools/checks/psu_back_cover.py` holds the numbers. His IEC support would not download and is unseen.

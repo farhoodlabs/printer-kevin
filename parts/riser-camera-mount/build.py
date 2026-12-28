@@ -35,6 +35,9 @@ Prints lying on the face that goes against the riser, lugs up.
 usage: build.py outdir
 """
 import sys, pickle, numpy as np, trimesh
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from print_hold import export_held
 from manifold3d import Manifold, Mesh, CrossSection
 SEG=96
 # ---- the riser
@@ -91,9 +94,9 @@ t=T(part)
 print('mount: watertight %s, bodies %d, %.2f cm3 (%.0f g of PETG at 1.27), case-frame bounds %s'%(t.is_watertight,len(t.split(only_watertight=False)),t.volume/1000,t.volume/1000*1.27,np.round(t.bounds,2).tolist()))
 print('  %.1f long; lugs at Z %s and %s; M6 at X %.1f, Z %s; axis at X %.1f, Y %.1f; window X %.2f..%.2f, Y %.2f..%.2f; %.2f mm short of a spool\'s flange'%(LEN,np.round(LUG_Z[0],1).tolist(),np.round(LUG_Z[1],1).tolist(),SLOT_X,np.round(M6_Z,1).tolist(),AXIS_X,AXIS_Y,WIN_X[0],WIN_X[1],WIN_Y[0],WIN_Y[1],SPOOL_Y-t.bounds[1][1]))
 assert t.is_watertight and len(t.split(only_watertight=False))==1
-out=sys.argv[1]; t.export(f'{out}/assembled-riser-camera-mount.stl')
+out=sys.argv[1]; export_held(t, Path(out) / 'assembled-riser-camera-mount.stl')
 # as printed: the riser's face on the bed (case Y up), long way along x
-p=T(part.rotate([90,0,0]).rotate([0,0,90])); p.apply_translation(-p.bounds[0]); p.export(f'{out}/kevin-riser-camera-mount.stl')
+p=T(part.rotate([90,0,0]).rotate([0,0,90])); p.apply_translation(-p.bounds[0]); export_held(p, Path(out) / 'kevin-riser-camera-mount.stl')
 print('  as printed %s mm, the face that goes against the riser on the bed'%np.round(p.extents,1).tolist())
 pickle.dump(dict(SLOT_X=SLOT_X,FACE_Y=FACE_Y,RISER_X0=RISER_X0,Z0=Z0,GAP=GAP,LUG_T=LUG_T,PLATE_W=PLATE_W,PLATE_X=PLATE_X,PIVOT_D=PIVOT_D,CBORE_D=CBORE_D,CBORE_DEPTH=CBORE_DEPTH,
                  WIN_W=WIN_W,WIN_H=WIN_H,WIN_X=WIN_X,WIN_Y=WIN_Y,PLATE_T=PLATE_T,AXIS_X=AXIS_X,AXIS_Y=AXIS_Y,LUG_R=LUG_R,LUG_TOP=LUG_TOP,M6_D=M6_D,M6_Z=M6_Z,LUG_Z=LUG_Z,LEN=LEN,

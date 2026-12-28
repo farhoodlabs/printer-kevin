@@ -1,13 +1,19 @@
 # kevin
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](parts/README.md)
+
 kevin is a RatRig V-Minion, black and yellow, carrying most of Squirrelbrain's V-Minion mods and a growing set of
-its own parts. This repository holds what is known about the build and the printable parts drawn for it.
+its own parts. This repository holds what is known about the build and unvalidated designs for it.
 
 - **What is fitted**, with part numbers and the numbers it runs at: this page.
 - **How it got there**, incidents and measurements: [`docs/notes.md`](docs/notes.md), the running log.
 - **The frame, measured**: [`docs/frame-geometry.md`](docs/frame-geometry.md), for anyone drawing parts that bolt
   to a V-Minion with these mods.
-- **Parts drawn for kevin**: [`parts/`](parts/), each with its source script, print files and a README.
+- **Parts drawn for kevin**: [`parts/`](parts/), with the hold register, design files and validation notes.
 
 The live Klipper and Moonraker configuration is in
 [farhoodliquor/printer-configs](https://git.farh.net/farhoodliquor/printer-configs) (`printer-kevin.cfg`,
@@ -15,7 +21,8 @@ The live Klipper and Moonraker configuration is in
 V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor/printers) under
 `parts/kevin/v-minion/`.
 
-State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
+Build notes and part revisions through 2026-12-28. The owner has printed [both cases](parts/README.md#case-print-history)
+and [both PSU arms](parts/README.md#psu-print-history). The recessed cap print was started. A stop was advised pending [fastener review](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
 
 ## The machine
 
@@ -25,7 +32,7 @@ State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
 | Frame | 3060 extrusion: 270 mm under the bed, a 115 mm cross piece, a 345 mm column |
 | Travel in the config | X −4 to 180, Y −6 to 185, Z −1 to 180 mm |
 | Z drive | Squirrelbrain's belted Z ("Z Drive V2"), 80:16 reduction, 8 mm of travel per motor turn |
-| Cable chains | Squirrelbrain's Z and X drag chains, and his Y-axis drag chain (3-hole version) on 6d6178's fixed frame mount |
+| Cable chains | Squirrelbrain's Z and X drag chains and [three-hole Y chain](parts/y-chain/) on 6d6178's fixed frame mount. The installed link count and rear travel need confirmation. |
 | Toolhead | EVA 3 with Squirrelbrain's front-fixed hotend mod (FBS/Narrow), Orbiter 2 extruder, two 5015 part-cooling blowers |
 | Hotend | Trianglelab CHC V6 with an ATC Semitec 104NT thermistor, 0.4 mm nozzle. A Phaetus Dragon HF is planned |
 | Probe | BLTouch, also the Z endstop |
@@ -72,8 +79,9 @@ State on 2026-12-25. "Planned" and "unprinted" mean exactly that.
 | Link | The Pi's UART to the SKR 2's TFT header (USART1) at 500,000 baud, three twisted wires |
 | Bootloader | Katapult on the same UART and baud, so the board is updated from the host with no power cycle |
 | Screen | Waveshare 4.3" DSI, 800 × 480, capacitive touch, running KlipperScreen |
-| Supply | 24 V, a Mean Well UHP-350 going by the support it sits in (Aldoale's slim support). The bed alone draws 7.5 A |
-| Power relay | None at present. A 10 A relay module on the 24 V side is planned, in the front case |
+| Supply | Mean Well UHP-350-24 on 120 VAC. The bed alone draws 7.5 A at 24 V. |
+| Planned DC feeds | Both cases receive 24 V. A buck converter inside the [front case](parts/front-case/) supplies 5 V to the Pi. The [rear case](parts/rear-case/) takes 24 V for the SKR 2. The converter mount and [cable routes](https://git.farh.net/farhoodlabs/printer-kevin/issues/25) are pending. |
+| Power control | Manual. No power relay or Moonraker power device. |
 
 ### What plugs in where on the SKR 2
 
@@ -132,19 +140,21 @@ With the current hotend the filament's flow limit, not these numbers, sets the s
 
 ## The mods, and whose they are
 
+All listed parts are on **HOLD** for printing. Links document provenance only.
+
 | Part | By | Where | Licence |
 |---|---|---|---|
 | V-Minion | Rat Rig | [github.com/Rat-Rig/V-Minion](https://github.com/Rat-Rig/V-Minion) | CC BY-NC-SA 4.0 |
 | Belted Z (Z Drive V2), Z and X drag chains | Squirrelbrain | [Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods) (whole machine), [134083](https://www.printables.com/model/134083-ratrig-v-minion-belted-z-assembly-mod) (first belted Z) | see the pages |
-| Y-axis drag chain, 3-hole version | Squirrelbrain | [Printables 155232](https://www.printables.com/model/155232) | see the page |
+| Y-axis drag chain, 3-hole version | Squirrelbrain | [Printables 155232](https://www.printables.com/model/155232) | CC BY-SA |
 | Fixed frame mount for that Y chain. His frame mount runs into the 3030 corner bracket; this one clears it | 6d6178 | [Printables 445573](https://www.printables.com/model/445573-fixed-y-chain-frame-mount-for-squirrelbrain-v-mini) | CC BY-SA |
 | Electronics enclosure and its Pi mounts | Squirrelbrain | [Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure) | CC BY-NC-SA 4.0 |
 | EVA 3 FBS/Narrow, front fixed: the hotend is held from the front of the toolhead, not through its sides | Squirrelbrain | [Printables 301153](https://www.printables.com/model/301153-eva-3_fbsnarrow-front-fixed-mod) | CC BY-NC-SA |
 | Spool holder, front mounted: two M6 screws into 3030 T-nuts, spools up to 76 mm wide, leaves the side of the extrusion free for the belted Z | DJ_Designs | [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA |
-| Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. kevin keeps its four covers; its two supports are replaced by `parts/psu-mount/`. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
+| Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. The current trial retains the original back cover and IEC support. See `parts/psu-mount/`. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
 | Filament guide for the top of the belted Z: an arm on the Z cap with an M10 push-fit for the filament tube | Marcin Miszewski | [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC |
 | Neopixel holder that sits inside a 3030 slot | andre2000 | [Printables 343959](https://www.printables.com/model/343959-3030-extrusion-neopixel-inline-holder) | CC BY-SA |
-| PanzerObserver housing for an OV5640 strip camera (tray and cover; his mount for the X motor cage is replaced by `parts/riser-camera-mount/`). **Not fitted yet** | Biny, after Slidr | [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain |
+| PanzerObserver housing for an OV5640 strip camera (tray and cover; his mount for the X motor cage is replaced by `parts/riser-camera-mount/`). **Selected for this build. Fit unverified.** | Biny, after Slidr | [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain |
 | Light diffuser for a 3030 slot, printed in clear filament | Biny | [Printables 294993](https://www.printables.com/model/294993-3030-slot-light-difuser) | CC BY |
 
 Licences are as each page showed them on 2026-12-25 (the filament guide: 2026-12-26). The ones placed in the
@@ -162,35 +172,57 @@ running log it draws on.
 
 ## Parts in this repository
 
+**Every variant is on hold.** The [part register](parts/README.md) supersedes all prior recommendations.
+The owner reported that both M3 screws and nuts failed to fit the [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
+The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut insertion](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) is a separate issue.
+
 | Folder | What | State |
 |---|---|---|
-| [`parts/front-case/`](parts/front-case/) | A second case in Squirrelbrain's style for the corner in front of the cross piece: the Pi on four fixed posts, the relay, a 5 V exhaust fan, and the screen set into its front, leaning back 25° | Drawn, checked in the model, **unprinted** |
-| [`parts/rear-case/`](parts/rear-case/) | His rear case redrawn for the SKR 2 alone: driver row under the vent slots, three 25 mm fans behind the slots aimed at the drivers, a 40 mm fan in the lid | Bottom **printed** 2026-12-26 in an earlier form; its nut slots were redrawn after that. As it is now: checked in the model, **unprinted** |
-| [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | Drawn, checked in the model, **unprinted** |
-| [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **Fitted**; the 1.7 A test passed with one of the two on the drivers |
-| [`parts/c920-webcam-adapter/`](parts/c920-webcam-adapter/) | A GoPro-style two-finger hinge to a 1/4"-20 bolt, for a Logitech C920 or C930e. Nothing on kevin holds a GoPro-style arm since the arm on the supply's cap was removed | Drawn, **unprinted** |
-| [`parts/psu-mount/`](parts/psu-mount/) | Two end brackets that hold the UHP-350 15 mm further out and 15 mm higher than Aldoale's supports and take his front cover, back cover, IEC support and side door unchanged | Drawn, checked in the model, **unprinted** |
-| [`parts/riser-camera-mount/`](parts/riser-camera-mount/) | A strip on the Z riser's front face that holds an OV5640 strip camera upright in its PanzerObserver housing at the riser's corner nearer the bed, behind a spool on the spool holder, turning about its long axis to face the bed | Drawn, checked in the model, **unprinted** |
-| [`parts/x-motor-cage-9mm/`](parts/x-motor-cage-9mm/) | Dan Cernogorsky's X motor cage for a 9 mm belt, with the two holes and nut slots that Squirrelbrain's drag chain base bolts to | Drawn, checked in the model, **unprinted** |
-| [`cad/`](cad/) | `kevin-printer.sc`: the whole machine as one SolidCraft design, with every part above in its place, the third-party parts kevin carries and Mean Well's model of the supply; and the recipe that exports the print files from it | 90.6 MB; the design as it stood on 2026-12-26 |
-| [`tools/`](tools/) | `stepbox.py`, a small STEP reader used to measure the frame; `render.py`, the renderer for the previews; `verify.py`, which rebuilds every part and compares it with the committed file; [`checks/`](tools/checks/), the clash checks and their results | |
+| [`parts/eva-fbs-9mm/`](parts/eva-fbs-9mm/) | FBS 1.1 Cartesian backplate and two cable covers for the 9 mm X belt, retaining the twin blower duct | **HOLD — DO NOT PRINT** |
+| [`parts/front-case/`](parts/front-case/) | Front case with four M3 posts for the owner's reamed Pi, 5 V exhaust fan and recessed screen leaning back 25° | **HOLD — DO NOT PRINT** |
+| [`parts/rear-case/`](parts/rear-case/) | SKR 2 moved forward 12 mm, four upright 2510s in the raised black rear panel and a recessed 4010 exhaust mount in the lid | **HOLD — DO NOT PRINT** |
+| [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **HOLD — DO NOT PRINT** |
+| [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
+| [Z riser camera mount](parts/riser-camera-mount/) | OV5640 camera in the PanzerObserver housing beside the spool | **HOLD — DO NOT PRINT** |
+| [X motor cage](parts/x-motor-cage-9mm/) | 9 mm X belt and ZX chain base | **HOLD — DO NOT PRINT** |
+| [SolidCraft machine](cad/) | Historical 2026-12-26 assembly. Use the individual part folders for current revisions. | **HOLD — DO NOT PRINT** |
+| [`parts/psu-mount/`](parts/psu-mount/) | Reinforced UHP-350 brackets, one-piece removable front cap aligned with the Y idler across a 15 mm gap and plain rear panel | **HOLD — DO NOT PRINT** |
+| [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-y-chain.txt) | **HOLD — DO NOT PRINT** |
+| [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
 
-Every part is generated by a Python script (numpy, shapely, trimesh, manifold3d) that sits beside its print
-files, with the dimensions and where each came from at the top.
+Both [front case halves](parts/front-case/), the [rear case and three samples](parts/rear-case/#held-files)
+and [UHP-350 brackets, sample and removable cap](parts/psu-mount/) export from SolidCraft.
+Both [4010 grilles](parts/rear-case/#lid-exhaust) have 19 open cells and four recessed M3 hex nuts.
+The four M3×16 socket heads per fan face the inside of the case.
+The Pi, SKR 2 and supply use thin M3 DIN 562 square nuts in the local trial. The Pi takes M3×10 screws.
+The SKR 2 and supply take M3×8. The lid screws use three more thin M3 square nuts in the
+[front base](parts/front-case/#pi-m3-mounts) and four in the [rear base](parts/rear-case/#lid-nut-seats-in-the-rear-bottom).
+The [front case installation and lid lift](parts/front-case/#how-it-sits-on-the-frame) fail the
+frame check. The [cap joint](parts/psu-mount/#cap-fastening-hold) is unresolved.
+The [2026-12-26 machine assembly](cad/) predates the current case and PSU revisions.
+
+A full rebuild requires `solidcraft-cli`. Set `KEVIN_ASSEMBLY` to the private printer `.sc`
+to include the installed [Y-chain check](tools/checks/#y-chain).
+Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The [PSU instructions](parts/psu-mount/#regenerate) cover print orientation, assembly coordinates, preview generation and the optional recessed front mark.
 
 ### Not here
 
+- **Logos.** kevin's lid and screen carry third-party marks for personal use. The personal PSU cap has a single-colour recessed Farhood Labs mark. The public build leaves its face plain and takes a local SVG for the personal build.
+- **The screen's first mount and its front frame.** The mount on the machine now was reworked from John Harvey's
+  mount for the BTT TFT43 (Printables 1867696, CC BY-NC 4.0); `parts/screen-mount/` is drawn to replace it. The
+  front frame drawn for it is still used and is not in this repository.
+- **Parts whose licence is not known:** the original camera arm, and the DIN-rail holders.
 - **Anything about the network or accounts.** Host names, addresses and tokens stay on the host.
-- **Not added so far:** kevin's lid and screen frame with the logos on them (left out for now, the owner,
-  2026-12-25); the screen's first mount, reworked from John Harvey's mount for the BTT TFT43 (Printables 1867696),
-  which `parts/screen-mount/` is drawn to replace, and the front frame drawn for it, which is still used; the arm
-  the camera used to hang from; and the DIN-rail holders.
 
 ## Licence
 
-- This repository's own work (notes, scripts, the fan clip, the webcam adapter, the power supply mount, the screen mount): GPL-3.0, see `LICENSE`.
-- `parts/psu-mount/ratrig-y_idler.stl` is Rat Rig's Y idler, which the brackets are placed against: CC BY-NC-SA 4.0.
-  The brackets are this repository's own work.
+- The [Y-chain SolidCraft reference](parts/y-chain/) combines Squirrelbrain's three-hole carrier
+  and 6d6178's corrected foot under CC BY-SA. See the [credit and changes](parts/y-chain/#sources).
+- This repository's own work (notes, scripts, the fan clip, the riser camera mount, the power supply mount, the screen mount): GPL-3.0, see `LICENSE`.
+- The removable front cap in `parts/psu-mount/` adapts Rat Rig's Y idler
+  and carries its CC BY-NC-SA 4.0 licence. The brackets and plain rear panel are this repository's own work.
+- The [FBS reference and adapted meshes](parts/eva-fbs-9mm/#sources) carry Squirrelbrain's CC BY-NC-SA 4.0 licence.
+- The original Rat Rig Y idler in `parts/psu-mount/` is also CC BY-NC-SA 4.0.
 - `cad/kevin-printer.sc` holds other people's parts beside this repository's own. Each keeps its author's licence;
   [`cad/README.md`](cad/README.md) names every one.
 - `parts/x-motor-cage-9mm/` is a remix of Dan Cernogorsky's 9 mm X motor cage and carries its licence, CC BY-NC-SA 4.0.

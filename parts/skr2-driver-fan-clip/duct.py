@@ -3,6 +3,11 @@
 # Heatsinks (owner, 2026-12-25): 9 along X (fins run along X), 8.5 along Y, 11 tall; socket pitch about 21.7.
 import sys, numpy as np, trimesh
 from manifold3d import Manifold, CrossSection
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
+from print_hold import export_held
+
 SEG=96
 PITCH=21.7; HX,HY=4.5,4.25; CX=(-PITCH/2,PITCH/2)
 H=8.0                 # duct height, heatsink top to plate underside
@@ -51,5 +56,5 @@ for sx in(-1,1):
         part=part-box(x-M3_AF/2,y0,Z0,x+M3_AF/2,y1,Z0+M3_DEPTH)
 m=part.to_mesh(); t=trimesh.Trimesh(m.vert_properties[:,:3],m.tri_verts,process=True)
 print('watertight',t.is_watertight,'bodies',len(t.split(only_watertight=False)),'vol',round(t.volume,1),'bounds',t.bounds.round(2).tolist())
-t.export(sys.argv[1]+'/fan-duct-use.stl')
-p=t.copy(); p.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0])); p.apply_translation(-p.bounds[0]); p.export(sys.argv[1]+'/fan-duct-print.stl')
+export_held(t, sys.argv[1]+'/fan-duct-use.stl')
+p=t.copy(); p.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0])); p.apply_translation(-p.bounds[0]); export_held(p, sys.argv[1]+'/fan-duct-print.stl')

@@ -1,5 +1,10 @@
 # X motor cage for a 9 mm belt, with the chain base's mount
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** [Print and assembly checks](../README.md) are outstanding.
+
+**HOLD** [`kevin-x-motor-cage-9mm.stl`](kevin-x-motor-cage-9mm.stl)
+
 Dan Cernogorsky's 9 mm X motor cage with the two holes and two nut slots that Squirrelbrain's drag chain base
 bolts to. Drawn 2026-12-26. **Not printed: everything below was checked in the model only.**
 

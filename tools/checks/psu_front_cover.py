@@ -1,4 +1,6 @@
-"""Aldoale's front cover (Printables 298752, not in this repository) on the new front bracket: does it go on, what does it
+"""Historical check for 37947a3 (2026-12-26). Use the matching assembly and builds.
+
+Aldoale's front cover (Printables 298752, not in this repository) on the new front bracket: does it go on, what does it
 cover, where do the DC leads leave, what comes near it.
 usage: psu_front_cover.py psu-mount-build "Front cover whit logo RatRig.stl"      (or his "Front Cover.stl")
 His frame to the case frame on this mount: X = -60.5 - y, Y = 55 + z (his front support's rear end is this front

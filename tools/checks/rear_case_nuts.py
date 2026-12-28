@@ -1,4 +1,6 @@
-"""Can an M3 hex nut be pushed into each of the rear case bottom's eight nut seats, and does the seat still hold it?
+"""Historical check for 37947a3 (2026-12-26). Use the matching assembly and builds.
+
+Can an M3 hex nut be pushed into each of the rear case bottom's eight nut seats, and does the seat still hold it?
 usage: rear_case_nuts.py rear-case-build [older-build-frame-bottom.stl]
 For each seat an M3 nut (5.5 across flats, 2.4 thick) is moved in half-millimetre steps from 26 mm out to the screw's line,
 a corner leading, and the volume it shares with the BOTTOM is taken at every step. The board's four nuts are pushed along

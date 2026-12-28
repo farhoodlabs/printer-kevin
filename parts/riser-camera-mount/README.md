@@ -1,12 +1,17 @@
 # Camera mount on the Z riser
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** [Print and assembly checks](../README.md) are outstanding.
+
+**HOLD** [`kevin-riser-camera-mount.stl`](kevin-riser-camera-mount.stl)
+
 A strip that screws to the front face of the Z riser and holds an OV5640 strip camera upright, in its PanzerObserver
 housing, at the riser's corner nearer the bed. The housing turns about its own long axis to face the bed, and the whole
 thing stays behind a spool hanging on the spool holder.
 
 ![The mount on the riser, with a spool in front, from above, and as printed](preview.png)
 
-**Unprinted.** Checked in the model only.
+**Selected for this build.** Installation remains unverified. Check access with the spool and holder in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
 ## What was asked
 
@@ -18,7 +23,7 @@ bed".
 Biny's page is a remix of Slidr's PanzerObserver (public domain on his page). The camera's board lies in a tray
 (`Body_x1`) under a cover with the lens hole (`[a]_Cover_x1 OV5640 Ratrig`). Tray and cover turn together between two
 lugs, on an M3 screw through each lug and each of the cover's ears into a heat-set insert in each end of the tray. His
-mount bolts to the X motor cage. **Print his tray and cover from his page, unchanged.** This part replaces only his mount.
+mount bolts to the X motor cage. His original tray and cover are external references. This part replaces only his mount.
 
 The owner, later the same day: the spool holder is DJ_Designs'
 [front-mounted one](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted), and the LED strip is in

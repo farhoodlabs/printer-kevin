@@ -1,0 +1,16 @@
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+Continuous roof and bevel. 4 banks of 7 clear cells, 203 mm² per bank at the face.
+X29.85 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+X56.65 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+X83.45 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+X110.25 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+Fan sample matches second pocket.
+X56.65 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+SKR drop clear. Plugs to fan 9.00 mm, to head 6.00 mm.
+4010 at (110, 41.5). 19 open cells, 551 mm². Four external M3 seats, two bridge steps, M3×16 and key paths clear. Nominal tip recess 1 mm.
+Lid with exhaust clears case, fan frames, heads and board at 11 heights. Baffle detached.
+Four DIN 562 lid seats, flat stops, bearing faces and two bridge steps. Split post matches sample.
+Four lid screws and nut entries, upper baffle bores and Ø7 Y wire gauge clear.
+bottom bed contact 15292.9 mm². No isolated starts at 0.20 mm.
+top bed contact 13979.0 mm². No isolated starts at 0.20 mm.
+PRINT HOLD. Check actual fans, pockets, board, wires, full removal and cooling.

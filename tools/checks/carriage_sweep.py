@@ -1,4 +1,4 @@
-"""The bed, its carriage, their screws and the belt mount, swept through the whole Y travel against every part drawn for kevin.
+"""The bed, its carriage, their screws and the belt mount, swept through the whole Y travel against the cases, screen and UHP assembly.
 usage: carriage_sweep.py out [bezel-frame.stl]
 `out` is the folder tools/verify.py built into. The moving parts are tools/checks/travel.py; this needs nothing from outside.
 bezel-frame.stl is the screen's printed front frame, which is not in this repository: without it the frame is skipped, and
@@ -25,6 +25,8 @@ if bez:
 fixed+=[('rear case bottom',rear('rear-case-build/build-frame-bottom.stl')),('rear case lid',rear('rear-case-build/build-frame-top.stl')),
         ('supply bracket, front',L('psu-mount-build/assembled-bracket-front.stl')),
         ('supply bracket, rear',L('psu-mount-build/assembled-bracket-rear.stl')),('supply (stand-in)',L('psu-mount-build/ref-psu.stl'))]
+for name in ('front-cap', 'rear-panel'):
+    fixed.append((name, L('psu-mount-build/assembled-'+name+'.stl')))
 MOVE=('bed','carriage','belt')
 sw=tv.swept(groups=MOVE); sw2=tv.swept(tv.HOME-tv.OVER,tv.FWD+tv.OVER,groups=MOVE); pr=tv.swept(groups=('print',)); pr2=tv.swept(tv.HOME-tv.OVER,tv.FWD+tv.OVER,groups=('print',)); asdrawn={n:m for n,g,m in tv.parts()}
 print('firmware Y %.0f to %.0f; bed plate front edge at Y %.1f at most, carriage plate front at %.1f, the M4 nearest the front case at X %.0f Y %.1f'%(tv.Y_MIN,tv.Y_MAX,tv.BED[4]+tv.FWD,tv.M4[1][1]+5+tv.FWD,tv.M4[0][0],tv.M4[0][1]+tv.FWD))

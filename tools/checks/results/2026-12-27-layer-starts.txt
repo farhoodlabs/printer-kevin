@@ -1,0 +1,25 @@
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+Ideal sections only, 0.20 mm layers. Zero starts gives no release.
+HOLD c920-gopro-adapter.stl: 0 isolated starts
+HOLD kevin-camera-arm.stl: 0 isolated starts
+HOLD kevin-fbs-9mm-backplate.stl: 0 isolated starts
+HOLD kevin-fbs-9mm-panel-left.stl: 0 isolated starts
+HOLD kevin-fbs-9mm-panel-right.stl: 0 isolated starts
+HOLD kevin-front-case-bottom.stl: 0 isolated starts
+HOLD kevin-front-case-top.stl: 0 isolated starts
+HOLD kevin-psu-bracket-front.stl: 0 isolated starts
+HOLD kevin-psu-bracket-rear.stl: 0 isolated starts
+HOLD kevin-psu-cap-camera-arm.stl: 0 isolated starts
+HOLD kevin-psu-front-cap-camera.stl: 0 isolated starts
+HOLD kevin-psu-front-cap.stl: 0 isolated starts
+HOLD kevin-psu-front-panel.stl: 0 isolated starts
+HOLD kevin-psu-nut-sample.stl: 0 isolated starts
+HOLD kevin-psu-rear-panel.stl: 0 isolated starts
+HOLD kevin-2510-pocket-sample.stl: 0 isolated starts
+HOLD kevin-rear-case-bottom.stl: 0 isolated starts
+HOLD kevin-rear-case-top.stl: 0 isolated starts
+HOLD kevin-rear-lid-nut-sample.stl: 0 isolated starts
+HOLD kevin-skr2-post-sample.stl: 0 isolated starts
+HOLD kevin-screen-plate.stl: 0 isolated starts
+HOLD skr2-fan-clip.stl: 0 isolated starts
+HOLD skr2-fan-duct.stl: 0 isolated starts

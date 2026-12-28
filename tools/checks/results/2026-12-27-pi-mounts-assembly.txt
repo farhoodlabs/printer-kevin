@@ -1,0 +1,10 @@
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+All four tilted screen nut paths and screw shanks clear
+Continuous 4 mm floor at all four former relay mounts
+24 V floor entry to tie-down clear with two Ø4.5 mm gauges and a trial 9 mm bend
+Pi (19.1, 42)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+Pi (77.1, 42)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+Pi (19.1, 91)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+Pi (77.1, 91)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+All four Pi seats match the rear split-post nut cavity and both roof steps.
+Model only. Actual holes, bridge sag, hardware tolerances and hand access unverified.

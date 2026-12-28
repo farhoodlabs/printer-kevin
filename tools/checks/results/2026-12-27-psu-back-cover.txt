@@ -1,0 +1,14 @@
+Rear cover Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+Rear cover Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+back cover bounds [-113.85, -199.6, -1.0, -72.05, -103.0, 67.2]
+plain rear panel bounds [-113.85, -190.6, -1.0, -111.15, -129.0, 67.2]
+IEC support bounds [-113.85, -204.5, -1.0, -72.05, -199.6, 67.2]
+original door bounds [-114.35, -190.6, -1.0, -111.15, -129.0, 67.2]
+No assembly clashes. Plain panel pulls clear to 38 mm.
+Ø3 probe at Z=18.1, stock cover web 2.823 mm³, Y=-144.00..-143.60
+Ø3 probe at Z=48.1, stock cover web 2.823 mm³, Y=-144.00..-143.60
+Cover vs supply / plate grown 0.2 mm: 235.39 / 70.82 mm³
+Cover vs supply / plate grown 0.5 mm: 1147.47 / 222.23 mm³
+Cover vs supply / plate grown 1.0 mm: 2777.91 / 503.57 mm³
+Cover ends 16.4 mm ahead of the rear of the Y motor cage.
+PRINT HOLD - geometry checks only. No part is cleared for printing.

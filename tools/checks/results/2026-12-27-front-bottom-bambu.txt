@@ -1,0 +1,22 @@
+Front bottom #62    13 mm Pi feet    HOLD pending full assembly
+kevin-front-case-bottom.stl    SHA-256 4fdc82310e6d9709c2bedac348723b093704736afa34e09c9ba2dffb62fefcad
+Bambu Studio 02.09.02.65, 0.4 mm nozzle, 0.20 mm Standard including first layer
+Generic PETG, textured PEI, supports off, floor down. XY in model coordinates.
+Each entry records extrusion order in the sliced full base. Neither slice reported warnings.
+A1 mini    4 h 03 min 01 s, 92.63 g, 300 layers
+XY 19.1,42 mm. Two opposed spans along X at layer 66, Y at 67. Round opening at 68.
+XY 19.1,91 mm. Two opposed spans along X at layer 66, Y at 67. Round opening at 68.
+XY 77.1,42 mm. Two opposed spans along Y at layer 66, X at 67. Round opening at 68.
+XY 77.1,91 mm. Two opposed spans along X at layer 66, Y at 67. Round opening at 68.
+XY 128,33.5 mm. Two opposed spans along Y at layer 125, X at 126. Round opening at 127.
+XY 7.25,56 mm. Two opposed spans along Y at layer 265, X at 266. Round opening at 267.
+XY 117.5,13.25 mm. Two opposed spans along X at layer 265, Y at 266. Round opening at 267.
+
+P1S    3 h 10 min 35 s, 92.63 g, 300 layers
+XY 19.1,42 mm. Two opposed spans along X at layer 66, Y at 67. Round opening at 68.
+XY 19.1,91 mm. Two opposed spans along X at layer 66, Y at 67. Round opening at 68.
+XY 77.1,42 mm. Two opposed spans along Y at layer 66, X at 67. Round opening at 68.
+XY 77.1,91 mm. Two opposed spans along X at layer 66, Y at 67. Round opening at 68.
+XY 128,33.5 mm. Two opposed spans along Y at layer 125, X at 126. Round opening at 127.
+XY 7.25,56 mm. Two opposed spans along Y at layer 265, X at 266. Round opening at 267.
+XY 117.5,13.25 mm. Two opposed spans along X at layer 265, Y at 266. Round opening at 267.

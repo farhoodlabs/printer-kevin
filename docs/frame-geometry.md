@@ -1,13 +1,33 @@
 # The frame, measured
 
+> [!CAUTION]
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> Extensive printability and hands-on assembly validation are outstanding. This overrides all
+> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
+> [Individual holds and required tests](../parts/README.md)
+
 For drawing parts that bolt to a V-Minion built with Squirrelbrain's mods. Everything here was read from his full
 machine model, "RatRig_V-Minion with SB Mods 301223.step"
 ([Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods)), which has his Z
 Drive V2 and the Z and X drag chains, as kevin does. `tools/stepbox.py` reads the position and corner points of
 every part in a STEP assembly without a CAD kernel; that is how these were taken.
 
-Not in that model, so not covered: kevin's Y drag chain (Squirrelbrain's Y-axis chain on 6d6178's fixed frame
-mount, Printables 155232 and 445573) and its spool holder (DJ_Designs' front-mounted one, Printables 548546).
+The source STEP omits the Y carrier and DJ_Designs' front spool holder (Printables 548546).
+Kevin's SolidCraft assembly includes both as separate references.
+
+## Y drag chain
+
+The [three-hole assembly](../parts/y-chain/) uses the corrected 6d6178 foot, with its M6 axis at
+X66.967, Y−14.976 on the crossmember top at Z59.951. The bed bracket seats under `sub_plate` at
+Z75.951. Its M3 axes at X11.788, Y−12.627 and −1.447 are 11.180 mm apart in the saved pose.
+These are aligned SolidCraft coordinates. The cases use a nominal Z60 top, leaving 0.049 mm
+of overlap under the foot. The owner [accepted the obstruction to a straight lid lift](decisions.md#rear-lid-access-2026-12-28)
+to keep the footprint small.
+
+The [travel check](../tools/checks/results/2026-12-28-y-chain.txt) keeps the moving bracket
+39.21 mm from either PSU arm at closest approach. Ten links from the STEP cannot span the
+estimated rear limit with the last link straight. Actual count, travel datum and cable route
+remain open. The belt below has a separate path.
 
 ## The three extrusions
 
@@ -20,6 +40,17 @@ All 3060, 30 mm wide and 60 mm tall, undersides level.
 | Column | 345 mm tall | Stands in line with the cross piece, at its outer end |
 
 Slot centres are 15 and 45 mm above the underside.
+
+### Y belt beside the PSU
+
+The `Belt 650mm 9mm` body in the aligned assembly spans X −45.7 to −36.7 mm in the
+bracket frame. Its lower run is 0.63 mm thick in the model. Relative to the bed
+extrusion underside, the bottom of the run is Z51.775 at Y69.5 and Z51.842 at Y−114.5.
+The two modeled Ø10 mm upper M6 heads reach Z50. See the [recorded gaps](../tools/checks/results/2026-12-27-psu-mount.txt).
+
+Issue #26 stays open. The earlier check envelope starts at Z49.4, which overlaps both
+heads by 0.6 mm vertically. Its original allowance is undocumented. The actual belt profile
+and minimum gap during carriage travel have not been measured.
 
 ## The two corners beside the cross piece
 
@@ -97,5 +128,12 @@ these notes and every check stopped the block at the idler's rear face, Y 80, wh
 - A 16 mm slot in the lid's cross-piece wall, 47.5 to 63.5 mm out, with an 8 mm half-round notched into the lid,
   lets the bed's cables in.
 
-In his model a bolt head sits on the cross piece's rear face 33 mm out, in the lower slot, where his own case
-bottom is. It is taken to be a leftover in the model.
+In his model an M6 head sits on the cross piece's rear face 33 mm out, in the lower slot, where his own
+case bottom is. Whether that screw is fitted on Kevin still needs checking.
+
+## Kevin's rear case trial
+
+The [revised rear case](../parts/rear-case/) keeps the outside envelope. The split rises from
+29.16 to 44.85 mm at the black grille. The four 2510s stay with the base during lid removal.
+The SKR 2 mounting rows now sit 28.7 and 105 mm behind the cross piece. See the
+[M6 and baffle fit checks](../tools/checks/README.md#skr-2-sample-and-assembly).

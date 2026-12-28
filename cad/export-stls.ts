@@ -1,3 +1,4 @@
+// PRINT HOLD. Historical 2026-12-26 snapshot. Use a separate folder for these superseded exports.
 // kevin: export the parts drawn for it from the SolidCraft design "kevin" as STLs, each lying on the face it prints on.
 // Run inside SolidCraft with the design open: the MCP tool run_script takes this text as it is.
 //

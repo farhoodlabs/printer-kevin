@@ -1,0 +1,31 @@
+Rear lid #64    2026-12-28    HOLD pending physical review
+Original STL SHA-256 9da13cc661c6961dddc007fc32bfe84751b2e8d71c043ba746cdf4e49297abf8
+Revised STL SHA-256  0f9c8f6713945b7e0a97e82d8243d659d83d8d1f2492c51880bd00ad45224c04
+
+The original front-to-back position of the central roof edge was 123.40 mm.
+The adjacent roof edges and the corrected central edge are at 123.83 mm.
+In assembled coordinates, both ends follow Y + Z = 183.83 mm. The inside
+follows Y + Z = (183.83 − 3√2) mm.
+The full-section gauge reported 538.146 mm³ missing and 372.522 mm³ extra
+on the earlier lid. The revised standalone and assembly checks passed.
+The changed volume was confined to the two bevel faces between 18.50 and
+119.55 mm from the bed extrusion. The bottom STL remained byte-identical.
+
+Bambu Studio 02.09.02.65    Generic PETG    0.4 mm nozzle
+0.20 mm Standard including first layer    Textured PEI    Supports off
+Flat exterior down, STL coordinates. On each layer from 1 through 63, take
+the outermost extruded X at print Y = 19.8, 22, 54, 70, 115, 119 and 123 mm.
+Compare the largest and smallest X within that layer.
+
+Profile    Revision     Maximum spread    Layers exceeding 0.05 mm
+A1 mini    original         0.430 mm           63 of 63
+A1 mini    revised          0.000 mm            0 of 63
+P1S        original         0.430 mm           63 of 63
+P1S        revised          0.000 mm            0 of 63
+
+At layer 25 both profiles previously placed the middle at X128.09 and the
+end at X128.52 mm. All seven readings are now X128.52 mm. The separate
+corner chamfers beyond the straight span are excluded.
+Both revised slices still form the four fan nut roofs with perpendicular
+spans on layers 23 and 24 and circular walls on layer 25. No slicer warnings.
+The reported cosmetic marks have not been checked on a new print.

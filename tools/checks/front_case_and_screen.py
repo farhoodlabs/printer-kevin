@@ -6,7 +6,8 @@ repository. frame.pkl comes from frame_parts.py."""
 import sys, pickle, numpy as np, trimesh, warnings
 warnings.filterwarnings('ignore')
 from manifold3d import Manifold, Mesh
-import os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import travel as tv     # the bed and what moves with it: one model for every check
+from pi_mounts import front_feed
+import travel as tv
 def M_(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
 def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
 V=lambda a,c:(a^c).volume()
@@ -15,7 +16,7 @@ Bt=trimesh.load(fd+'assembled-bottom.stl'); Tt=trimesh.load(fd+'assembled-top.st
 ref=pickle.load(open(sd+'ref.pkl','rb')); Mm=fref['MC']; Mx=np.vstack([Mm,[0,0,0,1]]); assert np.allclose(Mm,ref['M']),'case and plate scripts disagree on where the screen is'
 Pt=trimesh.load(sd+'assembled-plate.stl'); PL=M_(Pt)
 b=trimesh.load(bez); v=b.vertices; b=trimesh.Trimesh(np.c_[v[:,0],v[:,2]-14.34,-v[:,1]+0.7],b.faces,process=False); b.apply_transform(Mx); BZ=M_(b); bzv=b.vertices
-P=fref['parts']; pi=[M_(p) for p in P.values()]; R=M_(trimesh.load(fd+'ref-relay.stl')); F=M_(trimesh.load(fd+'ref-fan.stl')); lcd=[M_(p) for p in ref['lcd'].values()]
+P=fref['parts']; pi=[M_(p) for p in P.values()]; F=M_(trimesh.load(fd+'ref-fan.stl')); lcd=[M_(p) for p in ref['lcd'].values()]
 LC=lcd[0]
 for q in lcd[1:]: LC=LC+q
 PIa=pi[0]
@@ -58,16 +59,12 @@ print('  nut pocket by the baffle, grown 0.8 all round: x the baffle seat\'s upp
 acc=Manifold()
 for x in(-49.65,49.65): acc=acc+f(Manifold.cylinder(14.0,2.6,2.6,32).rotate([-90,0,0]).translate([x,6.3,30.9]))
 print('  way to the LCD\'s two upper standoff screws through the wedge (5.2 mm round): x plate %.3f'%V(acc,PL))
-print('CASE: Pi parts worst x BOTTOM %.3f x lid %.3f x relay %.3f | relay x BOTTOM %.3f | fan x BOTTOM %.3f x lid %.3f'%(max(V(p,FB) for p in pi),max(V(p,FT) for p in pi),max(V(p,R) for p in pi),V(R,FB),V(F,FB),V(F,FT)))
+print('CASE: Pi parts worst x BOTTOM %.3f x lid %.3f | fan x BOTTOM %.3f x lid %.3f'%(max(V(p,FB) for p in pi),max(V(p,FT) for p in pi),V(F,FB),V(F,FT)))
 print('  Pi out with the screen off: raised 2 %.3f, 12 %.3f; then slid toward the baffle at 12 up: 3 %.3f, 6 %.3f, 9 %.3f; then raised at 9 over: 20 %.3f, 30 %.3f, 45 %.3f (x BOTTOM) | straight up 30: %.3f'%tuple([V(PIa.translate(t),FB) for t in([0,0,2],[0,0,12],[3,0,12],[6,0,12],[9,0,12],[9,0,20],[9,0,30],[9,0,45],[0,0,30])]))
 print('  Pi raised 12 with the screen on: x plate %.3f x LCD %.3f'%(V(PIa.translate([0,0,12]),PL),V(PIa.translate([0,0,12]),LC)))
-x0,x1,y0,y1=fref['POWER']
-w=Manifold()
-for sx in(-1,1):
-    for sy in(-1,1): w=w+Manifold.cylinder(21.0,2.25,2.25,32).translate([(x0+x1)/2+sx*2.25,(y0+y1)/2+sy*2.25,-16.0])
-run=box(27.5,80.0,8.0,36.5,y1-4.0,14.0)
+w=front_feed(fref)
 tx,ty=fref['POWER_TIE']; tie=box(tx-2.0,ty-4.3,4.0,tx+2.0,ty+4.3,7.8)
-print('  power: four 4.5 mm wires up through the floor at X %.0f..%.0f Y %.0f..%.0f: x BOTTOM %.3f x plate %.3f x LCD %.3f x Pi %.3f | then back under the Pi: x BOTTOM %.3f x Pi %.3f x plate %.3f | tie-down x Pi %.3f'%(x0,x1,y0,y1,V(w,FB),V(w,PL),V(w,LC),V(w,PIa),V(run,FB)-V(tie,FB)*0,V(run,PIa),V(run,PL),V(tie,PIa)))
+print('  power: 24 V pair, two Ø4.5 mm gauges from floor over tie-down: x BOTTOM %.3f x plate %.3f x LCD %.3f x Pi %.3f | tie-down x Pi %.3f'%(V(w,FB),V(w,PL),V(w,LC),V(w,PIa),V(tie,PIa)))
 for name,fn in(('BOTTOM','kevin-front-case-bottom.stl'),('LID','kevin-front-case-top.stl')):
     p=trimesh.load(fd+fn); n=p.face_normals; a=p.area_faces; c=p.triangles_center
     down=n[:,2]<-np.cos(np.radians(45))-1e-4; onbed=c[:,2]<0.02
@@ -75,3 +72,4 @@ for name,fn in(('BOTTOM','kevin-front-case-bottom.stl'),('LID','kevin-front-case
 p=trimesh.load(sd+'kevin-screen-plate.stl'); n=p.face_normals; a=p.area_faces; c=p.triangles_center
 down=n[:,2]<-np.cos(np.radians(45))-1e-4; onbed=c[:,2]<0.02
 print('PLATE as printed: %s mm, on the bed %.0f mm2, other faces flatter than 45 deg %.0f mm2'%(np.round(p.extents,1),a[down&onbed].sum(),a[down&~onbed].sum()))
+print('PRINT HOLD - geometry checks only. No part is cleared for printing.')

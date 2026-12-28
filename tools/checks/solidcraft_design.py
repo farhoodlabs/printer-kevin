@@ -1,4 +1,6 @@
-"""What is in cad/kevin-printer.sc, and do the parts it exports match the print files in parts/?
+"""Historical check for 37947a3 (2026-12-26). Use the matching assembly and builds.
+
+What is in cad/kevin-printer.sc, and do the parts it exports match the print files in parts/?
 
     python tools/checks/solidcraft_design.py cad/kevin-printer.sc [export-folder]
 

@@ -1,0 +1,25 @@
+Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.
+Y drag chain travel and lid access are separate. See y_chain.py and issues #65 and #66.
+No overlap between assembled parts.
+Supply X=-108..-77 Y=-129..91 Z=2.1..64.1. Cap level with idler, gap 15 mm.
+front M6 at Z15: model gap 31.775 mm
+front M6 at Z45: model gap 1.775 mm
+HOLD #26: front head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+rear M6 at Z15: model gap 31.842 mm
+rear M6 at Z45: model gap 1.842 mm
+HOLD #26: rear head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+Both 4 x 4 diagonals present. Four M6 paths and end pilots clear.
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+HOLD #57 Z18.1: M3x18 reaches 8.8 mm into a smooth Ø2.8 pilot, 1.2 mm to blind end. Axis to PSU envelope 2.50 mm. Centred 5.5 mm nut projects 0.25 mm into that envelope.
+HOLD #57 Z48.1: M3x18 reaches 8.8 mm into a smooth Ø2.8 pilot, 1.2 mm to blind end. Axis to PSU envelope 2.50 mm. Centred 5.5 mm nut projects 0.25 mm into that envelope.
+One-piece cap. 9.38 mm bevel gauge, Ø5.5 head paths, seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.
+HOLD #57. No thread retention, clamp load or repeated removal test.
+Cap exit clears two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.
+bracket-front       bed contact 1118.0 mm², downward faces below 45° off bed  140.2 mm²
+bracket-rear        bed contact 1118.0 mm², downward faces below 45° off bed  140.2 mm²
+front-cap           bed contact 2566.3 mm², downward faces below 45° off bed   44.1 mm²
+rear-panel          bed contact 4160.0 mm², downward faces below 45° off bed    0.0 mm²
+nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.2 mm²
+PSU geometry checks complete. PRINT HOLD applies to every part.

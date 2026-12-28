@@ -1,4 +1,6 @@
-"""The brackets and Aldoale's covers against Mean Well's own model of the UHP-350, in place of the box the other checks use.
+"""Historical check for 37947a3 (2026-12-26). Use the matching assembly and builds.
+
+The brackets and Aldoale's covers against Mean Well's own model of the UHP-350, in place of the box the other checks use.
 usage: psu_real_supply.py psu-mount-build supply-stl-folder ["Front cover whit logo RatRig.stl" "Back cover.stl" "IEC support.stl" "Side door whit logo RatRig.stl"]
 supply-stl-folder holds one STL per body of Mean Well's UHP-350(201111).stp (meanwell.com, the UHP-350(R) page, "3D"), already
 in the case frame: base on the brackets' plates (X -77), DC end forward (Y 91), which fixes the way up. They were written out of
