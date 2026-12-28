@@ -51,7 +51,7 @@ args = parser.parse_args()
 d = args.build
 with (d / 'ref.pkl').open('rb') as f:
     r = pickle.load(f)
-names = ['bracket-front', 'bracket-rear', 'front-cap', 'rear-panel']
+names = ['bracket-front', 'bracket-rear', 'front-cap', 'rear-cap']
 parts = {n: solid(trimesh.load(d / f'assembled-{n}.stl')) for n in names}
 BF, BR, CAP, REAR = parts.values()
 PSU = solid(trimesh.load(d / 'ref-psu.stl'))
@@ -123,31 +123,12 @@ for name, bracket, y, mount, end, sign in [('front', BF, 69.5, 88, 91, 1), ('rea
         if overlap > .001:
             print(f'HOLD #26: {name} head overlaps legacy Z49.4 envelope by {overlap:.2f} mm³. '
                   'Installed clearance unverified.')
-    for z in (18.1, 48.1):
-        a, b = sorted((end-sign*9.9, end))
-        clear(name+' M3 pilot', bracket, cyl_y(-74.5, z, a, b, 1.38))
-print('Both 4 x 4 diagonals present. Four M6 paths and end pilots clear.')
+print('Both 4 × 4 diagonals present. Four M6 paths clear.')
 check_nuts(d)
-
-# #57. Check the current trial joint. A cylindrical pilot has no modelled thread.
-seat, end, length = 100.2, r['YFRONT'], 18
-tip = seat - length
-for z in END_Z:
-    clear('front cap pilot', BF, cyl_y(X_BOLT, z, end-9.99, end, 1.39))
-    filled('blind pilot bottom', cyl_y(X_BOLT, z, end-10.1, end-10.01, 1.39), BF)
-    annulus = cyl_y(X_BOLT, z, tip, end, 2.49) - cyl_y(X_BOLT, z, tip, end, 1.41)
-    filled('arm around pilot', annulus, BF)
-    edge = X_BOLT - PSU.bounding_box()[3]
-    print(f'HOLD #57 Z{z}: M3x18 reaches {end-tip:.1f} mm into a smooth Ø2.8 pilot, '
-          f'{tip-(end-10):.1f} mm to blind end. Axis to PSU envelope {edge:.2f} mm. '
-          f'Centred 5.5 mm nut projects {2.75-edge:.2f} mm into that envelope.')
-for z in END_Z:
-    # Sweep the whole socket head from outside, including the recessed tunnel.
-    head_path = cyl_y(X_BOLT, z, seat, 210, 2.75)
-    clear('cap M3x18 head insertion and driver', head_path, CAP, BF, PSU, I)
-    clear('cap M3x18 shank', CAP, cyl_y(X_BOLT, z, end, seat, 1.5))
-    filled('cap bearing face', cyl_y(X_BOLT, z, seat-.1, seat, 2.74)
-           - cyl_y(X_BOLT, z, seat-.1, seat, 1.71), CAP)
+check('rear cap position', np.allclose(REAR.bounding_box(), [-124.4,-179.6,-1,-67.2,-106,67.2]))
+clear('rear withdrawal past supply', REAR, box(-108,-129,2.1,-77,171,64.1))
+for dy in range(1, 81):
+    clear('rear withdrawal', REAR.translate([0,-dy,0]), BR, cage, pulley)
 # The supply envelope is solid. Use the actual STEP screw centres for tools.
 opened = CAP.translate([0, 25, 0])
 for z in (19.147, 27.647, 38.547, 47.047):
@@ -156,7 +137,7 @@ for z in (19.147, 27.647, 38.547, 47.047):
     check('terminal tool margin', driver.min_gap(opened, 5) >= 3.74)
     check('terminal covered when closed', (driver ^ CAP).volume() > 90)
 print('One-piece cap. 9.38 mm bevel gauge, Ø5.5 head paths, seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.')
-print('HOLD #57. No thread retention, clamp load or repeated removal test.')
+print('HOLD #57. Hardware fit and repeated removal require physical checks.')
 
 # #25. Allow for both 24 V pairs at the exit if they split at the PSU.
 # These short straight gauges stop before the turn down alongside the idler.
@@ -177,8 +158,13 @@ for name, body in parts.items():
     contact = p.area_faces[bed & (down < -.999)].sum()
     shallow = p.area_faces[~bed & (down < -np.sqrt(.5)-1e-4)].sum()
     print(f'{name:19s} bed contact {contact:6.1f} mm², downward faces below 45° off bed {shallow:6.1f} mm²')
-    if name == 'rear-panel':
-        check(name+' flat panel face', np.allclose([p.extents[2], contact], [2.7, 4160.], atol=.1))
+    if name == 'rear-cap':
+        check('rear cap bed face', contact > 1000 and abs(p.extents[2]-73.6)<.001)
+        side = (p.face_normals[:, 0] < -.999) & (abs(p.triangles_center[:, 0]-.8)<.001)
+        side_area = p.area_faces[side].sum()
+        check('rear side mark', abs(side_area - (636.865 if r['ENGRAVING'] else 0)) < .05)
+        filled('rear mark wall', box(-123.59,-159,17.9,-120.61,-128.6,48.3), REAR)
+        print(f'Rear side recess floor {side_area:.2f} mm². At least 3 mm nominal backing.')
     if name == 'front-cap':
         check(name+' flat front on bed', contact > 1600 and abs(p.extents[2]-(F-68)) < .001)
         floor = (down < -.999) & (abs(p.triangles_center[:, 2]-.8) < .001)

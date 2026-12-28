@@ -25,7 +25,7 @@ if bez:
 fixed+=[('rear case bottom',rear('rear-case-build/build-frame-bottom.stl')),('rear case lid',rear('rear-case-build/build-frame-top.stl')),
         ('supply bracket, front',L('psu-mount-build/assembled-bracket-front.stl')),
         ('supply bracket, rear',L('psu-mount-build/assembled-bracket-rear.stl')),('supply (stand-in)',L('psu-mount-build/ref-psu.stl'))]
-for name in ('front-cap', 'rear-panel'):
+for name in ('front-cap', 'rear-cap'):
     fixed.append((name, L('psu-mount-build/assembled-'+name+'.stl')))
 MOVE=('bed','carriage','belt')
 sw=tv.swept(groups=MOVE); sw2=tv.swept(tv.HOME-tv.OVER,tv.FWD+tv.OVER,groups=MOVE); pr=tv.swept(groups=('print',)); pr2=tv.swept(tv.HOME-tv.OVER,tv.FWD+tv.OVER,groups=('print',)); asdrawn={n:m for n,g,m in tv.parts()}

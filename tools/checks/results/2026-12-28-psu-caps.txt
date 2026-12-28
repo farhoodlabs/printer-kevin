@@ -1,0 +1,32 @@
+PRINT HOLD. Both arms revised, one-piece front and short rear caps.
+Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.
+Y drag chain travel and lid access are separate. See y_chain.py and issues #65 and #66.
+No overlap between assembled parts.
+Supply X=-108..-77 Y=-129..91 Z=2.1..64.1. Cap level with idler, gap 15 mm.
+front M6 at Z15: model gap 31.775 mm
+front M6 at Z45: model gap 1.775 mm
+HOLD #26: front head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+rear M6 at Z15: model gap 31.842 mm
+rear M6 at Z45: model gap 1.842 mm
+HOLD #26: rear head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
+Both 4 × 4 diagonals present. Four M6 paths clear.
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+front cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+One-piece cap. 9.38 mm bevel gauge, Ø5.5 head paths, seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.
+HOLD #57. Hardware fit and repeated removal require physical checks.
+Cap exit clears two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.
+bracket-front       bed contact 1118.0 mm², downward faces below 45° off bed  199.0 mm²
+bracket-rear        bed contact 1118.0 mm², downward faces below 45° off bed  198.7 mm²
+front-cap           bed contact 1941.2 mm², downward faces below 45° off bed  687.1 mm²
+Farhood Labs mark: floor 636.9 mm² at 0.8 mm, 2.4 mm backing, one solid.
+rear-cap            bed contact 1489.0 mm², downward faces below 45° off bed  143.5 mm²
+Rear side recess floor 636.87 mm². At least 3 mm nominal backing.
+nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.2 mm²
+PSU geometry checks complete. PRINT HOLD applies to every part.

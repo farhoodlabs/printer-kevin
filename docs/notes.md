@@ -20,11 +20,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **[Case print history](../parts/README.md#case-print-history).** The owner has all four case
   pieces. The rear lid is the earlier one with marks at the filled vents. The corrected
   revision remains unprinted. Physical assembly checks remain open.
-- **[Power supply](../parts/README.md#psu-print-history).** Both reinforced arms are printed.
-  Any new arm print is a reprint. Changes to the cap pilots would create a new front arm
-  revision. The owner started the one-piece cap with the recessed mark. A stop was advised.
-  The outcome is unknown. Review both sides of the [cap joint](../parts/psu-mount/#cap-fastening-hold)
-  before choosing fasteners or another print.
+- **[Power supply](../parts/README.md#psu-print-history).** Both earlier arms are printed.
+  A stop was advised on the earlier front cap. Its outcome is unknown. The two new arms
+  would be reprints. The matching [one-piece caps](../parts/psu-mount/#cap-fastening-hold)
+  use two M3×16 screws each and side-loaded square nuts. The rear cap is 20 mm shorter.
+  Fit of the joint, inlet and harness remains open. The current gap is still 47 mm.
 - **Frame check.** The printed front lid lacks the December 26 clearance at the corner plate (#28).
   The printed base also clashes with the idler on the earlier installation path (#67).
   [Full test](../tools/checks/results/2026-12-28-case-on-frame.txt).

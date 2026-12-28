@@ -1,0 +1,27 @@
+PRINT HOLD. Digital checks only. No job sent.
+Bambu Studio 02.09.02.65, 0.20 mm Standard, 0.4 mm nozzle, Generic PETG, textured PEI, no supports.
+Estimated total per part from the G-code header. No reported slicer warnings.
+The cap meshes are the private single-colour recessed versions. The public faces are plain.
+
+kevin-psu-bracket-front.stl  SHA-256 36a68da8adae29739cbe295cc8794a56a8b7a4dd23d17f6cca348f1a28c28ce8
+  Bambu Lab A1 mini       58m 48s  16.97 g
+  Bambu Lab P1S           52m 47s  16.98 g
+
+kevin-psu-bracket-rear.stl  SHA-256 508f370e583f541127786e9455e853887128074cf724154d16ea7c0fbbf3115e
+  Bambu Lab A1 mini       49m 45s  15.09 g
+  Bambu Lab P1S           42m 41s  15.09 g
+
+kevin-psu-front-cap-farhood.stl  SHA-256 e419bbe750bf492a8304ec4bf16e76a5ef20fc9b09980a57cf61e62e13fe4d3e
+  Bambu Lab A1 mini    1h 52m 51s  41.06 g
+  Bambu Lab P1S        1h 31m 18s  41.07 g
+
+kevin-psu-rear-cap-farhood.stl  SHA-256 0dc926c6a39e3cb9d6377f4b830baaca591d973016f013a277cf39c547db97c8
+  Bambu Lab A1 mini    2h 13m 53s  46.60 g
+  Bambu Lab P1S        1h 48m 30s  46.61 g
+
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+Ideal sections only, 0.20 mm layers. Zero starts gives no release.
+HOLD kevin-psu-bracket-front.stl: 0 isolated starts
+HOLD kevin-psu-bracket-rear.stl: 0 isolated starts
+HOLD kevin-psu-front-cap-farhood.stl: 0 isolated starts
+HOLD kevin-psu-rear-cap-farhood.stl: 0 isolated starts

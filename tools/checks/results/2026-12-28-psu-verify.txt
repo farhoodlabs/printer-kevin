@@ -1,0 +1,114 @@
+Y-chain reference (HOLD). SolidCraft read 30 closed bodies including ten moving links.
+SKIP installed clearances and travel. Supply the complete Kevin assembly to check them.
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+HOLD  eva-fbs-9mm/kevin-fbs-9mm-backplate.stl
+HOLD  eva-fbs-9mm/kevin-fbs-9mm-panel-left.stl
+HOLD  eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl
+HOLD  eva-fbs-9mm/reference/left.stl
+HOLD  eva-fbs-9mm/reference/plate.stl
+HOLD  eva-fbs-9mm/reference/right.stl
+HOLD  front-case/kevin-front-case-bottom.sc
+HOLD  front-case/kevin-front-case-bottom.stl  Printed
+HOLD  front-case/kevin-front-case-top.sc
+HOLD  front-case/kevin-front-case-top.stl  Printed
+HOLD  psu-mount/kevin-psu-bracket-front.stl  Unprinted
+HOLD  psu-mount/kevin-psu-bracket-rear.stl  Unprinted
+HOLD  psu-mount/kevin-psu-front-cap.stl  Unprinted
+HOLD  psu-mount/kevin-psu-nut-sample.stl
+HOLD  psu-mount/kevin-psu-rear-cap.stl  Unprinted
+HOLD  psu-mount/kevin-uhp350-cap.sc
+HOLD  psu-mount/kevin-uhp350-rear.sc
+HOLD  psu-mount/kevin-uhp350-reinforced.sc
+HOLD  psu-mount/ratrig-y_idler.stl
+HOLD  rear-case/kevin-2510-pocket-sample.stl
+HOLD  rear-case/kevin-rear-case-bottom.sc
+HOLD  rear-case/kevin-rear-case-bottom.stl  Printed
+HOLD  rear-case/kevin-rear-case-top.sc
+HOLD  rear-case/kevin-rear-case-top.stl  Unprinted
+HOLD  rear-case/kevin-rear-lid-nut-sample.stl
+HOLD  rear-case/kevin-skr2-post-sample.stl
+HOLD  riser-camera-mount/kevin-riser-camera-mount.stl
+HOLD  screen-mount/kevin-screen-plate.stl
+HOLD  skr2-driver-fan-clip/skr2-fan-clip.stl
+HOLD  skr2-driver-fan-clip/skr2-fan-duct.stl
+HOLD  x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl
+HOLD  x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl
+HOLD  y-chain/kevin-y-chain.sc
+33 local files checked. Zero releases. Status check only.
+== eva-fbs-9mm/build.py: exit 0, 1 s
+   kevin-fbs-9mm-backplate.stl                identical bytes  faces 25530 vol 24947.8 mm3 size [44.0, 66.5, 17.0]
+   kevin-fbs-9mm-panel-left.stl               identical bytes  faces 574 vol 1088.9 mm3 size [26.29, 47.1, 7.4]
+   kevin-fbs-9mm-panel-right.stl              identical bytes  faces 574 vol 1088.9 mm3 size [26.29, 47.1, 7.4]
+== front-case/build.py: exit 0, 57 s
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+All four tilted screen nut paths and screw shanks clear
+Continuous 4 mm floor at all four former relay mounts
+24 V floor entry to tie-down clear with two Ø4.5 mm gauges and a trial 9 mm bend
+Pi (19.1, 42)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+Pi (77.1, 42)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+Pi (19.1, 91)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+Pi (77.1, 91)  13 mm bevelled foot, Ø6.8 ring, Ø3.4 bore, nut, screw and key paths clear
+All four Pi seats match the rear split-post nut cavity and both roof steps.
+Model only. Actual holes, bridge sag, hardware tolerances and hand access unverified.
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+4010 at (88, 31). 19 open cells, 551 mm². Four external M3 seats, two bridge steps, M3×16 and key paths clear. Nominal tip recess 1 mm.
+Three front lid seats, DIN 562 nut paths, flat stops, two bridge steps and M3 screws clear.
+Pi envelope to fan 8.10 mm, including heads 5.10 mm. Front base and Pi clear at 11 heights.
+   kevin-front-case-bottom.stl                identical bytes  faces 23180 vol 144828.0 mm3 size [139.5, 127.42, 60.0]
+   kevin-front-case-top.stl                   identical bytes  faces 6046 vol 47660.0 mm3 size [139.5, 78.8, 30.84]
+== rear-case/build.py: exit 0, 24 s
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+SKR 2 (28.7, 18.24)  square nut path, stop, bridge, washer and M3x8 clear
+SKR 2 (28.7, 120.09)  square nut path, stop, bridge, washer and M3x8 clear
+SKR 2 (105, 18.24)  square nut path, stop, bridge, washer and M3x8 clear
+SKR 2 (105, 120.09)  square nut path, stop, bridge, washer and M3x8 clear
+Sample  square nut path, stop, bridge, washer and M3x8 clear
+Sample matches base. Model only. Check bridges, nut handling and board fit physically.
+PRINT HOLD - DO NOT PRINT. Validate printability and physical assembly first.
+Rear lid bevel flush at both ends. 45° faces and 3 mm wall across the former vents.
+Continuous roof and bevel. 4 banks of 7 clear cells, 203 mm² per bank at the face.
+X29.85 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+X56.65 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+X83.45 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+X110.25 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+Fan sample matches second pocket.
+X56.65 ledge, stops, frame drop, two rear hex paths, M3×16 and short key clear.
+SKR drop clear. Plugs to fan 9.00 mm, to head 6.00 mm.
+4010 at (110, 41.5). 19 open cells, 551 mm². Four external M3 seats, two bridge steps, M3×16 and key paths clear. Nominal tip recess 1 mm.
+Lid with exhaust clears case, fan frames, heads and board at 11 heights. Baffle detached.
+Four DIN 562 lid seats, flat stops, bearing faces and two bridge steps. Split post matches sample.
+Four lid screws and nut entries, upper baffle bores and Ø7 Y wire gauge clear.
+bottom bed contact 15292.9 mm². No isolated starts at 0.20 mm.
+top bed contact 14022.4 mm². No isolated starts at 0.20 mm.
+PRINT HOLD. Check actual fans, pockets, board, wires, full removal and cooling.
+   kevin-2510-pocket-sample.stl               identical bytes  faces 956 vol 8456.2 mm3 size [26.0, 28.1, 44.85]
+   kevin-rear-case-bottom.stl                 identical bytes  faces 15576 vol 166140.7 mm3 size [136.0, 139.5, 57.0]
+   kevin-rear-case-top.stl                    identical bytes  faces 7602 vol 81438.0 mm3 size [136.0, 139.5, 30.84]
+   kevin-rear-lid-nut-sample.stl              identical bytes  faces 596 vol 976.0 mm3 size [13.0, 9.9, 8.76]
+   kevin-skr2-post-sample.stl                 identical bytes  faces 5124 vol 2275.7 mm3 size [28.0, 16.0, 9.0]
+== screen-mount/build.py: exit 0, 1 s
+   kevin-screen-plate.stl                     identical bytes  faces 4220 vol 27509.8 mm3 size [123.3, 70.6, 16.6]
+== riser-camera-mount/build.py: exit 0, 1 s
+   kevin-riser-camera-mount.stl               identical bytes  faces 2984 vol 11882.5 mm3 size [122.7, 33.75, 15.95]
+== psu-mount/build.py: exit 0, 3 s
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+front cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+   kevin-psu-bracket-front.stl                identical bytes  faces 39796 vol 27243.5 mm3 size [47.0, 63.75, 36.0]
+   kevin-psu-bracket-rear.stl                 identical bytes  faces 46084 vol 23812.8 mm3 size [47.0, 63.75, 25.0]
+   kevin-psu-front-cap.stl                    identical bytes  faces 63334 vol 68169.2 mm3 size [57.2, 66.5, 60.02]
+   kevin-psu-nut-sample.stl                   identical bytes  faces 3532 vol 570.7 mm3 size [7.0, 11.6, 10.0]
+   kevin-psu-rear-cap.stl                     identical bytes  faces 100900 vol 74279.7 mm3 size [57.2, 68.2, 73.6]
+== x-motor-cage-9mm/build.py: exit 0, 1 s
+   kevin-x-motor-cage-9mm.stl                 identical bytes  faces 6910 vol 42187.3 mm3 size [42.0, 48.0, 49.0]
+== skr2-driver-fan-clip/clip.py: exit 0, 1 s
+   skr2-fan-clip.stl                          identical bytes  faces 1660 vol 2978.8 mm3 size [35.4, 28.0, 12.0]
+== skr2-driver-fan-clip/duct.py: exit 0, 1 s
+   skr2-fan-duct.stl                          identical bytes  faces 2776 vol 4090.6 mm3 size [35.4, 28.0, 18.0]
+Rebuild and geometry checks only. No physical fit or printability approval. All parts on HOLD.

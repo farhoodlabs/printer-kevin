@@ -2,7 +2,7 @@
 
 Usage: python build.py OUT ratrig-y_idler.stl [--logo-svg LOCAL_F_MARK.svg] (requires solidcraft-cli)
 X=-30 at the extrusion's PSU side, +Y forward, Z=0 at the idler bottom.
-The default build is public. Only the local build cuts a mark in the standard face.
+The default build is public. Only the local build cuts the marks on the nose and rear side.
 """
 import argparse
 import pickle
@@ -10,8 +10,8 @@ from pathlib import Path
 import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh
-from brackets import brackets, front_cap, FRONT, REAR, SLOT_Z, XP, YFRONT, YREAR, ZP, M3_Z
-from endcap import (box, rear_panel, engraving,
+from brackets import brackets, cap_mesh, FRONT, REAR, SLOT_Z, XP, YFRONT, YREAR, ZP, M3_Z
+from endcap import (box, engraving,
                     FACE, LEFT, X_BOLT, END_Z, DEPTH)
 import sys
 
@@ -34,10 +34,11 @@ idler = trimesh.Trimesh(np.c_[-v[:, 0]-23.6, FACE-v[:, 2], 35.75-v[:, 1]], it.fa
 if not np.allclose(idler.bounds, [[-52.2, FACE-48, 0], [5, FACE, 66.5]], atol=.01):
     raise ValueError("Expected Rat Rig PP000044 y_idler in print orientation")
 psu = box(XP-31, YREAR, ZP[0], XP, YFRONT, ZP[1])
-cap = front_cap()
+cap, back = cap_mesh(), cap_mesh(rear=True)
 if args.logo_svg:
     plain = Manifold(Mesh(cap.vertices.astype('f'), cap.faces.astype('I')))
     cap = plain - engraving(args.logo_svg)
+    back = Manifold(Mesh(back.vertices.astype('f'), back.faces.astype('I'))) - engraving(args.logo_svg, rear=True)
 
 
 def mesh(m):
@@ -63,16 +64,15 @@ def export(name, body, rotation):
     print(f'{name:20s} {q.volume/1000:6.2f} cm³   print size {q.extents.round(3)} mm')
 
 
-# The one-piece nose prints on the front face. The rear panel is flat.
+# Both caps stand on their end faces with the nut keepers pointing up.
 front_down = [[1, 0, 0], [0, 0, 1], [0, -1, 0]]
 rear_down = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]
-inside_down = [[0, -1, 0], [0, 0, 1], [-1, 0, 0]]
 front, rear, sample = brackets()
 export('bracket-front', front, rear_down)
 export('bracket-rear', rear, front_down)
 export('nut-sample', sample, rear_down)
 export('front-cap', cap, front_down)
-export('rear-panel', rear_panel(), inside_down)
+export('rear-cap', back, rear_down)
 
 export_held(idler, out / 'ref-idler.stl')
 export_held(mesh(psu), out / 'ref-psu.stl')
