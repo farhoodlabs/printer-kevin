@@ -26,7 +26,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 - **UHP update.** Gru's 75 mm rear shell failed at the unsupported seat and was scrapped.
   The owner cancelled the next revision with the proud bezel. The [new pair](../parts/psu-mount/#short-rear-housing)
-  uses two locating lips in closed grooves behind the perimeter bevels. The 71 mm shell and 4 mm face are both unprinted.
+  uses two locating lips in closed grooves behind the perimeter bevels. The owner reported the
+  71 mm shell printing and identified both locating grooves. The 4 mm face remains unprinted.
+  Completion, bridge quality and assembly fit remain open.
   Every print recommendation now requires showing the owner the finished part on Kevin and
   checking the print mesh against the installed part. The front cap is unchanged. Keep the existing
   50 mm arms from Stuart. Both M5 pairs change from Ø6.4 to Ø5.5 mm for future builds.

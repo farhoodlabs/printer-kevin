@@ -26,7 +26,7 @@ and [both earlier PSU arms](parts/README.md#psu-print-history). Keep the 50 mm p
 Future builds use Ø5.5 mm M5 clearance. Gru's 75 mm rear cap failed at the unsupported panel seat.
 The next print was cancelled because the inlet bezel projected from the rear face.
 The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.
-Both are unprinted. Review every finished part [on the full printer](cad/kevin-printer.sc)
+The keyed rear shell is printing. The IEC face is unprinted. Review every finished part [on the full printer](cad/kevin-printer.sc)
 against its actual print mesh before recommending a print.
 
 ## The machine

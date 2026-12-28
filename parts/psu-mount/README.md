@@ -6,7 +6,7 @@
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../README.md)
 
-**HOLD. Both rear parts are new and unprinted.** Gru's 75 mm shell was scrapped after the
+**HOLD. The owner confirmed the keyed rear shell is printing. The matching face is unprinted.** Gru's 75 mm shell was scrapped after the
 unsupported ledge failed. The owner cancelled the next revision with a raised bezel.
 The [71 mm shell](kevin-psu-rear-cap.stl) and [4 mm full face](kevin-psu-iec-panel.stl)
 form a matched pair. The previous diagonal fasteners will not line up.

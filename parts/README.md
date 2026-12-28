@@ -72,7 +72,8 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 **2026-12-28.** The owner abandoned the recessed-seat rear shell on Gru (P1S)
 and scrapped the part. Its ledge started 3.6 mm above the bed. The owner cancelled the
 next revision with a raised bezel. The [current pair](psu-mount/#short-rear-housing)
-has a 71 mm shell and a 4 mm removable face with two 2 mm locating lips. Both are unprinted. The old screw positions are incompatible.
+has a 71 mm shell and a 4 mm removable face with two 2 mm locating lips. The owner confirmed the two grooves on the shell now printing. The separate face is unprinted.
+The old screw positions are incompatible.
 Keep the 50 mm arms started on Stuart (A1 mini). The Ø5.5 mm bores are for future prints.
 The [revised cap joint](psu-mount/#cap-fastening-hold) uses M3×16 screws and side-fed
 square nuts at both ends. The earlier printed arms have smooth pilots. The revisions
@@ -99,7 +100,7 @@ Keep each printed revision in the table when the geometry changes.
 | Recessed F front cap, standard CAD export | No print reported | `884e3446b458fecd34ec6a4829e14a2b2ff0afbe4a24ba6b1651d41f73c3c0c9` |
 | Superseded 71.4 mm rear shell with proud bezel | Cancelled | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
 | Superseded 38 × 64 mm IEC bezel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
-| Rear shell, 71 mm, inserts on 41 mm centres | Unprinted | `f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c` |
+| Rear shell, 71 mm, two locating grooves and inserts on 41 mm centres | In progress | `f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c` |
 | Full IEC end face, 4 mm plate with locating lips | Unprinted | `87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b` |
 
 The owner started the earlier recessed cap. A stop was advised pending [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
