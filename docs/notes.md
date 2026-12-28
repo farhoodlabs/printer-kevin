@@ -14,6 +14,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-28
 
+- **UHP update.** The owner started the matched recessed front cap on Gru (P1S).
+  Completion and assembly are pending. The rear has a flush, removable IEC panel, two
+  diagonal fasteners and an integral return facing the middle of the supply. The unprinted
+  50 mm arm pair remains under review. The earlier printed arms have a different joint.
+
 - **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
   is the current design. The PSU carries no camera hardware. Earlier camera options are historical.
 
@@ -24,7 +29,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   A stop was advised on the earlier front cap. Its outcome is unknown. The two new arms
   would be reprints. The matching [one-piece caps](../parts/psu-mount/#cap-fastening-hold)
   use two M3×16 screws each and side-loaded square nuts. The rear cap is 20 mm shorter.
-  Fit of the joint, inlet and harness remains open. The current gap is still 47 mm.
+  Fit of the joint, inlet and harness remains open. The owner requested **50 mm** clear from the PSU to the 3060.
+  The revised arms move the PSU and caps out 3 mm and preserve the M6 grip. The reference inlet
+  face is 55 mm from the supply end, leaving 2 mm beyond the owner's 53 mm wired allowance.
 - **Frame check.** The printed front lid lacks the December 26 clearance at the corner plate (#28).
   The printed base also clashes with the idler on the earlier installation path (#67).
   [Full test](../tools/checks/results/2026-12-28-case-on-frame.txt).

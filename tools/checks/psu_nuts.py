@@ -11,9 +11,12 @@ import trimesh
 from manifold3d import Manifold, Mesh
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'parts/psu-mount'))
+from brackets import CAD_TO_FRAME_X
 from endcap import box, cyl_x, cyl_y, X_BOLT, END_Z
 
-DATUM = (.032136873, 0, .048833795)
+# Keep all independent joint probes in the original part-local CAD frame.
+TO_LOCAL = (-CAD_TO_FRAME_X, 0, 0)
+DATUM = (.032136873-CAD_TO_FRAME_X, 0, .048833795)
 LEVELS = (9.9, 56.3)
 
 
@@ -24,7 +27,7 @@ def load(path, world=False):
     m = Manifold(Mesh(vert_properties=t.vertices.astype('f'), tri_verts=t.faces.astype('I')))
     if m.is_empty():
         raise ValueError(f'Invalid mesh: {path}')
-    return m.translate(DATUM) if world else m
+    return m.translate(DATUM if world else TO_LOCAL)
 
 
 def empty(label, body):

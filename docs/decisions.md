@@ -631,6 +631,22 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 - The [heat sink proposal](frame-geometry.md#heat-sink-trial) is separate. The arm spacing stays
   at 47 mm pending selection and measurement of the sink and tape. Cooling remains open under #23.
 
+**P21. Reserve 50 mm between the PSU and the 3060, 2026-12-28.**
+- The owner selected the spacing while looking for a suitable heat sink. This supersedes
+  P20's 47 mm placement. The two arms gain 3 mm at their frame seats. The upper seat is
+  relieved and bevelled for the belt. The lower one is counterbored. Each M6 grip remains
+  6 mm. The two cap STLs are unchanged. No heat sink is included in the print set.
+- The owner sets the wire length and specified 53 mm for inlet and leads combined. The
+  [flange seat](../parts/psu-mount/#short-rear-housing) gives 55 mm from the reference
+  inlet face. Check the actual clip fit, lead bends and insulation independently.
+
+**P22. Keep the inlet serviceable, 2026-12-28.**
+- The original ring no longer determines the rear shape. The owner wants the inlet removable
+  without reaching down the deep shell. The [flush panel](../parts/psu-mount/#short-rear-housing)
+  uses two diagonal M3 buttons and a 1 mm clip seat. The front cap is printing on Gru (P1S).
+- A full-height return closes the 12.6 mm opening at the PSU end. Any subsequent arm revision
+  should preserve the actual front cap joint. The old arm shape is open to redesign.
+
 ### Earlier mount decisions
 
 P1–P9 describe the 2026-12-26 design. Its solid cap, offsets, bracket details and hardware have been

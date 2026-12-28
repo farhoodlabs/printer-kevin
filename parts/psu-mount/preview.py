@@ -38,7 +38,7 @@ label(379, 32, 'PSU mount     /     Assembly and print orientations', 24, 'white
 label(1090, 32, 'HOLD   /   DO NOT PRINT', 24, '#ffcf19')
 cap = part('assembled-front-cap', YEL)
 bracket = part('assembled-bracket-front', BLACK)
-tile(0, 'Matching endcaps', '15 mm clear between cap and Y idler',
+tile(0, 'Matching endcaps', '18 mm clear between cap and Y idler',
      [part('ref-idler', YEL), cap, bracket], (12, 108))
 tile(1, 'Terminal access', 'Move the whole cap forward 25 mm',
      [part('assembled-front-cap', YEL, (0, 25, 0)), bracket,
@@ -48,8 +48,8 @@ tile(2, 'Reinforced brackets', 'Both bed faces with 4 x 4 mm braces',
       part('kevin-psu-bracket-rear', BLACK, (57, 0, 0))], (-68, -100))
 tile(3, 'Front cap', 'Front face on the bed, cavity up',
      [part('kevin-psu-front-cap', YEL)], (42, -55))
-tile(4, 'Short rear cap', '50.6 mm to the IEC support',
-     [part('assembled-rear-cap', YEL)], (24, -125))
+tile(4, 'Short rear cap', 'Flush removable IEC panel   /   2 x M3',
+     [part('assembled-rear-cap', YEL), part('assembled-iec-panel', YEL, (0, -13, 0))], (24, -125))
 tile(5, 'Front arm and cap', 'Side-loaded DIN 562 nuts   /   M3 x 16',
      [part('assembled-front-cap', YEL, (0, 18, 0)), bracket], (28, -58))
 sheet.save(sys.argv[2])

@@ -64,7 +64,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 |---|---|---|---|
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for exact gaps |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
-| `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build [--iec "IEC support.stl"]` | Short rear housing, centre passage, plate and insert seats | Original IEC support from Printables 298752 for the plate checks |
+| `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build` | Short rear housing, closed return, removable inlet panel, snap lip and insert pilots | Both generated bodies |
 | `pi_mounts.py` | `pi_mounts.py out/front-case-build [alternate-base.stl]` | Continuous floor at the old post locations, M3 bores, Pi height, nut and screw insertion, slim hex key access. Also runs in `verify.py`. | None after the build |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
 | `eva_fbs_9mm.py` | `eva_fbs_9mm.py out/eva-fbs-9mm-build` | FBS interfaces, fastener seats, belt and grabber envelopes, covers, print faces | Optional `--assembly DIR` for the actual toolhead meshes |
@@ -117,9 +117,8 @@ tool access or the assembly sequence. All variants remain on hold.
   | `chain`, `spacer` | `EVA_X_CHAIN_MOUNT` and `EVA_X_CHAIN_MOUNT_SPACER` |
   | `top` | `top_endstop_mgn12c_fi (1)` |
 
-- **IEC support** from [Aldoale](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup).
-  Use the original exported coordinates. The check positions the plate on the new housing.
-  Without the plate the check covers the nominal passage, arm, supply and insert seats.
+- **Removable IEC panel.** The current test uses the new SolidCraft panel and original
+  housing design. The stock IEC plate used in historical runs is no longer needed.
 - **Personal PSU mark** only for the [optional SVG build](../../parts/psu-mount/#personal-build).
   Run `psu_mount.py` on that output directory to check the 0.8 mm floor, size and remaining wall.
 
@@ -132,7 +131,7 @@ tool access or the assembly sequence. All variants remain on hold.
 - **Squirrelbrain's case file**, for `frame_artefacts.py` and for the baffle in `case_on_frame.py`: `3D/3dmodel.model` unzipped from his
   `V-Minion_Case_1.0.3mf` ([Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure)).
 
-The [UHP hardware run](results/2026-12-28-psu-hardware.txt) used the current build and the optional supply directory.
+The [UHP hardware run](results/2026-12-28-psu-hardware.txt) used the current build and all three optional directories. The 35 supply exports were moved outward 3 mm with the assembly.
 Export the aligned SolidCraft bodies in world coordinates, with no recentring. Use
 `assembly-front.stl` and `assembly-rear.stl` for the brackets in `--assembly` and
 `assembly-front-cap.stl` and `assembly-rear-cap.stl` in `--covers`. Keep the 35 individual
@@ -228,14 +227,15 @@ Full printer fit and driver cooling remain open.
 
 Use an empty build directory to avoid stale outputs from retired parts.
 
-### UHP revision, December 28
+### UHP revision, December 28, 50 mm clear span
 
-The [current rebuild](results/2026-12-28-psu-verify.txt) reproduced all 20 meshes byte for byte.
+The [current rebuild](results/2026-12-28-psu-verify.txt) reproduced all 21 meshes byte for byte.
 The [cap check](results/2026-12-28-psu-caps.txt) covers both joints and the personal recesses.
-The [IEC check](results/2026-12-28-iec-seat.txt) includes the original mounting plate. The real
-inlet and wiring are absent. The [carriage sweep](results/2026-12-28-psu-travel.txt) and
+The [IEC check](results/2026-12-28-iec-seat.txt) checks the flush panel, snap lip, PSU return, flange seat
+and 53 mm wired allowance from the reference face. The physical latch and wires are untested.
+The [heat sink trials](../../docs/frame-geometry.md#heat-sink-trial) use bounding boxes. The [carriage sweep](results/2026-12-28-psu-travel.txt) and
 [installed Y-chain run](results/2026-12-28-psu-y-chain.txt) omit the external screen bezel.
-[Bambu Studio](results/2026-12-28-psu-bambu.txt) sliced both new arms and both personal caps
+[Bambu Studio](results/2026-12-28-psu-bambu.txt) sliced both new arms, the inlet panel and both personal caps
 on the A1 mini and P1S profiles. All remain on hold.
 
 ### Before the paired caps

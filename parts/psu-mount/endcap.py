@@ -13,8 +13,8 @@ from shapely.geometry.polygon import orient
 # Relative to the extrusion side and idler bottom. The STEP idler face is
 # 0.024 mm forward of the nominal drawing. Keep the bracket ends at Y=91.
 FACE = 128.024093
-GAP = 15.0
-RIGHT = -52.2 - GAP
+# Local CAD dimensions. build.py applies the common placement to all installed parts.
+RIGHT = -67.2
 LEFT = RIGHT - 57.2
 H = 66.5
 X_BOLT = -72.8

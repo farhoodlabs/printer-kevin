@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 from manifold3d import Manifold, Mesh
-from brackets import brackets, cap_mesh, FRONT, REAR, SLOT_Z, XP, YFRONT, YREAR, ZP, M3_Z
+from brackets import CAD_TO_FRAME_X, brackets, cap_mesh, FRONT, REAR, SLOT_Z, XP, YFRONT, YREAR, ZP, M3_Z
 from endcap import (box, engraving,
                     FACE, LEFT, X_BOLT, END_Z, DEPTH)
 import sys
@@ -50,11 +50,12 @@ def export(name, body, rotation):
     t = body if isinstance(body, trimesh.Trimesh) else mesh(body)
     if not t.is_volume or t.body_count != 1 or not np.isclose(np.linalg.det(rotation), 1):
         raise ValueError(f'{name}: expected one closed, correctly oriented solid')
-    export_held(t, out / f'assembled-{name}.stl')
+    mounted = t.copy().apply_translation([CAD_TO_FRAME_X, 0, 0])
+    export_held(mounted, out / f'assembled-{name}.stl')
     if args.solidcraft and name != 'nut-sample':
         # Keep the CAD placement separate from both the ideal extrusion frame
         # and the slicer orientation. The idler bottom defines assembly Z.
-        placed = t.copy().apply_translation([-.032136873, 0, -.048833795])
+        placed = mounted.copy().apply_translation([-.032136873, 0, -.048833795])
         export_held(placed, out / f'placed-{name}.stl')
     q = trimesh.Trimesh(t.vertices @ np.transpose(rotation), t.faces)
     q.apply_translation(-q.bounds[0])
@@ -73,10 +74,11 @@ export('bracket-rear', rear, front_down)
 export('nut-sample', sample, rear_down)
 export('front-cap', cap, front_down)
 export('rear-cap', back, rear_down)
+export('iec-panel', cap_mesh(panel=True), rear_down)
 
 export_held(idler, out / 'ref-idler.stl')
 export_held(mesh(psu), out / 'ref-psu.stl')
 with (out / 'ref.pkl').open('wb') as f:
     pickle.dump(dict(XP=XP, ZP=ZP, YS0=YREAR, YFRONT=YFRONT, M3_Z=M3_Z, SLOT_Z=SLOT_Z,
-                     FRONT=FRONT, REAR=REAR, X_BOLT=X_BOLT, END_Z=END_Z, LEFT=LEFT,
-                     FACE=FACE, ENGRAVING=DEPTH if args.logo_svg else 0), f)
+                     FRONT=FRONT, REAR=REAR, X_BOLT=X_BOLT+CAD_TO_FRAME_X, END_Z=END_Z, LEFT=LEFT+CAD_TO_FRAME_X,
+                     FACE=FACE, PT=31., M3_END=3., ENGRAVING=DEPTH if args.logo_svg else 0), f)

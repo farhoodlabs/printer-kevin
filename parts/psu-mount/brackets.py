@@ -10,7 +10,11 @@ import trimesh
 ZP = (2.1, 64.1)
 SLOT_Z = (15., 45.)
 M3_Z = (9.9, 56.3)
-XP = -77.
+# SolidCraft sources share the original joint datum X = -77. Mount the
+# entire module on the frame without changing the cap or sample print meshes.
+PSU_GAP = 50.
+XP = -30. - PSU_GAP
+CAD_TO_FRAME_X = XP - (-77.)
 YFRONT, YREAR = 91., -129.
 # Extrusion plate start, M6 centre, PSU mounting hole, face meeting the cover.
 FRONT = (55., 69.5, 88., YFRONT)
@@ -24,10 +28,13 @@ def solidcraft():
     return cli
 
 
-def cap_mesh(rear=False):
+def cap_mesh(rear=False, *, panel=False):
     """Export the one-piece shell from the saved design."""
+    rear = rear or panel
     source = Path(__file__).resolve().with_name('kevin-uhp350-rear.sc' if rear else 'kevin-uhp350-cap.sc')
     body = 'uhp-rear-shell' if rear else 'uhp-one-piece-cap'
+    if panel:
+        body = 'iec-inlet-panel'
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'plain.stl'
         commands = [{'command': 'file.export', 'params': {

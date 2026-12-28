@@ -8,7 +8,7 @@
 
 **HOLD. Both arms are revisions and would be reprints.** The owner printed the
 [earlier pair](../README.md#psu-print-history). The previous front cap was started and a stop
-was advised. Its outcome is unknown. These new caps do not fit the old arms. Do not drill
+was advised. Its outcome is unknown. The owner reports the matching front cap is now printing on Gru (P1S). These new caps do not fit the old arms. Do not drill
 out the printed arms to match. The new screw axes and nut pockets need different material
 around them.
 
@@ -20,7 +20,7 @@ This joint is independent of the four M3×8 screws holding the PSU to its arms.
 
 | Joint dimension | Nominal mm |
 |---|---|
-| Screw X and Z | X −72.8, Z 20 and 46 |
+| Screw X and Z | X −75.8, Z 20 and 46 |
 | Head tunnel and shank | Ø6.6 and Ø3.4 |
 | Stack under the head | 8.0 |
 | Slot depth into the arm | 4.8 to 7.2 |
@@ -46,11 +46,12 @@ on Z = 0. The PETG assumptions, first layers and short bridges need validation.
 
 | Held design | Bed face | Size |
 |---|---|---|
-| **HOLD** [Front bracket](kevin-psu-bracket-front.stl) | Rear end with diagonal | 47 × 63.75 × 36 |
-| **HOLD** [Rear bracket](kevin-psu-bracket-rear.stl) | Front end with diagonal | 47 × 63.75 × 25 |
+| **HOLD** [Front bracket](kevin-psu-bracket-front.stl) | Rear end with diagonal | 50 × 63.75 × 36 |
+| **HOLD** [Rear bracket](kevin-psu-bracket-rear.stl) | Front end with diagonal | 50 × 63.75 × 25 |
 | **HOLD** [Upper seat sample](kevin-psu-nut-sample.stl) | Cut end down, slot opening up | 7 × 11.6 × 10 |
 | **HOLD** [Standard front cap](kevin-psu-front-cap.stl) | Flat front face, cavity up | 57.2 × 66.5 × 60.02 |
-| **HOLD** [Short rear cap](kevin-psu-rear-cap.stl) | Flat IEC mounting face down, tabs up | 57.2 × 68.2 × 73.6 |
+| **HOLD** [Short rear cap](kevin-psu-rear-cap.stl) | Flat IEC mounting face down, tabs up | 57.2 × 68.2 × 75 |
+| **HOLD** [IEC panel](kevin-psu-iec-panel.stl) | Bevelled outside face down | 38 × 64 × 3.6 |
 
 The standard cap has two recessed fixing holes and no camera holes. Its public STL is plain. The
 [personal build](#personal-build) **also remains on HOLD** and cuts the Farhood Labs F-side mark **0.8 mm into** the front, leaving 2.4 mm
@@ -69,21 +70,24 @@ Y = 128.024. The bracket faces and supply positions use the following nominal di
 
 | Feature | Position or size |
 |---|---|
-| UHP-350 envelope | X −108 to −77, Y −129 to 91, Z 2.1 to 64.1 |
-| Cap next to the Y idler | X −124.4 to −67.2, Y 68 to 128.024, Z 0 to 66.5 |
+| UHP-350 envelope | X −111 to −80, Y −129 to 91, Z 2.1 to 64.1 |
+| Cap next to the Y idler | X −127.4 to −70.2, Y 68 to 128.024, Z 0 to 66.5 |
 | M6 pairs on the two slot lines | Y 69.5 and −114.5, Z 15 and 45 |
 | Supply M3 centres | Y 88 and −126, Z 9.9 and 56.3 |
 | Supply fasteners | Four M3×8 socket heads through Ø3.4 bores into thin M3 DIN 562 square nuts |
-| Cap joints at both ends | M3×16 on X −72.8 at Z 20 and 46. Both arms use square nuts. |
+| Cap joints at both ends | M3×16 on X −75.8 at Z 20 and 46. Both arms use square nuts. |
 | Front cap side | Integral 3.8 mm wall, 5 mm return, 45° internal ramp, 7 mm exterior bevel |
-| Rear cap and IEC support | Shell at Y −179.6 to −106. Support ends at −184.5. Lower edge at Z −1. |
+| Rear cap and IEC support | Shell at Y −181 to −106. The panel is flush at −181. Lower edge at Z −1. |
 
-The cap and idler start and finish at the same height. Their front faces line up with a 15 mm gap.
-The PSU case itself sits 2.1 mm above the datum. Its inner face is 47 mm from the extrusion, 15 mm
-farther out than the estimated original position. The hollow nose overlaps the supply by 23 mm. This
+The cap and idler start and finish at the same height. Their front faces line up with an 18 mm gap.
+The PSU case itself sits 2.1 mm above the datum. Its inner face is **50 mm from the extrusion**,
+including any thermal interfaces. The latest change moves the PSU and both caps outward 3 mm.
+The earlier 47 mm arms are superseded. The hollow nose overlaps the supply by 23 mm. This
 puts the supply 11.3 mm forward and 2.7 mm lower than the superseded solid-cap design.
 
 Both brackets have a 4 × 4 diagonal between the lower and middle ribs on the end that prints first.
+A 1.75 mm bevel clears the belt at the upper frame seat. The lower seat has an Ø11.2 mm
+counterbore. The grip under each M6 head stays at 6 mm despite the wider frame pad.
 The middle rib has 3 mm root fillets. The 15 mm lane from X −67.2 to −52.2 stays open above Z 33
 for the bed accelerometer and its wire. The idler's 5 mm top bevel, lower bevel rising 10 over 13,
 and tapered cheeks carry across to the cap. The screw-side relief is 3 mm deep to preserve the
@@ -121,10 +125,11 @@ checks can be made on the existing arms with the actual hardware.
   gives a 70% limit through 45 °C on the 110 VAC curve without a plate. That example leaves
   10.22 A total, or 2.72 A after the stated 7.5 A bed load. Confirm the applicable input
   curve, orientation, cooling and load before relying on any margin. The proposed
-  [side-contact heat sink](../../docs/frame-geometry.md#heat-sink-trial) would require wider spacing.
-  It is excluded from the current design and power estimate.
+  [side-contact heat sink](../../docs/frame-geometry.md#heat-sink-trial) is an envelope check only.
+  A 50 mm wide sink leaves no space for adhesive. No product or higher rating has been selected.
 - **Belt clearance (#26).** The [model](../../docs/frame-geometry.md#y-belt-beside-the-psu)
-  gives 1.775 and 1.842 mm above the front and rear upper M6 heads. The older check
+  gives 1.535 and 1.583 mm to the front and rear arm bevels,
+  and 1.775 and 1.842 mm above the corresponding upper M6 heads. The older check
   envelope intersects both. Verify actual clearance over travel before release.
 - **Y drag chain ([#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65)).**
   The [bed bracket](../y-chain/) comes closest at 39.21 mm from each reinforced arm.
@@ -133,7 +138,7 @@ checks can be made on the existing arms with the actual hardware.
 
 ## Proposed assembly sequence to validate
 
-1. Fit each bracket to the extrusion with two M6 screws and T-nuts. The extrusion plate is 6 mm thick.
+1. Fit each bracket to the extrusion with two M6 screws and T-nuts. The four M6 bearing seats are 6 mm thick.
    Use the Ø7 access holes in the supply plate before installing the PSU. The M6 pairs are 184 mm apart.
 2. With both covers off, slide two thin M3 square nuts into the front bracket from the front and two
    into the rear bracket from the rear. Hold each in position until its screw engages.
@@ -148,24 +153,40 @@ checks can be made on the existing arms with the actual hardware.
 5. For front terminal access, support the cap and remove both M3×16 screws. The supply screws
    stay engaged. Slide the complete cap 25 mm forward. Catch the loose nuts when the tabs clear.
    There is no rail. Verify the lead bends through removal and refitting.
-6. The rear housing supports a separate IEC plate. Confirm the actual inlet, disconnection
-   and service sequence before assuming the housing can move with the harness attached.
+6. With power disconnected, test the snap-in inlet in the separate panel first. Both clips
+   must engage fully. Check the harness, insulation and strain relief before seating the panel.
+   The two diagonal screws release the panel and inlet together. Support them during withdrawal.
+   The cap and PSU stay attached. Do not pull on leads or work on an energized supply.
 
 ### Short rear housing
 
-The [SolidCraft rear shell](kevin-uhp350-rear.sc) replaces the original long cover and its
-side door. The rear face is **50.6 mm** behind the PSU end, 20 mm closer than before.
-The skirt covers the last 23 mm of the PSU. The flat side carries the recessed F only in the
-personal build. The public version is plain.
+The [rear SolidCraft file](kevin-uhp350-rear.sc) has two bodies. The yellow panel follows the
+housing bevel with a nominal 0.35 mm seam along the flats and a 0.38 mm edge bevel. It sits
+flush in a 3.6 mm recess. The inlet clips are accessible with the panel removed. The original
+black surround, four insert pockets and side door are retired. The personal version has the
+recessed Farhood Labs mark on the former door side.
 
-Retain the unmodified IEC support from [Aldoale's design](https://www.printables.com/model/298752).
-Its location moves 5 mm toward the outside and 20 mm forward. The stock four-hole pattern is
-unchanged. The shell has four Ø4.2 × 6.5 mm blind seats for candidate M3 inserts. Verify the
-actual insert manufacturer's bore, depth and edge requirements before use. Captive hardware here
-keeps the fasteners accessible from outside the closed shell. Check the insert and screw lengths
-against the actual plate. The [plate check](../../tools/checks/results/2026-12-28-iec-seat.txt)
-does not include the inlet body, electrical terminals, insulation, strain relief or service slack.
-The 50.6 mm is a face-to-face dimension. No connected wiring fit or electrical approval is implied.
+The two diagonal seats take **M3×8 button heads** with a nominal 5.7 mm diameter and 1.65 mm
+head height. The Ø6.3 × 1.8 mm counterbores leave a 1.8 mm bearing wall. Two proposed M3 inserts
+use Ø4.2 × 6.5 mm pilots. The nominal screw reaches 6.2 mm into the housing. Confirm the real
+insert maker's bore, pilot depth, installed height and screw length. There is only 0.3 mm of
+nominal tip clearance. For the rear housing, use normal automatic supports on the build plate only
+under the panel seat. The [Bambu Studio slices](../../tools/checks/results/2026-12-28-psu-bambu.txt)
+add about 2.2 g. Check the seat for sag and remove any support before installing inserts.
+The separate yellow panel slices outside face down without supports.
+
+The [parent design](https://www.printables.com/model/189270-ratrig-v-minion-untethered-mod)
+names the [Adam Tech IEC-GS-1-100](https://www.rxelectronics.pt/datasheet/e6/iec-gs-1-100.pdf).
+The new panel uses a 27.9 × 47.2 mm R2 opening and a 1 mm lip. It seats the reference 3 mm
+flange at Y−181.0. The 52 mm shell extension places the flat inlet face **55 mm from the PSU**,
+20 mm closer than the original arrangement. The 30.5 mm reference depth leaves 24.5 mm past
+the bare tabs. The owner's 53 mm wired allowance leaves 2 mm nominal. The owner sets the
+wire length. The [depth check](../../tools/checks/results/2026-12-28-iec-seat.txt) cannot
+establish physical snap fit, insulation clearance or connected lead bends.
+
+At the end facing the middle of the PSU a full-height 5 mm return and 45° internal ramp
+close the former 12.6 mm channel. The nominal side gap is 0.8 mm over the PSU envelope.
+The shell still overlaps the last 23 mm of the supply.
 
 ### One-piece removable cap
 
@@ -188,7 +209,9 @@ cover an earlier revision. See the [new slice record](../../tools/checks/results
 ## Regenerate
 
 Use `solidcraft-cli` and Python with numpy, trimesh, shapely and manifold3d from the repository
-root. The preview also uses Pillow 10.1 or later. Edit the pockets in
+root. The preview also uses Pillow 10.1 or later. The arm model uses the PsuGap parameter.
+The SolidCraft part files share a local PSU datum at X−77. The build applies −3 mm in X
+to the installed parts for the current 50 mm reach. Print orientation is independent of placement. Edit the pockets in
 [the bracket design](kevin-uhp350-reinforced.sc). The saved view `UHP | Thin square nut` shows
 the upper front slot. [brackets.py](brackets.py) exports both bodies and enables the suppressed
 `UHP sample - front upper seat` feature in a temporary session for the sample. It also exports the
@@ -197,14 +220,14 @@ the upper front slot. [brackets.py](brackets.py) exports both bodies and enables
 ```sh
 python parts/psu-mount/build.py out/psu-mount-build parts/psu-mount/ratrig-y_idler.stl
 python tools/checks/psu_mount.py out/psu-mount-build
-python tools/checks/psu_back_cover.py out/psu-mount-build --iec "IEC support.stl"
+python tools/checks/psu_back_cover.py out/psu-mount-build
 python parts/psu-mount/preview.py out/psu-mount-build out/preview.png
 python tools/verify.py out
 ```
 
 All `kevin-psu-*.stl` files are on hold. The `assembled-*.stl` files, `ref-*.stl` and `ref.pkl` are
 for modelling and checks. Use a separate output directory, then copy the public print STLs and preview
-here when updating the design. Use the original IEC support STL in its exported coordinates for the [rear fit check](../../tools/checks/).
+here when updating the design. The [rear fit check](../../tools/checks/) uses both generated bodies.
 
 ### Personal build
 
@@ -224,7 +247,7 @@ python tools/checks/psu_mount.py ../kevin-personal
 
 See the [square nut and supply checks](../../tools/checks/results/2026-12-28-psu-hardware.txt),
 [current cap checks](../../tools/checks/results/2026-12-28-psu-caps.txt),
-[IEC plate checks](../../tools/checks/results/2026-12-28-iec-seat.txt) and
+[IEC panel checks](../../tools/checks/results/2026-12-28-iec-seat.txt) and
 [decision record](../../docs/decisions.md#power-supply-mount). Frame and bed checks use envelopes.
 The actual accelerometer position, wiring bends, fastener lengths on the machine, material creep,
 and vibration remain unverified.

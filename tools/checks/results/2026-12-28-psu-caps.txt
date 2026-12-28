@@ -1,8 +1,12 @@
-PRINT HOLD. Both arms revised, one-piece front and short rear caps.
+PRINT HOLD. 50 mm arms, paired caps and flush removable panel.
 Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.
 Y drag chain travel and lid access are separate. See y_chain.py and issues #65 and #66.
 No overlap between assembled parts.
-Supply X=-108..-77 Y=-129..91 Z=2.1..64.1. Cap level with idler, gap 15 mm.
+front arm to belt 1.535 mm
+rear arm to belt 1.583 mm
+100 x 50 x 20 mm envelope at Z5. Belt 26.79 mm, motion 29.00 mm, sensor lane 8.01 mm.
+100 x 50 x 30 mm envelope at Z0.5. Belt 21.29 mm, motion 23.50 mm, sensor lane 2.51 mm.
+Supply X=-111..-80 Y=-129..91 Z=2.1..64.1. Cap level with idler, gap 18 mm.
 front M6 at Z15: model gap 31.775 mm
 front M6 at Z45: model gap 1.775 mm
 HOLD #26: front head overlaps legacy Z49.4 envelope by 10.09 mm³. Installed clearance unverified.
@@ -22,11 +26,12 @@ Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
 One-piece cap. 9.38 mm bevel gauge, Ø5.5 head paths, seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.
 HOLD #57. Hardware fit and repeated removal require physical checks.
 Cap exit clears two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.
-bracket-front       bed contact 1118.0 mm², downward faces below 45° off bed  199.0 mm²
-bracket-rear        bed contact 1118.0 mm², downward faces below 45° off bed  198.7 mm²
+bracket-front       bed contact 1206.3 mm², downward faces below 45° off bed  225.3 mm²
+bracket-rear        bed contact 1206.3 mm², downward faces below 45° off bed  225.4 mm²
 front-cap           bed contact 1941.2 mm², downward faces below 45° off bed  687.1 mm²
 Farhood Labs mark: floor 636.9 mm² at 0.8 mm, 2.4 mm backing, one solid.
-rear-cap            bed contact 1489.0 mm², downward faces below 45° off bed  143.5 mm²
+rear-cap            bed contact 1029.0 mm², downward faces below 45° off bed  861.3 mm²
 Rear side recess floor 636.87 mm². At least 3 mm nominal backing.
-nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.2 mm²
+iec-panel           bed contact  937.4 mm², downward faces below 45° off bed   44.0 mm²
+nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.3 mm²
 PSU geometry checks complete. PRINT HOLD applies to every part.

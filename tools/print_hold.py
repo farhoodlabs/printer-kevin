@@ -54,7 +54,7 @@ def audit():
                 if 'PRINT HOLD' not in component.get('metadata', {}).get('description', ''):
                     errors.append(f'Missing CAD warning in {name} on {component.get("name")}')
         detail = ''
-        if re.fullmatch(r'kevin-((front|rear)-case-(top|bottom)|psu-(bracket-(front|rear)|(front|rear)-cap))\.stl', path.name):
+        if re.fullmatch(r'kevin-((front|rear)-case-(top|bottom)|psu-(bracket-(front|rear)|(front|rear)-cap|iec-panel))\.stl', path.name):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             detail = '  ' + history.get(digest, 'No print reported for this revision')
         print(f'HOLD  {name}{detail}')
