@@ -6,13 +6,13 @@
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../README.md)
 
-**HOLD. Both 50 mm arm reprints are in progress on Stuart (A1 mini).** The owner printed the
-[earlier pair](../README.md#psu-print-history). The previous front cap was started and a stop
-was advised. Its outcome is unknown. The owner started the matching front cap on Gru (P1S)
-and now reports the recessed rear cap printing on Gru. The removable IEC panel is separate.
-These new caps do not fit the old arms. Do not drill
-out the printed arms to match. The new screw axes and nut pockets need different material
-around them.
+**HOLD. Gru's 75 mm rear shell was abandoned and scrapped.** Replace the old slice with the
+[71.4 mm rear shell](kevin-psu-rear-cap.stl) for fit review. The IEC seat is the bed surface.
+The [separate yellow panel](kevin-psu-iec-panel.stl) is unchanged.
+
+Keep the 50 mm side-entry arms started on Stuart. Only their M5 through bores have changed
+for future prints. The original smooth-pilot arms lack the cap joints.
+The [print history](../README.md#psu-print-history) distinguishes all three versions.
 
 ## Cap fastening hold
 
@@ -34,7 +34,7 @@ This joint is independent of the four M3×8 screws holding the PSU to its arms.
 
 The nut slides in from the extrusion side. The flat stop sits 2.85 mm off-axis.
 The two tabs cover the entries as the cap seats. The cap needs to come off to replace a nut.
-The slots and counterbores use two 0.20 mm bridge steps. The [geometry check](../../tools/checks/results/2026-12-28-psu-caps.txt)
+The slots and counterbores use two 0.20 mm bridge steps. The [geometry check](../../tools/checks/results/2026-12-28-flat-seat-fit.txt)
 tests the approach from the open end, slide, stop, anti-rotation, retention, shank, head and
 withdrawal path. Verify real tool access, clamping, bridge sag, tolerance and repeated removal.
 The upper seat sample represents only a flange joint.
@@ -52,14 +52,12 @@ on Z = 0. The PETG assumptions, first layers and short bridges need validation.
 | **HOLD** [Rear bracket](kevin-psu-bracket-rear.stl) | Front end with diagonal | 50 × 63.75 × 25 |
 | **HOLD** [Upper seat sample](kevin-psu-nut-sample.stl) | Cut end down, slot opening up | 7 × 11.6 × 10 |
 | **HOLD** [Standard front cap](kevin-psu-front-cap.stl) | Flat front face, cavity up | 57.2 × 66.5 × 60.02 |
-| **HOLD** [Short rear cap](kevin-psu-rear-cap.stl) | Flat IEC mounting face down, tabs up | 57.2 × 68.2 × 75 |
+| **HOLD** [Short rear cap](kevin-psu-rear-cap.stl) | Flat IEC mounting face down, tabs up | 57.2 × 68.2 × 71.4 |
 | **HOLD** [IEC panel](kevin-psu-iec-panel.stl) | Bevelled outside face down | 38 × 64 × 3.6 |
 
-The standard cap has two recessed fixing holes and no camera holes. Its public STL is plain. The
-[personal build](#personal-build) **also remains on HOLD** and cuts the Farhood Labs F-side mark **0.8 mm into** the front, leaving 2.4 mm
-of the 3.2 mm wall underneath. The whole cap takes one filament. The mark faces the build plate and
-nothing projects below it. The rear F is recessed 0.8 mm into the 3.8 mm former door side. Both caps are yellow PETG. The SolidCraft colour is
-`#f2c40d`. Use black for the brackets. The bracket source and printer assembly show
+Both standard caps have the Farhood Labs F recessed 0.8 mm. The front keeps 2.4 mm
+of backing and lies flat on the bed. The rear side keeps 3 mm of backing. The caps and
+inlet panel are yellow PETG (SolidCraft `#f2c40d`). Use black for the brackets. The bracket source and printer assembly show
 grey with highlighted faces for inspection. The PSU review shows the black finish.
 STL files carry geometry only, so select the filament in the slicer.
 
@@ -80,19 +78,19 @@ Y = 128.024. The bracket faces and supply positions use the following nominal di
 | Supply fasteners | Four M3×8 socket heads through Ø3.4 bores into thin M3 DIN 562 square nuts |
 | Cap joints at both ends | M3×16 on X −75.8 at Z 20 and 46. Both arms use square nuts. |
 | Front cap side | Integral 3.8 mm wall, 5 mm return, 45° internal ramp, 7 mm exterior bevel |
-| Rear cap and IEC support | Shell at Y −181 to −106. The panel is flush at −181. Lower edge at Z −1. |
+| Rear cap and IEC support | Shell at Y −177.4 to −106. The external panel spans Y −181 to −177.4. Lower edge at Z −1. |
 
 The cap and idler start and finish at the same height. Their front faces line up with an 18 mm gap.
 The PSU case itself sits 2.1 mm above the datum. Its inner face is **50 mm from the extrusion**,
-including any thermal interfaces. The latest change moves the PSU and both caps outward 3 mm.
+including any thermal interfaces. The 50 mm revision moves the PSU and both caps outward 3 mm.
 The earlier 47 mm arms are superseded. The hollow nose overlaps the supply by 23 mm. This
 puts the supply 11.3 mm forward and 2.7 mm lower than the superseded solid-cap design.
 
 Both brackets have a 4 × 4 diagonal between the lower and middle ribs on the end that prints first.
 A 1.75 mm bevel trims the upper frame seat. The lower seat has an Ø11.2 mm
 counterbore. The grip under each M5 head stays at 6 mm despite the wider frame pad.
-The four Ø6.4 mm through holes match the printed pair. The SolidCraft bore and seat labels
-now identify the M5 frame screws. This label correction leaves the print meshes unchanged.
+The `FrameBore` parameter controls all four Ø5.5 mm M5 clearance holes. The earlier 50 mm
+pair has Ø6.4 mm holes at the same centres. The tool holes remain Ø7 mm. No reprint is planned.
 The middle rib has 3 mm root fillets. The 15 mm lane from X −67.2 to −52.2 stays open above Z 33
 for the bed accelerometer and its wire. The idler's 5 mm top bevel, lower bevel rising 10 over 13,
 and tapered cheeks carry across to the cap. The screw-side relief is 3 mm deep to preserve the
@@ -165,28 +163,37 @@ checks can be made on the existing arms with the actual hardware.
 
 ### Short rear housing
 
-The [rear SolidCraft file](kevin-uhp350-rear.sc) has two bodies. The yellow panel follows the
-housing bevel with a nominal 0.35 mm seam along the flats and a 0.38 mm edge bevel. It sits
-flush in a 3.6 mm recess. The inlet clips are accessible with the panel removed. The original
-black surround, four insert pockets and side door are retired. The personal version has the
-recessed Farhood Labs mark on the former door side.
+The [rear SolidCraft file](kevin-uhp350-rear.sc) has two bodies. The **71.4 mm** shell
+stands on its flat panel seat, with the inlet opening down. The separate 3.6 mm panel
+sits on the outside and retains the 0.38 mm bevel. Its face, screw centres and latch
+geometry are unchanged. Both clips are accessible with the panel removed.
+
+The flat back of the IEC panel meets the shell at Y −177.4 over 640.54 mm² in the
+[assembled STL check](../../tools/checks/results/2026-12-28-flat-seat-fit.txt).
+
+![Cross-section through the failed shelf and its flat replacement](rear-seat-section.png)
+
+The abandoned 75 mm shell had a ledge 3.6 mm above the bed. The first layer across it
+extended up to 7.6 mm from the perimeter without plastic underneath. It passed the
+isolated-start check because it was attached at the edges. The new [seat check](../../tools/checks/psu_back_cover.py)
+rejects that export. The [Bambu Studio comparison](../../tools/checks/results/2026-12-28-flat-seat-bambu.txt)
+shows the original bridge at Z3.8 and the first bridge on the revision at Z6.6 over the insert pilots.
 
 The two diagonal seats take **M3×8 button heads** with a nominal 5.7 mm diameter and 1.65 mm
 head height. The Ø6.3 × 1.8 mm counterbores leave a 1.8 mm bearing wall. Two proposed M3 inserts
 use Ø4.2 × 6.5 mm pilots. The nominal screw reaches 6.2 mm into the housing. Confirm the real
 insert maker's bore, pilot depth, installed height and screw length. There is only 0.3 mm of
-nominal tip clearance. For the rear housing, use normal automatic supports on the build plate only
-under the panel seat. The [Bambu Studio slices](../../tools/checks/results/2026-12-28-psu-bambu.txt)
-add about 2.2 g. Check the seat for sag and remove any support before installing inserts.
-The separate yellow panel slices outside face down without supports.
+nominal tip clearance. The current shell and panel were sliced without supports at
+0.20 mm. Place the panel outside face down. Inspect pilot roofs, button seats and the
+panel joint before fitting inserts.
 
 The [parent design](https://www.printables.com/model/189270-ratrig-v-minion-untethered-mod)
 names the [Adam Tech IEC-GS-1-100](https://www.rxelectronics.pt/datasheet/e6/iec-gs-1-100.pdf).
 The new panel uses a 27.9 × 47.2 mm R2 opening and a 1 mm lip. It seats the reference 3 mm
-flange at Y−181.0. The 52 mm shell extension places the flat inlet face **55 mm from the PSU**,
+flange at Y−181.0. The 48.4 mm extension plus 3.6 mm panel places the flat inlet face **55 mm from the PSU**,
 20 mm closer than the original arrangement. The 30.5 mm reference depth leaves 24.5 mm past
 the bare tabs. The owner's 53 mm wired allowance leaves 2 mm nominal. The owner sets the
-wire length. The [depth check](../../tools/checks/results/2026-12-28-iec-seat.txt) cannot
+wire length. The [depth check](../../tools/checks/results/2026-12-28-flat-seat-fit.txt) cannot
 establish physical snap fit, insulation clearance or connected lead bends.
 
 At the end facing the middle of the PSU a full-height 5 mm return and 45° internal ramp
@@ -195,7 +202,7 @@ The shell still overlaps the last 23 mm of the supply.
 
 ### One-piece removable cap
 
-The public and personal versions use [the same SolidCraft source](kevin-uhp350-cap.sc). The continuous wall
+The [front SolidCraft design](kevin-uhp350-cap.sc) includes the recessed mark. The continuous wall
 and 45° inner ramp replace the 1.27 mm corner of the old door. The section measures
 about 9.4 mm normal to the unchanged 7 × 7 mm bevel, between the top and bottom edge bands.
 The four M3×10 side screws and separate front panel are retired. The rear shell also has no side door. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60).
@@ -208,8 +215,8 @@ the nominal supply envelope, and the centred nuts have 0.25 mm. The checks inclu
 strain relief, terminal insulation, cooling, flange fit and repeated screw use on the machine.
 
 Print orientation is face down, cavity up. Check the counterbore shoulders, through holes
-and the bridge over the private mark. [Bambu Studio checks](../../tools/checks/results/2026-12-28-removable-cap.txt)
-cover an earlier revision. See the [new slice record](../../tools/checks/results/2026-12-28-psu-bambu.txt).
+and the bridge over the recessed mark. [Bambu Studio checks](../../tools/checks/results/2026-12-28-removable-cap.txt)
+cover an earlier revision. See the [new slice record](../../tools/checks/results/2026-12-28-flat-seat-bambu.txt).
 
 ## Regenerate
 
@@ -222,7 +229,7 @@ Print orientation is independent of placement. Edit the pockets in
 [the bracket design](kevin-uhp350-reinforced.sc). The saved view `UHP | Thin square nut` shows
 the upper front slot. [brackets.py](brackets.py) exports both bodies and enables the suppressed
 `UHP sample - front upper seat` feature in a temporary session for the sample. It also exports the
-[front](kevin-uhp350-cap.sc) and [rear](kevin-uhp350-rear.sc) caps. [endcap.py](endcap.py) supplies the optional local marks. [build.py](build.py) handles the print rotations.
+[front](kevin-uhp350-cap.sc) and [rear](kevin-uhp350-rear.sc) caps. [build.py](build.py) handles the print rotations.
 
 ```sh
 python parts/psu-mount/build.py out/psu-mount-build parts/psu-mount/ratrig-y_idler.stl
@@ -236,26 +243,19 @@ All `kevin-psu-*.stl` files are on hold. The `assembled-*.stl` files, `ref-*.stl
 for modelling and checks. Use a separate output directory, then copy the public print STLs and preview
 here when updating the design. The [rear fit check](../../tools/checks/) uses both generated bodies.
 
-### Personal build
+### Recessed marks
 
-Use the one-colour SVG from `alternates/f-side/farhood-labs-f-mark-mono.svg` in the Farhood Labs
-logos repository. Keep the source and this output outside the public tree. The script uses the closed
-M/L/Z polygons and the even-odd fill of that specific SVG. The imprint is 30.4 mm square. The terminal
-prompt remains flush. Check that the prompt sticks to the plate and that the solid layer over the
-recess bridges cleanly. The optional `--solidcraft` switch writes `placed-*.stl` at the full STEP
-assembly coordinates. For a mesh comparison, hide the corresponding linked components
-and insert the placed meshes at identity in a separate copy. Keep the original links intact.
-
-```sh
-python parts/psu-mount/build.py ../kevin-personal parts/psu-mount/ratrig-y_idler.stl --logo-svg ../farhood-labs-f-mark-mono.svg --solidcraft
-python tools/checks/psu_mount.py ../kevin-personal
-```
+The [Farhood Labs F](https://git.farh.net/farhoodlabs/logos/src/branch/main/alternates/f-side/farhood-labs-f-mark-mono.svg)
+is part of both SolidCraft designs. The 30.4 mm marks use a single filament. The inner
+prompt stays flush. Check first-layer contact and bridging over the front mark.
+The normal build exports both marks directly. The optional `--solidcraft` flag also
+writes `placed-*.stl` at the STEP datum for comparisons.
 
 ## Evidence and limits
 
 See the [square nut and supply checks](../../tools/checks/results/2026-12-28-psu-hardware.txt),
-[current cap checks](../../tools/checks/results/2026-12-28-psu-caps.txt),
-[IEC panel checks](../../tools/checks/results/2026-12-28-iec-seat.txt) and
+[current cap checks](../../tools/checks/results/2026-12-28-flat-seat-fit.txt),
+[IEC panel checks](../../tools/checks/results/2026-12-28-flat-seat-fit.txt) and
 [decision record](../../docs/decisions.md#power-supply-mount). Frame and bed checks use envelopes.
 The actual accelerometer position, wiring bends, fastener lengths on the machine, material creep,
 and vibration remain unverified.
@@ -265,4 +265,4 @@ and vibration remain unverified.
 The front cap uses the facets of Rat Rig's `PP000044-y_idler_V01_20230628.stl`.
 It and the unchanged [idler reference](ratrig-y_idler.stl) carry
 [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0), © Rat Rig. The brackets, new one-piece rear shell and scripts are original work under [GPL-3.0](../../LICENSE).
-Aldoale's CC BY-ND files and the personal logo source stay outside this repository.
+Aldoale's CC BY-ND files stay outside this repository. The recessed F is the Farhood Labs mark linked above.

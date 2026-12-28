@@ -1,0 +1,23 @@
+Kevin  /  2026-12-28  /  PRINT HOLD  /  Digital checks only
+Bambu Studio 02.09.02.65, 0.4 mm nozzle, 0.20 mm Standard, Generic PETG.
+Textured PEI, supports off, no brim, STL orientation. No print jobs sent.
+A1 denotes the A1 mini. Riser is the OV5640 mount, plate the screen back plate.
+No warnings on any of these slices, including the failed part. First bridge is the
+first layer marked Bridge in G-code. The abandoned rear shell started bridging
+at the unsupported seat. The revised shell first bridges the Ø4.2 insert pilots.
+
+Model  Part               Estimated time   g     Layers  First bridge Z (mm)
+
+P1S    old-rear-cap         1h 51m 39s   50.15   375    3.8
+P1S    rear-cap             1h 46m 16s   47.64   357    6.6
+P1S    iec-panel               13m 44s    2.89    18    2
+P1S    bracket-front           53m 47s   18.14   180    3.2
+P1S    bracket-rear            43m 43s   16.09   125    3.2
+P1S    front-cap            1h 31m 18s   41.07   300    1
+A1     rear-cap             2h 11m 55s   47.63   357    6.6
+A1     iec-panel               15m 13s    2.88    18    2
+A1     bracket-front          1h 1m 2s   18.13   180    3.2
+A1     bracket-rear            51m 57s   16.08   125    3.2
+A1     front-cap            1h 52m 51s   41.06   300    1
+A1     riser                   36m 15s    8.68    80    3.2
+A1     plate                   50m 58s   16.77    82    2.2

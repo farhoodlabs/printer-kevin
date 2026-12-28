@@ -1,4 +1,4 @@
-"""Check the shortened UHP cap and flush inlet panel, in the part-local frame.
+"""Check the shortened UHP cap and surface-mounted inlet panel, in the part-local frame.
 Usage: psu_back_cover.py BUILD
 Nominal geometry only. The physical inlet and connected wires are not present.
 """
@@ -6,7 +6,9 @@ import argparse
 from pathlib import Path
 
 import numpy as np
+import trimesh
 from manifold3d import Manifold
+from shapely import Polygon, union_all
 if __package__:
     from .psu_nuts import box, cyl_y, empty, load, X_BOLT, END_Z
 else:
@@ -20,12 +22,35 @@ def rounded(width, height, radius, y0, y1):
         for i in (-1, 1) for j in (-1, 1)])
 
 
+def landing(mesh, direction):
+    """Area on the common XZ mating plane in the assembled STL."""
+    flat = (mesh.face_normals[:, 1] * direction > .99999)
+    on_plane = np.max(abs(mesh.triangles[:, :, 1] + 177.4), axis=1) < .001
+    return union_all([Polygon(t[:, [0, 2]]) for t in mesh.triangles[flat & on_plane]])
+
+
 def check(build):
+    # In build orientation the entire seat must start at the bed. A shelf can
+    # connect to the side walls and pass the isolated-start test with no material below.
+    part = trimesh.load(build/'kevin-psu-rear-cap.stl')
+    down = part.face_normals[:, 2] < -np.sqrt(.5) - 1e-4
+    z = part.triangles_center[:, 2]
+    early = part.area_faces[down & (z > .001) & (z < 6.49)].sum()
+    bed = part.area_faces[down & (z < .001)].sum()
+    print(f'Rear seat on bed {bed:.2f} mm². Downward area steeper than a 45° overhang below insert roofs {early:.3f} mm².')
+    if early > .001 or bed < 1000 or not np.isclose(part.extents[2], 71.4, atol=.001):
+        raise ValueError('Rear shell must print directly on the IEC seat without a suspended ledge')
+    shell_face = landing(trimesh.load(build/'assembled-rear-cap.stl'), -1)
+    panel_face = landing(trimesh.load(build/'assembled-iec-panel.stl'), 1)
+    contact = shell_face.intersection(panel_face).area
+    if contact < 640:
+        raise ValueError('Insufficient contact on the flat panel seat')
+    print(f'Shell and panel contact at Y -177.4 mm over {contact:.2f} mm².')
     cap = load(build/'assembled-rear-cap.stl')
     panel = load(build/'assembled-iec-panel.stl')
     arm = load(build/'assembled-bracket-rear.stl')
     supply = load(build/'ref-psu.stl')
-    for body, bounds in [(cap, [-124.4, -181, -1, -67.2, -106, 67.2]),
+    for body, bounds in [(cap, [-124.4, -177.4, -1, -67.2, -106, 67.2]),
                          (panel, [-117.1, -181, 1.1, -79.1, -177.4, 65.1])]:
         if not np.allclose(body.bounding_box(), bounds, atol=.001):
             raise ValueError('Unexpected rear envelope')
@@ -49,7 +74,7 @@ def check(build):
     empty('latch clearance', panel ^ clip)
     empty('latch clearance behind panel', cap ^ clip)
     empty('rear passage', cap ^ rounded(27.9, 47.2, 2, -182, -129.01))
-    print('Flush bevelled IEC panel. 1.0 mm snap lip, R2 corners, clip relief and withdrawal checked.')
+    print('Surface-mounted IEC panel. 1.0 mm snap lip, R2 corners, clip relief and withdrawal checked.')
     for x, z in [(-110.4, 4.65), (-85.8, 61.55)]:
         empty('M3 button head', panel ^ cyl_y(x, z, -182, -179.21, 2.85))
         empty('M3 shank', panel ^ cyl_y(x, z, -181, -177, 1.5))

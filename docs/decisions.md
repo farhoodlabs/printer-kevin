@@ -27,13 +27,13 @@ for reproduction, checks and export metadata.
 
 The [print register](../parts/README.md) and the December 28 entries supersede earlier configuration
 and release claims. The [public CAD](../cad/) links the December 28 designs.
-The personal assembly with the recessed marks stays private.
+Both public caps carry the recessed Farhood Labs mark.
 
 ## How to audit this
 
 **1. Rebuild the held files.** `python tools/verify.py <out-dir>` rebuilds every part using
 `solidcraft-cli` and Python. All 21 outputs matched their local STLs byte for byte on 2026-12-28
-([result](../tools/checks/results/2026-12-28-cad-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
+([result](../tools/checks/results/2026-12-28-flat-seat-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
 manifold3d 4.0.0, shapely 2.2.0. Another manifold3d or trimesh version may give the same shape with other bytes;
 the script then says "same mesh".
 
@@ -84,7 +84,7 @@ These came from the owner over the period and were applied to every part.
 | Parts of unknown licence stay out; a CC BY-ND part may not be passed on changed | Each Printables page, read 2026-12-25 | The camera's old arm, the DIN holders and Aldoale's supply supports are named, not included. New parts are drawn from scratch round them |
 | Prefer thin square nuts for side insertion and hex nuts when loaded from the opposite face. Use heat-sets selectively when they solve a real access, retention or service problem. | Owner, clarified 2026-12-27 | Check the loading path, tool access and retention on each joint. Keep simple joints simple. |
 | kevin's own parts are PETG | 2026-12-21 | No ABS shrink allowance in any part here |
-| No supports | Throughout; sharpest on 2026-12-26 | Original goal in P8. See P22 for the rear shell support trial and the [FBS plate warning](../parts/eva-fbs-9mm/) |
+| No supports | Throughout; sharpest on 2026-12-26 | Original goal in P8. See P23 for the rear shell correction and the [FBS plate warning](../parts/eva-fbs-9mm/) |
 | Match the neighbours: Squirrelbrain's and Rat Rig's style | 2026-12-25 ("quality matching aesthetics") | Cases follow his exterior. The PSU cap follows the idler's front facets |
 | kevin is black and yellow | 2026-12-24 | Pictures, KlipperScreen theme |
 | Measure in the files before asking | 2026-12-24 ("if i have to answer all these questions from the same files") | Frame positions are read from the model, and said to be so |
@@ -164,8 +164,7 @@ These came from the owner over the period and were applied to every part.
 - The embedded front base had a separate set of lid bore reliefs. Both printer assemblies
   now link the same M3 Pi base used to build the print file. The other case halves, fan
   references, Y chain, PSU arms and caps are linked too. The rear shell includes the IEC panel.
-- The public assembly embeds the Mean Well STEP and uses the two plain caps. The personal
-  assembly retains the recessed marks. The [assembly check](../tools/checks/results/2026-12-28-cad-sync.txt)
+- The initial linked assembly used two plain caps. P23 replaced them with the recessed designs. The [assembly check](../tools/checks/results/2026-12-28-cad-sync.txt)
   covers all ten public links and 15 installed parts. R5 records the earlier snapshot.
 
 ## Electronics and firmware
@@ -582,7 +581,7 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 ## Power supply mount
 
 **Current trial, 2026-12-28, print hold.** See [parts and assembly](../parts/psu-mount/).
-These entries follow the design history. P20–P22 cover the current joints, 50 mm span
+These entries follow the design history. P20–P23 cover the current joints, 50 mm span
 and removable IEC panel. P15–P19 record the earlier spacing and covers.
 
 **P15. Reinforce both arms and align the visible endcaps.**
@@ -602,7 +601,7 @@ and removable IEC panel. P15–P19 record the earlier spacing and covers.
   25 mm for terminal access. The separate front panel and its four M3×10 screws are retired.
 - The rear panel stays plain yellow to match the cap. The owner specified the Farhood Labs F-side mark in place of the earlier gears.
   It is cut 0.8 mm into the 3.2 mm front wall to keep the face flat on the bed, all one colour.
-  The public build omits the private artwork. The personal build takes a local monochrome SVG.
+  The original optional SVG build was retired in P23.
 - The [rear fit check](../tools/checks/results/2026-12-27-psu-back-cover.txt) now includes the IEC
   support and the independent plain rear panel. The stock cover has a 0.4 mm web across each screw
   passage. Its back edge is 16.4 mm ahead of the cage's rear end. This updates P9.
@@ -664,6 +663,17 @@ P21 and P22 supersede the original spacing, rear shell and IEC support below.
   face down without support. The [IEC check](../tools/checks/results/2026-12-28-iec-seat.txt)
   covers this panel. The owner reported the rear shell printing on Gru and the replacement
   arms on Stuart. See [print history](../parts/README.md#psu-print-history) for each revision.
+
+**P23. Put the IEC seat on the bed and correct the M5 clearance, 2026-12-28.**
+- The owner abandoned the rear shell on Gru after the shelf printed over air. The
+  [section](../parts/psu-mount/rear-seat-section.png) shows the 7.6 mm overhang. Removing
+  the recessed seat and moving both cheeks puts the new shell directly on the bed.
+  The 3.6 mm panel now sits outside. Its back, inlet position and fasteners are unchanged.
+- The owner requested the Farhood Labs F on both public caps. The marks are in
+  the two SolidCraft designs. The front solid matches the earlier recessed export.
+- The earlier M5 label update left Ø6.4 mm bores. The four cut features now share
+  `FrameBore` at 5.5 mm. The owner is keeping the existing 50 mm arms. Grip and
+  cap fasteners are unchanged. See [evidence](../tools/checks/results/2026-12-28-flat-seat-fit.txt).
 
 ### Earlier mount decisions
 
@@ -879,8 +889,8 @@ Listed together because an audit should find them easily.
 
 The [case print history](../parts/README.md#case-print-history) records both bottoms and both lids,
 including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
-the earlier printed pair and both 50 mm arm reprints in progress on Stuart (A1 mini).
-The matching front and rear caps both started on Gru (P1S). The rear cap is the latest reported job.
+the 50 mm pair started on Stuart, the front cap started on Gru and the scrapped rear shell.
+The revised flat-seat shell has its own entry.
 
 **Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera
 mount, the 9 mm X motor cage, both supply brackets, both caps, the rear panel,

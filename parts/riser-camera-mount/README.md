@@ -93,12 +93,16 @@ so the view is level, and how much of the bed it takes in depends on the lens.
 
 ## Putting it on
 
+**Remove the spool before fitting or adjusting the mount.** A centred 200 mm flange can
+block both M6 screws and the hex key, even though it clears the installed camera.
+See [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
+
 1. Press the two inserts into the tray, fit the camera, close the cover (Biny's page).
 2. Slide two M6 T-nuts into the slot nearer the bed. Screw the mount on loosely with two M6 × 12, lugs towards the bed.
 3. Put the housing between the lugs, lens towards the bed, cable end at the lug with the window, and pass the cable
    through the window.
 4. An M3 × 8 through each lug and ear into the tray. Turn the housing to the bed, tighten the two M3.
-5. Set the height, tighten the two M6.
+5. Set the height and tighten the two M6 screws. Refit the spool and check that it turns freely.
 
 ## Checked
 

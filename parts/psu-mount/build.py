@@ -1,18 +1,16 @@
 """Build the reinforced UHP-350 mount in printer coordinates and print orientation.
 
-Usage: python build.py OUT ratrig-y_idler.stl [--logo-svg LOCAL_F_MARK.svg] (requires solidcraft-cli)
+Usage: python build.py OUT ratrig-y_idler.stl [--solidcraft] (requires solidcraft-cli)
 X=-30 at the extrusion's PSU side, +Y forward, Z=0 at the idler bottom.
-The default build is public. Only the local build cuts the marks on the nose and rear side.
+Both SolidCraft cap files include the recessed Farhood Labs F.
 """
 import argparse
 import pickle
 from pathlib import Path
 import numpy as np
 import trimesh
-from manifold3d import Manifold, Mesh
 from brackets import CAD_TO_FRAME_X, brackets, cap_mesh, FRONT, REAR, SLOT_Z, XP, YFRONT, YREAR, ZP, M3_Z
-from endcap import (box, engraving,
-                    FACE, LEFT, X_BOLT, END_Z, DEPTH)
+from endcap import box, FACE, LEFT, X_BOLT, END_Z, DEPTH
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
@@ -22,7 +20,6 @@ from print_hold import export_held
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('out', type=Path)
 parser.add_argument('idler', type=Path)
-parser.add_argument('--logo-svg', type=Path, help='Local Farhood Labs F-side monochrome SVG')
 parser.add_argument('--solidcraft', action='store_true', help='Also write meshes placed in the Kevin STEP assembly')
 args = parser.parse_args()
 out = args.out
@@ -35,10 +32,6 @@ if not np.allclose(idler.bounds, [[-52.2, FACE-48, 0], [5, FACE, 66.5]], atol=.0
     raise ValueError("Expected Rat Rig PP000044 y_idler in print orientation")
 psu = box(XP-31, YREAR, ZP[0], XP, YFRONT, ZP[1])
 cap, back = cap_mesh(), cap_mesh(rear=True)
-if args.logo_svg:
-    plain = Manifold(Mesh(cap.vertices.astype('f'), cap.faces.astype('I')))
-    cap = plain - engraving(args.logo_svg)
-    back = Manifold(Mesh(back.vertices.astype('f'), back.faces.astype('I'))) - engraving(args.logo_svg, rear=True)
 
 
 def mesh(m):
@@ -81,4 +74,4 @@ export_held(mesh(psu), out / 'ref-psu.stl')
 with (out / 'ref.pkl').open('wb') as f:
     pickle.dump(dict(XP=XP, ZP=ZP, YS0=YREAR, YFRONT=YFRONT, M3_Z=M3_Z, SLOT_Z=SLOT_Z,
                      FRONT=FRONT, REAR=REAR, X_BOLT=X_BOLT+CAD_TO_FRAME_X, END_Z=END_Z, LEFT=LEFT+CAD_TO_FRAME_X,
-                     FACE=FACE, PT=31., M3_END=3., ENGRAVING=DEPTH if args.logo_svg else 0), f)
+                     FACE=FACE, PT=31., M3_END=3., ENGRAVING=DEPTH), f)

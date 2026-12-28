@@ -16,8 +16,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 - **[SolidCraft](../cad/).** The repo and personal printer assemblies now share the M3 Pi
   base, corrected rear lid, both fan sets, ten-link Y chain and 50 mm arms. The M5 frame
-  labels changed without altering the bores or print files. Only the personal caps carry
-  recessed marks. The [assembly audit](../tools/checks/results/2026-12-28-cad-sync.txt)
+  labels changed without altering the bores or print files. Both caps subsequently gained the recessed marks in the standard build. The [assembly audit](../tools/checks/results/2026-12-28-cad-sync.txt)
   checks the saved links and 15 installed parts. Physical fit remains open.
 
 - **Y belt.** The owner reports the lower belt 50 mm above the bottom of the 3060.
@@ -25,11 +24,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   [The earlier conflict](frame-geometry.md#y-belt-beside-the-psu) came from a hardware assumption.
   The front cap interface stays unchanged.
 
-- **UHP update.** The owner started the matching recessed front cap on Gru (P1S) and now
-  reports the recessed rear cap printing on Gru. The separate IEC panel has no print report.
-  Completion and assembly are pending. The rear has a flush, removable IEC panel, two
-  diagonal fasteners and an integral return facing the middle of the supply. The owner started
-  both 50 mm arm reprints on Stuart (A1 mini). The earlier printed arms have a different joint.
+- **UHP update.** Gru's 75 mm rear shell failed at the unsupported seat and was scrapped.
+  The revised [71.4 mm shell](../parts/psu-mount/#short-rear-housing) puts the flat IEC
+  seat directly on the bed. The panel and front cap keep their geometry. Keep the existing
+  50 mm arms from Stuart. Both M5 pairs change from Ø6.4 to Ø5.5 mm for future builds.
+  The two recessed Farhood Labs marks are standard. See [P23](decisions.md#power-supply-mount).
 
 - **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
   is the current design. The PSU carries no camera hardware. Earlier camera options are historical.

@@ -12,7 +12,7 @@ with `manifold3d`. The PSU checks also test hole positions, print surfaces and t
 
 Check the hold labels with `python3 tools/print_hold.py`. It also matches the [case files](../../parts/README.md#case-print-history)
 and [PSU arms, public caps and IEC panel](../../parts/README.md#psu-print-history) by SHA-256.
-The two personal caps have separate entries and stay outside the public build. A changed file
+Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
 A zero exit code means the labels are in place. All designs remain on hold. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
@@ -29,7 +29,7 @@ See the [review register](../../parts/README.md) for the required physical tests
 
 ## Removable PSU cap
 
-The [original cap rebuild](results/2026-12-28-cap-rebuild.txt) and [initial checks](results/2026-12-28-removable-cap.txt) cover the one-piece geometry. Use the [integrated results](#results) for travel and fastening. The front cap exports from `kevin-uhp350-cap.sc`. The optional personal build has a recessed mark. The checker tests withdrawal with the M3×8 fasteners seated, access to all four terminals at +25 mm and the straight cable gauges.
+The [original cap rebuild](results/2026-12-28-cap-rebuild.txt) and [initial checks](results/2026-12-28-removable-cap.txt) cover the one-piece geometry. Use the [integrated results](#results) for travel and fastening. The front cap exports from `kevin-uhp350-cap.sc`. Both marks export from the saved designs. The checker tests withdrawal with the M3×8 fasteners seated, access to all four terminals at +25 mm and the straight cable gauges.
 
 ## Y chain
 
@@ -119,8 +119,8 @@ tool access or the assembly sequence. All variants remain on hold.
 
 - **Removable IEC panel.** The current test uses the new SolidCraft panel and original
   housing design. The stock IEC plate used in historical runs is no longer needed.
-- **Personal PSU mark** only for the [optional SVG build](../../parts/psu-mount/#personal-build).
-  Run `psu_mount.py` on that output directory to check the 0.8 mm floor, size and remaining wall.
+- **[PSU marks](../../parts/psu-mount/#recessed-marks)** are included in the standard exports.
+  Run `psu_mount.py` on the PSU build directory to check the 0.8 mm floor, size and remaining wall.
 
 - **`occ.pkl`** is what `tools/stepbox.py` writes from Squirrelbrain's machine model,
   "RatRig_V-Minion with SB Mods 301223.step" ([Printables 310673](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods)):
@@ -230,7 +230,15 @@ Full printer fit and driver cooling remain open.
 
 Use an empty build directory to avoid stale outputs from retired parts.
 
-### Linked assembly, December 28
+### Flat rear seat and M5 clearances, December 28
+
+The [fit checks](results/2026-12-28-flat-seat-fit.txt) cover Ø5.5 mm bores, the two marks,
+the external IEC panel, its flat seat and axial removal. The previous overhang passed
+the disconnected-start check. The new seat check rejects it. The [Bambu Studio comparison](results/2026-12-28-flat-seat-bambu.txt)
+covers both printers. The [rebuild](results/2026-12-28-flat-seat-verify.txt) includes Y travel.
+See the [assembly audit](results/2026-12-28-flat-seat-cad.txt) for fresh exports.
+
+### Earlier linked assembly, December 28
 
 The [rebuild](results/2026-12-28-cad-verify.txt) checked 37 files for holds, reproduced
 21 STLs byte for byte and ran the installed carrier check. The [fresh SolidCraft exports](results/2026-12-28-cad-sync.txt)
@@ -239,7 +247,7 @@ The [case checks](results/2026-12-28-cad-cases.txt) and [arm and cap checks](res
 use installed geometry. The [bezel run](results/2026-12-28-cad-y-chain.txt) includes the separate screen frame.
 The [frame issues](results/2026-12-28-case-on-frame.txt) and ten-link reach limit remain open.
 
-### UHP revision, December 28, 50 mm clear span
+### Earlier 50 mm revision with the failed ledge
 
 The [PSU revision rebuild](results/2026-12-28-psu-verify.txt) reproduced all 21 meshes byte for byte.
 The [cap check](results/2026-12-28-psu-caps.txt) covers both joints and the personal recesses.

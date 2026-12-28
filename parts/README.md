@@ -65,9 +65,10 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
-**2026-12-28.** The owner started both 50 mm arm reprints on Stuart (A1 mini) and both
-matching recessed caps on Gru (P1S). The latest reported job is the rear cap.
-Completion and assembly fit are unconfirmed.
+**2026-12-28.** The owner abandoned the recessed-seat rear shell on Gru (P1S)
+and scrapped the part. Its ledge started 3.6 mm above the bed. The replacement has a
+flat first layer under the separate IEC panel and a 71.4 mm print height. Discard the old slice.
+Keep the 50 mm arms started on Stuart (A1 mini). The Ø5.5 mm bores are for future prints.
 The [revised cap joint](psu-mount/#cap-fastening-hold) uses M3×16 screws and side-fed
 square nuts at both ends. The earlier printed arms have smooth pilots. The revisions
 keep the [M5 frame mounting locations](../docs/frame-geometry.md#y-belt-beside-the-psu).
@@ -81,17 +82,23 @@ Keep each printed revision in the table when the geometry changes.
 | Earlier plain front cap | No print reported | `cab5fa4f25f8c3ef33af1727899c82d78c9ac91e675c86080c6d466a3b227f8a` |
 | Front arm, side entry, 47 mm | Unprinted | `36a68da8adae29739cbe295cc8794a56a8b7a4dd23d17f6cca348f1a28c28ce8` |
 | Rear arm, side entry, 47 mm | Unprinted | `508f370e583f541127786e9455e853887128074cf724154d16ea7c0fbbf3115e` |
-| Front arm, side entry, 50 mm on Stuart (A1 mini) | In progress | `2cff35ccb20954011d680340bf3937de8ac5f387c59dad7e6272bd69a0a2349d` |
-| Rear arm, side entry, 50 mm on Stuart (A1 mini) | In progress | `de3fe0c782db242a14b58ece33998ddc7cac525d43e7311c3dc118fe2ebf75e8` |
+| Front arm, side entry, 50 mm, Ø6.4 mm on Stuart (A1 mini) | Started, outcome unknown | `2cff35ccb20954011d680340bf3937de8ac5f387c59dad7e6272bd69a0a2349d` |
+| Rear arm, side entry, 50 mm, Ø6.4 mm on Stuart (A1 mini) | Started, outcome unknown | `de3fe0c782db242a14b58ece33998ddc7cac525d43e7311c3dc118fe2ebf75e8` |
 | Matching recessed front cap on Gru (P1S) | Started, outcome unknown | `e419bbe750bf492a8304ec4bf16e76a5ef20fc9b09980a57cf61e62e13fe4d3e` |
-| Matching plain front cap | Unprinted | `86f8a837e4744a2851ed169c5b13edffc37653546614a1271f819b7722e2468d` |
+| Superseded plain front cap | Unprinted | `86f8a837e4744a2851ed169c5b13edffc37653546614a1271f819b7722e2468d` |
 | Superseded short rear cap, open skirt | Unprinted | `dd75e3dd25cfe2d924641727d88e5df757a4cc53dbda1142e3f233a5153d7d86` |
-| Plain rear cap with closed return and recessed removable panel | Unprinted | `bb11eea02b1155747a120bf23b9bac4087f3352482cba72dd99a5822c04541e0` |
-| Recessed F rear cap with closed return on Gru (P1S) | In progress | `2a0142b8ada3dc9468fb599683aa867c4672cd45f83ec1b869572f5ba9ec45d5` |
-| Flush IEC panel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
+| Superseded plain rear cap with closed return and recessed removable panel | Unprinted | `bb11eea02b1155747a120bf23b9bac4087f3352482cba72dd99a5822c04541e0` |
+| Failed recessed-seat rear cap on Gru (P1S) | Abandoned, scrapped | `2a0142b8ada3dc9468fb599683aa867c4672cd45f83ec1b869572f5ba9ec45d5` |
+| Front arm, 50 mm, Ø5.5 mm M5 clearance | Unprinted | `0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b` |
+| Rear arm, 50 mm, Ø5.5 mm M5 clearance | Unprinted | `dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace` |
+| Recessed F front cap, standard CAD export | No print reported | `884e3446b458fecd34ec6a4829e14a2b2ff0afbe4a24ba6b1651d41f73c3c0c9` |
+| Recessed F rear shell, flat seat, 71.4 mm tall | Unprinted | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
+| IEC panel, unchanged | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
 
 The owner started the earlier recessed cap. A stop was advised pending [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
-Cancellation, completion and fit are unconfirmed. Both new recessed versions stay private. The removable IEC panel has its own print record.
+That earlier outcome is unknown. The current front CAD export and the recessed front cap
+started on Gru have identical solid geometry with different triangulation. Keep the original
+print record. Both caps now include the recessed Farhood Labs F by default.
 
 ### PSU and camera checks
 
@@ -105,9 +112,9 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |
 | **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Test both M3×16 joints on the revised front arm (#57). Check supply and idler clearances and cap removal with wiring in place. |
 | **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×16 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |
-| **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC face down. Check the return, tabs and build plate support under the panel seat. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
+| **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check flat outer face, 1 mm snap lip and two button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
-| **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 52 mm extension, 55 mm inlet face depth and side thickness. | Confirm the IEC mounting plate and actual harness can be removed. |
+| **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48.4 mm shell extension, 3.6 mm external panel and 55 mm inlet face depth. | Confirm the IEC mounting plate and actual harness can be removed. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | Check layer direction, lug holes and root strength. | Confirm camera, cable, spool and bed clearances throughout travel. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Check bridges, pad, screw bores and nut slots. | Fit the chain base, verify fastener engagement and check belt tracking. |
 | **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |

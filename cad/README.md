@@ -9,14 +9,13 @@ SolidCraft links eight designs in [parts/](../parts/) and two simplified fan set
 [references/](references/). Edit the linked part, refresh its link in the assembly and
 rerun the [checks](#the-file) when it changes. The printer and supply STEP models are embedded.
 
-The public caps are plain. The personal assembly carries the recessed front and rear side
-marks. Both versions have the M3 Pi base, 24 V entries, four rear driver fans, two lid fans,
+Both caps include the recessed Farhood Labs F. The printer assembly has the M3 Pi base, 24 V entries, four rear driver fans, two lid fans,
 a ten-link Y chain, the FBS backplate for the 9 mm X belt and the OV5640 riser mount.
 There is no relay. The buck mount is deferred. The heat sink trial is separate.
 
 The UHP-350 sits 50 mm from the 3060. Four M5 screws clamp the arms to the frame with
-6 mm grip. The removable caps and the supply use separate M3 screws and thin square nuts.
-The rear shell has a closed return and a flush removable inlet panel. See
+6 mm grip. Future arm prints have Ø5.5 mm bores. Keep the 50 mm pair with Ø6.4 mm bores. The removable caps and the supply use separate M3 screws and thin square nuts.
+The rear shell has a closed return and a separate external inlet panel on a flat seat. See
 [PSU assembly](../parts/psu-mount/) for the hardware and print orientations.
 
 The [front lid and base](../parts/front-case/#how-it-sits-on-the-frame) still have frame
@@ -90,7 +89,7 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-28-cad-sync.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-28-flat-seat-cad.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
 ten links in SolidCraft and compares fresh exports with the STLs. Omit `--export` for
 an archive and path check without opening SolidCraft. The [installed Y check](../tools/checks/results/2026-12-28-cad-y-chain.txt)

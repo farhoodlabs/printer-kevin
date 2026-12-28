@@ -1,0 +1,89 @@
+Kevin  /  2026-12-28  /  PRINT HOLD  /  Digital checks only
+psu_mount.py with the installed Y belt, psu_nuts.py with assembly arms and caps,
+psu_back_cover.py on the new print mesh and the installed Y check with external bezel.
+SolidCraft reports no interference or skipped pairs among both arms, both caps and the panel.
+Front cap comparison with the earlier recessed print STL, added and removed volumes both 0 mm³.
+Both arms gained 100.90 mm³ each around the two bores. No material removed.
+The original panel and the current one are byte-identical.
+
+Negative test, the abandoned 75 mm shell correctly fails the seat check.
+Rear seat on bed 1029.04 mm². Downward area steeper than a 45° overhang below insert roofs 745.496 mm².
+
+Y belt lower edge Z50 from 3060 underside. Assumed X -45.7 to -36.7 mm.
+Frame hardware M5. Screw head geometry and installed running gaps are not modeled.
+Printed parts and PSU clear the frame, belt, carriage, bed, idler and sensor lane envelopes.
+Y drag chain travel and lid access are separate. See y_chain.py and issues #65 and #66.
+No overlap between assembled parts.
+front plastic to assumed belt envelope 0.700 mm (reference only)
+front plastic to CAD belt 1.535 mm
+rear plastic to assumed belt envelope 0.700 mm (reference only)
+rear plastic to CAD belt 1.583 mm
+100 x 50 x 20 mm envelope at Z5. Belt 25.00 mm, motion 29.00 mm, sensor lane 8.01 mm.
+100 x 50 x 30 mm envelope at Z0.5. Belt 19.50 mm, motion 23.50 mm, sensor lane 2.51 mm.
+Supply X=-111..-80 Y=-129..91 Z=2.1..64.1. Cap level with idler, gap 18 mm.
+front M5 at Y69.5 Z15 has a Ø5.5 mm bore, 6 mm grip and tool path.
+front M5 at Y69.5 Z45 has a Ø5.5 mm bore, 6 mm grip and tool path.
+rear M5 at Y-114.5 Z15 has a Ø5.5 mm bore, 6 mm grip and tool path.
+rear M5 at Y-114.5 Z45 has a Ø5.5 mm bore, 6 mm grip and tool path.
+Both 4 × 4 diagonals present. Neither upper pad extends beyond the printed face at Z50.
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+front cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+One-piece cap. 9.38 mm bevel gauge, Ø5.5 head paths, seats, 80 mm withdrawal and Ø8 tools at +25 mm checked.
+HOLD #57. Hardware fit and repeated removal require physical checks.
+Cap exit clears two 24 V pairs at Ø4.5 mm per lead. Terminations and bends unverified.
+bracket-front       bed contact 1206.3 mm², downward faces below 45° off bed  216.5 mm²
+bracket-rear        bed contact 1206.3 mm², downward faces below 45° off bed  216.8 mm²
+front-cap           bed contact 1941.2 mm², downward faces below 45° off bed  687.1 mm²
+Farhood Labs mark: floor 636.9 mm² at 0.8 mm, 2.4 mm backing, one solid.
+rear-cap            bed contact 1774.5 mm², downward faces below 45° off bed  115.8 mm²
+Rear side recess floor 636.87 mm². At least 3 mm nominal backing.
+iec-panel           bed contact  937.4 mm², downward faces below 45° off bed   44.0 mm²
+nut-sample          bed contact   58.0 mm², downward faces below 45° off bed   12.3 mm²
+PSU geometry checks complete. PRINT HOLD applies to every part.
+SolidCraft front Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+SolidCraft front Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+front cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+SolidCraft rear Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+SolidCraft rear Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+Rear seat on bed 1774.54 mm². Downward area steeper than a 45° overhang below insert roofs 0.000 mm².
+Shell and panel contact at Y -177.4 mm over 640.54 mm².
+Closed 5 mm return. 0.8 mm nominal side gap to PSU.
+Surface-mounted IEC panel. 1.0 mm snap lip, R2 corners, clip relief and withdrawal checked.
+Two recessed M3 buttons, two 4.2 x 6.5 mm insert pilots. Check actual insert fit and screw reach.
+55.0 mm face to supply, 24.5 mm past bare tabs, 2.0 mm beyond the 53 mm wired depth.
+HOLD. Confirm printed seat, clip retention, bearing, insulation and connected inlet removal.
+
+Y-chain reference (HOLD). SolidCraft read 30 closed bodies including ten moving links.
+PRINT HOLD. CAD reference only. Wires, sag and installed hardware remain unverified.
+Bed centre Y-7.037, nozzle Y-29.931. Assumed display position Y112.895.
+front arm to bed bracket minimum 39.210 mm, e.g. Y165.846. Links alone at least 41.001 mm away in X.
+rear arm to bed bracket minimum 39.210 mm, e.g. Y25.729. Links alone at least 41.001 mm away in X.
+Bed bracket above lid tops by at least 5.951 mm. Link undersides by 6.151 mm.
+Bed bracket to screen plate YZ lower bound 2.729 mm.
+End fitting to screen plate YZ lower bound 13.330 mm.
+Final moving link to screen plate YZ lower bound 28.287 mm.
+Y185 bed bracket to back plate 2.729 mm.
+Y185 bed bracket to bezel 7.679 mm.
+Corrected foot clears cast corner. Foot / rear lid overlap in mm³
+  lift 0 mm -> 18.972
+  lift 1 mm -> 435.478
+10 links. Rear reach upper bound 97.484 mm, required 104.135 mm.
+  180/192 one-mm stations fit the trial bend. Max turn 52.50°. Worst fixed-end mismatch 15.44°.
+11 links. Rear reach upper bound 114.484 mm, required 104.135 mm.
+  192/192 one-mm stations fit the trial bend. Max turn 52.50°. Worst fixed-end mismatch 0.00°.
+OPEN #65 rear travel and cable routing. CLOSED #66 rear lid access accepted for compact footprint.

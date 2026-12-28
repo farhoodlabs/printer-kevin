@@ -36,7 +36,7 @@ def cap_mesh(rear=False, *, panel=False):
     if panel:
         body = 'iec-inlet-panel'
     with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / 'plain.stl'
+        path = Path(tmp) / 'cap.stl'
         commands = [{'command': 'file.export', 'params': {
             'bodies': [body], 'path': str(path), 'chord': .004,
             'flat_faces': 'compact', 'curved_faces': 'chord'}}]

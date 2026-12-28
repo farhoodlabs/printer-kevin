@@ -141,20 +141,20 @@ for name, bracket, y, mount, end, sign in [('front', BF, 69.5, 88, 91, 1), ('rea
         y0, y1 = sorted([outer+sign*.02, outer+sign*3.98])
         filled(name+' diagonal', box(x-.12, y0, z-2.1, x+.12, y1, z+2.1), bracket)
     for z in (15, 45):
-        # The owner's M5 bolts use the same frame holes as the printed pair.
+        # M5 clearance, including an upper bound on bore size.
         # Verify the shank, bore, grip and driver path independently of head style.
         shank = cyl_x(y, z, -36, -29, 2.5)
-        bore = cyl_x(y, z, -37, -29, 3.19)
-        seat = cyl_x(y, z, -36, -30, 4.2) - cyl_x(y, z, -36, -30, 3.21)
+        bore = cyl_x(y, z, -37, -29, 2.74)
+        seat = cyl_x(y, z, -36, -30, 4.2) - cyl_x(y, z, -36, -30, 2.76)
         clear(name+' M5 shank, bore and tool', bracket, shank, bore, cyl_x(y, z, -130, -36, 3))
         filled(name+' 6 mm grip around frame bore', seat, bracket)
         clear(name+' M5 shank vs belt envelope', shank, belt)
         if modeled_belt is not None:
             clear(name+' M5 shank vs CAD belt', shank, modeled_belt)
-        print(f'{name} M5 at Y{y:g} Z{z} has a clear bore, 6 mm grip and tool path.')
+        print(f'{name} M5 at Y{y:g} Z{z} has a Ø5.5 mm bore, 6 mm grip and tool path.')
 print('Both 4 × 4 diagonals present. Neither upper pad extends beyond the printed face at Z50.')
 check_nuts(d)
-check('rear cap position', np.allclose(REAR.bounding_box(), [-127.4,-181,-1,-70.2,-106,67.2]))
+check('rear cap position', np.allclose(REAR.bounding_box(), [-127.4,-177.4,-1,-70.2,-106,67.2]))
 clear('rear withdrawal past supply', REAR, box(-111,-129,2.1,-80,171,64.1))
 for dy in range(1, 81):
     clear('rear withdrawal', REAR.translate([0,-dy,0]), BR, cage, pulley)
@@ -189,22 +189,19 @@ for name, body in parts.items():
     shallow = p.area_faces[~bed & (down < -np.sqrt(.5)-1e-4)].sum()
     print(f'{name:19s} bed contact {contact:6.1f} mm², downward faces below 45° off bed {shallow:6.1f} mm²')
     if name == 'rear-cap':
-        check('rear cap bed face', contact > 1000 and abs(p.extents[2]-75.0)<.001)
+        check('rear cap bed face', contact > 1000 and abs(p.extents[2]-71.4)<.001)
         side = (p.face_normals[:, 0] < -.999) & (abs(p.triangles_center[:, 0]-.8)<.001)
         side_area = p.area_faces[side].sum()
-        check('rear side mark', abs(side_area - (636.865 if r['ENGRAVING'] else 0)) < .05)
+        check('rear side mark', abs(side_area - 636.865) < .05)
         filled('rear mark wall', box(-126.59,-159,17.9,-123.61,-128.6,48.3), REAR)
         print(f'Rear side recess floor {side_area:.2f} mm². At least 3 mm nominal backing.')
     if name == 'front-cap':
         check(name+' flat front on bed', contact > 1600 and abs(p.extents[2]-(F-68)) < .001)
         floor = (down < -.999) & (abs(p.triangles_center[:, 2]-.8) < .001)
         area = p.area_faces[floor].sum()
-        if r['ENGRAVING']:
-            footprint = p.triangles[floor].reshape(-1, 3)
-            check('Farhood Labs F mark floor', abs(area-636.865) < .05)
-            check('F mark size', np.allclose(np.ptp(footprint, axis=0), [30.4, 30.4, 0], atol=.001))
-            filled('wall behind engraving', box(-113.8, F-3.19, 20.7, -83.42, F-.801, 51.1), local_cap)
-            print(f'Farhood Labs mark: floor {area:.1f} mm² at 0.8 mm, 2.4 mm backing, one solid.')
-        else:
-            check('expected a plain standard face', area < .001)
+        footprint = p.triangles[floor].reshape(-1, 3)
+        check('Farhood Labs F mark floor', abs(area-636.865) < .05)
+        check('F mark size', np.allclose(np.ptp(footprint, axis=0), [30.4, 30.4, 0], atol=.001))
+        filled('wall behind engraving', box(-113.8, F-3.19, 20.7, -83.42, F-.801, 51.1), local_cap)
+        print(f'Farhood Labs mark: floor {area:.1f} mm² at 0.8 mm, 2.4 mm backing, one solid.')
 print('PSU geometry checks complete. PRINT HOLD applies to every part.')
