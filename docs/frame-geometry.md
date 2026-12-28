@@ -52,6 +52,27 @@ Issue #26 stays open. The earlier check envelope starts at Z49.4, which overlaps
 heads by 0.6 mm vertically. Its original allowance is undocumented. The actual belt profile
 and minimum gap during carriage travel have not been measured.
 
+### Heat sink trial
+
+The current arms leave **47 mm** between the PSU and the side of the Y extrusion. No heat sink
+is installed in the design. The proposed [Awxlumv sink](https://www.amazon.com/dp/B0FQ5CXS6K)
+would run from Y−69 to Y31, with its 50 mm dimension across the gap. Both 100 × 20 mm
+sides would need thermal contact. The [drawing](https://m.media-amazon.com/images/I/41IF6tDzM7L.jpg)
+shows a 3 mm base and slotted outer fins. The supplied adhesive faces the underside in this orientation.
+
+With a nominal 0.25 mm tape layer at each side, the required spacing is 50.5 mm. This example
+uses [3M 8810 thickness](https://multimedia.3m.com/mws/media/122119O/3m-thermally-conductive-adhesive-transfer-tape-88xx-series-tds.pdf).
+Measure the actual width and bond lines before changing either arm. The screening box at
+X−80.25 to −30.25 and Z5 to 25 leaves 26.79 mm to the modelled belt, 29 mm to the moving
+belt mount and 8.01 mm to the reserved accelerometer lead space. The bottom datum is the
+underside of the 3060. With fins up, the solid base sits at Z5 to 8, against flat metal at both sides.
+
+The 3060 side lands span Z2 to 10.9, 19.1 to 40.9 and 49.1 to 58. At the proposed height
+the lower T-slot removes 8.2 mm of contact height. The gross overlap is 1,180 mm² on the
+3060 before fin cuts and corner radii. Keep the slot free of tape. This is a geometric screen only.
+Do not assign the [Mean Well reference plate rating](https://www.meanwell.com/Upload/PDF/UHP-350%28R%29/UHP-350-spec.pdf#page=6)
+to this installation. Verify assembled clearance and load temperatures separately under #23.
+
 ## The two corners beside the cross piece
 
 The corner behind the cross piece is where Squirrelbrain's electronics case sits. The corner in front of it is

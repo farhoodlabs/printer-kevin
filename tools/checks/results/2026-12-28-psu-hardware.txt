@@ -1,0 +1,15 @@
+PRINT HOLD. Both arms revised, one-piece front and short rear caps.
+front-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+front cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+front cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear-cap Z9.9: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear-cap Z56.3: 0.250 mm nut gap, hardware sweep clear, 2 mm slip blocked
+rear cap Z20: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+rear cap Z46: side insertion, stop, anti-rotation and keeper checked. Head bearing 5.46 mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.
+Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.
+Supply: 35 bodies, 1 open mesh(es) bounded by boxes
+Y88 Z9.9: M3x8 and driver clear, head contact about 10.98 mm²
+Y88 Z56.3: M3x8 and driver clear, head contact about 10.98 mm²
+Y-126 Z9.9: M3x8 and driver clear, head contact about 10.98 mm²
+Y-126 Z56.3: M3x8 and driver clear, head contact about 10.98 mm²

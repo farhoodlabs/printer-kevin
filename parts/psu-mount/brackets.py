@@ -1,4 +1,4 @@
-"""Export the UHP-350 supports, sample and removable cap from SolidCraft."""
+"""Export the UHP-350 supports, sample and removable caps from SolidCraft."""
 import json
 from pathlib import Path
 import shutil
@@ -24,13 +24,14 @@ def solidcraft():
     return cli
 
 
-def front_cap():
-    """Export the one-piece front shell from the saved design."""
-    source = Path(__file__).resolve().with_name('kevin-uhp350-cap.sc')
+def cap_mesh(rear=False):
+    """Export the one-piece shell from the saved design."""
+    source = Path(__file__).resolve().with_name('kevin-uhp350-rear.sc' if rear else 'kevin-uhp350-cap.sc')
+    body = 'uhp-rear-shell' if rear else 'uhp-one-piece-cap'
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / 'plain.stl'
         commands = [{'command': 'file.export', 'params': {
-            'bodies': ['uhp-one-piece-cap'], 'path': str(path), 'chord': .004,
+            'bodies': [body], 'path': str(path), 'chord': .004,
             'flat_faces': 'compact', 'curved_faces': 'chord'}}]
         subprocess.run([solidcraft(), 'run', '-', '--in', str(source), '--quiet'],
                        input=json.dumps(commands), text=True, check=True)

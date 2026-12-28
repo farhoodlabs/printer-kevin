@@ -11,7 +11,7 @@ import trimesh
 from manifold3d import Manifold, Mesh
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'parts/psu-mount'))
-from endcap import box, cyl_x
+from endcap import box, cyl_x, cyl_y, X_BOLT, END_Z
 
 DATUM = (.032136873, 0, .048833795)
 LEVELS = (9.9, 56.3)
@@ -109,6 +109,51 @@ def check_supply(folder):
             print(f'Y{y} Z{z}: M3x8 and driver clear, head contact about {contact:.2f} mm²')
 
 
+def cap_seats(name, bracket, cap, end, sign):
+    """Side-load thin nuts from the gap between the plates, before fitting the cover."""
+    def y(depth):
+        return end - sign*depth
+
+    def span(a, b):
+        return sorted((y(a), y(b)))
+
+    for z in END_Z:
+        tag = f'{name} cap Z{z:g}'
+        x = X_BOLT
+        a, b = span(4.8, 6.6)
+        nut = box(x-2.75, a, z-2.75, x+2.75, b, z+2.75)
+        # Approach from the open end with the nut 16 mm off-axis, then slide
+        # across the gap. Test the entire 0.6 mm depth play in the channel.
+        approach = Manifold.batch_hull([nut.translate((16, k*sign, 0)) for k in (0, 18)])
+        slide = Manifold.batch_hull([nut.translate((dx, -sign*dy, 0))
+                                    for dx in (0, 16) for dy in (0, .6)])
+        empty(tag+' approach', approach ^ bracket)
+        empty(tag+' slot', slide ^ bracket)
+        empty(tag+' nut seating', nut ^ cap)
+        stop = nut.translate((-.2, 0, 0))
+        turned = nut.translate((-x, 0, -z)).rotate((0, 45, 0)).translate((x, 0, z))
+        if (stop ^ bracket).volume() < .5 or (turned ^ bracket).volume() < .5:
+            raise ValueError(tag+' stop or anti-rotation wall missing')
+        if (nut.translate((2, 0, 0)) ^ cap).volume() < .5:
+            raise ValueError(tag+' tab does not retain nut')
+        # Continuous head path from outside, with the full nominal shank
+        # through the cap. The nut is a solid gauge, tested independently.
+        head_path = cyl_y(x, z, *span(-100, -8), 2.75)
+        shank = cyl_y(x, z, *span(-8, 8), 1.5)
+        for solid in (cap, bracket):
+            empty(tag+' head path', head_path ^ solid)
+            empty(tag+' M3x16', shank ^ solid)
+        empty(tag+' shank clearance', cyl_y(x, z, *span(-8, 9.15), 1.68) ^ bracket)
+        pilot_end = cyl_y(x, z, *span(9.22, 9.3), 1.69)
+        empty(tag+' blind floor', pilot_end - bracket)
+        bearing = cyl_y(x, z, *span(-8, -7.95), 2.75)
+        area = (bearing ^ cap).volume()/.05
+        if area < 5:
+            raise ValueError(f'{tag} head bearing area {area:.2f}')
+        print(f'{tag}: side insertion, stop, anti-rotation and keeper checked. '
+              f'Head bearing {area:.2f} mm², 1.4 mm beyond seated nut, 1.2 mm to blind floor.')
+
+
 def check(folder, assembly=None, covers=None):
     sample = load(folder/'assembled-nut-sample.stl')
     check_seat(sample, 88, 56.3, 1)
@@ -118,7 +163,7 @@ def check(folder, assembly=None, covers=None):
         for z in LEVELS:
             check_seat(bracket, y, z, sign)
         if covers:
-            filename = 'kevin-farhood-endcap.stl' if name == 'front' else 'aldoale-back-cover.stl'
+            filename = f'assembly-{name}-cap.stl'
             check_cover('SolidCraft '+name, load(covers/filename, True), bracket, y, sign)
         if name == 'front':
             crop = bracket ^ box(-78, 81, 50.5, -69, 92, 62.1)
@@ -126,7 +171,9 @@ def check(folder, assembly=None, covers=None):
             for delta in (crop - sample, sample - crop):
                 if abs(delta.volume()) > .05:
                     raise ValueError('Sample differs from front seat')
-            check_cover('front-cap', load(folder/'assembled-front-cap.stl'), bracket, y, sign)
+        cap = load(folder/f'assembled-{name}-cap.stl')
+        check_cover(name+'-cap', cap, bracket, y, sign)
+        cap_seats(name, bracket, cap, y+sign*3, sign)
     print('Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.')
 
 

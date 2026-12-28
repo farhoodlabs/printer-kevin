@@ -1,5 +1,5 @@
-"""Rear panel, shared gauges and optional local mark in printer coordinates (mm).
-The one-piece front shell lives in kevin-uhp350-cap.sc.
+"""Shared gauges and optional local mark in printer coordinates (mm).
+Both one-piece caps are SolidCraft designs.
 The optional engraving uses the owner's local monochrome SVG.
 """
 import re
@@ -17,8 +17,8 @@ GAP = 15.0
 RIGHT = -52.2 - GAP
 LEFT = RIGHT - 57.2
 H = 66.5
-X_BOLT = -74.5
-END_Z = (18.1, 48.1)
+X_BOLT = -72.8
+END_Z = (20., 46.)
 DEPTH = 0.8
 
 
@@ -50,7 +50,7 @@ def trim(body, normal, point, inset=0):
     return body.trim_by_plane(-n, inset - n @ point)
 
 
-def engraving(path):
+def engraving(path, rear=False):
     """Read the straight, closed M/L/Z paths in the Farhood Labs F-side mark.
 
     Follow the SVG's even-odd fill rule so that the prompt inside the block
@@ -76,22 +76,13 @@ def engraving(path):
     vertices = np.vstack(rings)
     center = (vertices.min(axis=0) + vertices.max(axis=0))/2
     scale = 30.4 / np.ptp(vertices, axis=0).max()
-    profile = CrossSection.even_odd([[-98.618, 35.9] - (ring-center)*scale for ring in rings])
+    # Screen right is -X on the front and -Y on the former rear door.
+    location = [-143.8, 33.1] if rear else [-98.618, 35.9]
+    profile = CrossSection.even_odd([location - (ring-center)*scale for ring in rings])
     if profile.is_empty():
         raise ValueError('Empty mark')
+    if rear:
+        return Manifold.extrude(profile, DEPTH+.1).transform(
+            np.array([[0, 0, 1, LEFT-.1], [1, 0, 0, 0], [0, 1, 0, 0]]))
     return Manifold.extrude(profile, DEPTH+.1).transform(
         np.array([[1, 0, 0, 0], [0, 0, -1, FACE+.1], [0, 1, 0, 0]]))
-
-
-def rear_panel():
-    """Independent plain plate for the four existing rear cover screw centres."""
-    x = -113.85
-    panel = box(x, -190.6, -1, x+2.7, -129, 67.2)
-    panel = trim(panel, [-3, 2, 0], [x, -132, 0])
-    for sign, z in [(-1, -1), (1, 67.2)]:
-        panel = trim(panel, [-1, 0, sign], [x+2, 0, z])
-        panel = trim(panel, [0, 1, sign], [x, -132, z])
-    for y in [-183.6, -136]:
-        for z in [3, 63.2]:
-            panel -= cyl_x(y, z, x-1, x+3, 1.6) + cyl_x(y, z, x-1, x+1.5, 3)
-    return panel

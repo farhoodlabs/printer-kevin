@@ -62,9 +62,9 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, removable cap, supply, rear panel, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for exact gaps |
-| `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four slots, sample, square nut insertion, stops, 2 mm walls, cover clearance and screw access | Optional world-space exports described below |
-| `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build back.stl door.stl --iec iec.stl` | Stock rear cover, screw passages, panel removal and IEC support | Original back cover from Printables 298752. Original door and IEC support are optional |
+| `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for exact gaps |
+| `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
+| `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build [--iec "IEC support.stl"]` | Short rear housing, centre passage, plate and insert seats | Original IEC support from Printables 298752 for the plate checks |
 | `pi_mounts.py` | `pi_mounts.py out/front-case-build [alternate-base.stl]` | Continuous floor at the old post locations, M3 bores, Pi height, nut and screw insertion, slim hex key access. Also runs in `verify.py`. | None after the build |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
 | `eva_fbs_9mm.py` | `eva_fbs_9mm.py out/eva-fbs-9mm-build` | FBS interfaces, fastener seats, belt and grabber envelopes, covers, print faces | Optional `--assembly DIR` for the actual toolhead meshes |
@@ -117,9 +117,9 @@ tool access or the assembly sequence. All variants remain on hold.
   | `chain`, `spacer` | `EVA_X_CHAIN_MOUNT` and `EVA_X_CHAIN_MOUNT_SPACER` |
   | `top` | `top_endstop_mgn12c_fi (1)` |
 
-- **Rear cover parts** from [Aldoale](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup).
-  Use the original exported coordinates. The script applies the 43.8 mm correction for the exploded
-  placement and reads the supply position from the build. The new plain panel is always checked.
+- **IEC support** from [Aldoale](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup).
+  Use the original exported coordinates. The check positions the plate on the new housing.
+  Without the plate the check covers the nominal passage, arm, supply and insert seats.
 - **Personal PSU mark** only for the [optional SVG build](../../parts/psu-mount/#personal-build).
   Run `psu_mount.py` on that output directory to check the 0.8 mm floor, size and remaining wall.
 
@@ -132,10 +132,10 @@ tool access or the assembly sequence. All variants remain on hold.
 - **Squirrelbrain's case file**, for `frame_artefacts.py` and for the baffle in `case_on_frame.py`: `3D/3dmodel.model` unzipped from his
   `V-Minion_Case_1.0.3mf` ([Printables 303376](https://www.printables.com/model/303376-ratrig-v-minion-electronics-enclosure)).
 
-The [UHP hardware run](results/2026-12-27-psu-nuts.txt) used all three optional directories.
+The [UHP hardware run](results/2026-12-28-psu-hardware.txt) used the current build and the optional supply directory.
 Export the aligned SolidCraft bodies in world coordinates, with no recentring. Use
 `assembly-front.stl` and `assembly-rear.stl` for the brackets in `--assembly` and
-`kevin-farhood-endcap.stl` and `aldoale-back-cover.stl` in `--covers`. Keep the 35 individual
+`assembly-front-cap.stl` and `assembly-rear-cap.stl` in `--covers`. Keep the 35 individual
 Mean Well bodies alone in `--supply`. One open terminal mesh uses its bounding box.
 The test sweeps each fastener relative to the cover over 80 mm and checks the cover against
 the bracket at 11 positions. Wiring, the actual tool and the full removal route need a bench check.
@@ -227,12 +227,25 @@ Full printer fit and driver cooling remain open.
 ## Results
 
 Use an empty build directory to avoid stale outputs from retired parts.
+
+### UHP revision, December 28
+
+The [current rebuild](results/2026-12-28-psu-verify.txt) reproduced all 20 meshes byte for byte.
+The [cap check](results/2026-12-28-psu-caps.txt) covers both joints and the personal recesses.
+The [IEC check](results/2026-12-28-iec-seat.txt) includes the original mounting plate. The real
+inlet and wiring are absent. The [carriage sweep](results/2026-12-28-psu-travel.txt) and
+[installed Y-chain run](results/2026-12-28-psu-y-chain.txt) omit the external screen bezel.
+[Bambu Studio](results/2026-12-28-psu-bambu.txt) sliced both new arms and both personal caps
+on the A1 mini and P1S profiles. All remain on hold.
+
+### Before the paired caps
+
 The December 28 [integrated rebuild](results/2026-12-28-integrated-verify.txt) reproduced 20
 STLs. [Installed Y chain](results/2026-12-28-integrated-y-chain.txt) used the separate personal
 assembly. The [carriage sweep](results/2026-12-28-carriage-sweep.txt) omits the external screen bezel.
 The [frame test](results/2026-12-28-case-on-frame.txt) **fails** on the front lid at two bolt heads
 and on the front base at the idler (#28, #67). It omits the external cable baffle.
-The [PSU check](results/2026-12-28-integrated-psu.txt) verifies the cap screw head paths and seats.
+The [previous PSU check](results/2026-12-28-integrated-psu.txt) verified the cap screw head paths and seats.
 The [OV5640 mount](../../parts/riser-camera-mount/) has a separate check. The earlier C920
 results no longer apply.
 The [0.20 mm layer check](results/2026-12-28-layer-starts.txt) found no isolated starts.
@@ -266,7 +279,7 @@ Interpretation of historical results by revision
     same hull in his own corner);
   - the Pi lifted straight up 30 mm (172.001): expected, it comes out by lifting 12, sliding 9, then lifting;
   - the Pi raised 12 mm with the screen on (3.124 against the plate): expected, the screen comes off first.
-- `psu-back-cover` reports the 0.4 mm web in each stock rear bore at Y −144 to −143.6 and tests that
+- The earlier `psu-back-cover` reported the 0.4 mm web in each stock rear bore at Y −144 to −143.6 and tested that
   no other portion obstructs the Ø3 path. The growing-box results illustrate the tight sliding fit.
 - The rear checks require independent grille openings and an intact roof and bevel. See
   [assembly limits](#skr-2-sample-and-assembly) for the cable baffle and M6 head.

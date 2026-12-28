@@ -619,6 +619,18 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   wants the joint considered as a whole. Both parts and screw locations may change.
   [Measurements and open questions](../parts/psu-mount/#cap-fastening-hold).
 
+**P20. Match both ends of the supply, 2026-12-28.**
+- Each cap now takes two M3×16 screws into thin M3 DIN 562 nuts at the side of the arm.
+  Tabs cover the nut entries when the shell seats. The four M3×8 flange screws remain independent.
+  Both printed arms predate this change. Both replacements would be reprints. The new joint
+  needs a bench check for nut fit, head seating and repeated service under #57.
+- The owner requested a one-piece rear shell about 20 mm shorter with the personal mark on
+  the former door side. The new shell leaves 50.6 mm from supply end to IEC mounting face.
+  It uses Aldoale's original IEC support unchanged. The [IEC check](../tools/checks/results/2026-12-28-iec-seat.txt)
+  covers the plate. Inlet body, boots, service slack, lead bends and insert fit remain open under #56.
+- The [heat sink proposal](frame-geometry.md#heat-sink-trial) is separate. The arm spacing stays
+  at 47 mm pending selection and measurement of the sink and tape. Cooling remains open under #23.
+
 ### Earlier mount decisions
 
 P1–P9 describe the 2026-12-26 design. Its solid cap, offsets, bracket details and hardware have been
@@ -862,7 +874,7 @@ the FBS backplate and the two cable covers.
 **Known weaknesses left as they are:**
 - The Pi's SD card cannot be slid out in the front case: the Pi comes off its four screws to change it (front
   case README).
-- The cap fasteners are under review (P19, #57). Repeated removal is untested.
+- The cap fasteners are under review (P19–P20, #57). Repeated removal is untested.
 
 **Planned by the owner, not fitted:** a 9 mm X belt and a Dragon HF hotend ([notes](notes.md), "Planned hardware
 changes").

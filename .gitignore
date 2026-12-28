@@ -7,6 +7,7 @@ __pycache__/
 /parts/psu-mount/*.sc
 !/parts/psu-mount/kevin-uhp350-reinforced.sc
 !/parts/psu-mount/kevin-uhp350-cap.sc
+!/parts/psu-mount/kevin-uhp350-rear.sc
 /parts/psu-mount/*.sc.bak
 /parts/psu-mount/*.sc.lock
 /out/
