@@ -266,10 +266,10 @@ Proposed fit check with the lid and screen off, in case coordinates (positive X 
 
 The [hardware path check](../../tools/checks/pi_mounts.py) tests nominal geometry. It cannot establish
 bridge sag, nut retention, finger or tweezer access, or fit on the reamed board. Check those physically.
-The assembly and repository base have pre-existing differences in other mounting features. Use the
-standalone `.sc` as the source for the repository STL. Both versions use the same four Pi posts.
-In the assembly only, the three lid bores have a short Ø3.42 mm relief where the new seats meet
-the original shell. The standalone base keeps Ø3.40 mm bores.
+The [printer assembly](../../cad/) now links [the M3 base](kevin-front-case-bottom.sc) used for
+the STL. Both use the same four Pi posts and three Ø3.40 mm lid bores. The short Ø3.42 mm
+relief belonged to the earlier embedded copy. [Installed checks](../../tools/checks/results/2026-12-28-cad-cases.txt)
+cover board and fan hardware. The separate [frame issues](#how-it-sits-on-the-frame) remain open.
 
 ## Print assumptions under review
 

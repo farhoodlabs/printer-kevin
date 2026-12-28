@@ -1,8 +1,6 @@
-"""Historical check for 37947a3 (2026-12-26). Use the matching assembly and builds.
+"""What is in cad/kevin-printer.sc, and do the parts it exports match the print files in parts/?
 
-What is in cad/kevin-printer.sc, and do the parts it exports match the print files in parts/?
-
-    python tools/checks/solidcraft_design.py cad/kevin-printer.sc [export-folder]
+    python tools/checks/solidcraft_design.py cad/kevin-printer.sc [export-folder | --export]
 
 A SolidCraft design file is a zip: document.json (the tree, placements and features), blobs/ (every imported file,
 whole, named by its SHA-256) and cache/ (the built model). This reads the zip as it is, nothing is unpacked.
@@ -13,28 +11,46 @@ whole, named by its SHA-256) and cache/ (the built model). This reads the zip as
    extrusions' underside; row-major 3 x 4, the last column is the shift in mm).
 3. The repository is public, "nothing secret": the design's own text and the header of every stored STEP file
    are searched for home-folder paths, e-mail addresses and network addresses.
-4. With an export folder (the STLs written by cad/export-stls.ts): each against the print file in parts/, by
-   volume and by the three sizes of its box, which do not depend on how the part lies.
+4. With an export folder (cad/export-stls.ts or a fresh SolidCraft run with --export): each against the print file in parts/, by
+   volume and bounding dimensions after undoing the screen tilt.
 
 Exit status 1 on any fault."""
+import argparse
 import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 import zipfile
+from pathlib import Path
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PRINT_FILES = {
-    "front-case-bottom": "parts/front-case/kevin-front-case-bottom.stl",
-    "front-case-lid": "parts/front-case/kevin-front-case-top.stl",
+    "front-case-base": "parts/front-case/kevin-front-case-bottom.stl",
+    "front-shell": "parts/front-case/kevin-front-case-top.stl",
+    "rear-base": "parts/rear-case/kevin-rear-case-bottom.stl",
+    "rear-shell": "parts/rear-case/kevin-rear-case-top.stl",
     "screen-plate": "parts/screen-mount/kevin-screen-plate.stl",
-    "rear-case-bottom": "parts/rear-case/kevin-rear-case-bottom.stl",
-    "rear-case-lid": "parts/rear-case/kevin-rear-case-top.stl",
     "psu-bracket-front": "parts/psu-mount/kevin-psu-bracket-front.stl",
     "psu-bracket-rear": "parts/psu-mount/kevin-psu-bracket-rear.stl",
+    "uhp-one-piece-cap": "parts/psu-mount/kevin-psu-front-cap.stl",
+    "uhp-rear-shell": "parts/psu-mount/kevin-psu-rear-cap.stl",
+    "iec-inlet-panel": "parts/psu-mount/kevin-psu-iec-panel.stl",
     "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl",
     "riser-camera-mount": "parts/riser-camera-mount/kevin-riser-camera-mount.stl",
+    "kevin-fbs-backplate": "parts/eva-fbs-9mm/kevin-fbs-9mm-backplate.stl",
+    "kevin-fbs-panel-left": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-left.stl",
+    "kevin-fbs-panel-right": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl",
+}
+LINKS = {
+    "../parts/front-case/kevin-front-case-bottom.sc", "../parts/front-case/kevin-front-case-top.sc",
+    "../parts/rear-case/kevin-rear-case-bottom.sc", "../parts/rear-case/kevin-rear-case-top.sc",
+    "../parts/psu-mount/kevin-uhp350-reinforced.sc", "../parts/psu-mount/kevin-uhp350-cap.sc",
+    "../parts/psu-mount/kevin-uhp350-rear.sc", "../parts/y-chain/kevin-y-chain.sc",
+    "references/kevin-2510-references.sc", "references/kevin-4010-references.sc",
 }
 VOL_TOL = 2e-4        # 0.02 %: a drawn hole is round, the script's is a polygon
 SIZE_TOL = 0.02       # mm
@@ -60,9 +76,13 @@ def row_major(t):
 
 
 def main():
-    if len(sys.argv) < 2:
-        sys.exit(__doc__)
-    path = sys.argv[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("design", type=Path)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("folder", nargs="?", type=Path, help="assembly-space exports from cad/export-stls.ts")
+    mode.add_argument("--export", action="store_true", help="check live links and export in a temporary folder")
+    args = parser.parse_args()
+    path = args.design.resolve()
     z = zipfile.ZipFile(path)
     infos = {i.filename: i for i in z.infolist()}
     doc = json.loads(z.read("document.json"))
@@ -85,10 +105,17 @@ def main():
           % (len(blobs), sum(infos[n].file_size for n in blobs) / 1e6, bad))
 
     print("\n2. What the design holds")
+    links = [v["path"] for v in doc.get("links", {}).values()]
+    if sorted(links) != sorted(LINKS):
+        fault("Expected one of each link. Check %s" %
+              sorted(rel for rel in LINKS.union(links) if rel not in LINKS or links.count(rel) != 1))
+    for rel in sorted(LINKS):
+        if not (path.parent / rel).is_file():
+            fault("Missing linked design %s" % rel)
     source = {}
     for f in doc["features"]:
         if f["type"] in ("import", "mesh_import"):
-            blob = f.get("step_blob")
+            blob = f.get("step_blob") if not f["file"].endswith(".sc") else None
             source[f.get("made_component", f.get("component"))] = (
                 f["file"], infos[blob].file_size if blob in infos else None, len(f.get("body_names", [])),
                 os.path.basename(blob)[:12] if blob else "")
@@ -101,7 +128,7 @@ def main():
             continue
         name, size, bodies, sha = source.get(c["id"], ("(no file)", None, 0, ""))
         print("  %-42s %-32s %3d bodies %9s  %s" % (c["name"][:42], name, bodies,
-                                                   "%.1f MB" % (size / 1e6) if size else "mesh", sha))
+                                                   "%.1f MB" % (size / 1e6) if size else ("link" if name.endswith(".sc") else "mesh"), sha))
         if c["id"] in place:
             print("      placed %s" % row_major(place[c["id"]]))
     drawn = [f["name"] for f in doc["features"] if f["type"] not in ("import", "mesh_import")]
@@ -115,7 +142,7 @@ def main():
     if "cache/model.json" in infos:
         texts.append(("cache/model.json", z.read("cache/model.json")))
     for n in blobs:
-        if n.endswith(".step"):
+        if n.endswith(".step") and infos[n].file_size:
             with z.open(n) as f:
                 head = f.read(8192)
             end = head.find(b"ENDSEC")
@@ -128,8 +155,12 @@ def main():
                 fault("%s in %s: %r" % (what, label, m.group(0)[:60]))
     print("  %d texts searched (the design's two, and %d STEP headers): %d hits" % (len(texts), len(texts) - 2, hits))
 
-    if len(sys.argv) > 2:
-        compare_exports(sys.argv[2])
+    if args.export and not faults:
+        with tempfile.TemporaryDirectory() as tmp:
+            export_assembly(path, Path(tmp))
+            compare_exports(Path(tmp))
+    elif args.folder:
+        compare_exports(args.folder)
     print("\n%d faults" % faults)
     sys.exit(1 if faults else 0)
 
@@ -141,13 +172,34 @@ def source_name(doc, blob):
     return blob
 
 
+def export_assembly(path, folder):
+    """Read the saved design without changing links, print faces or source STLs."""
+    cli = shutil.which("solidcraft-cli") or "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
+    request, report = folder / "request.json", folder / "report.json"
+    commands = [{"command": "component.links", "params": {}}]
+    for body in PRINT_FILES:
+        commands.append({"command": "file.export", "params": {
+            "bodies": [body], "path": str(folder / (body + ".stl")), "chord": .004,
+            "flat_faces": "compact", "curved_faces": "chord"}})
+    request.write_text(json.dumps(commands))
+    subprocess.run([cli, "run", str(request), "--in", str(path), "--param-check", "strict",
+                    "--quiet", "--results", "--json-out", str(report)], check=True)
+    links = json.loads(report.read_text())[0]["links"]
+    if sorted(link["path"] for link in links) != sorted(LINKS):
+        fault("SolidCraft did not resolve the expected links")
+    for link in links:
+        if not link["found"] or link["changed"]:
+            fault("Missing or stale link %s" % link["path"])
+    print("  SolidCraft checked %d links" % len(links))
+
+
 def compare_exports(folder):
     import numpy as np
     import trimesh
 
     print("\n4. Exports against the print files (volume in mm3, box sizes in mm)")
     for part, rel in PRINT_FILES.items():
-        mine = os.path.join(folder, "kevin-%s.stl" % part)
+        mine = folder / (part + ".stl")
         if not os.path.exists(mine):
             fault("no export for %s" % part)
             continue
@@ -155,10 +207,13 @@ def compare_exports(folder):
         b = trimesh.load(os.path.join(REPO, rel), force="mesh")
         for m in (a, b):
             m.merge_vertices()
+        # The other parts differ from their print poses by axis swaps or flips.
+        if part == "screen-plate":
+            a.apply_transform(trimesh.transformations.rotation_matrix(np.radians(-25), [1, 0, 0]))
         sa, sb = np.sort(a.extents), np.sort(b.extents)
         dv = (a.volume - b.volume) / b.volume
         ds = float(np.abs(sa - sb).max())
-        ok = a.is_watertight and abs(dv) <= VOL_TOL and ds <= SIZE_TOL
+        ok = a.is_watertight and b.is_watertight and abs(dv) <= VOL_TOL and ds <= SIZE_TOL
         print("  %-20s export %11.2f  print file %11.2f  %+.4f %%  sizes differ by at most %.3f  closed %s"
               % (part, a.volume, b.volume, dv * 100, ds, a.is_watertight))
         if not ok:

@@ -105,7 +105,7 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |
 | **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Test both M3×16 joints on the revised front arm (#57). Check supply and idler clearances and cap removal with wiring in place. |
 | **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×16 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |
-| **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | One-piece shell, IEC face down. Check inlet opening, shoulders and upper tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test the two inserts and both M3×16 screws. |
+| **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC face down. Check the return, tabs and build plate support under the panel seat. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check flat outer face, 1 mm snap lip and two button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 52 mm extension, 55 mm inlet face depth and side thickness. | Confirm the IEC mounting plate and actual harness can be removed. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | Check layer direction, lug holes and root strength. | Confirm camera, cable, spool and bed clearances throughout travel. |
@@ -122,7 +122,9 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/ratrig-y_idler.stl` | Original reference only. Check actual idler, frame datums and fastener access. |
 | **HOLD** | `psu-mount/kevin-uhp350-reinforced.sc` | Source for both revised brackets and the upper pocket sample. Verify the four flange seats and the four cap seats with their respective hardware. |
 | **HOLD** | `y-chain/kevin-y-chain.sc` | Assembly reference only. Confirm actual link count, end fittings, full Y travel and wire bends. [Rear lid access is an accepted tradeoff](y-chain/). |
-| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 26 snapshot. Check each part in its own revision before using its geometry. |
+| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 28 assembly. Check frame access, Y travel, wiring and fit. All installed and hidden components remain on hold. |
+| **HOLD** | `cad/references/kevin-2510-references.sc` | Four driver fan references. Verify actual hole pitch, screws, nuts, rotor and wire clearance. |
+| **HOLD** | `cad/references/kevin-4010-references.sc` | Two lid fan references. Verify actual bodies, fasteners, inlet clearance and cable routing. |
 | **HOLD** | Personal recessed F-mark caps | Check both 0.8 mm recesses, the front bridge, the rear side wall and both sets of screw seats. |
 | **HOLD** | All personal assembly packages and every component, alternate, derived file or duplicate | Check each against its own physical counterpart. Do not inherit approval from any other revision. |
 

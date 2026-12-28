@@ -24,7 +24,7 @@ These are aligned SolidCraft coordinates. The cases use a nominal Z60 top, leavi
 of overlap under the foot. The owner [accepted the obstruction to a straight lid lift](decisions.md#rear-lid-access-2026-12-28)
 to keep the footprint small.
 
-The [travel check](../tools/checks/results/2026-12-28-y-chain.txt) keeps the moving bracket
+The [travel check](../tools/checks/results/2026-12-28-cad-y-chain.txt) keeps the moving bracket
 39.21 mm from either PSU arm at closest approach. Ten links from the STEP cannot span the
 estimated rear limit with the last link straight. Actual count, travel datum and cable route
 remain open. The belt below has a separate path.

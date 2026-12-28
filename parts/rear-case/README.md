@@ -68,7 +68,7 @@ The pocket flats resist rotation. Hold the nuts in place until the screws start.
 
 ![Four nominal fan frames and the eight screws from the board side](preview-fans.png)
 
-The private assembly shows simplified frames, hubs and mounting hardware. It omits blades
+The [printer assembly](../../cad/) links simplified frames, hubs and mounting hardware. It omits blades
 and wires. Check the actual corner holes and orientation before relying on the model.
 
 | Dimension | Trial value |

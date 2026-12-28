@@ -59,8 +59,9 @@ The standard cap has two recessed fixing holes and no camera holes. Its public S
 [personal build](#personal-build) **also remains on HOLD** and cuts the Farhood Labs F-side mark **0.8 mm into** the front, leaving 2.4 mm
 of the 3.2 mm wall underneath. The whole cap takes one filament. The mark faces the build plate and
 nothing projects below it. The rear F is recessed 0.8 mm into the 3.8 mm former door side. Both caps are yellow PETG. The SolidCraft colour is
-`#f2c40d`. The brackets are black. STL files carry geometry only, so select
-the filament in the slicer.
+`#f2c40d`. Use black for the brackets. The bracket source and printer assembly show
+grey with highlighted faces for inspection. The PSU review shows the black finish.
+STL files carry geometry only, so select the filament in the slicer.
 
 The [OV5640 camera](../riser-camera-mount/) mounts on the Z riser independently of the PSU.
 
@@ -90,8 +91,8 @@ puts the supply 11.3 mm forward and 2.7 mm lower than the superseded solid-cap d
 Both brackets have a 4 × 4 diagonal between the lower and middle ribs on the end that prints first.
 A 1.75 mm bevel trims the upper frame seat. The lower seat has an Ø11.2 mm
 counterbore. The grip under each M5 head stays at 6 mm despite the wider frame pad.
-The four Ø6.4 mm through holes match the printed pair. The old M6 feature names in the
-SolidCraft source describe the original bore sizing. The owner uses M5 frame hardware.
+The four Ø6.4 mm through holes match the printed pair. The SolidCraft bore and seat labels
+now identify the M5 frame screws. This label correction leaves the print meshes unchanged.
 The middle rib has 3 mm root fillets. The 15 mm lane from X −67.2 to −52.2 stays open above Z 33
 for the bed accelerometer and its wire. The idler's 5 mm top bevel, lower bevel rising 10 over 13,
 and tapered cheeks carry across to the cap. The screw-side relief is 3 mm deep to preserve the
@@ -215,7 +216,9 @@ cover an earlier revision. See the [new slice record](../../tools/checks/results
 Use `solidcraft-cli` and Python with numpy, trimesh, shapely and manifold3d from the repository
 root. The preview also uses Pillow 10.1 or later. The arm model uses the PsuGap parameter.
 The SolidCraft part files share a local PSU datum at X−77. The build applies −3 mm in X
-to the installed parts for the current 50 mm reach. Print orientation is independent of placement. Edit the pockets in
+to the installed parts for the current 50 mm reach. The [full assembly](../../cad/) also
+applies X −0.032136873 and Z −0.048833795 mm to match the STEP datum.
+Print orientation is independent of placement. Edit the pockets in
 [the bracket design](kevin-uhp350-reinforced.sc). The saved view `UHP | Thin square nut` shows
 the upper front slot. [brackets.py](brackets.py) exports both bodies and enables the suppressed
 `UHP sample - front upper seat` feature in a temporary session for the sample. It also exports the
@@ -240,7 +243,8 @@ logos repository. Keep the source and this output outside the public tree. The s
 M/L/Z polygons and the even-odd fill of that specific SVG. The imprint is 30.4 mm square. The terminal
 prompt remains flush. Check that the prompt sticks to the plate and that the solid layer over the
 recess bridges cleanly. The optional `--solidcraft` switch writes `placed-*.stl` at the full STEP
-assembly coordinates. Insert these at identity in the aligned copy, with no centring or rotation.
+assembly coordinates. For a mesh comparison, hide the corresponding linked components
+and insert the placed meshes at identity in a separate copy. Keep the original links intact.
 
 ```sh
 python parts/psu-mount/build.py ../kevin-personal parts/psu-mount/ratrig-y_idler.stl --logo-svg ../farhood-labs-f-mark-mono.svg --solidcraft

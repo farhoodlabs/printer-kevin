@@ -23,7 +23,7 @@ Confirm the real head seats and insert engagement before relying on this fit.
 The saved pose is static. The links have 17 mm pin spacing. Their XY positions were
 refitted to the installed anchors, with the bed end square to its three holes.
 See [frame coordinates](../../docs/frame-geometry.md#y-drag-chain) and the
-[recorded measurements](../../tools/checks/results/2026-12-28-y-chain.txt).
+[recorded measurements](../../tools/checks/results/2026-12-28-cad-y-chain.txt).
 
 ## Findings
 
@@ -48,4 +48,4 @@ lead have separate checks.
 
 Both sources and this arranged CAD reference carry [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 The changes are selection, placement, link angles, names and appearance. The original
-part shapes are unchanged. The current personal assembly stays private. The [older public assembly](../../cad/) predates this carrier.
+part shapes are unchanged. The [December 28 assembly](../../cad/) links this carrier at the origin.

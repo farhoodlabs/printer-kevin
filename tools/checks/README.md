@@ -11,8 +11,8 @@ with `manifold3d`. The PSU checks also test hole positions, print surfaces and t
 [`docs/decisions.md`](../../docs/decisions.md) says which decision rests on which.
 
 Check the hold labels with `python3 tools/print_hold.py`. It also matches the [case files](../../parts/README.md#case-print-history)
-and [PSU arms and public cap](../../parts/README.md#psu-print-history) by SHA-256.
-The personal cap has its own entry and stays outside the public build. A changed file
+and [PSU arms, public caps and IEC panel](../../parts/README.md#psu-print-history) by SHA-256.
+The two personal caps have separate entries and stay outside the public build. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
 A zero exit code means the labels are in place. All designs remain on hold. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
@@ -34,17 +34,17 @@ The [original cap rebuild](results/2026-12-28-cap-rebuild.txt) and [initial chec
 ## Y chain
 
 `python3 tools/checks/y_chain.py` reads the [SolidCraft reference](../../parts/y-chain/)
-and checks the 30 closed bodies. For the [installed check](results/2026-12-28-y-chain.txt)
-pass the private printer assembly as the argument. The script uses SolidCraft exports in
+and checks the 30 closed bodies. For the [installed check](results/2026-12-28-cad-y-chain.txt)
+pass the [linked printer assembly](../../cad/) as the argument. The script uses SolidCraft exports in
 a temporary directory and needs NumPy, SciPy, trimesh, Shapely and manifold3d.
 
 ```sh
-python3 tools/checks/y_chain.py "$HOME/Downloads/Kevin-Y-Chain/CAD/Review/kevin-printer-removable-cap.sc" \
+python3 tools/checks/y_chain.py cad/kevin-printer.sc \
   --bezel "$HOME/Downloads/printables-waveshare-4.3-dsi-v-minion/waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl"
 ```
 
 `tools/verify.py` includes the reference check and accepts the same printer path in
-`KEVIN_ASSEMBLY` for the installed check. Without it the travel check is explicitly skipped.
+`KEVIN_ASSEMBLY` for the installed check, e.g. `KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py out`. Without it the travel check is explicitly skipped.
 The optional `--bezel` takes the flat 123 mm front frame for the 25° screen. Without it the script still checks the back plate. The ten-link reach limit remains open (#65). The checker records rear lid overlap for
 reference. The owner accepted the access tradeoff in #66. `psu_mount.py` checks
 the belt and accelerometer lane separately.
@@ -62,6 +62,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
+| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, ten component links, 15 installed exports against the print files by dimensions and volume. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy and trimesh for fresh exports. Omit the flag for archive and path checks only. |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build` | Short rear housing, closed return, removable inlet panel, snap lip and insert pilots | Both generated bodies |
@@ -92,7 +93,6 @@ establish fit on the revised pieces.
 | `psu_front_cover.py` | `psu_front_cover.py out/psu-mount-build "Front cover whit logo RatRig.stl"` | Aldoale's front cover on the new front bracket: clashes with the bracket, supply, idler, extrusion, belt and everything that moves; its screw holes against the plate's; the nuts shut in; which sides of the leads' space are shut and a bundle of leads out through its opening. Exits non-zero if a line that must be 0 is not | His file, Printables 298752 |
 | `front_case_nuts.py` | `front_case_nuts.py out/front-case-build [older-assembled-bottom.stl]` | Pushes a nut into each of the bottom's fifteen seats (lid, screen, Pi, relay), along the floor for the relay's four; lifts it out; tries to turn it and pull it through once seated; measures each slot's depth and its mouth in the file; says which nuts lie under a board. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare: `assembled-bottom.stl` from an older `build.py` |
 | `rear_case_nuts.py` | `rear_case_nuts.py out/rear-case-build [older-build-frame-bottom.stl]` | Pushes an M3 nut into each of the bottom's eight seats, along the floor for the board's four, and tries to turn it once seated. Exits non-zero if a seat fails | Nothing. The optional second file is an older bottom to compare, built from an older `build.py` |
-| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc [export-folder]` | The SolidCraft design file, read as the zip it is: every stored file against its hash; each top-level part, the file it came from and its placement; the design's text and every stored STEP header searched for home-folder paths, e-mail and network addresses; and, with the STLs `cad/export-stls.ts` writes, each export against its print file by volume and box sizes | Nothing; the exports for the last part |
 
 ## Screening the held meshes
 
@@ -154,12 +154,11 @@ running clearance through travel.
 
 ## Front and rear lid fans
 
-For the [two-lid check](results/2026-12-27-lid-fans-assembly.txt) include the rear exports
-described below. Add `front-case-bottom` as `front-base.stl` and `front-shell` as `front-lid.stl`
-in the same printer coordinates. Pass that directory with `--assembly`. Both previous lids fail
-the revised aperture check. In the repository meshes, the changes are confined to 42 × 42 mm
-at each fan. The private assembly used an earlier front lid. Its replacement is the current
-repository lid. The older assembly base was checked separately at the installed position.
+For the [installed case checks](results/2026-12-28-cad-cases.txt), include the rear exports
+described below. Add `front-case-base` as `front-base.stl` and `front-shell` as `front-lid.stl`
+in the same printer coordinates. Pass that directory to `lid_fans.py` with `--assembly`.
+Use the same bases as the optional inputs for `pi_mounts.py` and `skr_mounts.py`.
+The [earlier run](results/2026-12-27-lid-fans-assembly.txt) predates the linked Pi base.
 
 SolidCraft checked the four case halves, two simplified 4010s, eight M3×16 screws and eight
 regular M3 nuts. Zero intersections and zero skipped pairs among those 22 bodies. The nominal
@@ -231,9 +230,18 @@ Full printer fit and driver cooling remain open.
 
 Use an empty build directory to avoid stale outputs from retired parts.
 
+### Linked assembly, December 28
+
+The [rebuild](results/2026-12-28-cad-verify.txt) checked 37 files for holds, reproduced
+21 STLs byte for byte and ran the installed carrier check. The [fresh SolidCraft exports](results/2026-12-28-cad-sync.txt)
+matched the volume and dimensions of all 15 installed custom parts within 0.02% and 0.02 mm.
+The [case checks](results/2026-12-28-cad-cases.txt) and [arm and cap checks](results/2026-12-28-cad-psu.txt)
+use installed geometry. The [bezel run](results/2026-12-28-cad-y-chain.txt) includes the separate screen frame.
+The [frame issues](results/2026-12-28-case-on-frame.txt) and ten-link reach limit remain open.
+
 ### UHP revision, December 28, 50 mm clear span
 
-The [current rebuild](results/2026-12-28-psu-verify.txt) reproduced all 21 meshes byte for byte.
+The [PSU revision rebuild](results/2026-12-28-psu-verify.txt) reproduced all 21 meshes byte for byte.
 The [cap check](results/2026-12-28-psu-caps.txt) covers both joints and the personal recesses.
 The [IEC check](results/2026-12-28-iec-seat.txt) checks the flush panel, snap lip, PSU return, flange seat
 and 53 mm wired allowance from the reference face. The physical latch and wires are untested.
