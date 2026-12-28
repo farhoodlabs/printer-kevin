@@ -48,4 +48,4 @@ lead have separate checks.
 
 Both sources and this arranged CAD reference carry [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 The changes are selection, placement, link angles, names and appearance. The original
-part shapes are unchanged. The complete printer assembly and its other references stay private.
+part shapes are unchanged. The current personal assembly stays private. The [older public assembly](../../cad/) predates this carrier.

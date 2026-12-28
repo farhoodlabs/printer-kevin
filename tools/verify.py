@@ -20,9 +20,9 @@ os.makedirs(out, exist_ok=True)
 with open(os.path.join(out, 'DO-NOT-PRINT.txt'), 'w') as warning:
     warning.write(NOTICE + '\nAll exports and variants are on hold. See parts/README.md.\n')
 ALIAS={'skr2-fan-clip.stl':'fan-clip-print.stl','skr2-fan-duct.stl':'fan-duct-print.stl'}   # the fan clip's scripts write other names
-SOURCE={'ratrig-y_idler.stl'}                                                              # an input, not an output
-JOBS=[('eva-fbs-9mm','build.py',['{o}']),('front-case','build.py',['{o}']),('rear-case','build.py',['{o}']),('screen-mount','build.py',['{o}']),('camera-arm','build.py',['{o}']),
-      ('psu-mount','build.py',['{o}','{p}/ratrig-y_idler.stl']),('c920-webcam-adapter','build.py',['{o}/c920-gopro-adapter.stl']),
+SOURCE={'ratrig-y_idler.stl','x_motor_cage-9mm-dan-cernogorsky.stl'}                                                              # an input, not an output
+JOBS=[('eva-fbs-9mm','build.py',['{o}']),('front-case','build.py',['{o}']),('rear-case','build.py',['{o}']),('screen-mount','build.py',['{o}']),('riser-camera-mount','build.py',['{o}']),
+      ('psu-mount','build.py',['{o}','{p}/ratrig-y_idler.stl']),('x-motor-cage-9mm','build.py',['{o}','{p}/x_motor_cage-9mm-dan-cernogorsky.stl']),
       ('skr2-driver-fan-clip','clip.py',['{o}']),('skr2-driver-fan-clip','duct.py',['{o}'])]
 def sig(f):
     m=trimesh.load(f); v=np.round(m.vertices[np.lexsort(m.vertices.T)],3); return len(m.faces),round(float(abs(m.volume)),1),np.round(m.extents,2).tolist(),hashlib.sha1(v.tobytes()).hexdigest()[:10]
@@ -56,7 +56,7 @@ for part,script,args in JOBS:
             print(f'   PSU mounting check failed: {error}')
             failed = True
     if part in ('psu-mount', 'eva-fbs-9mm', 'rear-case'):
-        # Include new panels and alternate caps even when absent from the print set.
+        # Flag generated parts that are absent from the current inventory.
         for g in sorted(glob.glob(f'{o}/kevin-*.stl')):
             if not os.path.isfile(os.path.join(p, os.path.basename(g))):
                 print(f'   {os.path.basename(g):42s} MISSING from parts/{part}')

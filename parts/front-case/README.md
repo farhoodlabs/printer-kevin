@@ -111,11 +111,20 @@ and from the cross piece's front face forward (Y), in mm:
 | Side leg, 20 mm tall | X 145 on | Case ends at X 139.5, as his does |
 | Bed, underside | 33 mm above the lid | The screen's top is 21 mm under it |
 | MGN15 carriage, over the bed extrusion's edge | 4 mm above the lid | Lid screws are countersunk flush |
-| Bed carriage plate, underside 76 mm up, out to X 25 | Moves with the bed. Its block cannot pass the idler, which puts the plate's front edge at Y 92.5 at most (worked out from the model, not measured) | The screen under it there is 9 mm lower; the screen's highest edge, further forward, is 4.2 mm lower than the plate |
+| Bed carriage plate | Forward edge reaches Y 107.9 mm in the travel model | [Sweep](../../tools/checks/results/2026-12-28-carriage-sweep.txt) gives 8 mm to the screen plate at the nearest moving screw. External bezel excluded. |
 
-Checked in the model: no contact with any of these (0.5 mm to the idler's upper bolt head, 1 mm or more to the
-rest), the lid lifts straight off with the screen in place, the screen comes out square to its face with the lid
-on, and his baffle seats flush.
+**Assembly hold, 2026-12-28.** The printed revisions use a different shell from the
+[December 26 changes](../../docs/decisions.md#cases). The [frame check](../../tools/checks/results/2026-12-28-case-on-frame.txt)
+finds three obstructions with the currently committed files.
+
+- [#28](https://git.farh.net/farhoodlabs/printer-kevin/issues/28) covers the two corner plate bolt heads
+  at X130 and Z45/75. They catch the rising lid at 2 and 11 mm respectively. The screen plate
+  clearance in [#63](https://git.farh.net/farhoodlabs/printer-kevin/issues/63) is separate.
+- [#67](https://git.farh.net/farhoodlabs/printer-kevin/issues/67) covers the base. It clears when seated.
+  On the previous installation path, even with both idler M6 heads absent, the base intersects
+  the idler by 1137.5 mm³ at 6 mm forward. Other paths and physical fit remain unverified.
+
+This check omits the external cable baffle. Review both paths before changing either part.
 
 At Y185 on the 25° mount, the [Y-chain bed bracket](../y-chain/) clears the back plate
 by 2.73 mm and the 123 mm bezel by 7.68 mm. The links stay over 28 mm from the plate

@@ -1,0 +1,90 @@
+this build:
+  lid A                 under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 16.41 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 4.10 deep and 6.6 wide, for 5.5 across flats
+  lid B                 under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 16.41 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 4.10 deep and 6.6 wide, for 5.5 across flats
+  lid E                 under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 16.41 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 4.10 deep and 6.6 wide, for 5.5 across flats
+  screen lower, baffle  under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 9.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.35 deep and 6.6 wide, for 5.5 across flats
+  screen upper, baffle  under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 11.0 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.55 deep and 6.3 wide, for 5.5 across flats
+  screen lower, idler   under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 10.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.35 deep and 6.6 wide, for 5.5 across flats
+  screen upper, idler   under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 11.0 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.55 deep and 6.3 wide, for 5.5 across flats
+  Pi (3.5, 3.5)         under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.05 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.0 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.60 deep at the seat for a 2.0 nut; 1 mm inside its mouth 3.20 deep and 5.7 wide, for 5.0 across flats
+  Pi (61.5, 3.5)        under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.05 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.0 mm out 0.000; the same way with the Pi and relay fitted 43.301
+                        slot 2.60 deep at the seat for a 2.0 nut; 1 mm inside its mouth 3.20 deep and 5.7 wide, for 5.0 across flats
+  Pi (3.5, 52.5)        under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.05 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 24.0 mm out 0.000; the same way with the Pi and relay fitted 42.219
+                        slot 2.60 deep at the seat for a 2.0 nut; 1 mm inside its mouth 3.20 deep and 5.7 wide, for 5.0 across flats
+  Pi (61.5, 52.5)       under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.05 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.0 mm out 0.000; the same way with the Pi and relay fitted 34.641
+                        slot 2.60 deep at the seat for a 2.0 nut; 1 mm inside its mouth 3.20 deep and 5.7 wide, for 5.0 across flats
+  relay (-22.5, -10)    on the floor; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 16.82 (both must be more than 0)  ok
+                        way in free from 20.0 mm out; lifted straight up from 9.0 mm out 0.000; the same way with the Pi and relay fitted 40.080
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.65 deep and 6.6 wide, for 5.5 across flats
+  relay (-22.5, +10)    on the floor; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 16.82 (both must be more than 0)  ok
+                        way in free from 20.0 mm out; lifted straight up from 9.0 mm out 0.000; the same way with the Pi and relay fitted 40.080
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.65 deep and 6.6 wide, for 5.5 across flats
+  relay (+22.5, -10)    on the floor; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 16.82 (both must be more than 0)  ok
+                        way in free from 20.0 mm out; lifted straight up from 9.0 mm out 0.000; the same way with the Pi and relay fitted 57.568
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.65 deep and 6.6 wide, for 5.5 across flats
+  relay (+22.5, +10)    on the floor; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 16.82 (both must be more than 0)  ok
+                        way in free from 20.0 mm out; lifted straight up from 9.0 mm out 0.000; the same way with the Pi and relay fitted 57.568
+                        slot 3.00 deep at the seat for a 2.4 nut; 1 mm inside its mouth 3.65 deep and 6.6 wide, for 5.5 across flats
+  0 of 15 seats fail
+the older bottom, same nuts and the same ways in:
+  lid A                 under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.70 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.70 deep and 5.8 wide, for 5.5 across flats
+  lid B                 under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.70 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.70 deep and 5.8 wide, for 5.5 across flats
+  lid E                 under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.70 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.70 deep and 5.8 wide, for 5.5 across flats
+  screen lower, baffle  under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 9.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.70 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.70 deep and 5.8 wide, for 5.5 across flats
+  screen upper, baffle  under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 11.0 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.70 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.70 deep and 5.8 wide, for 5.5 across flats
+  screen lower, idler   under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 10.5 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.70 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.70 deep and 5.8 wide, for 5.5 across flats
+  screen upper, idler   under its face; seated 0.000; turned 30 degrees 1.26, pulled 1 mm 17.13 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 11.0 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.70 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.70 deep and 5.8 wide, for 5.5 across flats
+  Pi (3.5, 3.5)         under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.06 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.0 mm out 0.000; the same way with the Pi and relay fitted 0.000
+                        slot 2.40 deep at the seat for a 2.0 nut; 1 mm inside its mouth 2.40 deep and 5.3 wide, for 5.0 across flats
+  Pi (61.5, 3.5)        under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.06 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.0 mm out 0.000; the same way with the Pi and relay fitted 43.301
+                        slot 2.40 deep at the seat for a 2.0 nut; 1 mm inside its mouth 2.40 deep and 5.3 wide, for 5.0 across flats
+  Pi (3.5, 52.5)        under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.06 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 24.0 mm out 0.000; the same way with the Pi and relay fitted 42.219
+                        slot 2.40 deep at the seat for a 2.0 nut; 1 mm inside its mouth 2.40 deep and 5.3 wide, for 5.0 across flats
+  Pi (61.5, 52.5)       under its face; seated 0.000; turned 30 degrees 0.78, pulled 1 mm 15.06 (both must be more than 0)  ok
+                        way in free from 26.0 mm out; lifted straight up from 8.0 mm out 0.000; the same way with the Pi and relay fitted 34.641
+                        slot 2.40 deep at the seat for a 2.0 nut; 1 mm inside its mouth 2.40 deep and 5.3 wide, for 5.0 across flats
+  relay (-22.5, -10)    on the floor; seated 23.643; turned 30 degrees 24.18, pulled 1 mm 17.13 (both must be more than 0)  FAILS: meets the BOTTOM 8.0 mm out, sharing 0.074 mm3
+                        slot 2.60 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.60 deep and 5.8 wide, for 5.5 across flats
+  relay (-22.5, +10)    on the floor; seated 23.643; turned 30 degrees 24.18, pulled 1 mm 17.13 (both must be more than 0)  FAILS: meets the BOTTOM 8.0 mm out, sharing 0.074 mm3
+                        slot 2.60 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.60 deep and 5.8 wide, for 5.5 across flats
+  relay (+22.5, -10)    on the floor; seated 23.643; turned 30 degrees 24.18, pulled 1 mm 17.13 (both must be more than 0)  FAILS: meets the BOTTOM 8.0 mm out, sharing 0.074 mm3
+                        slot 2.60 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.60 deep and 5.8 wide, for 5.5 across flats
+  relay (+22.5, +10)    on the floor; seated 23.643; turned 30 degrees 24.18, pulled 1 mm 17.13 (both must be more than 0)  FAILS: meets the BOTTOM 8.0 mm out, sharing 0.074 mm3
+                        slot 2.60 deep at the seat for a 2.4 nut; 1 mm inside its mouth 2.60 deep and 5.8 wide, for 5.5 across flats
+  4 of 15 seats fail

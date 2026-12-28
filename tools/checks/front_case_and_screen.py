@@ -7,6 +7,7 @@ import sys, pickle, numpy as np, trimesh, warnings
 warnings.filterwarnings('ignore')
 from manifold3d import Manifold, Mesh
 from pi_mounts import front_feed
+import travel as tv
 def M_(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32),tri_verts=np.asarray(t.faces,np.uint32)))
 def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
 V=lambda a,c:(a^c).volume()
@@ -29,8 +30,8 @@ for dz in(1,10,40): print('  lid raised %2d: x BOTTOM %.3f x plate %.3f x front 
 for d in(1,10,30): print('  screen (plate, LCD, front frame) pulled %2d out square to its face: x BOTTOM %.3f x lid %.3f'%(d,V(SW.translate(list(nrm*d)),FB),V(SW.translate(list(nrm*d)),FT)))
 pv=Pt.vertices; allv=np.r_[bzv,pv]
 print('  screen: top Z %.1f (lid 60, idler top 66.5), front-most Y %.1f, BOTTOM front-most Y %.2f (old front wall 104, idler face 128), front frame lower edge Z %.1f, plate lowest Z %.1f; front frame X %.1f..%.1f'%(allv[:,2].max(),allv[:,1].max(),Bt.bounds[1][1],bzv[:,2].min(),pv[:,2].min(),bzv[:,0].min(),bzv[:,0].max()))
-under=allv[(allv[:,1]<=92.5)&(allv[:,0]<=25.2)]
-print('  under the bed carriage plate at its most forward (X < 25.2, Y < 92.5, underside Z 76): highest point of the screen there Z %.1f'%under[:,2].max())
+mv=tv.swept(groups=('bed','carriage','belt'))
+print('  the bed, its carriage and their screws through the whole Y travel (tools/checks/travel.py), nearest part and gap: '+'; '.join('%s: %s, %.2f mm'%((k,)+tv.nearest(m,mv)[1::-1]) for k,m in(('plate',PL),('LCD',LC),('front frame',BZ),('lid',FT),('BOTTOM',FB))))
 head=Manifold.cylinder(6.0,5.0,5.0,48).rotate([0,90,0]).translate([5.0,90.0,45.0])
 print('  head of the idler\'s upper M6 bolt (X 5..11, Y 90, Z 45): x plate %.3f x front frame %.3f x LCD %.3f x BOTTOM %.3f'%(V(head,PL),V(head,BZ),V(head,LC),V(head,FB)))
 frame=pickle.load(open(frm,'rb'))

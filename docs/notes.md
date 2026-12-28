@@ -14,12 +14,20 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-28
 
+- **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
+  is the current design. The PSU carries no camera hardware. Earlier camera options are historical.
+
 - **[Case print history](../parts/README.md#case-print-history).** The owner has all four case
   pieces. The rear lid is the earlier one with marks at the filled vents. The corrected
   revision remains unprinted. Physical assembly checks remain open.
 - **[Power supply](../parts/README.md#psu-print-history).** Both reinforced arms are printed.
   Any new arm print is a reprint. Changes to the cap pilots would create a new front arm
-  revision. The owner started the one-piece cap with the recessed mark. Fit is unconfirmed.
+  revision. The owner started the one-piece cap with the recessed mark. A stop was advised.
+  The outcome is unknown. Review both sides of the [cap joint](../parts/psu-mount/#cap-fastening-hold)
+  before choosing fasteners or another print.
+- **Frame check.** The printed front lid lacks the December 26 clearance at the corner plate (#28).
+  The printed base also clashes with the idler on the earlier installation path (#67).
+  [Full test](../tools/checks/results/2026-12-28-case-on-frame.txt).
 
 ## 2026-12-27
 
@@ -68,7 +76,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **Access and finish.** The front cap now comes off as one unit. Moving it forward 25 mm
   opens four terminal paths. The rear panel and cap sides remain plain yellow. The public standard face has no logo. The owner's build uses
   the Farhood Labs F-side SVG recessed 0.8 mm in the single-colour bed face. The separate camera version
-  has two mounting bosses behind the face. See [P10–P13](decisions.md#power-supply-mount).
+  was retired on December 28. See [P15–P19](decisions.md#power-supply-mount).
 - **Checks.** The earlier 22-file rebuild predates the one-piece cap. The rear cover, IEC support and plain
   panel fit the model. The original cover has 0.4 mm of plastic across both screw bores.
   [Rebuild and fit results](../tools/checks/README.md#results).
@@ -135,7 +143,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   in the floor in front of the Pi's edge. The upper pair of the front frame's screws are M3×30. The DSI ribbon
   stays inside the case and lies across GPIO pins 13 to 26, which is clear of what kevin has on the header as
   long as the filament sensor's 3.3 V is on pin 1 and a relay stays off GPIO27. Unprinted.
-- **Camera arm** (the owner, 2026-12-26). The arm the camera hangs from bolts to the side of the Y idler where
+- **Camera arm** (the owner, 2026-12-26; dropped later the same day, see "The camera arm on the idler is gone"). The arm the camera hangs from bolts to the side of the Y idler where
   the front case now stands. `parts/camera-arm/` takes the idler's front face instead, on two M8×50 in place of
   its M8×30, and keeps the same hinge for the 3DO camera's housing or the C920 adapter. The cable is zip-tied to
   the arm and goes under the front case to the baffle. (It had two pegs to wrap the spare cable round for an
@@ -158,8 +166,67 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   new rear bracket in the model: they go on, and the cover ends 5 mm short of the Y motor cage's rear end. His
   files are exported pulled apart along the supply (cover and door 43.8 mm, front cover 100 mm);
   `tools/checks/psu_back_cover.py` holds the numbers. His IEC support would not download and is unseen.
+- **Rear case bottom, after its first print** (2026-12-26). The owner printed the bottom; the nuts were obnoxious
+  to get in. The audit (issue #31) found why for the board's four: the slots started 0.5 mm above the floor with
+  a square edge. All eight slots are now 3.0 mm tall with a flared entrance, and the board's sit on the floor.
+  The printed bottom is the earlier form; the new one is unprinted.
+- **Front case, the same nut slots** (2026-12-26, the owner's instruction). All fifteen slots of the bottom (lid,
+  relay, Pi, screen) are deeper and open out toward their mouths, and the relay's sit on the floor, which makes
+  its screws M3×8. Unprinted, as the whole front case is.
+- **Cases against the frame's own hardware** (2026-12-26, issue #28). `tools/checks/case_on_frame.py` moves each
+  bottom from its place and lifts each lid against the corner plate, its bolt heads, the extrusions, the cast
+  bracket and the idler. Three things changed: the front lid is notched round the corner plate's two upper bolt
+  heads, which held it down; the front bottom's wall steps out 7 mm behind the idler, without which it could not
+  be put on; the rear case's two rear baffle insert holes are cut through the lid-screw block that closed them
+  (the printed bottom has the closed one: M3×6 there). Both lids need the cable baffle out of its seat first.
+- **The bed's travel, corrected** (2026-12-26, issue #30). `tools/checks/travel.py` is now the one model of the
+  bed, its carriage, the screws under it and the belt mount, and `docs/frame-geometry.md` has the table. The
+  bed's front edge reaches 157.4 mm forward of the cross piece at Y 185, not 142.6: the carriage block runs over
+  the idler's low part. The screen is clear by 8 mm or more. Both camera arms are closer to the bed than their
+  READMEs said (0.8 mm for the one on the cap, 5.0 mm for the one on the idler, a C920 clear to 15° of lean, not
+  30°).
+- **Camera mount on the Z riser** (2026-12-26, the owner: a camera like Biny's Webcam mount for V-minion, Printables
+  763681, "the front side of the 3060 Z riser vertically pointing at the bed"). `parts/riser-camera-mount/` is a strip
+  on one T-slot of the riser's front face; Biny's OV5640 tray and cover stand upright between its two lugs and turn
+  to face the bed. Two M6 into T-nuts, two M3 × 8 into the tray's inserts. Unprinted.
+  Redrawn the same day, when the owner named the spool holder (DJ_Designs', on the face's other slot) and the LED
+  strip's place (the riser's side slot facing the bed): a spool on that holder hangs with its flange 21.2 mm in front
+  of the riser's face and covers this slot, and the first drawing stood 24 to 30 mm out. The housing now stands
+  beside the plate, at the riser's corner nearer the bed, 16.9 mm out at most. Not known: how high the holder sits,
+  the lens.
+- **The camera arm on the idler is gone** (2026-12-26, the owner: "ditch the one that mounts to the Y idler").
+  The camera's mount is the arm on the power supply's cap. `parts/camera-arm/` is in the history.
+- **The arm on the supply's cap is gone too, and the cap is narrower** (2026-12-26, the owner: "remove the old
+  camera mount off the front of the uhp350, cleanup unnecesary holes!" and "why is the block in front of that
+  uhp350 so chonky?"). The camera is the OV5640 on the Z riser. The cap has no hole in its face, ends 4.5 mm
+  beyond the supply (it was 16.4) and is 45.3 mm wide (57.2). Its chamber for the DC leads, which was open at
+  the top over a strip beside the supply's end, has a roof.
+- **The cap is gone: Aldoale's front cover goes on the new front bracket unchanged** (2026-12-26, the owner: "you
+  didn't use any of the front (dc) part of aldoales mount why? it would be better to combine"). It had never been
+  tried. It clashed only with the two tongues that keyed the cap. `parts/psu-mount/` is now two brackets, his
+  supports' places and plate lengths moved 15 mm out and 15 mm up; all four of his covers stay; the supply is back
+  where it is today along the extrusion.
+- **The supply in the checks is Mean Well's own model now** (2026-12-26, the owner: "why no actual uhp350 model?").
+  Base 2.0 mm thick, four open mounting notches where the brackets' screws are, DC terminal block against the
+  base's side at the front end. No clash with the brackets or Aldoale's covers.
+- **The whole machine as a SolidCraft design is in `cad/`** (2026-12-26, the owner: "you didn't save the
+  solidcraft file in the repo?"). `cad/kevin-printer.sc`, 90.6 MB, with Squirrelbrain's machine, the third-party
+  parts kevin carries and Mean Well's model inside it as they are, and the recipe that exports the print files.
+  It had been kept out because the README said no third-party file is here; that was my sentence, not the
+  owner's rule ("this is not a rule", "you're not the copyright police").
+- **X motor cage for the 9 mm belt** (2026-12-26, the owner). `parts/x-motor-cage-9mm/` is Dan Cernogorsky's 9 mm
+  cage with the two holes and square-nut slots Squirrelbrain's drag chain base bolts to, and a 0.5 mm pad under
+  it. Unprinted. The rest of Dan's mod (back plate, belt grabber, idlers) is used as it comes.
+- **Camera pivots 15 mm further forward** (2026-12-26, the owner). Both arms: pivot 73 mm in front of the idler's
+  face. The arm on the cap is 6.3 mm from the bed plate at Y 185, the one on the idler 10.2 mm, and a C920 is
+  clear to 30° of lean on either.
+- **Power supply: nuts and leads** (2026-12-26, the audit's issues #24 and #25). The UHP-350's mountings are open
+  slots, not threads (Mean Well's drawing): the plates now hold a hex nut at each, slid in from the plate's end,
+  and the screws are M3×8 from the supply's cover side. Its DC leads leave through its front end, which the
+  solid cap had shut: the cap has a chamber in its hidden rear face, open below, and the leads run under the
+  idler to the front case. Unprinted.
 - **Decision record** (the owner, 2026-12-26, for an outside audit). `docs/decisions.md` gathers the decisions
-  of 2026-12-22 to 26 with their reasons and evidence. `tools/verify.py` rebuilds every part (all 13 print files
+  of 2026-12-22 to 26 with their reasons and evidence. `tools/verify.py` rebuilds every part (all the print files
   came out byte for byte the same) and `tools/checks/` holds the clash checks with their output.
 - **Mods named by the owner** and added to the README's list with their authors and licences: DJ_Designs'
   front-mounted spool holder, andre2000's Neopixel holder and Biny's diffuser for the 3030 slot, Squirrelbrain's

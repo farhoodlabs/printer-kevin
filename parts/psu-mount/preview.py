@@ -50,6 +50,6 @@ tile(3, 'Front cap', 'Front face on the bed, cavity up',
      [part('kevin-psu-front-cap', YEL)], (42, -55))
 tile(4, 'Rear panel', 'Flat inside face down, counterbores up',
      [part('kevin-psu-rear-panel', YEL)], (42, -70))
-tile(5, 'Optional camera mount', 'Use the alternate cap with two bosses',
-     [part('assembled-front-cap-camera', YEL), part('assembled-cap-camera-arm', BLACK)], (16, 135))
+tile(5, 'Front arm and cap', 'Fastening under review   /   #57',
+     [part('assembled-front-cap', YEL, (0, 18, 0)), bracket], (28, -58))
 sheet.save(sys.argv[2])

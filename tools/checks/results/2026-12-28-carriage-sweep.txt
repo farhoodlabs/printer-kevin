@@ -1,0 +1,16 @@
+firmware Y -6 to 185; bed plate front edge at Y 157.4 at most, carriage plate front at 107.9, the M4 nearest the front case at X 23 Y 65.4
+screen front frame: SKIPPED, its file was not given
+fixed part               | nearest moving part                 gap mm     at Y | 2 mm over  | print space  | print, 2 mm over
+front case bottom        | carriage block                        6.02      170 |    6.02    |   38.20      |   38.20
+front case lid           | carriage block                        4.00      127 |    4.00    |   38.20      |   38.20
+screen plate             | bed screw M4 x 30 (23, -7)            8.00      185 |    7.16    |   31.57      |   31.57
+LCD                      | M3 head under the plate (12, -1)     16.81      185 |   15.23    |   28.35      |   28.35
+rear case bottom         | carriage block                        7.00       -6 |    7.00    |   41.20      |   41.20
+rear case lid            | carriage block                        4.00       -6 |    4.00    |   38.20      |   38.20
+supply bracket, front    | belt mount                            1.95      149 |    1.95    |   34.10      |   34.10
+supply bracket, rear     | belt mount                            1.95       -6 |    1.95    |   34.10      |   34.10
+supply (stand-in)        | belt clamp screw M3 x 25, front      16.32       -6 |   16.32    |   34.10      |   34.10
+front-cap                | belt mount                            8.70      185 |    8.70    |   31.70      |   31.70
+rear-panel               | bed plate                            26.02       -6 |   26.02    |   31.71      |   31.71
+closest pair inside the firmware's range: supply bracket, front and belt mount, 1.95 mm, at Y 149
+0 fixed parts share volume with the bed, the carriage or the belt mount

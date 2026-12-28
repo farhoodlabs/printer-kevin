@@ -1,0 +1,20 @@
+this build:
+  board nut at x  120.1 y  117.0, slot floor  4.00: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  board nut at x   18.2 y  117.0, slot floor  4.00: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  board nut at x  120.1 y   40.7, slot floor  4.00: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  board nut at x   18.2 y   40.7, slot floor  4.00: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  lid   nut at x  128.0 y  120.0, slot floor 22.16: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  lid   nut at x   85.0 y   13.2, slot floor 50.10: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  lid   nut at x  110.8 y   13.2, slot floor 50.10: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  lid   nut at x    9.5 y  104.8, slot floor 50.10: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  0 of 8 seats fail
+the older bottom, same nuts and the same way in:
+  board nut at x  120.1 y  117.0, slot floor  4.00: on the way in shares at most  9.722 mm3 (3.0 mm out); seated 8.224; turned 30 degrees 9.23 (must be more than 0)  FAILS
+  board nut at x   18.2 y  117.0, slot floor  4.00: on the way in shares at most  9.722 mm3 (3.0 mm out); seated 8.224; turned 30 degrees 9.23 (must be more than 0)  FAILS
+  board nut at x  120.1 y   40.7, slot floor  4.00: on the way in shares at most  9.722 mm3 (3.0 mm out); seated 8.224; turned 30 degrees 9.23 (must be more than 0)  FAILS
+  board nut at x   18.2 y   40.7, slot floor  4.00: on the way in shares at most  9.722 mm3 (3.0 mm out); seated 8.224; turned 30 degrees 9.23 (must be more than 0)  FAILS
+  lid   nut at x  128.0 y  120.0, slot floor 22.16: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  lid   nut at x   85.0 y   13.2, slot floor 50.10: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  lid   nut at x  110.8 y   13.2, slot floor 50.10: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  lid   nut at x    9.5 y  104.8, slot floor 50.10: on the way in shares at most  0.000 mm3; seated 0.000; turned 30 degrees 1.26 (must be more than 0)  ok
+  4 of 8 seats fail

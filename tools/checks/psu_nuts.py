@@ -126,8 +126,7 @@ def check(folder, assembly=None, covers=None):
             for delta in (crop - sample, sample - crop):
                 if abs(delta.volume()) > .05:
                     raise ValueError('Sample differs from front seat')
-            for variant in ('front-cap', 'front-cap-camera'):
-                check_cover(variant, load(folder/f'assembled-{variant}.stl'), bracket, y, sign)
+            check_cover('front-cap', load(folder/'assembled-front-cap.stl'), bracket, y, sign)
     print('Four flat stops, 2 mm walls, DIN 562 paths and sample clear. PRINT HOLD.')
 
 

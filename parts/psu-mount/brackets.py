@@ -1,4 +1,4 @@
-"""Export the UHP-350 supports, sample and removable cap variants from SolidCraft."""
+"""Export the UHP-350 supports, sample and removable cap from SolidCraft."""
 import json
 from pathlib import Path
 import shutil
@@ -24,24 +24,17 @@ def solidcraft():
     return cli
 
 
-def caps():
-    """Temporarily enable the two bosses and their pilots after exporting the plain cap."""
+def front_cap():
+    """Export the one-piece front shell from the saved design."""
     source = Path(__file__).resolve().with_name('kevin-uhp350-cap.sc')
     with tempfile.TemporaryDirectory() as tmp:
-        paths = [Path(tmp) / name for name in ('plain.stl', 'camera.stl')]
-        commands = []
-        for index, path in enumerate(paths):
-            if index:
-                for z in (43, 55):
-                    for feature in ('Boss', 'Pilot'):
-                        commands.append({'command': 'timeline.suppress', 'params': {
-                            'feature': f'UHP camera | {feature} Z{z}', 'suppressed': False}})
-            commands.append({'command': 'file.export', 'params': {
-                'bodies': ['uhp-one-piece-cap'], 'path': str(path), 'chord': .004,
-                'flat_faces': 'compact', 'curved_faces': 'chord'}})
+        path = Path(tmp) / 'plain.stl'
+        commands = [{'command': 'file.export', 'params': {
+            'bodies': ['uhp-one-piece-cap'], 'path': str(path), 'chord': .004,
+            'flat_faces': 'compact', 'curved_faces': 'chord'}}]
         subprocess.run([solidcraft(), 'run', '-', '--in', str(source), '--quiet'],
                        input=json.dumps(commands), text=True, check=True)
-        return tuple(trimesh.load(path) for path in paths)
+        return trimesh.load(path)
 
 
 def brackets():

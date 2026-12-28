@@ -1,5 +1,5 @@
 """Rear panel, shared gauges and optional local mark in printer coordinates (mm).
-The front shell and both boss features live in kevin-uhp350-cap.sc.
+The one-piece front shell lives in kevin-uhp350-cap.sc.
 The optional engraving uses the owner's local monochrome SVG.
 """
 import re

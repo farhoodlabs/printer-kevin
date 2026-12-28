@@ -12,11 +12,26 @@ and IEC support from [Printables 298752](https://www.printables.com/model/298752
 Those parts are external inputs.
 
 **[Print history](../README.md#psu-print-history), 2026-12-28.** Both reinforced arms
-are printed. The personal one-piece cap with the recessed F mark is printing. The front
-arm still has Ø2.8 mm pilots. A change for thread-forming screws would be a front arm
-revision and reprint. No change or reprint has been requested.
+are printed. A stop was advised after the personal recessed cap print started. Its outcome
+is unconfirmed. A replacement arm would be a reprint.
 
-![The cap beside the idler, the cap pulled forward, the braced ends, print orientations and the optional camera arm](preview.png)
+## Cap fastening hold
+
+**Print recommendation withdrawn.** Review the cap and front arm together in
+[#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57). Both parts, the screw axes
+and hardware may change. These measurements describe the current trial only.
+
+- The [head sweep](../../tools/checks/results/2026-12-28-integrated-psu.txt) checks a Ø5.5 mm
+  head from the front through each tunnel to its seat. M3×18 leaves 8.8 mm inside the arm and
+  1.2 mm nominal clearance to the blind end. The pilots are smooth Ø2.8 mm bores. The difference
+  in radii is 0.10 mm. Insertion clearance alone cannot establish thread retention.
+- Each axis lies 2.50 mm from the nominal PSU envelope. A centred 5.5 mm square nut would
+  intrude 0.25 mm into that envelope before adding pocket clearance or a wall. The four square
+  nuts for the supply flange form separate joints.
+- Decide on the joint before revising either part. Check insertion, tool access, retention,
+  clamping, remaining wall, wiring and repeated removal before recommending a print.
+
+![The cap beside the idler, the cap pulled forward, the braced ends, print orientations and the front joint](preview.png)
 
 ## Files under review
 
@@ -30,20 +45,15 @@ on Z = 0. The PETG assumptions, first layers and short bridges need validation.
 | **HOLD** [Upper seat sample](kevin-psu-nut-sample.stl) | Cut end down, slot opening up | 7 × 11.6 × 10 |
 | **HOLD** [Standard front cap](kevin-psu-front-cap.stl) | Flat front face, cavity up | 57.2 × 66.5 × 60.02 |
 | **HOLD** [Rear side panel](kevin-psu-rear-panel.stl) | Flat inside down, counterbores up | 61.6 × 68.2 × 2.7 |
-| **HOLD** [Alternate cap for the camera](kevin-psu-front-cap-camera.stl) | Front down, two screw bosses up | 57.2 × 66.5 × 60.02 |
-| **HOLD** [Optional camera arm](kevin-psu-cap-camera-arm.stl) | Straight lower edge, pivot level | 22 × 103.95 × 16.98 |
 
 The standard cap has two recessed fixing holes and no camera holes. Its public STL is plain. The
 [personal build](#personal-build) **also remains on HOLD** and cuts the Farhood Labs F-side mark **0.8 mm into** the front, leaving 2.4 mm
 of the 3.2 mm wall underneath. The whole cap takes one filament. The mark faces the build plate and
 nothing projects below it. The proposed colour for the cap and rear panel is yellow PETG. The SolidCraft colour is
-`#f2c40d`. The brackets and optional camera arm are black. STL files carry geometry only, so select
+`#f2c40d`. The brackets are black. STL files carry geometry only, so select
 the filament in the slicer.
 
-**For the camera**, substitute `kevin-psu-front-cap-camera.stl` for the standard cap. Its internal bosses
-support the two M3×16 screws that attach the arm. The foot would cover part of the mark, so that
-variant always has a plain face. The [idler arm](../camera-arm/) remains an independent option with the
-standard PSU cap.
+The [OV5640 camera](../riser-camera-mount/) mounts on the Z riser independently of the PSU.
 
 ## Fit and alignment
 
@@ -123,9 +133,9 @@ checks can be made on the existing arms with the actual hardware.
    The model uses Ø5.5 × 3 heads without washers and a slim 2.5 mm key. The tip extends 2.2 mm
    past the clamped nut. Verify head seating, driver access and clearance to the actual terminals.
    Check the wire route through the lower 10 mm slot and both covers with the supply fastened.
-   Fit the front cap from the front with two M3×18 socket heads. The seats leave 9.2 mm of plastic,
-   giving 8.8 mm of engagement in the bracket pilots. The former M3×35 through-bolts do not fit this design.
-4. To reach the terminals, isolate power first and remove the optional camera arm if fitted.
+   **Stop before fastening the cap.** The [trial M3×18 joint](#cap-fastening-hold)
+   has no verified retention method. The remaining steps describe the intended service motion.
+4. To reach the terminals, isolate power first.
    Remove both front M3×18 screws, keeping the M3×8 supply fasteners engaged.
    Support the entire nose and move it 25 mm forward along +Y. There is no rail or catch.
    See the SolidCraft exploded view `PSU | Terminal access +25 mm`.
@@ -133,15 +143,10 @@ checks can be made on the existing arms with the actual hardware.
    The stock cover STL has a 0.4 mm web across each rear screw bore between the counterbore and the
    Ø3.3 passage. Check that both passages are open on the printed cover. The rear panel has Ø3.2
    through holes with Ø6 × 1.5 counterbores.
-6. If using the camera cap, attach the arm with two M3×16 screws through its front tunnels.
-   The bosses give 12 mm of thread in plastic. The three-finger hinge takes an M5×20 and nut and the
-   [C920 adapter](../c920-webcam-adapter/). The pivot is 58 mm ahead of the cap, about 14 mm above
-   the bed surface and 69 mm off the bed centre. A C920 clears the modelled print through 30° of tilt
-   toward the bed. At 45° it enters the print envelope.
 
 ### One-piece removable cap
 
-Both variants use [the same SolidCraft source](kevin-uhp350-cap.sc). The continuous wall
+The public and personal versions use [the same SolidCraft source](kevin-uhp350-cap.sc). The continuous wall
 and 45° inner ramp replace the 1.27 mm corner of the old door. The section measures
 9.39 mm normal to the unchanged 7 × 7 mm bevel, between the top and bottom edge bands.
 The four M3×10 side screws and separate front panel are retired. Only the
@@ -156,7 +161,7 @@ strain relief, terminal insulation, cooling, flange fit and repeated screw use o
 
 Print orientation is face down, cavity up. Check the counterbore shoulders, pilot holes
 and the bridge over the private mark. [Bambu Studio checks](../../tools/checks/results/2026-12-28-removable-cap.txt)
-cover both printers. The personal cap's print is in progress. Physical fit remains open.
+cover both printers. The print outcome and the physical fit remain unconfirmed.
 
 ## Regenerate
 
@@ -165,9 +170,8 @@ root. The preview also uses Pillow 10.1 or later. Edit the pockets in
 [the bracket design](kevin-uhp350-reinforced.sc). The saved view `UHP | Thin square nut` shows
 the upper front slot. [brackets.py](brackets.py) exports both bodies and enables the suppressed
 `UHP sample - front upper seat` feature in a temporary session for the sample. It also exports the
-[cap design](kevin-uhp350-cap.sc) twice, enabling its two suppressed boss and pilot
-pairs for the camera version. [endcap.py](endcap.py) supplies the rear panel and optional
-local mark. [build.py](build.py) handles the camera arm and print rotations.
+[cap design](kevin-uhp350-cap.sc) with no camera features. [endcap.py](endcap.py) supplies the rear panel and optional
+local mark. [build.py](build.py) handles the print rotations.
 
 ```sh
 python parts/psu-mount/build.py out/psu-mount-build parts/psu-mount/ratrig-y_idler.stl
@@ -198,16 +202,16 @@ python tools/checks/psu_mount.py ../kevin-personal
 ## Evidence and limits
 
 See the [square nut and supply checks](../../tools/checks/results/2026-12-27-psu-nuts.txt),
-[current cap checks](../../tools/checks/results/2026-12-28-removable-cap.txt),
+[current cap checks](../../tools/checks/results/2026-12-28-integrated-psu.txt),
 [rear cover checks](../../tools/checks/results/2026-12-27-psu-back-cover.txt) and
 [decision record](../../docs/decisions.md#power-supply-mount). Frame and bed checks use envelopes.
 The actual accelerometer position, wiring bends, fastener lengths on the machine, material creep,
-vibration and camera steadiness remain unverified.
+and vibration remain unverified.
 
 ## Credits
 
-Both front caps use the facets of Rat Rig's `PP000044-y_idler_V01_20230628.stl`.
-They and the unchanged [idler reference](ratrig-y_idler.stl) carry
+The front cap uses the facets of Rat Rig's `PP000044-y_idler_V01_20230628.stl`.
+It and the unchanged [idler reference](ratrig-y_idler.stl) carry
 [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0), © Rat Rig. The brackets, plain rear panel drawn to the
-existing screw pattern, arm and scripts are original work under [GPL-3.0](../../LICENSE).
+existing screw pattern and scripts are original work under [GPL-3.0](../../LICENSE).
 Aldoale's CC BY-ND files and the personal logo source stay outside this repository.

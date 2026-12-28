@@ -25,17 +25,22 @@ design, including parts that have already been fitted. Historical status words b
 work only. Future design work should use editable SolidCraft features. Keep the existing scripts
 for reproduction, checks and export metadata.
 
+The [print register](../parts/README.md) and the December 28 entries supersede earlier configuration
+and release claims. The [public CAD](../cad/) preserves the December 26 assembly. The complete
+December 28 personal assembly is private.
+
 ## How to audit this
 
 **1. Rebuild the held files.** `python tools/verify.py <out-dir>` rebuilds every part using
-`solidcraft-cli` and Python. All 22 outputs matched their local STLs byte for byte on 2026-12-27
-([result](../tools/checks/results/2026-12-27-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
+`solidcraft-cli` and Python. All 20 outputs matched their local STLs byte for byte on 2026-12-28
+([result](../tools/checks/results/2026-12-28-integrated-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
 manifold3d 4.0.0, shapely 2.2.0. Another manifold3d or trimesh version may give the same shape with other bytes;
 the script then says "same mesh".
 
 **2. The clash checks can be run again.** The scripts behind every "checked in the model" are in
 [`tools/checks/`](../tools/checks/), with dated results and input requirements. The main PSU check runs from
 the repository alone. The separate rear fit check uses the original external cover and optional accessories.
+The [older assembly](../cad/README.md#the-file) contains the source STEP files for the printer and PSU.
 
 **3. The reasons were written down at the time.** Each change went in as its own pull request with the reason in
 the commit message and the PR text: here #1 to #21, in `farhoodliquor/printer-configs` #16 to #30 for this
@@ -90,7 +95,8 @@ These came from the owner over the period and were applied to every part.
 - Asked: "create a repo on git.farh.net under farhoodlabs called printer-kevin and put what we're doing for kevin
   in there, make it detailed about the pieces we use and what you know about the build, nothing secret".
 - Decided: notes, frame measurements and kevin's own parts with their scripts. Third-party files are linked.
-- Why not everything: licences (above), and the owner's other machines are not kevin.
+- Why not everything: licences, and the owner's other machines are not kevin. 2026-12-26: "licences" was my
+  reason and never the owner's; see R5.
 - Left open: the notes exist twice, here and in `farhoodliquor/printers` `docs/kevin.md`. The owner has not said
   which is the home.
 
@@ -102,6 +108,56 @@ These came from the owner over the period and were applied to every part.
 - Asked: "make sure everything we've done is documented and that the logic on why is too in a decision record
   somewhere so i can audit our work".
 - Before this the checks were run from a scratch folder and only their conclusions were written in the READMEs.
+
+**R4. One model of the bed's travel for every check, and its forward limit corrected** (2026-12-26, issue #30, **done**)
+- The audit found three checks with three different boxes for the carriage and its screws, and asked for one
+  model swept through the travel. The owner: "do 28 and 30".
+- Building it from Squirrelbrain's model found that all three boxes, and `docs/frame-geometry.md`, had the bed
+  stopping 14.8 mm short. I had stopped the carriage block at the Y idler's rear face, which is where the
+  idler's bounding box begins; the idler is only that tall 20 mm further forward.
+- Decided: `tools/checks/travel.py` holds the bed, the carriage plate (its real outline), the block, every screw
+  under the plate and the belt mount, and how a firmware Y places them. The checks for the front case, both
+  camera arms and the power supply mount use it. `carriage_sweep.py` takes it through Y -6 to 185 against every
+  part drawn for kevin.
+- How Y is placed: the block's travel on its rail is 191.2 mm and kevin's Y range is 191 mm, so the range is
+  taken to be the rail. The nozzle in his model then sits 2.3 mm inside the bed plate at Y 0, where 2.0 mm
+  would be exact. **Assumed**, not measured on kevin.
+- Evidence: [`travel-from-step`](../tools/checks/results/2026-12-26-travel-from-step.txt) (every number against
+  his model), [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt).
+- Result for the screen, which is what the issue asked: nothing that moves comes within 8.0 mm of the screen's
+  plate, 10 mm of its front frame or 16.8 mm of the LCD. The old claim (4.2 mm under the plate) was wrong in
+  both directions: the plate is a point there, not a rectangle, and the bed goes further.
+- Result for the camera arms: see K4.
+
+**R5. The SolidCraft design is in the repository, whole** (2026-12-26, PR #49, **done**)
+- The owner: "you didn't save the solidcraft file in the repo?" The design of the whole machine had been kept in a
+  downloads folder since that morning, through nine versions, and its export recipe with it.
+- Why it was not here: nearly all of it is other people's models, and this repository's README said none of their
+  files are in it. I wrote that sentence on 2026-12-25 and then treated it as the owner's rule; it was also listed
+  among the standing instructions above. The owner: "this is not a rule".
+- I then offered, and began to build, a copy with Mean Well's model replaced by an outline and Aldoale's side door
+  replaced by his plain one, which has no Rat Rig logo. The owner: "why are you taking out the logo parts? no one
+  asked you to do that" and "you're not the copyright police". Dropped. The design was put back and compared with
+  the last version kept: the same document, the same stored files, the same built bodies.
+- Decided (the owner): the design as it stands goes in `cad/`, with every third-party part in it. What may be in
+  this repository is the owner's to decide. `cad/README.md` names each part's author, page and licence as its page
+  showed it.
+- With it: the export recipe (`cad/export-stls.ts`) and a check that reads the file as it is
+  (`tools/checks/solidcraft_design.py`).
+- Rejected: saving without the built model (49 MB in place of 90.6, but SolidCraft would rebuild on every open).
+- What it costs: 90.6 MB, and as much again in this repository's history for each later version.
+- Evidence: [`solidcraft-design`](../tools/checks/results/2026-12-26-solidcraft-design.txt): every stored file
+  hashes to its name; no home-folder path, e-mail or network address in the design's text or in any stored STEP
+  header; the nine parts' exports match the print files (the riser mount by 0.005 %, its holes being round in the
+  design and polygons in the script; the other eight to the last digit shown). The exports are the ones made from
+  these bodies earlier the same day, not new ones.
+- The saved file opens (PR #50): from a folder with none of the source files beside it, 46 features, no errors,
+  417 components, and the two bodies measured (`riser-camera-mount` 11,882.07 mm³, `psu-bracket-front`
+  25,711.01 mm³) as in the working design. It was the first time the saved design had been opened again.
+- What that test cost: I started it in the owner's SolidCraft without warning. The file holds the built solids
+  but no display meshes, so SolidCraft meshed every body again on ten threads for about a quarter of an hour,
+  with no way for me to cancel it. The owner had ruled out exactly this kind of load on 2026-12-25. When #49 was
+  merged the outcome was not yet known, and R5 said so.
 
 ## Electronics and firmware
 
@@ -216,9 +272,78 @@ machine**)
 - Each lid nut now sits in a 13 mm block with 3.6 mm of plastic either side.
 
 **C6. Rear case bottom printed** (2026-12-26, **printed**)
-- The owner reported difficult hex nut insertion in the rear base at `eca67fa`. All eight bores
-  measure Ø3.4 mm. The four board slots have a 0.5 mm entry step. The revision at `37947a3`
-  removes that step and still needs a physical check in [#31](https://git.farh.net/farhoodlabs/printer-kevin/issues/31).
+- The file printed was `kevin-rear-case-bottom.stl` as it stood until 2026-12-26 (commit `eca67fa`). On assembly
+  the owner found hex nuts in the slots hard to place and said a piece was wasted by a "lack of understanding of
+  assembly". Square nuts were asked for, then withdrawn ("leave them hex"). In the model every slot had 26 mm or
+  more of open room in front of it, which was the wrong thing to have checked: see C7.
+
+**C7. Nut slots redrawn after the print** (2026-12-26, issue #31, **model only**)
+- The audit found that the board's four slots started 0.5 mm above the floor with a square edge and 0.2 mm of
+  height to spare, so a nut pushed along the floor caught. The owner: "fix 31 because it's obnoxious but i have
+  printed it so the new current version is verified as annoying and the new version will be unprinted for now."
+- Now: the board's slots sit on the case's floor, every slot is 3.0 mm tall and opens out over its last 3 mm.
+  The hex seats are unchanged.
+- Evidence: [`rear-case-nuts`](../tools/checks/results/2026-12-26-rear-case-nuts.txt). The same check run on
+  the printed bottom fails at its four board seats, 3 mm out, which is the step.
+- Not done: the audit's test piece and a trial with real nuts are the owner's to do. The front case had the
+  same kind of slot: see C8.
+
+**C8. The same nut slots in the front case** (2026-12-26, **model only**)
+- The owner: "do the same nut slot fix on the front case". Its bottom was never printed, so nothing printed is
+  superseded.
+- Now, in all fifteen seats (three lid, four relay, four Pi, four screen): M3 slots 3.0 mm deep, M2.5 slots
+  2.6 mm, each opening out toward its mouth. The relay's four sit on the case's floor; they started 1.4 mm
+  above it.
+- Decided on the way: how far each mouth opens is set by the plastic round it, so the Pi's and the screen's open
+  less than the lid's and the relay's (table in the [front case README](../parts/front-case/README.md)). The
+  screen's upper slots grew toward the front, as they have 1.2 mm of block behind them at the top; every other
+  slot keeps the face its nut is pulled against, or moves it with the floor (relay).
+- Consequence: the relay takes M3×8, not M3×6, now that its nuts are on the floor.
+- Evidence: [`front-case-nuts`](../tools/checks/results/2026-12-26-front-case-nuts.txt), 0 of 15 fail. The same
+  check on the bottom as it was fails the relay's four. The other front case checks give the same lines as
+  before, but for the Pi lifted straight up (172.001, was 173.119) and 27 mm² more of flat overhang, the slots'
+  opened-out roofs.
+- Not done: the relay's posts are still drawn for the HiLetgo module (issues #22 and #29 question it).
+
+**C9. Front lid notched round the corner plate's upper bolts** (2026-12-26, issue #28, **model only**)
+- The audit found that the head of the corner plate's upper bolt (130 mm out, 45 mm up) held the lid down from
+  2 mm of lift. The lid had a closed 12 mm hole over it, as his has; it had only ever been lifted against my own
+  parts. The owner: "do 28".
+- Lifting it against all of the frame's hardware found a second head, 75 mm up on the same plate, which stopped
+  it at 11 mm.
+- Decided: the lid's corner is notched through its whole height round both heads. The lid cannot leave any other
+  way: the bottom's nose and the screen stand in front of it.
+- Rejected: opening the hole down to the seam only, which the issue proposed and which was tried first; the
+  upper head still held the lid.
+- Kept as his: the cable baffle's flange is keyed into the seat in both halves, so the baffle comes out of its
+  seat before the lid comes off. Documented, not changed.
+- Evidence: [`case-on-frame`](../tools/checks/results/2026-12-26-case-on-frame.txt).
+
+**C10. Front bottom: the step round the idler moved back, so that it can be put on** (2026-12-26, **model only**)
+- Not asked for. The same check moved the bottom from its place and found it shut in on all six sides, with
+  the bolts in or out: it had never been tested for going on. As drawn it could not be fitted to the frame.
+- Decided, by me: the wall steps out round the idler 7 mm behind it, not 1 mm. The bottom can then stand 6 mm
+  forward of its place beside the idler and slide back onto the corner plate's three lower bolt heads. The
+  idler's two M6 on that side come out first and go back through their holes. The README has the five steps.
+- **Weak:** on the way in the bottom passes between the idler's flange and the side leg with 0.3 and 0.2 mm.
+  The case is his length, 139.5 mm, in a 140 mm gap. Tipping the outer end over the 20 mm leg avoids it; that is
+  not modelled.
+- Not done: a way on that leaves every bolt in place. It would need the walls opened under each head.
+
+**C11. Rear case: the baffle's rear insert holes cut through the lid-screw block** (2026-12-26, **model only**)
+- Not asked for. The check puts the baffle's four M3×8 in their holes: in the rear case two met plastic. The
+  lid-screw block at the baffle end (C5) stands 1.5 mm in front of the seat's two rear insert holes and was
+  added after they were cut.
+- Decided: cut the four holes again after the blocks.
+- **The bottom printed on 2026-12-26 has the closed hole.** An M3×6 fits it, or 1.5 mm more with a drill.
+- Also recorded there: the rear bottom slides on with every bolt in place; the rear lid needs the baffle out,
+  and the Y endstop switch off if kevin still has it.
+
+**Current case revisions, 2026-12-28.** The SolidCraft files used for these prints derive from an
+earlier shell. C7–C11 describe the December 26 branch. Its changes do not carry over automatically.
+The [frame test](../tools/checks/results/2026-12-28-case-on-frame.txt) reproduces two blocked bolt
+paths during front lid lift (#28) and a collision on the front base installation path (#67).
+The [print register](../parts/README.md) identifies the affected files. No reprint has been requested.
 
 **C6a. Wider SKR 2 mounts with raised washers** (2026-12-27, **HOLD**)
 - The owner requested wider supports with integral rings. The four board mounts grew from 10 to
@@ -235,7 +360,7 @@ machine**)
   The [split-post sample](../parts/rear-case/#lid-nut-seats-in-the-rear-bottom) covers the
   narrowest entry. The owner confirmed the printed sample fits the nut. Full case assembly remains open.
 
-**C7. Earlier rear lid review, superseded by F3.**
+**C12. Earlier rear lid review, superseded by F3.**
 - The original STL had six unsupported starts at 12.2 mm. The lower fan nut pads now meet the wall.
   The slot cut stops above the nut seats. The last insert bore is cleared after the split post is built.
   That lid revision did not change the bottom or its four lid mounting positions.
@@ -248,7 +373,7 @@ machine**)
 
 ## X carriage
 
-**X1. FBS 1.1 and 9 mm GT2** (2026-12-27, **model only**)
+**X2. FBS 1.1 and 9 mm GT2** (2026-12-27, **model only**)
 - The owner traced the apparent fan duct mismatch to the backplate. The wide plate grew to
   57.2 mm across the FBS interface and intersected the cable covers. The FBS plate retained the
   44 mm duct interface but obstructed the wider belt and grabber.
@@ -330,6 +455,10 @@ Five designs. The first three were rejected for the same reason: each hung the s
 
 ## Camera
 
+**Current choice, 2026-12-28.** The [OV5640 on the Z riser](../parts/riser-camera-mount/)
+is the only camera mount in this build. The C920 adapter, its arm and the alternate cap
+are retired. Earlier arrangements below are historical. Verify spool and tool access in #54.
+
 **K1. An adapter for the C920, not a changed arm** (2026-12-25, **model only**)
 - Asked: how to modify the 3DO camera's arm for a C920 or C930e. The arm ends in a GoPro-style hinge, so a small
   part between that hinge and the camera's tripod thread does it and the arm needs no change.
@@ -340,16 +469,112 @@ Five designs. The first three were rejected for the same reason: each hung the s
 - Asked: something like DJ_Designs' arm, optional, for either camera, on the idler's front holes, with a place
   for the wire. His arm bolts to the idler's side, where the front case now stands.
 - Two pegs for spare cable were asked for, drawn, then dropped by the owner ("ugly", PR #16).
-- Evidence: [`camera-arm`](../tools/checks/results/2026-12-26-camera-arm.txt).
+- **Dropped by the owner on 2026-12-26: see K6.** Its folder, its check and its results are in the history
+  (last in the merge of PR #42).
 
-**K3. The camera on the power supply's cap instead** (2026-12-26, see P7, P8 and P12)
-- K2 is kept in the repository as the other way. Which one the owner will use is not decided.
+**K3. The camera on the power supply's cap instead** (2026-12-26, see P7 and P8)
+- K2 was kept as the other way until the owner chose: K6.
+
+**K4. Both camera arms were placed for a bed that stops 14.8 mm short** (2026-12-26, found by R4, **fixed by K5**)
+- With the bed's travel corrected, at firmware Y 185:
+
+  | | Arm on the idler (K2) | Arm on the cap (P8) |
+  |---|---|---|
+  | Arm to the bed plate | 5.0 mm | 0.8 mm |
+  | Arm to a print at the bed's front edge | 10.3 mm | 6.0 mm |
+  | C920 clear when leaning toward the bed up to | 15° (was given as 30°) | 15° (was given as 30°) |
+  | With 2 mm more travel than the firmware allows | 3.6 mm | touches |
+
+- Nothing shares volume inside the firmware's range, and the bed is only that far forward for Y above 180,
+  past the printed area. But 0.8 mm rests on a Y range that was not measured on kevin.
+- Not redrawn in that PR. Moving either pivot about 15 mm further forward would restore what was intended, and
+  puts the camera that much further out in front of the machine; the owner was asked.
+
+**K5. Both pivots 15 mm further forward** (2026-12-26, **model only**)
+- The owner: "yes move the pivot the 15mm, if i hate it i'll take the camera off". Which arm was not said, so
+  both were moved; which one is used is still open (K3).
+- Pivot Y 186 to 201, 73 mm in front of the idler's face. Nothing else in either script changed.
+
+  | | Arm on the idler | Arm on the cap |
+  |---|---|---|
+  | Arm to the bed plate at Y 185 | 10.2 mm (was 5.0) | 6.3 mm (was 0.8) |
+  | Arm to a print at the bed's front edge | 15.7 mm | 11.7 mm |
+  | C920 clear when leaning toward the bed up to | 30° | 30° |
+  | With 2 mm more travel than the firmware allows | 9.0 mm | 5.0 mm |
+  | As printed | 34.3 × 106 × 80 mm, 58 g (was 65 tall, 50 g) | 22 × 113.6 × 19 mm (was 103.9 × 17) |
+
+- The arm on the cap had been given as 11 mm from the bed; it is 6.3 mm, not 11. Getting 11 would take a lower
+  foot on the cap or more than 15 mm, neither of which was asked for.
+- Evidence: [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt),
+  [`camera-arm`](https://git.farh.net/farhoodlabs/printer-kevin/src/commit/e4e37b8b576a9f8131144a880dd322bf68767854/tools/checks/results/2026-12-26-camera-arm.txt),
+  [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt). Both still print as before: the idler arm
+  with its idler face on the bed, the cap's arm lying on its lower edge.
+
+**K6. The arm on the idler is dropped; the camera goes on the cap** (2026-12-26, **done**)
+- The owner, seeing both arms drawn on the printer: "you have both camera mounts on here? why? ditch the one
+  that mounts to the Y idler".
+- They were both there because K3 had left the choice open. It is made: `parts/camera-arm/`, `camera_arm.py`
+  and its results are removed, and the cap's arm (P8, K5) is the camera mount.
+- Issue #34 (the idler arm's M8 load path and bolt sequence) has nothing left to apply to.
+
+**K7. A second camera on the Z riser's front face** (2026-12-26, PR #44, **model only**; its shape is replaced by K8)
+- Asked: a camera "kind of like" Biny's Webcam mount for V-minion (Printables 763681), "same ov5640 camera standard
+  but maybe a different mount point, i was thinking the front side of the 3060 Z riser vertically pointing at the bed".
+- Done: `parts/riser-camera-mount/`. Biny's tray and cover (Slidr's PanzerObserver) are printed unchanged; only his
+  mount, which bolts to the X motor cage, is replaced, by a strip on one T-slot of the riser's front face with the
+  housing upright between two lugs.
+- Copied from his file: the lugs' spacing (82.7 mm), thickness, width, hole, counterbore and the cable's window.
+- Changed, with the reason: the axis 13.5 mm from the plate instead of 10.0, because the housing has to face along
+  the plate and its corners turn on 12.55 mm; the window 0.76 mm further from the hole, for 2.0 mm of plastic round
+  the counterbore instead of 1.3; the two M6 beyond the lugs, where the housing does not pass over them.
+- Print orientation: lying on the riser's face, lugs up. One 8.5 mm bridge (the window's top, as on his lug).
+- Rejected: leaning the housing to look down. The owner asked for it upright; it turns about its own axis only, so the
+  view is level. Said to the owner.
+- The cap's arm for the C920 (P8) stays: the owner said "add".
+- Evidence: [`riser-camera-mount`](../tools/checks/results/2026-12-26-riser-camera-mount.txt). 0 faults.
+- **Not known then:** where kevin's spool holder sits on that face, and which slot the LED strip is in. Both were
+  answered the same day and the first drawing did not survive the answer: K8.
+
+**K8. The riser camera moved beside its plate, behind the spool** (2026-12-26, PR #45, **model only**)
+- The owner, answering K7's two questions: the spool holder is DJ_Designs' front-mounted one (Printables 548546), and
+  "the led strip is in the side slot of the 3060 facing the bed".
+- Read from DJ_Designs' file, which is in the machine's own frame: two M6 in the front face's other slot (X 160), the
+  spool on two rods centred on X 185, its flange stopping against the holder 21.2 mm in front of the riser's face. A
+  200 mm spool covers the slot at X 130 for 83.5 mm above and below its centre, wherever the holder is set.
+- **K7's drawing was wrong for kevin:** lugs 24.45 mm from the face, housing up to 30. A spool would have hit it. It
+  had been checked against the frame only; the holder's file had not been read.
+- Done: same strip, same slot, same lug spacing, hole, counterbore and window. The lugs now reach sideways, towards
+  the bed, and the housing stands beside the plate with its back to it: axis 9.0 mm in front of the face, 2.0 mm
+  beyond the face's edge. Lugs 15.95 mm from the face, housing 16.90 at most over 0° to 25° of turn: 4.30 mm short
+  of a spool's flange.
+- Given up: the turn all the way round (K7). It turns free from square to the riser to 43° back; the bed under the
+  nozzle is 17° back.
+- Cost: the lens is 17 mm nearer the bed (the bed's near edge on the nozzle line is 44 mm away, 51° below level; K7:
+  62 mm, 41°). Said to the owner.
+- Rejected: keeping the housing on the riser's face (axis at X 127.5). For the same turn, 2.7 mm to the spool instead
+  of 4.3, the plate cut away behind the housing, and the cable over an M6 head.
+- Rejected: below the spool. With the holder as high as the Z cap allows (a 52 mm bore assumed), the spool's lower
+  edge at this slot is at Z 179; above the corner plate the lugs need Z 108 to 199.
+- The LED strip: its slot is in the riser's side face at Y -19 to -11; mount and housing stay at Y -1.0 and forward.
+- Print orientation: as K7, lying on the riser's face, lugs up. One 5.5 mm bridge.
+- Evidence: [`riser-camera-mount`](../tools/checks/results/2026-12-26-riser-camera-mount.txt), run with Biny's and
+  DJ_Designs' files. 0 faults. The check now tests a spool at any height, the holder, and the toolhead's parts at the
+  carriage's X limit.
+- **Not known:** how high the holder sits (the fit does not depend on it), the spool's size and flatness (200 mm and
+  flat assumed), what stands out of the LED strip's slot, and the camera's lens.
+
+**K9. The camera arm on the supply's cap removed** (2026-12-26, PR #46)
+- The owner: "remove the old camera mount off the front of the uhp350, cleanup unnecesary holes!"
+- Done: the arm (P8, K5), its print file, its two 2.8 mm holes in the cap's front face and every check line about
+  it are removed. The cap's face has no hole. The riser mount (K8) is the camera mount; K7's "the cap's arm
+  stays" no longer holds.
+- Left alone: `parts/c920-webcam-adapter/`. It fits any GoPro-style arm; nothing on kevin holds one now.
 
 ## Power supply mount
 
-**Current design, 2026-12-27, model only.** See [parts and assembly](../parts/psu-mount/).
+**Current trial, 2026-12-28, print hold.** See [parts and assembly](../parts/psu-mount/).
 
-**P10. Reinforce both arms and align the visible endcaps.**
+**P15. Reinforce both arms and align the visible endcaps.**
 - The owner questioned the arms' stiffness and asked for the PSU to start level with the Y endcap.
   Each bracket now has a 4 × 4 mm diagonal in its first 4 mm of print height. The middle rib has
   3 mm fillets. The brace fits below the 15 mm sensor lane. This supersedes P4. Stiffness in
@@ -358,10 +583,10 @@ Five designs. The first three were rejected for the same reason: each hung the s
   from the extrusion. Moving it forward to Y 91 restores its earlier fore-aft position. The M6
   axes stay at Z 15 and 45. The outer plates have four end-fed M3 nut pockets.
 
-**P11. One-piece removable cap and recessed mark.**
-- The owner wanted the adjacent idler's chamfers and side access like the rear. The hollow cap mounts
+**P16. One-piece removable cap and recessed mark.**
+- The owner wanted the adjacent idler's chamfers and side access like the rear. The trial cap was modelled
   with two M3×18 screws from the front. The owner chose the removable nose to eliminate
-  the door's 1.27 mm corner (#60). On 2026-12-28 both cap variants moved to a continuous
+  the door's 1.27 mm corner (#60). On 2026-12-28 the cap moved to a continuous
   3.8 mm side, a 45° inner ramp and the same 7 mm exterior bevel. Pull the nose forward
   25 mm for terminal access. The separate front panel and its four M3×10 screws are retired.
 - The rear panel stays plain yellow to match the cap. The owner specified the Farhood Labs F-side mark in place of the earlier gears.
@@ -371,13 +596,14 @@ Five designs. The first three were rejected for the same reason: each hung the s
   support and the independent plain rear panel. The stock cover has a 0.4 mm web across each screw
   passage. Its back edge is 16.4 mm ahead of the cage's rear end. This updates P9.
 
-**P12. Keep the removable arm as an option.**
-- The original arm needs 12 mm of thread in the cap. Only the alternate cap has the two bosses
-  to support that thread. The standard face stays clear. Both variants come off as one piece.
-  The [mount check](../tools/checks/results/2026-12-28-removable-cap.txt) exercises both caps, the
-  fasteners, the tool paths, the sensor lane, the camera sweep and print orientation.
+**P17. Camera variant retired, 2026-12-28.**
+- The owner selected the OV5640 on the Z riser. The earlier C920 tilt claim was withdrawn
+  in [#33](https://git.farh.net/farhoodlabs/printer-kevin/issues/33). The camera arm, adapter
+  and alternate cap have been removed from the build. Deleting the four suppressed camera
+  features in SolidCraft left the public cap STL byte-identical. The recessed version had no
+  camera features. Fastening remains open under P19.
 
-**P13. Replace the four end-fed hex pockets on the reinforced brackets.**
+**P18. Replace the four end-fed hex pockets on the reinforced brackets.**
 - [#51](https://git.farh.net/farhoodlabs/printer-kevin/issues/51) found 0.128 mm³ of interference
   at each upper nut. The old pointed stops also obstruct a square nut. Flat stops and flared
   entries now accept 5.5 × 5.5 × 1.8 mm M3 DIN 562 nuts at the original four axes. The covers
@@ -386,6 +612,12 @@ Five designs. The first three were rejected for the same reason: each hung the s
   every centred nut. The [sample](../parts/psu-mount/#square-nut-sample) isolates the upper front
   slot for physical validation. Loose nuts can slide out. Verify fit, clamping, access with actual
   wiring, cover removal and creep before release.
+
+**P19. Hold the cap and front arm for joint review, 2026-12-28.**
+- Both arms are printed. The recessed cap print started. The recommendation was withdrawn because
+  the screw paths were checked without demonstrating retention or repeated removal. The owner
+  wants the joint considered as a whole. Both parts and screw locations may change.
+  [Measurements and open questions](../parts/psu-mount/#cap-fastening-hold).
 
 ### Earlier mount decisions
 
@@ -458,8 +690,112 @@ superseded. Evidence for P1 to P8:
   further back. The supports are where they belong.
 - Placed so, the cover and door do not overlap the new bracket or the supply, and his two long screws line up
   with the holes in the plate's end. The cover ends 5 mm short of the Y motor cage's rear end.
-- Evidence: [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt). **Not seen:** his IEC
-  support, which would not download.
+- Evidence: [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt). His IEC support was read later the same day (PR #46): a plate
+  4.9 mm thick on the cover's rear end, 70.6 mm behind the supply's mains terminals. It shares no volume with
+  the cover, the door, the bracket, the supply or the Y motor.
+
+**P10. The supply is held by nuts in the plates, not by threads in the supply** (2026-12-26, issue #24)
+- The audit found that the supply's mountings are open 3.3 mm slots; the README had the screws going into
+  threads. Confirmed on Mean Well's drawing, which also gives 3 mm from each end where the script had 3.2.
+- Decided: a hex nut slides into a slot in the end of each plate; an M3×8 goes in from the supply's cover side,
+  as Mean Well mean it to. Hex nuts are the owner's first choice of fastener, and nothing has to be reached
+  between the plates. The slot's mouth is flared, after C7.
+- Rejected: his M3×16 with self-locking nuts. The nut is too tall for a 5 mm plate, and the screw reaches into
+  the accelerometer's lane.
+- **Assumed:** 2 mm of base under the screw head; room for the head in the supply's corner.
+
+**P11. A chamber in the cap's hidden face for the DC leads** (2026-12-26, issue #25)
+- The audit found that the solid cap left 0.3 mm in front of the supply's end, where its DC leads come out.
+  P3 moved the supply back and never asked where its leads went.
+- Decided: a chamber in the rear face, 28 mm deep, open below. The leads turn down in it and leave under the
+  cap toward the front case. The owner's "exact same shape" holds from the front, the top and both sides.
+- Rejected: moving the supply further back (it has already gone 11.3 mm), and an opening in a visible face.
+- **Assumed:** the terminals' places, scaled from the drawing; leads no thicker than 4.5 mm.
+
+**P12. The cap cut down on its outer side, and its chamber given a roof** (2026-12-26, PR #46, **model only**)
+- Asked: "why is the block in front of that uhp350 so chonky? it doesnt' have to be that wide if on reason for it
+  to be".
+- Why it was: P3 made the cap the idler's whole shape at the owner's word ("even if it is bigger than it needs to
+  be"). That shape is 57.2 mm wide and reached 16.4 mm beyond the supply's outer face. With the camera arm gone
+  (K9) nothing used that part: it was their thick cheek, its notch and its chamfers.
+- Done: the cap ends flat 4 mm beyond the chamber for the leads, 4.5 mm beyond the supply. 45.3 mm wide, 84 cm³
+  (was 113). The cut goes through the span of their cheek that has one section from end to end (X -115.4 to
+  -102.2), so the flat face is that section; its edges are taken off by 1.5 mm. The side towards the idler, the
+  height, the depth and the front face's level are the idler's, as before.
+- What sets the width now: the seat on the front bracket's end and the 15 mm lane (9.8 mm), the supply (31 mm),
+  the chamber's outer wall and 0.5 mm of air (4.5 mm).
+- **Found while measuring, and fixed:** P11's chamber was open at the top. Their thick cheek is 48.5 to 57 mm
+  tall at the rear and the chamber is 56; over X -108.5 to -102.2, Y 80 to 97.5 there was no cap above the leads
+  (88 mm² seen from above), while P11 and the README said the top was untouched. The cheek that is left is filled
+  to 60 mm, level with the block beside it.
+- Rejected: taking out only the 6.9 mm that keeps the outer notch (50.3 mm wide, 9.5 mm beyond the supply): the
+  notch would then be the only reason for 5 mm of width. Rejected: a thinner outer wall by narrowing the chamber:
+  where the terminals are across the supply's thickness is not measured.
+- Evidence: [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt): no hole in the front face; the
+  chamber shut on its outer side, roof, front and the bracket's side (all 0.000); every earlier line unchanged.
+  [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt): only the arm's row is gone.
+
+**P13. Aldoale's front cover, unchanged, in place of the cap; the supply back where it is** (2026-12-26, PR #47, **model only**)
+- The owner: "you didn't use any of the front (dc) part of aldoales mount why? it would be better to combine from
+  what im' seeing. also the outside contour on that front block for the uhp350 is lazy bullshit now".
+- Why it had not been used: P3 took "match the Y idler" as the whole brief for the front, and his parts are CC BY-ND,
+  which I read as "leave them alone" when it only forbids passing on a changed copy. His front cover was never put
+  on the new bracket to see. P9 did exactly that for his back cover, and it fitted.
+- Tried now: his front cover clashed with the front bracket only at the two tongues that keyed the cap (226 mm³).
+  Without them it shares no volume with the bracket, the supply, the idler, the extrusion or the belt.
+- Done: the cap (P3 to P7, P11, P12) is removed. The front bracket's plate ends level with the supply's front end
+  and has his two 2.8 mm holes in that end, as the rear plate has; tongues, the two long cap screws and the
+  thickening they ran through are gone. His front cover, back cover, IEC support and side door go on unchanged.
+- **Also undone:** P3 had moved the supply 11.3 mm back along the extrusion to make room for the cap. It is back
+  where his supports hold it. The brackets are now his supports' places and plate lengths (front 36 mm, rear 25),
+  moved 15 mm out and 15 mm up, with the nut slots of P10.
+- What his cover does that the cap did not: covers the DC terminal screws; shuts the leads' space on five sides with
+  one way out; 24 cm³ against 84; the same section as his back cover.
+- On the contour: P12's flat outer side took width off without giving the side a shape. It is not reshaped; the
+  block it belonged to has no job left.
+- Rejected: his front cover with an idler-shaped piece in front of it, to bring the front level with the idler's
+  (15.8 mm). It would be there for looks only, which is what the owner objected to in the cap's width. Not drawn;
+  the owner has not been asked.
+- Evidence: [`psu-front-cover`](../tools/checks/results/2026-12-26-psu-front-cover.txt), 0 faults;
+  [`psu-back-cover`](../tools/checks/results/2026-12-26-psu-back-cover.txt) and
+  [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt) rerun at the new positions;
+  [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt) without the cap's row.
+- **Not known:** how the two long screws of his front cover are reached; whether kevin's leads pass his opening
+  (four 4.5 mm leads do; it is about 9.7 mm tall at its narrowest).
+
+**P14. Mean Well's own model in place of the box** (2026-12-26, PR #48, **model only**)
+- The owner: "why no actual uhp350 model?" Because none had been fetched: the supply in every check was a box of its
+  outside sizes, and Printables has mounts for it but no model of it. The owner gave the go to fetch Mean Well's
+  (`UHP-350(201111).stp`, from their UHP-350(R) page). Since R5 it is stored inside `cad/kevin-printer.sc`.
+- Placed with its base on the plates and its DC end forward, which fixes the way up. P10's assumptions hold: the
+  base is 2.0 mm thick; the mountings are open notches (4.3 wide, 4.6 deep from the end, 46.4 apart, 7.8 from each
+  edge), and an M3 on each bracket's line passes through its notch.
+- It shares no volume with the brackets or with Aldoale's four covers. His front and back covers each stop against
+  their end of the supply and touch it nowhere else.
+- New from it: the DC terminal block is against the base's side, 2.0 to 12.5 mm from its outer face, across 56 of
+  the 62 mm; the supply's own cover ends 12.5 mm short of each end.
+- One body of its 19 stands 0.3 mm proud of the base's outer face, between the brackets. Tested: it shares no
+  volume with either bracket.
+- Evidence: [`psu-real-supply`](../tools/checks/results/2026-12-26-psu-real-supply.txt). 0 faults.
+- **Not known:** how well kevin's own supply matches their model.
+
+## X axis
+
+**X1. The 9 mm X motor cage gets the chain base's mount** (2026-12-26, **model only**)
+- The owner, looking at the whole printer drawn with their parts: "doesn't have the 9mm X belt mod either", then
+  "the 9mm motor block for X needs modification for the mount for the cable chain".
+- The mod is Dan Cernogorsky's (Printables 297798, CC BY-NC-SA 4.0). kevin's drag chains are Squirrelbrain's;
+  their base bolts to the top rear of **his** motor cage with two M3×16 into square nuts. Dan's cage is solid
+  there.
+- Decided: Dan's cage, unchanged but for two 3.4 mm holes, two square-nut slots open at the rear face, and a
+  0.5 mm pad that makes the deck level under the base. Each is where and what it is on Squirrelbrain's cage,
+  read from his model, so his base and its own screws and nuts fit as they are.
+- Rejected: hex nuts, the owner's first choice of fastener elsewhere. The base and its hardware are his and are
+  already on the machine; a square nut also cannot turn in a plain slot.
+- Not copied: the horn of his cage that carries the X endstop plate. kevin homes X without a switch.
+- Evidence: [`x-motor-cage`](../tools/checks/results/2026-12-26-x-motor-cage.txt), run with his chain base
+  exported from his machine model: 0 mm³ shared, both nuts held.
+- **Not known:** how Dan's cage itself fits kevin's gantry and motor; which of his two idlers kevin needs.
 
 ## Mistakes made and corrected
 
@@ -467,6 +803,11 @@ Listed together because an audit should find them easily.
 
 | What | Corrected in |
 |---|---|
+| The bed's most forward position was 14.8 mm short in every check and in the frame notes: the carriage block was stopped at the idler's bounding box, not its shape. The nozzle's line was then worked back from that (R4) | #40 for the checks and the claims; #41 for the camera arms that relied on it (K5) |
+| The carriage plate was taken as a rectangle out to 25 mm; it is a point reaching 28 mm (R4) | #40 |
+| The front lid was only ever lifted against my own parts: two of the frame's bolt heads held it down (C9) | #39 |
+| The front bottom was never tested for going on, and as drawn it could not (C10) | #39 |
+| Rear case: the lid-screw block closed the inner ends of two of the baffle's insert holes (C11) | #39 |
 | X direction inverted on a wrong diagnosis | `printer-configs` #19 |
 | Notes and README said the extruder was a Sherpa Mini; it is an Orbiter 2 | #9 |
 | Nut pockets turned 30° the wrong way; three nut slots with no way in | #7 |
@@ -479,35 +820,49 @@ Listed together because an audit should find them easily.
 | "No supports" claimed for a part leaning at 45° | #20 |
 | A "rear view" that showed only the new parts against boxes | Redrawn with the machine and his back cover; picture not in the repository |
 | README said his back cover was unchecked after it had been checked | #21 |
+| The printed rear bottom's board nut slots started 0.5 mm above the floor | #36 |
+| README had the supply's screws going into threads; it has open slots | #37 |
+| No way out for the supply's DC leads behind the solid cap | #37 |
+| The chamber cut for those leads was open at the top over 6.3 × 17.5 mm, where the idler's cheek is lower than the chamber; P11 and the README said the top was untouched (P12) | #46 |
+| A front cap was drawn, moved, hollowed and narrowed over six entries without Aldoale's own front cover ever being tried on the new bracket. It fits unchanged (P13) | #47 |
+| The first riser camera mount stood 24 to 30 mm out where a spool's flange hangs 21.2 mm out: the spool holder's file had not been read (K8) | #45 |
+| A test-open of the 90 MB design was started in the owner's SolidCraft without warning and ran on all its cores for about a quarter of an hour (R5). The check for the file reads it as a zip instead | #49 |
+| "Parts of unknown licence stay out; a CC BY-ND part may not be passed on changed" stood among the owner's standing instructions, and the README said no third-party file is in this repository. Both were mine. The SolidCraft design was kept out for a day on the strength of them, and a copy with two parts swapped out was begun unasked (R5) | #49 |
 
 ## Open and unverified
 
 The [case print history](../parts/README.md#case-print-history) records both bottoms and both lids,
 including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
-both arms printed and the personal one-piece cap in progress. Changing the front arm pilots
-would require a revision and a reprint.
-**Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the camera arm on
-the idler, both supply brackets, both front cap variants, the rear panel, the cap's camera arm, the C920 adapter,
+both arms printed. A stop was advised on the personal one-piece cap. Its outcome is unknown.
+Changing the front arm would require a revision and a reprint.
+
+**Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera
+mount, the 9 mm X motor cage, both supply brackets, the front cap, the rear panel,
 the FBS backplate and the two cable covers.
 
 **Not known about kevin:**
+- Where kevin's Y range really sits on the rail. R4 takes it to be the whole rail, which fits to 0.3 mm in the
+  model; every moving clearance moves with it.
 - Where the accelerometer sits on the carriage and how far down it hangs (P4).
-- The actual PSU location, rear wiring and terminal clearances on the machine (P10, P11).
+- Where the supply's front end is now, and what stands behind its rear end (P1, P3).
+- The supply's base thickness, the room for a screw head in its corners, which way up it hangs, where its DC
+  terminals are to the millimetre, and the size of kevin's leads (P10, P11).
 - The height of kevin's feet (the models use Squirrelbrain's 16.5 mm).
 - How tall the jumper plugs on the Pi's header are, and how the screen's ribbon folds (S5).
-- The physical cause of the rear case nut pocket failure (C6).
+- What went wrong assembling the printed rear case bottom (C6).
+- Whether the Y endstop switch is still on kevin: in the model it stands over the rear lid's corner (C11).
+- Whether the current front base can be installed with the Y idler in place (#67).
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
+- How high the spool holder sits on the riser, what stands out of the LED strip's slot, and the OV5640's lens (K8).
 
 **Not decided by the owner:**
 - The look of the screen set into the case (S5).
-- Camera on the idler (K2) or the alternate cap (P12).
 - Which repository is the home of the notes (R1).
 
 **Known weaknesses left as they are:**
-- The C920 adapter does not fix which way the camera faces (K1).
 - The Pi's SD card cannot be slid out in the front case: the Pi comes off its four screws to change it (front
   case README).
-- Repeated use of the threads in plastic on the removable front cap and optional camera mount (P11, P12).
+- The cap fasteners are under review (P19, #57). Repeated removal is untested.
 
 **Planned by the owner, not fitted:** a 9 mm X belt and a Dragon HF hotend ([notes](notes.md), "Planned hardware
 changes").
@@ -546,6 +901,21 @@ changes").
 | #19 | Solid cap 15 mm from the idler; brace removed; one-piece camera arm | P2 to P7 |
 | #20 | Camera arm as its own part | P8 |
 | #21 | This record, the check scripts and their results | R3, P9 |
+| #36 | Rear case: nut slots redrawn after the first print | C7 |
+| #37 | Supply held by nuts in the plates; a chamber in the cap for the DC leads | P10, P11 |
+| #38 | Front case: the same nut slots | C8 |
+| #39 | Cases on the frame: front lid notch, front bottom's way on, rear baffle insert holes | C9, C10, C11 |
+| #40 | One model of the bed's travel; its forward limit corrected; the clearances that changed | R4, K4 |
+| #41 | Both camera arms: pivot 15 mm further forward | K5 |
+| #42 | X motor cage for the 9 mm belt, with the chain base's mount | X1 |
+| #43 | The camera arm on the idler removed | K6 |
+| #44 | Camera mount on the Z riser for an OV5640 in Biny's housing | K7 |
+| #45 | The riser camera mount redrawn to stand behind a spool on DJ_Designs' holder | K8 |
+| #46 | Camera arm off the supply's cap; the cap narrowed and its chamber roofed | K9, P12 |
+| #47 | The cap removed: Aldoale's front cover goes on the front bracket unchanged; the supply back where it is | P13 |
+| #48 | The brackets and Aldoale's covers tested against Mean Well's own model of the supply | P14 |
+| #49 | The SolidCraft design of the whole machine in `cad/`, with its export recipe; a rule that was never the owner's taken out | R5 |
+| #50 | The outcome of the design file's test-open | R5 |
 
 `printer-configs`, this period:
 

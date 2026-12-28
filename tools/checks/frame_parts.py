@@ -1,7 +1,7 @@
 """Frame parts round the two corners beside the cross piece, as convex hulls of each part's corner points, for the clash checks.
 usage: frame_parts.py occ.pkl frame.pkl
 occ.pkl is what tools/stepbox.py writes from Squirrelbrain's machine model, "RatRig_V-Minion with SB Mods 301223.step"
-(Printables 310673), which is not in this repository. Points go into the case frame: X = -0.5 - x, Y = -41.2 - y, Z = z."""
+(Printables 310673); the file is stored whole inside cad/kevin-printer.sc, see cad/README.md. Points go into the case frame: X = -0.5 - x, Y = -41.2 - y, Z = z."""
 import sys, pickle, numpy as np, trimesh
 occ=pickle.load(open(sys.argv[1],'rb'))
 def toC(c): return np.c_[-0.5-c[:,0], -41.2-c[:,1], c[:,2]]

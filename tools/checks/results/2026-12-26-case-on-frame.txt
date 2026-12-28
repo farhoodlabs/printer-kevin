@@ -1,0 +1,70 @@
+FRONT BOTTOM, moved 6 mm from its place in 1 mm steps with every bolt in place (in place it shares at most 0.000 mm3 with anything):
+   outward, away from the bed extrusion   meets at 2 mm: corner plate (87.5), corner plate bolt head at 70 out, 15 up (37.1), corner plate bolt head at 100 out, 15 up (37.1), corner plate bolt head at 130 out, 15 up (37.1)
+   toward the bed extrusion               meets at 1 mm: bed extrusion (2916.4), idler bolt head, upper (10.7)
+   away from the cross piece              meets at 2 mm: idler bolt head, lower (37.1), idler bolt head, upper (37.1)
+   toward the cross piece                 meets at 1 mm: cross piece and column (1550.9)
+   up                                     meets at 2 mm: cast corner bracket (its two legs) (151.8), corner plate bolt head at 70 out, 15 up (37.1), corner plate bolt head at 100 out, 15 up (37.1), corner plate bolt head at 130 out, 15 up (37.1), idler bolt head, lower (37.1), idler bolt head, upper (37.1)
+   down                                   meets at 1 mm: joining plate (1776.0)
+   so it does not go on or come off by one straight move
+   its way on with the idler's two M6 out, 96 steps: shares nothing with anything
+   its way on with the idler's two M6 left in, 96 steps: MEETS idler bolt head, upper (419.0 mm3 at 5.3 out, 22.0 forward, 0 up); idler bolt head, lower (360.6 mm3 at 5.3 out, 27.0 forward, 0 up)
+FRONT LID, raised 0 to 45 mm in 1 mm steps: the most it shares with each fixed thing, and at what lift
+   its BOTTOM                                     0.000 mm3
+   side leg                                       0.000 mm3
+   table                                          0.000 mm3
+   corner plate                                   0.000 mm3
+   cross piece and column                         0.000 mm3
+   bed extrusion                                  0.000 mm3
+   joining plate                                  0.000 mm3
+   cast corner bracket (its two legs)             0.000 mm3
+   corner plate bolt head at 70 out, 15 up        0.000 mm3
+   corner plate bolt head at 100 out, 15 up       0.000 mm3
+   corner plate bolt head at 130 out, 15 up       0.000 mm3
+   corner plate bolt head at 130 out, 45 up       0.000 mm3
+   corner plate bolt head at 130 out, 75 up       0.000 mm3
+   Y idler                                        0.000 mm3
+   idler bolt head, lower                         0.000 mm3
+   idler bolt head, upper                         0.000 mm3
+   screen plate and LCD                           0.000 mm3
+   bed and carriage with the bed at Y -6          0.000 mm3
+   bed and carriage with the bed at Y 185     13590.849 mm3 at 38 mm; first touches at 5 mm  (expected: see below)
+   so: the bed goes to the back (Y -6) before this lid comes off
+   cable baffle in its seat                      47.872 mm3 at 11 mm; first touches at 1 mm  (expected: see below)
+   its two upper screws (M3 x 8)                 28.791 mm3 at 17 mm; first touches at 1 mm  (expected: see below)
+   cable baffle pulled 3.5 mm outward             0.000 mm3
+   the four baffle screws (M3 x 8) in their holes with the lid down: clear unless listed above
+   so: the baffle comes out of its seat before the lid comes off
+REAR BOTTOM, moved 6 mm from its place in 1 mm steps with every bolt in place (in place it shares at most 0.000 mm3 with anything):
+   outward, away from the bed extrusion   meets at 2 mm: corner plate (87.5), corner plate bolt head at 70 out, 15 up (37.1), corner plate bolt head at 100 out, 15 up (37.1), corner plate bolt head at 130 out, 15 up (37.1)
+   toward the bed extrusion               meets at 1 mm: bed extrusion (5861.6)
+   away from the cross piece              free
+   toward the cross piece                 meets at 1 mm: cross piece and column (1550.9)
+   up                                     meets at 2 mm: cast corner bracket (its two legs) (151.8), corner plate bolt head at 70 out, 15 up (37.1), corner plate bolt head at 100 out, 15 up (37.1), corner plate bolt head at 130 out, 15 up (37.1)
+   down                                   meets at 1 mm: joining plate (1776.0)
+   so it goes on and comes off away from the cross piece
+REAR LID, raised 0 to 45 mm in 1 mm steps: the most it shares with each fixed thing, and at what lift
+   its BOTTOM                                     0.000 mm3
+   side leg                                       0.000 mm3
+   table                                          0.000 mm3
+   corner plate                                   0.000 mm3
+   cross piece and column                         0.000 mm3
+   bed extrusion                                  0.000 mm3
+   joining plate                                  0.000 mm3
+   cast corner bracket (its two legs)             0.000 mm3
+   corner plate bolt head at 70 out, 15 up        0.000 mm3
+   corner plate bolt head at 100 out, 15 up       0.000 mm3
+   corner plate bolt head at 130 out, 15 up       0.000 mm3
+   corner plate bolt head at 130 out, 45 up       0.000 mm3
+   corner plate bolt head at 130 out, 75 up       0.000 mm3
+   Y endstop switch, if it is fitted           1525.594 mm3 at 25 mm; first touches at 4 mm  (expected: see below)
+   Y motor                                        0.000 mm3
+   Z drive                                        0.000 mm3
+   bed and carriage with the bed at Y -6      25944.259 mm3 at 38 mm; first touches at 5 mm  (expected: see below)
+   bed and carriage with the bed at Y 185         0.000 mm3
+   so: the bed goes to the front (Y 185) before this lid comes off
+   cable baffle in its seat                      95.744 mm3 at 11 mm; first touches at 1 mm  (expected: see below)
+   its two upper screws (M3 x 8)                 64.630 mm3 at 12 mm; first touches at 1 mm  (expected: see below)
+   cable baffle pulled 3.5 mm outward             0.000 mm3
+   the four baffle screws (M3 x 8) in their holes with the lid down: clear unless listed above
+   so: the baffle comes out of its seat before the lid comes off
+0 faults: fixed things other than the seated baffle that hold a lid down, or a BOTTOM that cannot be put on

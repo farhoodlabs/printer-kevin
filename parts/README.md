@@ -15,6 +15,10 @@ The notes below identify what to investigate first. **Every row also needs the f
 
 ### Case print history
 
+**Assembly hold.** The printed front lid hits the corner plate bolts on lift (#28), and the
+front base hits the idler along the tested installation path (#67).
+[Frame check](../tools/checks/results/2026-12-28-case-on-frame.txt)
+
 **2026-12-28.** The owner has printed both lids and both bottoms. The rear lid on hand
 predates the bevel correction and is being kept. No reprint is planned for that correction.
 Only the rear split-post sample has confirmed nut fit. Full assembly checks remain open.
@@ -57,39 +61,41 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 | **HOLD** | `skr2-driver-fan-clip/skr2-fan-clip.stl` | Nominal zero clearance on the heatsink width and tight nut recesses. | Check fan screws, heatsink grip, retention when warm and cooling with this exact revision. |
 | **HOLD** | `skr2-driver-fan-clip/skr2-fan-duct.stl` | 2.6 mm nut slots between 1.2 mm skins and thin duct walls. | Check nut insertion, fin clearance, retention, fan alignment and cooling independently of the clip. |
 
-## Power supply and cameras
+## Power supply and camera
 
 ### PSU print history
 
 **2026-12-28.** Both reinforced arms are printed. A replacement is a reprint.
 If the geometry changes, record a new revision and keep the printed revision below.
-The front pilot change is only a proposal. Neither arm has been revised for it.
+The [front cap joint](psu-mount/#cap-fastening-hold) needs review as a whole. The pilot
+diameter, screw locations and both mating parts may change. No new print is authorized.
 
 | Part and revision | Print status | STL SHA-256 |
 |---|---|---|
 | Front arm, reinforced, Ø2.8 mm cap pilots | Printed | `ca053625976f53144dfaf63face890a04e6a0d30b96d93048187ca7beaa1ef37` |
 | Rear arm, reinforced | Printed | `69e06c74078d8e973045c0998cb7e457eb592e92e54022161bcaf574bd6da949` |
-| Personal one-piece cap, recessed F mark | In progress | `554eebf2c02ea1586a44b268f05982ec205343e5c0753dcd6f008ac4659ef4ca` |
+| Personal one-piece cap, recessed F mark | Started, outcome unknown | `554eebf2c02ea1586a44b268f05982ec205343e5c0753dcd6f008ac4659ef4ca` |
 | Plain one-piece cap | No print reported | `cab5fa4f25f8c3ef33af1727899c82d78c9ac91e675c86080c6d466a3b227f8a` |
-| One-piece camera cap | No print reported | `504a0cdc820d006f373dc9ccb4b45e7ab73a24a23e11bbc8b1595da61f2e9b3e` |
 
-The cap entry uses the recessed file supplied for the current print. Completion and fit
-are unconfirmed. The private STL stays outside the repository.
+The owner started the recessed cap. A stop was advised pending [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
+Cancellation, completion and fit are unconfirmed. The private STL stays outside the repository.
 
 ### PSU and camera checks
+
+The [OV5640 mount on the Z riser](riser-camera-mount/) is the only current camera design.
+Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
 | Status | File | Printability concern | Assembly check still needed |
 |---|---|---|---|
 | **HOLD** | `psu-mount/kevin-psu-bracket-front.stl` | Check both 6 × 2.4 mm square nut slots, diagonal and rib roots. | Load DIN 562 nuts, start M3×8 screws and check cap clearance, tools, sensor cable and deflection under load. |
 | **HOLD** | `psu-mount/kevin-psu-bracket-rear.stl` | Check both flat stops and flared entries at the rear end. | Check rear screw access, stock cover, IEC clearance, creep and retention under load. |
 | **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |
-| **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Check M3 engagement, supply and idler clearances and cap removal with wiring in place. |
-| **HOLD** | `psu-mount/kevin-psu-front-cap-camera.stl` | Check boss roots, tunnel roofs and screw seats. | Verify arm attachment, access, retention under camera load and cable clearance. |
-| **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap) and suppressed camera bosses. Check the continuous ramp and two M3×18 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |
+| **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Resolve the joint with the front arm (#57). Check supply and idler clearances and cap removal with wiring in place. |
+| **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×18 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |
 | **HOLD** | `psu-mount/kevin-psu-rear-panel.stl` | Thin panel and counterbore floors. | Check cover seating, all holes, stock screw-bore webs and removal around IEC wiring. |
-| **HOLD** | `psu-mount/kevin-psu-cap-camera-arm.stl` | Check hinge holes, tunnels and layer direction at the foot. | Check fastener access, pivot, camera load, vibration and swept clearance. |
-| **HOLD** | `camera-arm/kevin-camera-arm.stl` | Check tall sections, root strength, slots and hinge spacing. | Check both M8 bolts, camera sweep, cable pull, bed and front case clearance. |
-| **HOLD** | `c920-webcam-adapter/c920-gopro-adapter.stl` | Check the 11.5 mm bolt-head roof and thin fingers. | Test actual 1/4″-20 head insertion, stud projection, orientation and M5 fit with both arms. |
+| **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | Check layer direction, lug holes and root strength. | Confirm camera, cable, spool and bed clearances throughout travel. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Check bridges, pad, screw bores and nut slots. | Fit the chain base, verify fastener engagement and check belt tracking. |
+| **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
 
 ## References, personal copies and CAD
 
@@ -101,6 +107,7 @@ are unconfirmed. The private STL stays outside the repository.
 | **HOLD** | `psu-mount/ratrig-y_idler.stl` | Original reference only. Check actual idler, frame datums and fastener access. |
 | **HOLD** | `psu-mount/kevin-uhp350-reinforced.sc` | Source for both brackets and the upper pocket sample. Verify all four seats with hardware and covers. |
 | **HOLD** | `y-chain/kevin-y-chain.sc` | Assembly reference only. Confirm actual link count, end fittings, full Y travel and wire bends. [Rear lid access is an accepted tradeoff](y-chain/). |
+| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 26 snapshot. Check each part in its own revision before using its geometry. |
 | **HOLD** | Personal recessed F-mark cap | Separate variant. Check the 0.8 mm recess and bridge, remaining face thickness and every standard cap interface. |
 | **HOLD** | All personal assembly packages and every component, alternate, derived file or duplicate | Check each against its own physical counterpart. Do not inherit approval from any other revision. |
 

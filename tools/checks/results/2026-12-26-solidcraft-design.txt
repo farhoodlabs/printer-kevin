@@ -1,0 +1,70 @@
+kevin-printer.sc: 90.6 MB, 27 entries, solidcraft-container/1, design "kevin", solidcraft/102
+
+1. Stored files against their names
+  23 stored files, 213.3 MB unpacked, 0 with a wrong hash
+
+2. What the design holds
+  V-Minion (Squirrelbrain's model)           v-minion-sb-mods.step            698 bodies   52.3 MB  7bc1f42657f9
+      placed [-1.0, 0.0, 0.0, -0.5, 0.0, -1.0, 0.0, -41.2, 0.0, 0.0, 1.0, 0.0]
+  kevin front-case-bottom                    front-case-bottom.step             1 bodies   14.6 MB  88f9a16c5d27
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin front-case-lid                       front-case-lid.step                1 bodies    3.3 MB  a6c8928537a8
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin screen-plate                         screen-plate.step                  1 bodies    6.2 MB  770912987785
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin rear-case-bottom                     rear-case-bottom.step              1 bodies    5.1 MB  c34207891ebe
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin rear-case-lid                        rear-case-lid.step                 1 bodies   37.6 MB  e986bce503e3
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-back-cartesian-9mm                 x-back-cartesian-9mm.step          1 bodies    9.2 MB  a75f653fea43
+      placed [1.0, 0.0, 0.0, -10.7, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-belt-grabber-9mm                   x-belt-grabber-9mm.step            1 bodies    0.6 MB  a7c03c717f50
+      placed [1.0, 0.0, 0.0, -10.7, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-belt-9mm (his 6 mm belt widened)   x-belt-9mm.step                    1 bodies    9.3 MB  4b2294c1c78a
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-motor-cage-9mm                     x-motor-cage-9mm.step              1 bodies    6.0 MB  3a7d6832b592
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  Phaetus Dragon HF                          dragon-hf.step                    11 bodies    8.0 MB  d40588b0844b
+      placed [0.0, -1.0, 0.0, 69.83, -1.0, 0.0, 0.0, -36.42, 0.0, 0.0, -1.0, 261.25]
+  AMZ Stealthburner (for its Orbiter 2)      amz-stealthburner-orbiter.step   164 bodies   53.5 MB  4a885d7f74e3
+      placed [-1.0, 0.0, 0.0, 69.23, 0.0, -1.0, 0.0, -44.74, 0.0, 0.0, 1.0, 190.0]
+  panzer-cover-x1                            panzer-cover-x1.stl                1 bodies      mesh  
+      placed [0.0, -0.2924, 0.9563, 132.9132, 0.0, 0.9563, 0.2924, -89.4811, -1.0, 0.0, 0.0, 253.35]
+  panzer-body-x1                             panzer-body-x1.stl                 1 bodies      mesh  
+      placed [0.0, 0.2924, -0.9563, 106.5545, 0.0, -0.9563, -0.2924, 7.0294, -1.0, 0.0, 0.0, 152.78]
+  dj-spool-holder-front-mount                dj-spool-holder-front-mount.stl    1 bodies      mesh  
+      placed [-1.0, 0.0, 0.0, -0.5, 0.0, -1.0, 0.0, -41.2, 0.0, 0.0, 1.0, 25.0]
+  filament-guide-belted-z-v2                 filament-guide-belted-z-v2.stl     1 bodies      mesh  
+      placed [1.0, 0.0, 0.0, 83.89, 0.0, -1.0, 0.0, 41.94, 0.0, 0.0, -1.0, 361.5]
+  aldoale-back-cover                         aldoale-back-cover.stl             1 bodies      mesh  
+      placed [0.0, -1.0, 0.0, -60.5, 0.0, 0.0, 1.0, 98.8, -1.0, 0.0, 0.0, 35.55]
+  aldoale-iec-support                        aldoale-iec-support.stl            1 bodies      mesh  
+      placed [0.0, -1.0, 0.0, -60.5, 0.0, 0.0, 1.0, 98.8, -1.0, 0.0, 0.0, 35.55]
+  aldoale-side-door                          aldoale-side-door.stl              1 bodies      mesh  
+      placed [0.0, -1.0, 0.0, -60.5, 0.0, 0.0, 1.0, 98.8, -1.0, 0.0, 0.0, 35.55]
+  kevin psu-bracket-front                    psu-bracket-front.step             1 bodies    1.5 MB  cb3a0df8f22f
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin psu-bracket-rear                     psu-bracket-rear.step              1 bodies    1.5 MB  8985ff41997c
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  aldoale-front-cover                        aldoale-front-cover.stl            1 bodies      mesh  
+      placed [0.0, -1.0, 0.0, -60.5, 0.0, 0.0, 1.0, -45.0, -1.0, 0.0, 0.0, 35.55]
+  meanwell-uhp-350                           meanwell-uhp-350.step             35 bodies    3.2 MB  396c44169013
+      placed [0.0, -1.0, 0.0, -65.88, 0.0, 0.0, -1.0, 65.5, 1.0, 0.0, 0.0, -18.57]
+  drawn in the design itself: 23 features (Groove lower collar, Groove neck, Groove upper collar, Groove mount with the toolhead, Remove1, ADXL toolhead board, ADXL bed board, Groove adapter foot, MountPlate, MountPlateCorners, MountLugOutline, MountLugLower, MountLugUpper, MountPivotHoles, MountCounterboreLower, MountCounterboreUpper, MountCableWindow, MountM6Hole99, MountM6Hole208, Spool flange inner, Spool core, Spool flange outer, Spool bore)
+  hidden: 17 bodies by name, 53 placements
+
+3. Nothing secret
+  17 texts searched (the design's two, and 15 STEP headers): 0 hits
+
+4. Exports against the print files (volume in mm3, box sizes in mm)
+  front-case-bottom    export   142638.91  print file   142638.91  -0.0000 %  sizes differ by at most 0.000  closed True
+  front-case-lid       export    44178.73  print file    44178.73  +0.0000 %  sizes differ by at most 0.000  closed True
+  screen-plate         export    27509.82  print file    27509.81  +0.0000 %  sizes differ by at most 0.000  closed True
+  rear-case-bottom     export   151805.92  print file   151805.92  +0.0000 %  sizes differ by at most 0.000  closed True
+  rear-case-lid        export    87810.04  print file    87810.04  -0.0000 %  sizes differ by at most 0.000  closed True
+  psu-bracket-front    export    25711.01  print file    25711.01  -0.0000 %  sizes differ by at most 0.000  closed True
+  psu-bracket-rear     export    22290.61  print file    22290.61  +0.0000 %  sizes differ by at most 0.000  closed True
+  x-motor-cage-9mm     export    42187.32  print file    42187.32  -0.0000 %  sizes differ by at most 0.000  closed True
+  riser-camera-mount   export    11883.10  print file    11882.50  +0.0051 %  sizes differ by at most 0.000  closed True
+
+0 faults
