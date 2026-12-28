@@ -14,6 +14,12 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-28
 
+- **[SolidCraft](../cad/).** The repo and personal printer assemblies now share the M3 Pi
+  base, corrected rear lid, both fan sets, ten-link Y chain and 50 mm arms. The M5 frame
+  labels changed without altering the bores or print files. Only the personal caps carry
+  recessed marks. The [assembly audit](../tools/checks/results/2026-12-28-cad-sync.txt)
+  checks the saved links and 15 installed parts. Physical fit remains open.
+
 - **Y belt.** The owner reports the lower belt 50 mm above the bottom of the 3060.
   The owner confirms clearance for the M5 arm screws and the separate rear motor mount M6.
   [The earlier conflict](frame-geometry.md#y-belt-beside-the-psu) came from a hardware assumption.
@@ -579,9 +585,9 @@ Since 2026-12-18 both BTT ADXL345 V2.0 boards are connected to the Pi. **Keep bo
 | X, Z | `btt_adxl345` | `btt_acc` | `adxl345` | `y, -z, -x` |
 | Y | `btt_adxl345_bed` | `btt_acc_bed` | `adxl345 bed` | `-z, y, x` |
 
-**Saved on 2026-12-18** after rerunning all three axes with Stuart idle. The active settings are X EI 92.8 Hz, Y 2HUMP_EI 87.6 Hz and Z MZV 52.4 Hz. See the [calibration files and recovery settings](measurements/kevin/2026-12-18/calibration/README.md) and [shared-table measurements](measurements/kevin/2026-12-18/README.md). Keep other printers on the table idle during future calibrations.
+**Saved on 2026-12-18** after rerunning all three axes with Stuart idle. The active settings are X EI 92.8 Hz, Y 2HUMP_EI 87.6 Hz and Z MZV 52.4 Hz. See the [calibration files and recovery settings](https://git.farh.net/farhoodliquor/printers/src/branch/master/docs/measurements/kevin/2026-12-18/calibration/README.md) and [shared-table measurements](https://git.farh.net/farhoodliquor/printers/src/branch/master/docs/measurements/kevin/2026-12-18/README.md). Keep other printers on the table idle during future calibrations.
 
-**Before each print**, Kevin runs a [short mechanical check](kevin-mechanical-check.md) after homing. It records both sensors at rest and checks the X, Y and Z responses. Warnings go to the console and the monthly JSON log. They never pause a print or save new shapers.
+**Before each print**, Kevin runs a [short mechanical check](https://git.farh.net/farhoodliquor/printers/src/branch/master/docs/kevin-mechanical-check.md) after homing. It records both sensors at rest and checks the X, Y and Z responses. Warnings go to the console and the monthly JSON log. They never pause a print or save new shapers.
 
 **The toolhead board.**
 

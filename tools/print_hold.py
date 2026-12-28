@@ -35,6 +35,8 @@ def audit():
     history = print_history(register)
     models = {p.relative_to(PARTS).as_posix(): p for p in PARTS.rglob('*')
               if p.suffix.lower() in {'.stl', '.step', '.stp', '.3mf', '.obj', '.sc'}}
+    models.update({p.relative_to(PARTS.parent).as_posix(): p
+                   for p in (PARTS.parent / 'cad').rglob('*.sc')})
     errors = []
     for name, path in sorted(models.items()):
         if not any('**HOLD**' in line and f'`{name}`' in line for line in register.splitlines()):

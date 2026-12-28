@@ -26,21 +26,21 @@ work only. Future design work should use editable SolidCraft features. Keep the 
 for reproduction, checks and export metadata.
 
 The [print register](../parts/README.md) and the December 28 entries supersede earlier configuration
-and release claims. The [public CAD](../cad/) preserves the December 26 assembly. The complete
-December 28 personal assembly is private.
+and release claims. The [public CAD](../cad/) links the December 28 designs.
+The personal assembly with the recessed marks stays private.
 
 ## How to audit this
 
 **1. Rebuild the held files.** `python tools/verify.py <out-dir>` rebuilds every part using
-`solidcraft-cli` and Python. All 20 outputs matched their local STLs byte for byte on 2026-12-28
-([result](../tools/checks/results/2026-12-28-integrated-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
+`solidcraft-cli` and Python. All 21 outputs matched their local STLs byte for byte on 2026-12-28
+([result](../tools/checks/results/2026-12-28-cad-verify.txt)). Python 3.14.8, numpy 2.5.5, trimesh 5.2.6,
 manifold3d 4.0.0, shapely 2.2.0. Another manifold3d or trimesh version may give the same shape with other bytes;
 the script then says "same mesh".
 
 **2. The clash checks can be run again.** The scripts behind every "checked in the model" are in
 [`tools/checks/`](../tools/checks/), with dated results and input requirements. The main PSU check runs from
-the repository alone. The separate rear fit check uses the original external cover and optional accessories.
-The [older assembly](../cad/README.md#the-file) contains the source STEP files for the printer and PSU.
+the repository alone. The rear fit check uses the current shell and removable inlet panel.
+The [assembly](../cad/README.md#the-file) contains the source STEP files for the printer and PSU.
 
 **3. The reasons were written down at the time.** Each change went in as its own pull request with the reason in
 the commit message and the PR text: here #1 to #21, in `farhoodliquor/printer-configs` #16 to #30 for this
@@ -84,7 +84,7 @@ These came from the owner over the period and were applied to every part.
 | Parts of unknown licence stay out; a CC BY-ND part may not be passed on changed | Each Printables page, read 2026-12-25 | The camera's old arm, the DIN holders and Aldoale's supply supports are named, not included. New parts are drawn from scratch round them |
 | Prefer thin square nuts for side insertion and hex nuts when loaded from the opposite face. Use heat-sets selectively when they solve a real access, retention or service problem. | Owner, clarified 2026-12-27 | Check the loading path, tool access and retention on each joint. Keep simple joints simple. |
 | kevin's own parts are PETG | 2026-12-21 | No ABS shrink allowance in any part here |
-| No supports | Throughout; sharpest on 2026-12-26 | Every part is drawn for one print orientation; see P8 |
+| No supports | Throughout; sharpest on 2026-12-26 | Original goal in P8. See P22 for the rear shell support trial and the [FBS plate warning](../parts/eva-fbs-9mm/) |
 | Match the neighbours: Squirrelbrain's and Rat Rig's style | 2026-12-25 ("quality matching aesthetics") | Cases follow his exterior. The PSU cap follows the idler's front facets |
 | kevin is black and yellow | 2026-12-24 | Pictures, KlipperScreen theme |
 | Measure in the files before asking | 2026-12-24 ("if i have to answer all these questions from the same files") | Frame positions are read from the model, and said to be so |
@@ -158,6 +158,15 @@ These came from the owner over the period and were applied to every part.
   but no display meshes, so SolidCraft meshed every body again on ten threads for about a quarter of an hour,
   with no way for me to cancel it. The owner had ruled out exactly this kind of load on 2026-12-25. When #49 was
   merged the outcome was not yet known, and R5 said so.
+
+**R6. Link the current parts in the printer assembly** (2026-12-28)
+
+- The embedded front base had a separate set of lid bore reliefs. Both printer assemblies
+  now link the same M3 Pi base used to build the print file. The other case halves, fan
+  references, Y chain, PSU arms and caps are linked too. The rear shell includes the IEC panel.
+- The public assembly embeds the Mean Well STEP and uses the two plain caps. The personal
+  assembly retains the recessed marks. The [assembly check](../tools/checks/results/2026-12-28-cad-sync.txt)
+  covers all ten public links and 15 installed parts. R5 records the earlier snapshot.
 
 ## Electronics and firmware
 
@@ -573,6 +582,8 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 ## Power supply mount
 
 **Current trial, 2026-12-28, print hold.** See [parts and assembly](../parts/psu-mount/).
+These entries follow the design history. P20–P22 cover the current joints, 50 mm span
+and removable IEC panel. P15–P19 record the earlier spacing and covers.
 
 **P15. Reinforce both arms and align the visible endcaps.**
 - The owner questioned the arms' stiffness and asked for the PSU to start level with the Y endcap.
@@ -620,14 +631,16 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   [Measurements and open questions](../parts/psu-mount/#cap-fastening-hold).
 
 **P20. Match both ends of the supply, 2026-12-28.**
+
+P21 and P22 supersede the original spacing, rear shell and IEC support below.
+
 - Each cap now takes two M3×16 screws into thin M3 DIN 562 nuts at the side of the arm.
   Tabs cover the nut entries when the shell seats. The four M3×8 flange screws remain independent.
   Both printed arms predate this change. Both replacements would be reprints. The new joint
   needs a bench check for nut fit, head seating and repeated service under #57.
 - The owner requested a one-piece rear shell about 20 mm shorter with the personal mark on
   the former door side. The new shell leaves 50.6 mm from supply end to IEC mounting face.
-  It uses Aldoale's original IEC support unchanged. The [IEC check](../tools/checks/results/2026-12-28-iec-seat.txt)
-  covers the plate. Inlet body, boots, service slack, lead bends and insert fit remain open under #56.
+  This iteration used Aldoale's original IEC support unchanged. Inlet body, boots, service slack, lead bends and insert fit remain open under #56.
 - The [heat sink proposal](frame-geometry.md#heat-sink-trial) is separate. The arm spacing stays
   at 47 mm pending selection and measurement of the sink and tape. Cooling remains open under #23.
 
@@ -646,6 +659,11 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   uses two diagonal M3 buttons and a 1 mm clip seat. The owner started the front cap on Gru (P1S).
 - A full-height return closes the 12.6 mm opening at the PSU end. Any subsequent arm revision
   should preserve the actual front cap joint. The old arm shape is open to redesign.
+- [Bambu Studio](../tools/checks/results/2026-12-28-psu-bambu.txt) used normal automatic
+  supports from the build plate under the rear shell's panel seat. The separate panel lies
+  face down without support. The [IEC check](../tools/checks/results/2026-12-28-iec-seat.txt)
+  covers this panel. The owner reported the rear shell printing on Gru and the replacement
+  arms on Stuart. See [print history](../parts/README.md#psu-print-history) for each revision.
 
 ### Earlier mount decisions
 
@@ -890,7 +908,7 @@ the FBS backplate and the two cable covers.
 **Known weaknesses left as they are:**
 - The Pi's SD card cannot be slid out in the front case: the Pi comes off its four screws to change it (front
   case README).
-- The cap fasteners are under review (P19–P20, #57). Repeated removal is untested.
+- The cap fasteners are under review (P20–P22, #57). Repeated removal is untested.
 
 **Planned by the owner, not fitted:** a 9 mm X belt and a Dragon HF hotend ([notes](notes.md), "Planned hardware
 changes").
@@ -944,6 +962,11 @@ changes").
 | #48 | The brackets and Aldoale's covers tested against Mean Well's own model of the supply | P14 |
 | #49 | The SolidCraft design of the whole machine in `cad/`, with its export recipe; a rule that was never the owner's taken out | R5 |
 | #50 | The outcome of the design file's test-open | R5 |
+| #68 | Cases, driver cooling, Y carrier, print register and OV5640 selection | Cases, F3, P17 |
+| #69 | Matching cap fasteners and shorter rear housing | P20 |
+| #70 | 50 mm span, closed return and removable inlet panel | P21, P22 |
+| #71, #72 | Y belt check and M5 frame screw correction | [Frame geometry](frame-geometry.md#y-belt-beside-the-psu) |
+| #73, #74 | Arm reprints and recessed rear cap started | [PSU print history](../parts/README.md#psu-print-history) |
 
 `printer-configs`, this period:
 

@@ -1,0 +1,22 @@
+2026-12-28    Kevin    PRINT HOLD    CAD checks only
+python3 tools/checks/y_chain.py cad/kevin-printer.sc --bezel waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl
+
+Y-chain reference (HOLD). SolidCraft read 30 closed bodies including ten moving links.
+PRINT HOLD. CAD reference only. Wires, sag and installed hardware remain unverified.
+Bed centre Y-7.037, nozzle Y-29.931. Assumed display position Y112.895.
+front arm to bed bracket minimum 39.210 mm, e.g. Y165.846. Links alone at least 41.001 mm away in X.
+rear arm to bed bracket minimum 39.210 mm, e.g. Y25.729. Links alone at least 41.001 mm away in X.
+Bed bracket above lid tops by at least 5.951 mm. Link undersides by 6.151 mm.
+Bed bracket to screen plate YZ lower bound 2.729 mm.
+End fitting to screen plate YZ lower bound 13.330 mm.
+Final moving link to screen plate YZ lower bound 28.287 mm.
+Y185 bed bracket to back plate 2.729 mm.
+Y185 bed bracket to bezel 7.679 mm.
+Corrected foot clears cast corner. Foot / rear lid overlap in mm³
+  lift 0 mm -> 18.972
+  lift 1 mm -> 435.478
+10 links. Rear reach upper bound 97.484 mm, required 104.135 mm.
+  180/192 one-mm stations fit the trial bend. Max turn 52.50°. Worst fixed-end mismatch 15.44°.
+11 links. Rear reach upper bound 114.484 mm, required 104.135 mm.
+  192/192 one-mm stations fit the trial bend. Max turn 52.50°. Worst fixed-end mismatch 0.00°.
+OPEN #65 rear travel and cable routing. CLOSED #66 rear lid access accepted for compact footprint.

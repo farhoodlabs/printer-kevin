@@ -58,7 +58,7 @@ the model only.
 With the **25° case mount** at modeled Y185, the moving bed bracket is 2.73 mm
 from the back plate and 7.68 mm from the 123 mm wide Waveshare bezel. The end fitting
 stays over 13 mm from the plate and the links over 28 mm at valid sampled positions.
-The [travel check](../../tools/checks/results/2026-12-28-y-chain.txt) assumes Y90
+The [travel check](../../tools/checks/results/2026-12-28-cad-y-chain.txt) assumes Y90
 at the bed centre. Verify the actual home offset and wire slack. These measurements
 do not cover the earlier 45° screen mount.
 

@@ -187,9 +187,9 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
 | [Z riser camera mount](parts/riser-camera-mount/) | OV5640 camera in the PanzerObserver housing beside the spool | **HOLD — DO NOT PRINT** |
 | [X motor cage](parts/x-motor-cage-9mm/) | 9 mm X belt and ZX chain base | **HOLD — DO NOT PRINT** |
-| [SolidCraft machine](cad/) | Historical 2026-12-26 assembly. Use the individual part folders for current revisions. | **HOLD — DO NOT PRINT** |
+| [SolidCraft machine](cad/) | December 28 assembly with linked cases, both fan sets, Y chain, 50 mm PSU mounts, plain caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion and removable one-piece caps. Front aligned with the Y idler. Rear shortened 20 mm with a flush, removable snap-inlet panel. | **HOLD — DO NOT PRINT** |
-| [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-y-chain.txt) | **HOLD — DO NOT PRINT** |
+| [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |
 | [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
 
 Both [front case halves](parts/front-case/), the [rear case and three samples](parts/rear-case/#held-files)
@@ -201,10 +201,12 @@ The SKR 2 and supply take M3×8. The lid screws use three more thin M3 square nu
 [front base](parts/front-case/#pi-m3-mounts) and four in the [rear base](parts/rear-case/#lid-nut-seats-in-the-rear-bottom).
 The [front case installation and lid lift](parts/front-case/#how-it-sits-on-the-frame) fail the
 frame check. Each [cap joint](parts/psu-mount/#cap-fastening-hold) uses two M3×16 screws into thin square nuts. Test retention and repeated removal.
-The [2026-12-26 machine assembly](cad/) predates the current case and PSU revisions.
+The [SolidCraft assembly](cad/) uses the current part files. Keep `cad/` and `parts/` together.
+The four M5 frame screws have 6 mm of grip at the arms.
 
-A full rebuild requires `solidcraft-cli`. Set `KEVIN_ASSEMBLY` to the private printer `.sc`
-to include the installed [Y-chain check](tools/checks/#y-chain).
+A full rebuild requires `solidcraft-cli`. Run `KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py out`
+for all 21 outputs and the installed [Y-chain check](tools/checks/#y-chain).
+The [assembly audit](cad/#the-file) checks the links and compares 15 installed parts with the print files.
 Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The [PSU instructions](parts/psu-mount/#regenerate) cover print orientation, assembly coordinates, preview generation and the optional recessed marks.
 
 ### Not here
