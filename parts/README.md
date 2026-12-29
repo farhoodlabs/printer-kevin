@@ -70,8 +70,9 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 ### PSU print history
 
 **2026-12-29.** The owner confirmed both 50 mm arms with Ø5.5 mm M5 clearance,
-the recessed front cap and the keyed 71 mm rear shell are printed. The separate IEC face
-is unprinted. The frame screws, square nuts and cap joints still need a physical fit check.
+the recessed front cap and the keyed 71 mm rear shell are printed. The owner also confirmed
+the printed 4 mm IEC face fits the shell. The frame screws, square nuts, cap joints, inlet
+retention, insert seating and removal with leads attached still need a physical check.
 
 **2026-12-28.** The owner abandoned the recessed-seat rear shell on Gru (P1S)
 and scrapped the part. Its ledge started 3.6 mm above the bed. The owner cancelled the
@@ -104,7 +105,7 @@ Keep each printed revision in the table when the geometry changes.
 | Superseded 71.4 mm rear shell with proud bezel | Cancelled | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
 | Superseded 38 × 64 mm IEC bezel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
 | Rear shell, 71 mm, two locating grooves and inserts on 41 mm centres | Printed | `f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c` |
-| Full IEC end face, 4 mm plate with locating lips | Unprinted | `87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b` |
+| Full IEC end face, 4 mm plate with locating lips, shell fit confirmed | Printed | `87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b` |
 
 The front cap printed on Gru (`e419bbe750bf`) and the standard export (`884e3446b458`)
 have [identical solid geometry](../tools/checks/results/2026-12-28-flat-seat-fit.txt) with

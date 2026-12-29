@@ -902,10 +902,10 @@ The [case print history](../parts/README.md#case-print-history) records both bot
 including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
 the earlier pair started on Stuart and the superseded rear shell attempts. The owner
 confirmed both Ø5.5 mm arms, the recessed front cap and the keyed rear shell printed
-on 2026-12-29. The separate IEC face is unprinted.
+on 2026-12-29 and confirmed the printed IEC face fits the keyed shell.
 
 **Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera
-mount, the 9 mm X motor cage, both supply brackets, both caps, the rear panel,
+mount, the 9 mm X motor cage, both supply brackets, both cap-to-arm joints, the IEC inlet and hardware,
 the FBS backplate and the two cable covers.
 
 **Not known about kevin:**

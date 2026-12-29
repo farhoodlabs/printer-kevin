@@ -15,7 +15,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 ## 2026-12-29
 
 - The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.
-  The separate IEC face remains unprinted. Cap fit and removal remain unverified.
+  The owner also confirmed the printed 4 mm IEC face fits the keyed rear shell.
+  Inlet retention, fastening and removal with leads attached remain unverified.
 - The owner confirmed successful prints of both [50 mm PSU arms](../parts/README.md#psu-print-history)
   with Ø5.5 mm frame bores. Hardware fit and assembly remain unverified.
 
@@ -34,8 +35,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **UHP update.** Gru's 75 mm rear shell failed at the unsupported seat and was scrapped.
   The owner cancelled the next revision with the proud bezel. The [new pair](../parts/psu-mount/#short-rear-housing)
   uses two locating lips in closed grooves behind the perimeter bevels. The owner reported the
-  71 mm shell printing and identified both locating grooves. The 4 mm face remains unprinted.
-  Shell completion was confirmed on December 29. Bridge quality and assembly fit remain open.
+  71 mm shell printing and identified both locating grooves. See December 29 for the fit check.
   Every print recommendation now requires showing the owner the finished part on Kevin and
   checking the print mesh against the installed part. The front cap is unchanged.
   The frame bores on both 50 mm arms changed from Ø6.4 to Ø5.5 mm.

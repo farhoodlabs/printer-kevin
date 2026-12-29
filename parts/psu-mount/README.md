@@ -6,7 +6,10 @@
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../README.md)
 
-**HOLD. The front cap and keyed rear shell are printed. The separate IEC face is unprinted.**
+**HOLD. The front cap, keyed rear shell and IEC face are printed.**
+On 2026-12-29 the owner confirmed the removable IEC face fits the shell.
+Inlet retention, hardware fit and removal with leads attached remain unverified.
+
 Gru's 75 mm shell was scrapped after the
 unsupported ledge failed. The owner cancelled the next revision with a raised bezel.
 The [71 mm shell](kevin-psu-rear-cap.stl) and [4 mm full face](kevin-psu-iec-panel.stl)
