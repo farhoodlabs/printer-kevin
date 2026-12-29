@@ -1,6 +1,7 @@
 # OV5640 camera mount on the Z riser
 
-**Bracket printed. Housing printing on Stuart, 2026-12-29.**
+**2026-12-29 · Bracket printed. Both housing halves printed successfully on Stuart.**
+The OV5640 has not arrived yet, so the camera fit check is pending.
 
 **FIT PRINT ONLY** · [Bambu Studio project with the new cover and the matching rear tray](kevin-ov5640-faceted-A1-mini.3mf).
 Black PETG, A1 mini, 0.4 mm nozzle, textured PEI, 0.20 mm Standard, Arachne, zero elephant foot compensation,

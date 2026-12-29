@@ -4,7 +4,7 @@
 
 [**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
 
-**2026-12-29 · Camera bracket printed.** [Faceted housing and tray](riser-camera-mount/kevin-ov5640-faceted-A1-mini.3mf) printing on Stuart. [Fit and assembly](riser-camera-mount/).
+**2026-12-29 · Camera bracket printed.** [Faceted housing and tray](riser-camera-mount/kevin-ov5640-faceted-A1-mini.3mf) printed successfully on Stuart. Waiting for the OV5640 to check [fit and assembly](riser-camera-mount/).
 
 Only these two Bambu projects have been reviewed for first fit.
 
@@ -36,7 +36,7 @@ The next bench check is the two X ends. The next design to review is the FBS bac
 | FBS left and right panels | No print reported | Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
 | [Camera bracket](riser-camera-mount/) | Printed | Fit both pivots on the bench. |
-| Camera cover and tray | Printing on Stuart | Check board, lens, inserts, wire exit and spool clearance. |
+| Camera cover and tray | Both printed on Stuart | Waiting for the OV5640. Check board, lens, inserts, wire exit and spool clearance. |
 | Spool holder angle | Proposal only | Confirm actual sightlines at both Y limits before changing the holder. |
 | [Front bottom](front-case/) | Printed | Check Pi M3 seats and installation past the Y idler. |
 | Front lid | Printed | Check fan, screen and lift past the corner bolts. |
@@ -167,7 +167,7 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, both 2.3 mm bridges, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
-| **FIT PRINT ONLY** | `riser-camera-mount/kevin-ov5640-faceted-A1-mini.3mf` | In progress on Stuart. Black PETG, lens down, tray back down. | Check lens, board, cable, inserts and spool clearance. |
+| **FIT PRINT ONLY** | `riser-camera-mount/kevin-ov5640-faceted-A1-mini.3mf` | Both halves printed on Stuart. Black PETG, lens down, tray back down. | Check lens, board, cable, inserts and spool clearance. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.sc` | [Linked camera mount](riser-camera-mount/) with a 6.2 mm rear cable entry and four recessed screws. | Check real cable bends, housing and T-nuts. Install pivots on the bench with the spool removed. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | [P1S slice and mesh review](../tools/checks/results/2026-12-29-camera-revision.txt). Check the cable channel and pivot roofs. | Verify 83 mm lug spacing, screw engagement, tool access and clearance to the actual spool. |
 | **HOLD** | `riser-camera-mount/kevin-ov5640-cover.sc` | [Linked black cover](riser-camera-mount/) with a 0.4 mm blind recess under the lens. | Verify lens alignment, tray engagement and wire exit. |

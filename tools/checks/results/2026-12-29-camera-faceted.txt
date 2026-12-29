@@ -1,5 +1,5 @@
-OV5640, 2026-12-29. Bracket printed. Owner reports housing printing on Stuart.
-The rounded cover review is superseded. No physical housing fit reported.
+OV5640, 2026-12-29. Bracket printed. Owner confirmed both housing halves printed well on Stuart.
+The rounded cover review is superseded. Camera fit awaits delivery of the OV5640.
 
 Kevin assembly SHA-256 a5ffde0730f0d9a24e2dce636e5dc0e380bee46d02929a7ee5b5aeb02d75ee57
 See 2026-12-29-camera-faceted-assembly.txt for installed comparisons, hashes

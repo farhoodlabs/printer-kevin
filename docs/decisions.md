@@ -598,7 +598,7 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 - The modified [OV5640 cover](../parts/riser-camera-mount/) retains Biny's tray
   interface and lens opening. One 10.5 mm Farhood Labs F sits 0.4 mm below the
   lens face, upright with the cable down. The assembly links the same cover used
-  for export. The faceted revision replaces the round shell with tapered ends, a 1.5 mm perimeter bevel and a 45° lens seat. The cover and tray are printing on Stuart.
+  for export. The faceted revision replaces the round shell with tapered ends, a 1.5 mm perimeter bevel and a 45° lens seat. Both printed successfully on Stuart. Fit awaits the OV5640.
 
 ## Power supply mount
 
