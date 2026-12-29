@@ -14,6 +14,7 @@ whole, named by its SHA-256) and cache/ (the built model). This reads the zip as
 4. With an export folder (cad/export-stls.ts or a fresh SolidCraft run with --export): each against the print file in parts/, by
    volume and bounding dimensions after undoing the screen tilt. For both rear PSU parts,
    also compare vertices and face centres against the opposite surface in both directions.
+   For the riser camera use the installed rail datum and check the linked mount and fasteners.
 
 Exit status 1 on any fault."""
 import argparse
@@ -51,6 +52,7 @@ LINKS = {
     "../parts/rear-case/kevin-rear-case-bottom.sc", "../parts/rear-case/kevin-rear-case-top.sc",
     "../parts/psu-mount/kevin-uhp350-reinforced.sc", "../parts/psu-mount/kevin-uhp350-cap.sc",
     "../parts/psu-mount/kevin-uhp350-rear.sc", "../parts/y-chain/kevin-y-chain.sc",
+    "../parts/riser-camera-mount/kevin-riser-camera-mount.sc",
     "references/kevin-2510-references.sc", "references/kevin-4010-references.sc",
 }
 VOL_TOL = 2e-4        # 0.02 %: a drawn hole is round, the script's is a polygon
@@ -127,9 +129,12 @@ def main():
     for c in doc["components"]:
         if c.get("parent") != 0:
             continue
-        name, size, bodies, sha = source.get(c["id"], ("(no file)", None, 0, ""))
-        print("  %-42s %-32s %3d bodies %9s  %s" % (c["name"][:42], name, bodies,
-                                                   "%.1f MB" % (size / 1e6) if size else ("link" if name.endswith(".sc") else "mesh"), sha))
+        if c["id"] in source:
+            name, size, bodies, sha = source[c["id"]]
+            kind = "%.1f MB" % (size / 1e6) if size else ("link" if name.endswith(".sc") else "mesh")
+            print("  %-42s %-32s %3d bodies %9s  %s" % (c["name"][:42], name, bodies, kind, sha))
+        else:
+            print("  %-42s %-32s  native" % (c["name"][:42], c.get("metadata", {}).get("part_number", "")))
         if c["id"] in place:
             print("      placed %s" % row_major(place[c["id"]]))
     drawn = [f["name"] for f in doc["features"] if f["type"] not in ("import", "mesh_import")]
@@ -157,9 +162,11 @@ def main():
     print("  %d texts searched (the design's two, and %d STEP headers): %d hits" % (len(texts), len(texts) - 2, hits))
 
     if args.export and not faults:
+        from riser_camera_mount import check_installed
         with tempfile.TemporaryDirectory() as tmp:
             export_assembly(path, Path(tmp))
             compare_exports(Path(tmp))
+            check_installed(Path(tmp))
     elif args.folder:
         compare_exports(args.folder)
     print("\n%d faults" % faults)
@@ -178,7 +185,8 @@ def export_assembly(path, folder):
     cli = shutil.which("solidcraft-cli") or "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
     request, report = folder / "request.json", folder / "report.json"
     commands = [{"command": "component.links", "params": {}}]
-    for body in PRINT_FILES:
+    from riser_camera_mount import CAMERA_REFERENCES
+    for body in [*PRINT_FILES, *CAMERA_REFERENCES]:
         commands.append({"command": "file.export", "params": {
             "bodies": [body], "path": str(folder / (body + ".stl")), "chord": .004,
             "flat_faces": "compact", "curved_faces": "chord"}})
@@ -194,10 +202,10 @@ def export_assembly(path, folder):
     print("  SolidCraft checked %d links" % len(links))
 
 
-def rear_surface_error(installed, printed):
+def surface_error(installed, printed, camera=False):
     """Bound the distance of every vertex and triangle centroid to the other mesh.
 
-    Use the fixed rear print rotation. No best-fit alignment or reflection. A matching
+    Use the known print rotation. No best-fit alignment or reflection. A matching
     vertex or centroid gives an upper bound. Only resolve more distant samples against
     triangles, since the CAD mesher can split a curved surface differently on export.
     """
@@ -206,8 +214,13 @@ def rear_surface_error(installed, printed):
     from scipy.spatial import cKDTree
 
     mounted = installed.copy()
-    mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [1, -1, 1]
-    mounted.apply_translation(-mounted.bounds[0])
+    if camera:
+        from riser_camera_mount import RAIL_OFFSET
+        mounted.apply_translation(-RAIL_OFFSET - [106.2, 0, 105.65])
+        mounted.vertices = mounted.vertices[:, [2, 0, 1]]
+    else:
+        mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [1, -1, 1]
+        mounted.apply_translation(-mounted.bounds[0])
     worst = 0.
     for src, dst in ((mounted, printed), (printed, mounted)):
         for samples, reference in ((src.vertices, dst.vertices),
@@ -248,8 +261,8 @@ def compare_exports(folder):
               % (part, a.volume, b.volume, dv * 100, ds, a.is_watertight))
         if not ok:
             fault("%s does not match %s" % (part, rel))
-        elif part in ('uhp-rear-shell', 'iec-inlet-panel'):
-            error = rear_surface_error(a, b)
+        elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount'):
+            error = surface_error(a, b, camera=part == 'riser-camera-mount')
             print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')
             if not np.isfinite(error) or error > .004:
                 fault(f'{part} differs from the print surface by more than the 0.004 mm export chord')

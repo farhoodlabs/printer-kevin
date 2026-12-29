@@ -578,6 +578,19 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   stays" no longer holds.
 - Left alone: `parts/c920-webcam-adapter/`. It fits any GoPro-style arm; nothing on kevin holds one now.
 
+**K10. Compact OV5640 riser bracket** (2026-12-29, model only)
+
+- The end tabs on the original strip extended above and below the housing. Moving the M6
+  centres from 108.7 to 60 mm apart brings both heads inside the camera height. The
+  bracket is 95.4 mm tall, with a continuous bevel and an open centre.
+- The lower pivot has a rear opening for the wire. The previous closed window required
+  threading a plug through it. The actual bend and pinch clearance still need checking.
+- The adjustable tray and cover keep their 17° pose. The linked bracket, housing and
+  four screws share the small translation to the actual 3060 face and slot centre.
+  Only the housing carries logos. Discussion of their orientation and treatment is pending.
+- [Installed views and sequence](../parts/riser-camera-mount/) · [Assembly checks](../tools/checks/results/2026-12-29-camera-assembly.txt)
+  · [P1S slice](../tools/checks/results/2026-12-29-camera-revision.txt). No physical result yet.
+
 ## Power supply mount
 
 **Current trial, 2026-12-28, print hold.** See [parts and assembly](../parts/psu-mount/).

@@ -1,0 +1,44 @@
+Kevin OV5640 compact bracket, 2026-12-29. PRINT HOLD. Unprinted.
+Supersedes the original strip assessed in 2026-12-29-camera-fit.txt.
+
+Print STL  parts/riser-camera-mount/kevin-riser-camera-mount.stl
+SHA-256    f6890499afc9630856978594f32600266a0f14ee252430de0e55a47aa96cc85c
+Source     parts/riser-camera-mount/kevin-riser-camera-mount.sc
+Installed  cad/kevin-printer.sc, riser-camera-mount
+
+Native source, one closed solid. All five sketches solved with zero remaining
+degrees of freedom. A trial change of RailBore from 6.5 to 6.6 mm rebuilt.
+The saved design retains Ø6.5 mm. The independent rebuild matched the STL bytes.
+The assembly places the bracket, housing and four socket screws relative to the
+measured slot datum. Subtract [106.167863127, 0.02409274758, 105.65] from
+installed vertices then use [Z, X, Y] for the print orientation.
+Both directions, vertices and facet centres including bores and cable entry,
+sampled surface difference at most 0.003047 mm with 0.004 mm export chord.
+
+SolidCraft interference check on the mount and four screws against the assembly
+found no solid overlaps after seating against the actual rail. The hidden original
+SPOOL_ARM_B was excluded because the installed DJ holder replaces it. SolidCraft
+skipped mesh references. The separate check uses the actual tray, cover and
+holder meshes, plus simplified toolhead and bed envelopes. See the report
+2026-12-29-camera-assembly.txt. Model clearances only. No print was sent.
+
+Bambu Studio 02.09.02.65, P1S, 0.4 mm nozzle, 0.20 mm layers, Generic PETG
+Textured PEI, rail face down, supports off, no brim, 4 walls, 30% gyroid.
+83 layers, 41m 05s including setup, 14.77 g. No slicer warning.
+
+Straight paths tagged Bridge over 0.8 mm, compared with extrusions from the
+preceding layer buffered by half their width. Dimensions in mm.
+
+Z        spans   longest unsupported run   endpoints off prior paths
+ 3.2       147             2.733                   56 / 294
+ 5.0        32             2.797                    0 / 64
+ 9.8       178             4.450                   12 / 356
+12.4        16             2.228                    2 / 32
+12.6         8             2.800                    0 / 16   cable roof
+
+The cable roof bridges between the two sloping walls. Elsewhere some centreline
+endpoints fall outside the preceding layer, up to 0.588 mm. This test omits
+support from adjacent paths on the same layer. Verify pivot hole shape,
+roof sag, seating, cable bends and rail screw pickup on real hardware.
+The 50 mm long straight key still reaches the front lid at the lower pivot.
+Assemble the pivots on the bench, then fit both rail screws with the spool off.

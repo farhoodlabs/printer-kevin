@@ -5,7 +5,7 @@
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
-SolidCraft links eight designs in [parts/](../parts/) and two simplified fan sets in
+SolidCraft links nine designs in [parts/](../parts/) and two simplified fan sets in
 [references/](references/). Edit the linked part, refresh its link in the assembly and
 rerun the [checks](#the-file) when it changes. The printer and supply STEP models are embedded.
 
@@ -16,6 +16,10 @@ more orange than Bob's lemon yellow. No measured filament swatch is available.
 Both caps include the recessed Farhood Labs F. The printer assembly has the M3 Pi base, 24 V entries, four rear driver fans, two lid fans,
 a ten-link Y chain, the FBS backplate for the 9 mm X belt and the OV5640 riser mount.
 There is no relay. The buck mount is deferred. The heat sink trial is separate.
+
+For the [camera joint](../parts/riser-camera-mount/), hide the 200 mm spool reference and
+select `OV5640 | Spool removed`. The other two views show the lens side and the whole printer.
+The screws are ISO 4762 references. The tray inserts, T-nuts and cable are absent.
 
 The UHP-350 sits 50 mm from the 3060. Four M5 screws clamp the arms to the frame with
 6 mm grip. The owner confirmed both Ø5.5 mm arm prints on 2026-12-29. The removable caps
@@ -47,13 +51,13 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `psu-bracket-front`, `psu-bracket-rear`, `uhp-one-piece-cap`, `uhp-rear-shell`, `iec-inlet-panel` | M5 frame mounts and both end assemblies | [PSU mount](../parts/psu-mount/), front cap adapted from Rat Rig | GPL-3.0, front cap CC BY-NC-SA 4.0 | X −3.0321, Z −0.0488 from the part datum |
 | `kevin-y-chain.sc` | Three-hole carrier and corrected frame foot | [Squirrelbrain and 6d6178](../parts/y-chain/) | CC BY-SA 4.0 | 1 |
 | `kevin-fbs-backplate`, `kevin-fbs-panel-left`, `kevin-fbs-panel-right`, `kevin-fbs-belt` | FBS backplate, covers and routed 9 mm belt | [EVA FBS revision and credits](../parts/eva-fbs-9mm/) | CC BY-NC-SA 4.0 | 1 |
-| `riser-camera-mount` | The camera mount on the Z riser, drawn in the design itself | [`parts/riser-camera-mount`](../parts/riser-camera-mount/) | GPL-3.0 | 1 |
+| `riser-camera-mount` | Linked OV5640 bracket with two M6×12 rail screws and two M3×8 pivots in the assembly | [Native design](../parts/riser-camera-mount/kevin-riser-camera-mount.sc) | GPL-3.0 | Translation [−0.032137, 0.024093, 0] to the riser |
 | `kevin x-motor-cage-9mm` | The 9 mm X motor cage with the chain base's mount | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | 1 |
 | `kevin x-back-cartesian-9mm`, `x-belt-grabber-9mm` | The 9 mm belt's carriage back and belt grabber | Dan Cernogorsky, [Printables 297798](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod) | CC BY-NC-SA 4.0 | shifted 10.7 mm toward −X with the toolhead |
 | `kevin x-belt-9mm` | Squirrelbrain's 6 mm X belt widened to 9 mm | from his model | CC BY-NC-SA 4.0 | 1 |
 | `Phaetus Dragon HF` | The hotend | Phaetus, [Printables 850269](https://www.printables.com/model/850269) | Public domain | `[0,-1,0,69.83, -1,0,0,-36.42, 0,0,-1,261.25]` |
 | `AMZ Stealthburner (for its Orbiter 2)` | Only its Orbiter 2 mock-up is in the tree; the stored file is the whole toolhead | djos_1475, [Printables 345237](https://www.printables.com/model/345237) | GPL-3.0 | `[-1,0,0,69.23, 0,-1,0,-44.74, 0,0,1,190]` |
-| `panzer-cover-x1`, `panzer-body-x1` | The OV5640 camera's housing, turned 17° to the bed | Biny, [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain | on the mount's axis, X 113, Y 9 |
+| `panzer-cover-x1`, `panzer-body-x1` | The OV5640 camera's housing, turned 17° to the bed | Biny, [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain | on the mount's axis, X 112.967863, Y 9.024093 |
 | `dj-spool-holder-front-mount` | The spool holder | DJ_Designs, [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA | `[-1,0,0,-0.5, 0,-1,0,-41.2, 0,0,1,25]` |
 | `filament-guide-belted-z-v2` | The filament guide on the belted Z's top | Marcin Miszewski, [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC | `[1,0,0,83.89, 0,-1,0,41.94, 0,0,-1,361.5]` |
 | `meanwell-uhp-350` | The UHP-350 power supply, 35 bodies | Mean Well, the 3D file on their UHP-350(R) product page (`UHP-350(201111).stp`) | Mean Well's | `[0,-1,0,-68.913, 0,0,-1,65.5, 1,0,0,-21.3188]` |
@@ -96,9 +100,9 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-28-full-face-cad.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-29-camera-assembly.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
-ten links in SolidCraft and compares fresh exports with the STLs. For both rear PSU parts,
+eleven links in SolidCraft and compares fresh exports with the STLs. For the camera bracket and both rear PSU parts,
 it rotates the installed bodies into print orientation and checks every vertex and triangle
 centre against the other surface in both directions. This check uses scipy and rtree.
 Other parts still require individual surface checks and [full-model review](../AGENTS.md).

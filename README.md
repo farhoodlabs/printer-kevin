@@ -193,7 +193,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/rear-case/`](parts/rear-case/) | SKR 2 moved forward 12 mm, four upright 2510s in the raised black rear panel and a recessed 4010 exhaust mount in the lid | **HOLD — DO NOT PRINT** |
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **HOLD — DO NOT PRINT** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
-| [Z riser camera mount](parts/riser-camera-mount/) | OV5640 camera in the PanzerObserver housing beside the spool | **HOLD — DO NOT PRINT** |
+| [Z riser camera mount](parts/riser-camera-mount/) | OV5640 in the PanzerObserver housing, with recessed fasteners and a rear cable entry | **HOLD — DO NOT PRINT** |
 | [X motor cage](parts/x-motor-cage-9mm/) | 9 mm X belt and ZX chain base | **HOLD — DO NOT PRINT** |
 | [SolidCraft machine](cad/) | December 28 assembly with linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **HOLD — DO NOT PRINT** |
