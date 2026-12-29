@@ -195,7 +195,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **HOLD — DO NOT PRINT** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
 | [Z riser camera mount and cover](parts/riser-camera-mount/) | Black OV5640 bracket, rear cable entry and a single recessed Farhood Labs F below the lens | **HOLD — DO NOT PRINT** |
-| [X motor cage](parts/x-motor-cage-9mm/) | 9 mm belt and ZX chain base. The cage intersects the beam, rail and belt [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
+| [X motor cage](parts/x-motor-cage-9mm/) | 9 mm belt and ZX chain base. Block seated on the beam, 1.65 mm belt clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
 | [X idler](parts/x-idler-9mm/) | 14 mm housing, 12.8 mm bearing and two 0.5 mm shims. Trial hardware [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **HOLD — DO NOT PRINT** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **HOLD — DO NOT PRINT** |
@@ -217,7 +217,7 @@ The four M5 frame screws have 6 mm of grip at the arms.
 A full rebuild requires `solidcraft-cli`. Run `KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py out`
 for all 22 outputs and the installed [Y-chain check](tools/checks/#y-chain).
 The [assembly audit](cad/#the-file) compares 17 installed parts with 16 STLs and one 3MF.
-The [installed X drive check](tools/checks/results/2026-12-29-x-drive.txt) reports three motor cage collisions.
+The [installed X drive check](tools/checks/results/2026-12-29-x-drive.txt) checks the motor block and trial idler against the beam, rail and belt.
 Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The [PSU instructions](parts/psu-mount/#regenerate) cover print orientation, assembly coordinates, preview generation and the optional recessed marks.
 
 ### Not here

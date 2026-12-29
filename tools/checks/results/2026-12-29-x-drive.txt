@@ -2,13 +2,13 @@ Kevin 9 mm X drive and PSU arm review, 2026-12-29
 PRINT HOLD. No job sent. Static clearances in mm and overlap in mm³.
 
 SolidCraft CLI 0.73.0, cad/kevin-printer.sc
-SHA-256 1dfe19bbcf1713ccd48f3d0eb6e0fad08815e6eee8564b7e42c1c025c88d68fa
+SHA-256 2e255bed653474f58b146875949140c7db884f1a2224dc635372183521dec803
 See 2026-12-29-x-drive-assembly.txt for print hashes and sampled surface errors.
-12 links current, 17 installed meshes compared, 22 existing STLs rebuilt identical.
-The original single-body 3MF is compared directly. No new STL variant.
+13 links current, 17 installed meshes compared, 22 STLs rebuilt identical.
+The original single-body 3MF is compared directly. The motor STL comes from the linked SolidCraft design.
 
 python3 tools/checks/x_drive.py cad/kevin-printer.sc
-  SolidCraft checked 12 links
+  SolidCraft checked 13 links
 Idler trial, assumed Ø17 flanges. Rolling contact and thread fit excluded.
   housing / roller gap 0.4969 mm (search limit 5 mm)
   housing / rear-shim gap 0.1000 mm (search limit 5 mm)
@@ -25,23 +25,44 @@ Idler trial, assumed Ø17 flanges. Rolling contact and thread fit excluded.
   housing / insertion gap 0.4969 mm (search limit 5 mm)
   Nut thickness 5.000 mm, tip beyond nut 0.100 mm
   Axial travel to beam core 1.049 mm (search limit 5 mm)
-Motor cage, with chain base. Motor and replacement pulley fit excluded.
-  FAULT: cage / beam share 570.1767 mm³
-  FAULT: cage / rail share 295.3653 mm³
-  FAULT: cage / belt share 13.6831 mm³
-  cage / chain gap 0.0070 mm (search limit 5 mm)
-3 faults. Static geometry only. PRINT HOLD.
+Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.
+  cage / beam gap 0.0000 mm (search limit 5 mm)
+  cage / rail gap 0.0000 mm (search limit 5 mm)
+  cage / belt gap 1.6500 mm (search limit 5 mm)
+  cage / chain gap 0.0067 mm (search limit 5 mm)
+  cage / motor-face gap 0.0000 mm (search limit 5 mm)
+  cage / shaft gap 5.0000 mm (search limit 5 mm)
+  cage / chain-nut-1 gap 0.1353 mm (search limit 5 mm)
+  cage / chain-nut-2 gap 0.1353 mm (search limit 5 mm)
+  cage / mount-396 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-399 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-415 gap 0.0000 mm (search limit 5 mm)
+0 faults. Static geometry only. PRINT HOLD.
 
-Motor cage #76
-The assembly-wide SolidCraft sweep reached its time budget. The targeted tests
-above use separate installed meshes, including the current FBS belt. The original
-chain-only test passes with the exported ZX_BASE and both M3×16 paths.
-Cage opening Y -66.976, beam rear Y -69.976. Temporary 3 mm rearward move
-clears rail and belt with a sub-micron seating discrepancy at the beam.
-Both M3×16 screws then hit by 45.12 mm³ each, both square nuts by 19.19 mm³
-each. No move saved. Check motor screws, shaft, 9 mm pulley and wire clearance
-after realigning the cage and moving its chain mounts. The drive pulley is
-still the old 6 mm reference. These checks do not clear the whole printer.
+Motor block #76
+The earlier beam, rail and belt conflicts came from the placement in 51c0402.
+The original block seats on the beam 3 mm farther back. The motor moves with
+the block, the ZX base and chain remain in place. Stock vs corrected block
+in installed coordinates, measured by mesh subtraction in both directions
+Removed mm³ and bounding box 479.061 [113.868 -98.976 229.997 135.668 -88.44  239.197]
+Added mm³ and bounding box 62.808 [112.268 -93.976 238.997 137.268 -86.476 239.697]
+Only the local pads, holes and slots changed. Changes avoid the beam, rail,
+motor face, through-bolts and stock belt passage. The native SolidCraft check
+covered the chain base, two real screws, two nuts, rail, beam and motor flange.
+It skipped the mesh belt, checked independently above. The 9 mm motor pulley
+is absent. No claim of a complete machine sweep, clamping or travel validation.
+
+python3 tools/checks/x_motor_cage.py <rebuild>/x-motor-cage-9mm-build <ZX_BASE.stl>
+cage: 42.1 cm3, X 103.8..145.8, Y -99.0..-50.0, Z 197.7..245.7; rear face Y -98.98, deck Z 239.7
+chain base (its tongue, as a box): x cage 0.000 mm3; pressed 0.3 mm down it shares 74.5 mm3, so it rests on 248 mm2 of deck
+   of that, on the rear lip 132 mm2 and on the two pads 116 mm2
+his chain base itself: x cage 0.000 mm3; pressed 0.3 mm down 73.4 mm3
+screw at 116.77 out: M3 x 16 shank x cage 0.000; its end is 1.7 above the hole's bottom; nut on its way in from the rear 0.000, seated 0.000; turned 45 degrees 5.28, lifted 1 mm 18.01, moved 1 mm sideways 8.42, pushed 1.5 mm further in 13.36 (all four must be more than 0)  ok
+   plastic round its nut slot: whole to 1.5 mm; at 2.0 mm it is missing 5.51 mm3, at X 111.9..121.7 Y -99.0..-86.4 Z 230.2..237.2
+screw at 132.77 out: M3 x 16 shank x cage 0.000; its end is 1.7 above the hole's bottom; nut on its way in from the rear 0.000, seated 0.000; turned 45 degrees 5.28, lifted 1 mm 18.01, moved 1 mm sideways 8.41, pushed 1.5 mm further in 13.36 (all four must be more than 0)  ok
+   plastic round its nut slot: whole to 1.5 mm; at 2.0 mm it is missing 5.51 mm3, at X 127.9..137.7 Y -99.0..-86.4 Z 230.2..237.2
+as printed: [42.0, 48.0, 49.0] mm, on the bed 1183 mm2, other faces flatter than 45 degrees 420 mm2
+0 faults
 
 Idler #77
 Original 3MF, 48.9 × 30 × 25 in print pose. Wall Y -86.7259 to -72.7259.
@@ -83,10 +104,17 @@ Overhang wall 38 paths, longest gap 1.03 mm, endpoints off prev 76 of 76 max end
 Z 24.2 prior path bounds [ 65.55  75.   114.45 105.  ]
 Bridge 37 paths, longest gap 2.748 mm, endpoints off prev 0 of 74 max endpoint miss 0.0
 
-Motor cage, rear down, 2h00m48s, 36.69 g, 245 layers
-Nut roofs at Z7.8 bridge 3.0, all 84 endpoints on the prior layer.
-At Z19.2 and Z26.2 there are 6 mm spans. At Z19.2, 10/40 endpoints
-lie outside the prior footprint by up to 1.529. Recheck after redesign.
+Corrected motor block, motor face down, 2h01m59s, 36.77 g, 245 layers
+Z10.8 nut roofs 3.0 mm span, all 82 bridge endpoints inside preceding layer.
+The original and the revised cage give the same spans and endpoints at
+Z19.2 (6.0 mm, 10/40 endpoints beyond prior layer, maximum 1.529 mm) and
+Z26.2 (6.001 mm, 1/94 beyond by 0.024 mm). Both runs logged FillFloatingConcentric
+idx from clip 94. Bambu Studio reported success and no plate warning.
+Including previously laid paths on the same layer, all bridge starts at Z19.2
+and Z26.2 land. The farthest endpoint centre is 0.109 mm outside at Z19.2.
+At Z26.2 both ends land. Across all revised block bridges longer than 0.8 mm
+the maximum start offset is 0.110 mm and the maximum end offset is 0.251 mm.
+The two slot roofs have zero endpoint misses even without same-layer support.
 
 Both M5 arms together, 2h23m32s, 51.77 g, 180 layers
 At Z3.2 the longest span is 4.008. 19/348 endpoints outside prior footprint,

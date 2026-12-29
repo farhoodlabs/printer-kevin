@@ -1,7 +1,7 @@
-kevin-printer.sc: 88.3 MB, 34 entries, solidcraft-container/1, design "kevin-printer", solidcraft/102
+kevin-printer.sc: 87.6 MB, 34 entries, solidcraft-container/1, design "kevin-printer", solidcraft/102
 
 1. Stored files against their names
-  30 stored files, 204.3 MB unpacked, 0 with a wrong hash
+  30 stored files, 204.1 MB unpacked, 0 with a wrong hash
 
 2. What the design holds
   V-Minion (Squirrelbrain's model)           v-minion-sb-mods.step            698 bodies   52.3 MB  7bc1f42657f9
@@ -13,8 +13,6 @@ kevin-printer.sc: 88.3 MB, 34 entries, solidcraft-container/1, design "kevin-pri
   kevin x-belt-grabber-9mm                   x-belt-grabber-9mm.step            1 bodies    0.6 MB  a7c03c717f50
       placed [1.0, 0.0, 0.0, -10.7, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
   kevin x-belt-9mm (his 6 mm belt widened)   x-belt-9mm.step                    1 bodies    9.3 MB  4b2294c1c78a
-      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
-  kevin x-motor-cage-9mm                     x-motor-cage-9mm.step              1 bodies    6.0 MB  3a7d6832b592
       placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
   Phaetus Dragon HF                          dragon-hf.step                    11 bodies    8.0 MB  d40588b0844b
       placed [0.0, -1.0, 0.0, 69.83, -1.0, 0.0, 0.0, -36.42, 0.0, 0.0, -1.0, 261.25]
@@ -72,12 +70,14 @@ kevin-printer.sc: 88.3 MB, 34 entries, solidcraft-container/1, design "kevin-pri
       placed [0.0, 0.0, 1.0, -154.0321, 1.0, 0.0, 0.0, -68.0259, 0.0, 1.0, 0.0, 218.6973]
   X idler | hardware trial only                                                native
       placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  Kevin | 9 mm X motor cage                  kevin-x-motor-cage-9mm.sc          1 bodies      link
+      placed [-1.0, 0.0, 0.0, 124.7679, 0.0, 0.0, 1.0, -95.9759, 0.0, 1.0, 0.0, 218.6973]
   drawn in the design itself: 48 features (Groove lower collar, Groove neck, Groove upper collar, Groove mount with the toolhead, Remove1, ADXL toolhead board, ADXL bed board, Groove adapter foot, Spool flange inner, Spool core, Spool flange outer, Spool bore, EVA | Align M3 tension hardware, EVA | Centre grabber on 9 mm X belt, Sketch1, Revolve1, Sketch2, Extrude1, Thread1, Sketch3, Revolve2, Sketch4, Extrude2, Thread2, Sketch5, Revolve3, Sketch6, Extrude3, Thread3, Sketch7, Revolve4, Sketch8, Extrude4, Thread4, Roller envelope, Rear flange trial, Front flange trial, Idler bore, Rear 0.5 mm shim, Rear 0.5 mm shim | bore, Front 0.5 mm shim, Front 0.5 mm shim | bore, M5 head washer 1 mm, M5 head washer 1 mm | bore, M5x30 shaft, M5 socket head, 4 mm key, 4 mm hex socket)
-  hidden: 22 bodies by name, 59 placements
+  hidden: 22 bodies by name, 60 placements
 
 3. Nothing secret
-  11 texts searched (the design's two, and 9 STEP headers): 0 hits
-  SolidCraft checked 12 links
+  10 texts searched (the design's two, and 8 STEP headers): 0 hits
+  SolidCraft checked 13 links
 
 4. Exports against the print files (volume in mm3, box sizes in mm)
   front-case-base      export   144828.00  print file   144828.00  +0.0000 %  sizes differ by at most 0.000  closed True
@@ -102,9 +102,9 @@ kevin-printer.sc: 88.3 MB, 34 entries, solidcraft-container/1, design "kevin-pri
   iec-inlet-panel      export     8223.09  print file     8223.09  -0.0000 %  sizes differ by at most 0.000  closed True
     kevin-psu-iec-panel.stl SHA-256 87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b
     Both directions, vertices and face centres, sampled surface bound 0.002758 mm
-  x-motor-cage-9mm     export    42187.32  print file    42187.32  -0.0000 %  sizes differ by at most 0.000  closed True
-    kevin-x-motor-cage-9mm.stl SHA-256 5035647892150b5c5d01bfe9eb46f1da3e7e3e66c61ef3f10bd0f66365f2c75d
-    Both directions, vertices and face centres, sampled surface bound 0.000012 mm
+  x-motor-cage-9mm     export    42087.20  print file    42087.20  +0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-x-motor-cage-9mm.stl SHA-256 838d7b83dd53fa04d8d20757a5561384fced0d4f21c13f89a9f83a4ab4be72ed
+    Both directions, vertices and face centres, sampled surface bound 0.003421 mm
   x-idler-14mm-9mm     export    19889.66  print file    19889.65  +0.0000 %  sizes differ by at most 0.000  closed True
     14mm_idler_9mm_v1.3mf SHA-256 c1d4e6ad165b1dacc08d3c545ff094ea9c421f918a8f20555a4bb1c5805a3216
     Both directions, vertices and face centres, sampled surface bound 0.000011 mm

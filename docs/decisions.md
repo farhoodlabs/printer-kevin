@@ -889,9 +889,10 @@ superseded. Evidence for P1 to P8:
 **X2. Verify both X ends on the installed beam** (2026-12-29, **print hold**)
 
 - [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The chain joint in X1 passed in isolation.
-  The [installed cage](../parts/x-motor-cage-9mm/) interferes with the beam, rail and belt.
-  Moving it 3 mm rearward puts both chain screws and square nuts into the cage.
-  Leave the original chain base intact and review a revised deck and mount positions.
+  The previous assembly located the cage from that joint and put it 3 mm too far forward.
+  The [revised block](../parts/x-motor-cage-9mm/) seats on the beam with the motor
+  moved back 3 mm. The chain screws stay fixed, 7.636 mm from the new rear face.
+  Two thin square nuts and two 0.5 mm seats support the unchanged chain base.
 - [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) The owner measured 12.8 mm across the bearing.
   Trial the [14 mm pocket](../parts/x-idler-9mm/) with equal 0.5 mm shims and a longer
   axle. The Ø17 mm flanges are assumed. The original 6 mm pulley remains at the motor.

@@ -51,6 +51,7 @@ PRINT_FILES = {
     "kevin-fbs-panel-right": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl",
 }
 LINKS = {
+    "../parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc",
     "../parts/front-case/kevin-front-case-bottom.sc", "../parts/front-case/kevin-front-case-top.sc",
     "../parts/rear-case/kevin-rear-case-bottom.sc", "../parts/rear-case/kevin-rear-case-top.sc",
     "../parts/psu-mount/kevin-uhp350-reinforced.sc", "../parts/psu-mount/kevin-uhp350-cap.sc",
@@ -256,7 +257,7 @@ def surface_error(installed, printed, part):
         mounted.vertices = mounted.vertices[:, [2, 0, 1]]
     elif part == 'x-motor-cage-9mm':
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [-1, 1, 1]
-        mounted.apply_translation([145.768, -197.697, 95.976])
+        mounted.apply_translation([145.767863127, -197.697316, 98.975907252])
     elif part == 'x-idler-14mm-9mm':
         mounted.vertices = mounted.vertices[:, [1, 2, 0]] - [-68.025907252, 218.697316, -154.032136873]
     elif part != 'panzer-cover-x1':  # Cover already transformed for the size check.

@@ -15,7 +15,13 @@ import trimesh
 import solidcraft_design as design
 
 GANTRY = {"beam": "2020 362 mm", "rail": "MGN12 rail 250mm", "belt": "kevin-fbs-belt"}
-MOTOR = {"cage": "x-motor-cage-9mm", "chain": "ZX_BASE"}
+MOTOR = {
+    "cage": "x-motor-cage-9mm", "chain": "ZX_BASE",
+    "motor-face": '"Top"@occ[2/4/6/320/395/402/406]',
+    "shaft": '"Shaft"@occ[2/4/6/320/395/402/409]',
+    "chain-nut-1": "M3_SQNUT", "chain-nut-2": '"M3_SQNUT"@occ[2/432/457/469]',
+    **{f"mount-{i}": f'"DIN 912 M5 10 mm"@occ[2/4/6/320/395/{i}]' for i in (396, 399, 415)},
+}
 IDLER = {
     "housing": "x-idler-14mm-9mm", "roller": "9 mm roller reference",
     "rear-shim": "Rear 0.5 mm shim", "front-shim": "Front 0.5 mm shim",
@@ -95,9 +101,14 @@ def main():
         check(parts, "housing", "insertion")
         check_axle(parts)
     if "cage" in parts:
-        print("Motor cage, with chain base. Motor and replacement pulley fit excluded.")
-        for other in [*GANTRY, "chain"]:
+        print("Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.")
+        for other in [*GANTRY, *MOTOR]:
+            if other == "cage":
+                continue
             check(parts, "cage", other)
+        for seat in ("motor-face", "beam", "rail", "chain"):
+            if parts["cage"].min_gap(parts[seat], 1) > .01:
+                design.fault(f"Motor cage not seated on {seat}")
     print(f"{design.faults} faults. Static geometry only. PRINT HOLD.")
     return int(bool(design.faults))
 

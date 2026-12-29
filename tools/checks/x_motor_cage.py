@@ -19,7 +19,8 @@ tongue=box(88.2,-98.0,deck,144.0,-86.6,deck+4.7)
 for x in r['SCREW_X']: tongue=tongue-cyl_z(x,sy,deck-1,deck+6,1.7)
 v0=V(tongue,C); v1=V(tongue.translate([0,0,-0.3]),C); bad+=v0>0.01
 print('chain base (its tongue, as a box): x cage %.3f mm3; pressed 0.3 mm down it shares %.1f mm3, so it rests on %.0f mm2 of deck'%(v0,v1,v1/0.3))
-lip=V(tongue.translate([0,0,-0.3]),C^box(0,rear-1,deck-2,300,-91.0,deck+1)); print('   of that, on the rear lip %.0f mm2 and on the pad in front of it %.0f mm2'%(lip/0.3,(v1-lip)/0.3))
+lip=V(tongue.translate([0,0,-0.3]),C^box(0,rear-1,deck-2,300,r['PAD_Y'][0],deck+1))
+print('   of that, on the rear lip %.0f mm2 and on the two pads %.0f mm2'%(lip/0.3,(v1-lip)/0.3))
 if len(sys.argv)>2:
     Z=M_(trimesh.load(sys.argv[2])); vz=V(Z,C); bad+=vz>0.5
     print('his chain base itself: x cage %.3f mm3; pressed 0.3 mm down %.1f mm3'%(vz,V(Z.translate([0,0,-0.3]),C)))
@@ -33,13 +34,17 @@ for x in r['SCREW_X']:
     print('screw at %.2f out: M3 x 16 shank x cage %.3f; its end is %.1f above the hole\'s bottom; nut on its way in from the rear %.3f, seated %.3f; turned 45 degrees %.2f, lifted 1 mm %.2f, moved 1 mm sideways %.2f, pushed 1.5 mm further in %.2f (all four must be more than 0)  %s'%(x,vs,231.7-r['HOLE_Z0'],way,seat,turned,up,side,deeper,'ok' if ok else 'FAILS'))
     # plastic left round the slot: a shell of thickness t round it must lie in the cage, except behind the rear face
     w=r['NUT_W']/2; z0,z1=r['NUT_Z']; y1=r['NUT_Y1']
+    tp=0
     for t in (1.0,1.5,2.0,3.0):
         shell=(box(x-w-t,rear,z0-t,x+w+t,y1+t,z1+t)-box(x-w,rear-1,z0,x+w,y1,z1))-cyl_z(x,sy,r['HOLE_Z0'],deck+2,r['HOLE_D']/2)
         miss=shell-C
         if miss.volume()>0.05:
             v=np.asarray(miss.to_mesh().vert_properties)[:,:3]; print('   plastic round its nut slot: whole to %.1f mm; at %.1f mm it is missing %.2f mm3, at X %.1f..%.1f Y %.1f..%.1f Z %.1f..%.1f'%(tp,t,miss.volume(),*np.c_[v.min(0),v.max(0)].ravel())); break
         tp=t
-    else: print('   plastic round its nut slot: whole to 3 mm on every side')
+    else:
+        tp=3.0
+        print('   plastic round its nut slot: whole to 3 mm on every side')
+    bad+=tp<1.5
 p=trimesh.load(d+'kevin-x-motor-cage-9mm.stl'); n=p.face_normals; a=p.area_faces; c=p.triangles_center
 down=n[:,2]<-np.cos(np.radians(45))-1e-4; onbed=c[:,2]<0.02
 print('as printed: %s mm, on the bed %.0f mm2, other faces flatter than 45 degrees %.0f mm2'%(np.round(p.extents,1).tolist(),a[down&onbed].sum(),a[down&~onbed].sum()))

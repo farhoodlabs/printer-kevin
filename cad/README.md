@@ -5,7 +5,7 @@
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
-SolidCraft links ten designs in [parts/](../parts/) and two simplified fan sets in
+SolidCraft links eleven designs in [parts/](../parts/) and two simplified fan sets in
 [references/](references/). Edit the linked part, refresh its link in the assembly and
 rerun the [checks](#the-file) when it changes. The printer and supply STEP models are embedded.
 
@@ -54,7 +54,7 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `kevin-y-chain.sc` | Three-hole carrier and corrected frame foot | [Squirrelbrain and 6d6178](../parts/y-chain/) | CC BY-SA 4.0 | 1 |
 | `kevin-fbs-backplate`, `kevin-fbs-panel-left`, `kevin-fbs-panel-right`, `kevin-fbs-belt` | FBS backplate, covers and routed 9 mm belt | [EVA FBS revision and credits](../parts/eva-fbs-9mm/) | CC BY-NC-SA 4.0 | 1 |
 | `riser-camera-mount` | Linked OV5640 bracket with two M6×12 rail screws and two M3×8 pivots in the assembly | [Native design](../parts/riser-camera-mount/kevin-riser-camera-mount.sc) | GPL-3.0 | Translation [−0.032137, 0.024093, 0] to the riser |
-| `kevin x-motor-cage-9mm` | The 9 mm X motor cage with the chain base's mount | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | 1 |
+| `Kevin | 9 mm X motor cage` | Linked 9 mm X motor block with two chain mounts | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | `[-1,0,0,124.767863, 0,0,1,-95.975907, 0,1,0,218.697316]` |
 | `x-idler-14mm-9mm` | 14 mm housing for the 9 mm belt, embedded mesh | [Dan Cernogorsky's original 3MF](../parts/x-idler-9mm/) | CC BY-NC-SA 4.0 | `[0,0,1,-154.032137, 1,0,0,-68.025907, 0,1,0,218.697316]` |
 | `kevin x-back-cartesian-9mm`, `x-belt-grabber-9mm` | The 9 mm belt's carriage back and belt grabber | Dan Cernogorsky, [Printables 297798](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod) | CC BY-NC-SA 4.0 | shifted 10.7 mm toward −X with the toolhead |
 | `kevin x-belt-9mm` | Squirrelbrain's 6 mm X belt widened to 9 mm | from his model | CC BY-NC-SA 4.0 | 1 |
@@ -97,7 +97,8 @@ Sixteen of the 22 rebuilt STLs correspond to installed parts. The other outputs 
 samples and earlier driver fan accessories. The assembly check compares the 16 installed
 exports and the original idler 3MF for closed meshes, volume and dimensions.
 Run `python3 tools/checks/x_drive.py cad/kevin-printer.sc` separately to check fit.
-It currently exits 1 for [three motor cage collisions](../tools/checks/results/2026-12-29-x-drive.txt).
+The [revised block](../tools/checks/results/2026-12-29-x-drive.txt) clears the 9 mm belt by 1.65 mm.
+Select `9 mm X | Chain attachment` or `9 mm X | Idler trial` in Named Views to inspect the joints.
 
 ## The file
 
@@ -111,7 +112,7 @@ KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 
 The [assembly check](../tools/checks/results/2026-12-29-x-drive-assembly.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
-twelve links in SolidCraft and compares fresh exports with the print files.
+thirteen links in SolidCraft and compares fresh exports with the print files.
 For the X motor cage and idler, camera bracket and cover, both PSU arms and both rear PSU parts,
 it rotates the installed bodies into print orientation and checks every vertex and triangle
 centre against the other surface in both directions. This check uses scipy and rtree.

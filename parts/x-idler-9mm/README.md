@@ -32,7 +32,7 @@ and shims from the beam side of the pocket, align the bores, then pass the axle
 through both walls into the slot nut. Check that the roller turns freely after
 clamping and that the belt tracks clear of both flanges across X travel. The belt
 centre is 0.10 mm off the nominal roller centre in CAD. The motor end still needs
-the 9 mm pulley and a [cage correction](../x-motor-cage-9mm/).
+the actual 9 mm pulley on the [corrected motor block](../x-motor-cage-9mm/).
 
 The [Bambu Studio review](../../tools/checks/results/2026-12-29-x-drive.txt)
 used the saved orientation with the broad flat end down and beam socket up.
