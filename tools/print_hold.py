@@ -26,7 +26,7 @@ def export_held(mesh, path):
 
 def print_history(register):
     """Read reported status by STL digest so revised parts start with no reported print."""
-    rows = re.findall(r'\|\s*(Printed|In progress|Started, outcome unknown|Abandoned, scrapped|Cancelled|Unprinted|No print reported)\s*\|\s*`([0-9a-f]{64})`\s*\|', register)
+    rows = re.findall(r'\|\s*(Printed|Same geometry as printed|In progress|Started, outcome unknown|Abandoned, scrapped|Cancelled|Unprinted|No print reported)\s*\|\s*`([0-9a-f]{64})`\s*\|', register)
     return {digest: status for status, digest in rows}
 
 
