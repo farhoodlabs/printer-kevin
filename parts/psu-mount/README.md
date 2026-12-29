@@ -94,7 +94,7 @@ inlet panel use Inland Yellow PETG (SolidCraft estimate `#FFB51B`). Use black fo
 grey with highlighted faces for inspection. The PSU review shows the black finish.
 STL files carry geometry only, so select the filament in the slicer.
 
-The [OV5640 camera](../riser-camera-mount/) mounts on the Z riser independently of the PSU.
+The [OV5640 camera](../x-camera/) mounts on the X beam independently of the PSU.
 
 ## Fit and alignment
 

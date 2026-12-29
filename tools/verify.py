@@ -22,7 +22,7 @@ with open(os.path.join(out, 'DO-NOT-PRINT.txt'), 'w') as warning:
     warning.write(NOTICE + '\nAll exports and variants are on hold. See parts/README.md.\n')
 ALIAS={'skr2-fan-clip.stl':'fan-clip-print.stl','skr2-fan-duct.stl':'fan-duct-print.stl'}   # the fan clip's scripts write other names
 SOURCE={'ratrig-y_idler.stl','x_motor_cage-9mm-dan-cernogorsky.stl'}                                                              # an input, not an output
-JOBS=[('eva-fbs-9mm','build.py',['{o}']),('front-case','build.py',['{o}']),('rear-case','build.py',['{o}']),('screen-mount','build.py',['{o}']),('riser-camera-mount','build.py',['{o}']),
+JOBS=[('eva-fbs-9mm','build.py',['{o}']),('front-case','build.py',['{o}']),('rear-case','build.py',['{o}']),('screen-mount','build.py',['{o}']),('x-camera','build.py',['{o}']),
       ('psu-mount','build.py',['{o}','{p}/ratrig-y_idler.stl']),('x-motor-cage-9mm','build.py',['{o}','{p}/x_motor_cage-9mm-dan-cernogorsky.stl']),
       ('x-idler-9mm','build.py',['{o}']),
       ('skr2-driver-fan-clip','clip.py',['{o}']),('skr2-driver-fan-clip','duct.py',['{o}'])]
@@ -62,7 +62,7 @@ for part,script,args in JOBS:
         except (ValueError, OSError) as error:
             print(f'   PSU mounting check failed: {error}')
             failed = True
-    if part in ('psu-mount', 'eva-fbs-9mm', 'rear-case', 'riser-camera-mount'):
+    if part in ('psu-mount', 'eva-fbs-9mm', 'rear-case', 'x-camera'):
         # Flag generated parts that are absent from the current inventory.
         for g in sorted(glob.glob(f'{o}/kevin-*.stl')):
             if not os.path.isfile(os.path.join(p, os.path.basename(g))):

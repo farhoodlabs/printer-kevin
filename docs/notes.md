@@ -1,7 +1,7 @@
 # Running notes
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [two first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -28,14 +28,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - The owner reports an M5 head almost passes through the printed PSU arms. The
   [frame pad and tool opening](../parts/psu-mount/) have different diameters.
   The physical pair needs identification before considering a reprint.
-- The [revised OV5640 mount](../parts/riser-camera-mount/) is a linked SolidCraft part.
-  The two M6 heads now sit inside the height of the camera. Both pivots have recessed
-  M3 screws. The cable enters from behind before the mount goes on the rail.
-  The previous bracket and insert housing were printed. All three current parts are unprinted.
-  The new front closes two square nut pockets and a side cable entry in the new back.
-  Moving the bracket pivots 4.25 mm toward the bed clears the trial cable bend.
-  The two M3×10 screws take thin DIN 562 nuts. Check the board and cable when the OV5640
-  arrives. [Slice and fit checks](../tools/checks/results/2026-12-29-camera-square.txt).
+- The [OV5640](../parts/x-camera/) follows the X beam in Z. The motor, 9 mm belt,
+  chain base and sensorless homing direction stay as fitted. The fixed saddle and
+  both shells are unprinted. The lens in CAD is a trial gauge. Verify the actual
+  barrel, field, wire path and focus before committing to this layout.
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
   Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
 - The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.
@@ -66,7 +62,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   The frame bores on both 50 mm arms changed from Ø6.4 to Ø5.5 mm.
   The two recessed Farhood Labs marks are standard. See [P23 and P24](decisions.md#power-supply-mount).
 
-- **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
+- **Camera.** The owner retired the C920. The [fixed X camera](../parts/x-camera/)
   is the current design. The PSU carries no camera hardware. Earlier camera options are historical.
 
 - **[Case print history](../parts/README.md#case-print-history).** The owner has all four case
@@ -238,10 +234,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   the idler's low part. The screen is clear by 8 mm or more. Both camera arms are closer to the bed than their
   READMEs said (0.8 mm for the one on the cap, 5.0 mm for the one on the idler, a C920 clear to 15° of lean, not
   30°).
-- **Camera mount on the Z riser** (2026-12-26, the owner: a camera like Biny's Webcam mount for V-minion, Printables
-  763681, "the front side of the 3060 Z riser vertically pointing at the bed"). `parts/riser-camera-mount/` is a strip
-  on one T-slot of the riser's front face; Biny's OV5640 tray and cover stand upright between its two lugs and turn
-  to face the bed. That version used two M6 into T-nuts and two M3×8 into inserts. [K12](decisions.md#camera) supersedes it.
+- **Retired camera mount on the Z riser** (2026-12-26, the owner: a camera like Biny's Webcam mount for V-minion, Printables
+  763681, "the front side of the 3060 Z riser vertically pointing at the bed"). The old bracket used a strip
+  on one T-slot of the riser's front face. Biny's OV5640 tray and cover stood upright between its two lugs and turned
+  to face the bed. That version used two M6 into T-nuts and two M3×8 into inserts. [K14](decisions.md#camera) supersedes it.
   Redrawn the same day, when the owner named the spool holder (DJ_Designs', on the face's other slot) and the LED
   strip's place (the riser's side slot facing the bed): a spool on that holder hangs with its flange 21.2 mm in front
   of the riser's face and covers this slot, and the first drawing stood 24 to 30 mm out. The housing now stands
@@ -251,7 +247,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   The camera's mount is the arm on the power supply's cap. `parts/camera-arm/` is in the history.
 - **The arm on the supply's cap is gone too, and the cap is narrower** (2026-12-26, the owner: "remove the old
   camera mount off the front of the uhp350, cleanup unnecesary holes!" and "why is the block in front of that
-  uhp350 so chonky?"). The camera is the OV5640 on the Z riser. The cap has no hole in its face, ends 4.5 mm
+  uhp350 so chonky?"). At that point the OV5640 was on the Z riser. The cap has no hole in its face, ends 4.5 mm
   beyond the supply (it was 16.4) and is 45.3 mm wide (57.2). Its chamber for the DC leads, which was open at
   the top over a strip beside the supply's end, has a roof.
 - **The cap is gone: Aldoale's front cover goes on the new front bracket unchanged** (2026-12-26, the owner: "you

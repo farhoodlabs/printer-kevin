@@ -17,15 +17,15 @@ const bodies = [
   "iec-inlet-panel",
   "x-motor-cage-9mm",
   "x-idler-14mm-9mm",
-  "riser-camera-mount",
+  "x-camera-mount",
   "panzer-cover-x1",
   "ov5640-back",
   "kevin-fbs-backplate",
   "kevin-fbs-panel-left",
   "kevin-fbs-panel-right",
-  // Assembly-only references for riser_camera_mount.py. The last four are
-  // the rail and pivot screws, identified by their checked centres.
-  "ov5640-nut-lower", "ov5640-nut-upper", "dj-spool-holder-front-mount",
+  // Assembly-only references for x_camera.py. The last four are
+  // the beam and housing screws, identified by their checked centres.
+  "ov5640-nut-lower", "ov5640-nut-upper", "ov5640-lens-gauge",
   "Body1", "Body2", "Body3", "Body4",
 ];
 const done: any[] = [];

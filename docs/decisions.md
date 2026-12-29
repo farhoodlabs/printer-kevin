@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [two first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -468,9 +468,9 @@ Five designs. The first three were rejected for the same reason: each hung the s
 
 ## Camera
 
-**Current choice, 2026-12-28.** The [OV5640 on the Z riser](../parts/riser-camera-mount/)
-is the only camera mount in this build. The C920 adapter, its arm and the alternate cap
-are retired. Earlier arrangements below are historical. Verify spool and tool access in #54.
+**Current choice, 2026-12-29.** The [fixed OV5640 on the X beam](../parts/x-camera/)
+follows the nozzle in Z. See K14 for placement and [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54)
+for physical fit. The riser bracket and earlier C920 hardware are retired.
 
 **K1. An adapter for the C920, not a changed arm** (2026-12-25, **model only**)
 - Asked: how to modify the 3DO camera's arm for a C920 or C930e. The arm ends in a GoPro-style hinge, so a small
@@ -533,9 +533,9 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 **K7. A second camera on the Z riser's front face** (2026-12-26, PR #44, **model only**; its shape is replaced by K8)
 - Asked: a camera "kind of like" Biny's Webcam mount for V-minion (Printables 763681), "same ov5640 camera standard
   but maybe a different mount point, i was thinking the front side of the 3060 Z riser vertically pointing at the bed".
-- Done: `parts/riser-camera-mount/`. Biny's tray and cover (Slidr's PanzerObserver) are printed unchanged; only his
-  mount, which bolts to the X motor cage, is replaced, by a strip on one T-slot of the riser's front face with the
-  housing upright between two lugs.
+- This version kept Biny's tray and cover (Slidr's PanzerObserver) unchanged.
+  A strip on one T-slot of the riser's front face replaced the original X motor
+  cage mount and held the housing upright between two lugs.
 - Copied from his file: the lugs' spacing (82.7 mm), thickness, width, hole, counterbore and the cable's window.
 - Changed, with the reason: the axis 13.5 mm from the plate instead of 10.0, because the housing has to face along
   the plate and its corners turn on 12.55 mm; the window 0.76 mm further from the hole, for 2.0 mm of plastic round
@@ -593,14 +593,14 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 - The adjustable tray and cover keep their 17° pose. The linked bracket, housing and
   four screws share the small translation to the actual 3060 face and slot centre.
   The original housing had two inverted marks. See K11 for the replacement.
-- [Installed views and sequence](../parts/riser-camera-mount/) · [Assembly checks](../tools/checks/results/2026-12-29-camera-assembly.txt)
+- [Assembly checks](../tools/checks/results/2026-12-29-camera-assembly.txt)
   · [P1S slice](../tools/checks/results/2026-12-29-camera-revision.txt). No physical result yet.
 
 **K11. Black camera and single recessed mark** (2026-12-29)
 
 - The owner wants the camera to blend into the riser. The bracket changes color only.
   The owner confirmed the black bracket is printed.
-- The modified [OV5640 cover](../parts/riser-camera-mount/) retains Biny's tray
+- The modified OV5640 cover retains Biny's tray
   interface and lens opening. One 10.5 mm Farhood Labs F sits 0.4 mm below the
   lens face, upright with the cable down. The assembly links the same cover used
   for export. The faceted revision replaces the round shell with tapered ends, a 1.5 mm perimeter bevel and a 45° lens seat. Both printed successfully on Stuart. Fit awaits the OV5640.
@@ -608,7 +608,7 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 **K12. Captive M3 square nuts and a clear cable bend** (2026-12-29, unprinted)
 
 - K11 changed the face and kept the insert tray. Both printed. The owner requested
-  a matching back and thin square nuts. The [keyed pair](../parts/riser-camera-mount/)
+  a matching back and thin square nuts. The keyed pair
   traps two DIN 562 nuts under the front. M3×10 pivots engage their full thickness.
 - The previous bracket spine obstructed the wire between the new outlet and lower
   slot. Moving the axis 4.25 mm toward the bed and the slot 4.05 mm leaves room
@@ -635,6 +635,27 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   The high and side views each cleared 0/181 rays. The front view cleared 181/181
   against the Dragon, EVA duct, front, side panels, backplate and blower. A print
   can hide the tip as it grows. The front mount and its clearances are untested.
+
+**K14. Fixed OV5640 on the moving X beam** (2026-12-29, print hold)
+
+- The [saddle](../parts/x-camera/) uses the 37.2 mm of underside slot between the
+  existing block and X cap. Moving the pulley over the Z rail by 35.3 mm would
+  add about 70.6 mm to the two straight belt runs and require another chain seat.
+  The present layout keeps both printed X ends. X homes at the idler with the
+  TMC2209. Review the idler contact area for a possible reinforcement later.
+- The camera follows the nozzle in Z. Trial lens X180 Y−125, 19.5 mm above
+  the nozzle, aimed 14° toward the front. At 5° down, the full bed sweep at
+  Z180 needed about 118° vertical. A 22° seat brings that within the hypothetical
+  96° vertical field without moving the nominal lens point. The actual camera
+  is unmeasured. [Rays and clearances](../tools/checks/results/2026-12-29-camera-x-rays.txt).
+- The 5 mm protrusion represents the external barrel face. Focus, entrance pupil,
+  lead bend, dynamic chain and physical Z clearance remain unverified. K13’s
+  front bracket was only a study. The Z cap handle remains deferred.
+- The first wider neck cleared the assembled housing but fouled the cover during
+  insertion. The final saddle moves both chamfered tie slots closer to the beam
+  and restores the straight approach. One tie keeps the lead on top of the neck
+  before the XZ joint. Raise the beam to Z80 to thread it. Low Z leaves too little
+  room to feed a long tail past the Z drive. Trim it before moving the axis.
 
 ## Power supply mount
 
@@ -978,7 +999,7 @@ confirmed both arms, the recessed front cap and the keyed rear shell printed
 on 2026-12-29 and confirmed the printed IEC face fits the keyed shell. The owner
 reports M6-sized holes on the arms. The printed revision remains unidentified.
 
-**Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera
+**Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the X beam camera
 mount, the 9 mm X motor cage, both supply brackets, both cap-to-arm joints, the IEC inlet and hardware,
 the FBS backplate and the two cable covers.
 
@@ -995,7 +1016,7 @@ the FBS backplate and the two cable covers.
 - Whether the Y endstop switch is still on kevin: in the model it stands over the rear lid's corner (C11).
 - Whether the current front base can be installed with the Y idler in place (#67).
 - Which of the two fan clip prints was on the drivers for the 1.7 A test (E6).
-- How high the spool holder sits on the riser, what stands out of the LED strip's slot, and the OV5640's lens (K8).
+- The spool holder height, LED strip projection and actual OV5640 lens and cable dimensions (K14).
 
 **Not decided by the owner:**
 - The look of the screen set into the case (S5).

@@ -1,7 +1,7 @@
 # kevin
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [two first-fit plates](parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](parts/README.md)
@@ -166,7 +166,7 @@ All listed parts are on **HOLD** for printing. Links document provenance only.
 | Slim support for a Mean Well UHP-350 power supply, with a snap-in IEC inlet. The current design replaces the IEC support and both covers. See `parts/psu-mount/`. A remix of ivan5rov's Untethered Mod ([189270](https://www.printables.com/model/189270)) | Aldoale | [Printables 298752](https://www.printables.com/model/298752-uhp-350-power-supply-for-ratring-v-minion-slim-sup) | CC BY-ND |
 | Filament guide for the top of the belted Z: an arm on the Z cap with an M10 push-fit for the filament tube | Marcin Miszewski | [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC |
 | Neopixel holder that sits inside a 3030 slot | andre2000 | [Printables 343959](https://www.printables.com/model/343959-3030-extrusion-neopixel-inline-holder) | CC BY-SA |
-| PanzerObserver OV5640 camera interface reference. Kevin uses a [new back, keyed cover and bracket](parts/riser-camera-mount/). | Biny, after Slidr | [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain |
+| PanzerObserver OV5640 camera interface reference. Kevin uses a [new back, keyed cover and bracket](parts/x-camera/). | Biny, after Slidr | [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain |
 | Light diffuser for a 3030 slot, printed in clear filament | Biny | [Printables 294993](https://www.printables.com/model/294993-3030-slot-light-difuser) | CC BY |
 
 Licences are as each page showed them on 2026-12-25 (the filament guide: 2026-12-26). The ones placed in the
@@ -184,7 +184,7 @@ running log it draws on.
 
 ## Parts in this repository
 
-**Three first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
+**Two first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
 The owner reported that both M3 screws and nuts failed to fit the [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
 The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut insertion](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) is a separate issue.
 
@@ -195,7 +195,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/rear-case/`](parts/rear-case/) | SKR 2 moved forward 12 mm, four upright 2510s in the raised black rear panel and a recessed 4010 exhaust mount in the lid | **HOLD — DO NOT PRINT** |
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **HOLD — DO NOT PRINT** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
-| [OV5640 camera on the Z riser](parts/riser-camera-mount/) | Revised bracket and both shells unprinted. Two M3×10 pivots with captive thin square nuts. Waiting for camera fit. | **FIT PRINT ONLY · A1 mini 3MF** |
+| [Fixed OV5640 on the X beam](parts/x-camera/) | Follows Z beside the motor. Nominal Ø10 barrel projects 5 mm. Check camera fit and cable travel. | **HOLD** |
 | [X motor cage](parts/x-motor-cage-9mm/) | 9 mm belt and ZX chain base. Block seated on the beam, 1.65 mm belt clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
 | [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
@@ -234,7 +234,7 @@ Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The 
 
 - The [Y-chain SolidCraft reference](parts/y-chain/) combines Squirrelbrain's three-hole carrier
   and 6d6178's corrected foot under CC BY-SA. See the [credit and changes](parts/y-chain/#sources).
-- This repository's own work (notes, scripts, the fan clip, the riser camera mount, the power supply mount, the screen mount): GPL-3.0, see `LICENSE`.
+- This repository's own work (notes, scripts, the fan clip, the X beam camera mount, the power supply mount, the screen mount): GPL-3.0, see `LICENSE`.
 - The removable front cap in `parts/psu-mount/` adapts Rat Rig's Y idler
   and carries its CC BY-NC-SA 4.0 licence. The brackets and short rear shell are this repository's own work.
 - The [FBS reference and adapted meshes](parts/eva-fbs-9mm/#sources) carry Squirrelbrain's CC BY-NC-SA 4.0 licence.

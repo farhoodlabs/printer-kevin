@@ -14,9 +14,9 @@ from print_hold import export_held
 
 def export(out):
     out.mkdir(parents=True, exist_ok=True)
-    source = Path(__file__).with_name('kevin-riser-camera-mount.sc')
+    source = Path(__file__).with_name('kevin-x-camera-mount.sc')
     cli = shutil.which('solidcraft-cli') or '/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli'
-    raw = out / 'assembled-riser-camera-mount.stl'
+    raw = out / 'assembled-x-camera-mount.stl'
     subprocess.run([cli, 'run', '--in', str(source), '--out', str(raw), '--quiet',
                     '--chord', '0.004', '--flat-faces', 'compact', '--curved-faces', 'chord'],
                    check=True)
@@ -24,7 +24,7 @@ def export(out):
     if not mount.is_volume or mount.body_count != 1:
         raise ValueError('Expected one closed mount from SolidCraft')
     export_held(mount, raw)
-    for part, body in [('kevin-riser-camera-mount', 'riser-camera-mount'),
+    for part, body in [('kevin-x-camera-mount', 'x-camera-mount'),
                        ('kevin-ov5640-cover', 'panzer-cover-x1'),
                        ('kevin-ov5640-back', 'ov5640-back')]:
         source = source.with_name(part + '.sc')
@@ -46,9 +46,6 @@ def export(out):
         mesh = trimesh.load(target)
         if not mesh.is_volume or mesh.body_count != 1 or abs(mesh.bounds[0, 2]) > .001:
             raise ValueError('Expected one closed body on the bed')
-        if body == 'riser-camera-mount':
-            # Keep the long dimension along plate X after laying the rail face down.
-            mesh.vertices = mesh.vertices[:, [1, 0, 2]] * [-1, 1, 1]
         mesh.apply_translation(-mesh.bounds[0])
         export_held(mesh, target)
         print(body, 'SHA-256', hashlib.sha256(target.read_bytes()).hexdigest())

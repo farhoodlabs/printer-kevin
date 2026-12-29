@@ -1,7 +1,7 @@
 # Checks
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [two first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../../parts/README.md)
@@ -14,7 +14,7 @@ Check the hold labels with `python3 tools/print_hold.py`. It also matches the [c
 and [PSU arms, public caps and IEC panel](../../parts/README.md#psu-print-history) by SHA-256.
 Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
-A zero exit code checks the labels and the hashes of all three first-fit projects and their linked sources. The current rebuild
+A zero exit code checks the labels and the hashes of both first-fit projects and their linked sources. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
 four rear fan pockets and both 4010 lid mounts. Earlier front assembly logs predate
 the Pi mounting change, relay removal and switch to one 24 V pair. No check approves printing.
@@ -78,7 +78,8 @@ python tools/checks/psu_mount.py out/psu-mount-build
 | `travel.py` | imported by the others; `travel.py` alone prints its table | The bed, its carriage plate and block, every screw under the plate and the belt mount, as solids, and how a firmware Y places them. The one model of what moves (issue #30) | Nothing |
 | `travel_from_step.py` | `travel_from_step.py occ.pkl` | Reads every number of `travel.py` again from Squirrelbrain's model, and moves his belt tensioner and carriage block against the idler to find the mechanical end of the travel. Exits non-zero if a number differs | `occ.pkl` |
 | `carriage_sweep.py` | `carriage_sweep.py out [bezel-frame.stl]` | `travel.py` swept through firmware Y -6 to 185 against both cases, the screen's plate and LCD, the supply's brackets and stand-in: the nearest moving part to each, the gap, where, the same with 2 mm more travel, and the gap to a print. Exits non-zero if anything shares volume with what moves | Nothing. The screen's printed front frame is optional and reported as skipped without it. The stored result used `waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl`; the earlier drafts of the frame give other numbers for its row |
-| `riser_camera_mount.py` | Run through `solidcraft_design.py cad/kevin-printer.sc --export` or supply an assembly export folder from `cad/export-stls.ts`. | Checks the linked bracket, pivot and rail screws, cable opening, driver access and the housing over 0–25° against the holder, spool and moving envelopes. | Also checks nut insertion, retention, screw tips, shell closure, a board gauge and a Ø4.5 mm cable trial. Actual hardware fit is pending. |
+| `x_camera.py` | Called by `solidcraft_design.py cad/kevin-printer.sc --export` | Housing assembly, screw paths, trial barrel, gate and fixed seat | Verify physical hardware and cable. |
+| `x_camera_sightlines.py` | `python3 tools/checks/x_camera_sightlines.py cad/kevin-printer.sc` | Swept Z clearance, nozzle rays and estimated field for 0…10 mm lens projection | No live video or moving cable. |
 | `x_motor_cage.py` | `x_motor_cage.py out/x-motor-cage-9mm-build [his-zx-base.stl]` | Squirrelbrain's chain base on the 9 mm X motor cage: the base's tongue, its two M3×16, its two square nuts (way in, seat, cannot turn, lift or move), the plastic left round each nut slot, overhangs as printed. Exits non-zero on a fault | Nothing. His `ZX_BASE` exported from his machine model is optional and reported as skipped without it |
 | `case_on_frame.py` | `case_on_frame.py out/front-case-build out/rear-case-build out/screen-mount-build [his-case.model]` | Each bottom moved 6 mm from its place in the six directions, and the front bottom along its way on, against the corner plate and its bolt heads, the extrusions, the joining plate, the cast bracket, the side leg and the idler; each lid raised 45 mm against the same; the cable baffle seated and pulled out; its four screws in their holes. Exits non-zero if a lid is held by anything but the seated baffle or the front bottom's way on meets anything | Nothing for the frame. Squirrelbrain's case file for the baffle; without it that part is reported as skipped |
 
@@ -231,6 +232,14 @@ Full printer fit and driver cooling remain open.
 
 Use an empty build directory to avoid stale outputs from retired parts.
 
+### Fixed X camera, December 29
+
+The [OV5640 bracket and both shells](../../parts/x-camera/) use linked designs.
+The [assembly audit](results/2026-12-29-camera-x-assembly.txt) checks the captive nuts, wire exit,
+mark orientation and print surfaces. The [sightline study](results/2026-12-29-camera-x-rays.txt)
+uses a trial lens and sampled nozzle positions. The [Bambu Studio checks](results/2026-12-29-camera-x-slice.txt)
+cover the three-part project on Stuart. All three parts remain on hold.
+
 ### Full rear face, December 28
 
 Run `python3 tools/checks/psu_bridges.py PATH/plate_1.gcode` on each Bambu Studio
@@ -292,11 +301,6 @@ assembly. The [carriage sweep](results/2026-12-28-carriage-sweep.txt) omits the 
 The [frame test](results/2026-12-28-case-on-frame.txt) **fails** on the front lid at two bolt heads
 and on the front base at the idler (#28, #67). It omits the external cable baffle.
 The [previous PSU check](results/2026-12-28-integrated-psu.txt) verified the cap screw head paths and seats.
-The [OV5640 bracket and both shells](../../parts/riser-camera-mount/) use linked designs.
-The [assembly audit](results/2026-12-29-camera-square-assembly.txt) checks the captive nuts, wire bend,
-mark orientation and print surfaces. The [Bambu Studio checks](results/2026-12-29-camera-square.txt)
-cover the three-part project on Stuart. The earlier C920
-results no longer apply.
 The [0.20 mm layer check](results/2026-12-28-layer-starts.txt) found no isolated starts.
 Retention and repeated service remain open in [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
 These separate assembly checks are outside the default mesh rebuild.

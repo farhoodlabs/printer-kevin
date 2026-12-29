@@ -9,7 +9,6 @@ from zipfile import ZipFile
 PARTS = Path(__file__).resolve().parents[1] / 'parts'
 # A changed plate or source needs a fresh review before a fit print.
 IDLER = 'x-idler-9mm/kevin-x-idler-9mm-18p8'
-CAMERA = 'riser-camera-mount/kevin-ov5640'
 ARMS = 'psu-mount/kevin-psu-arms-M5-A1-mini.3mf'
 FIT_PROJECTS = {
     ARMS: {
@@ -22,15 +21,6 @@ FIT_PROJECTS = {
         IDLER + '-A1-mini.3mf': 'f55b26d2946b4b4cdfb889dbf12448e01a5c1d70b66d89aa517fb67e928cb424',
         IDLER + '.stl': 'c58ee016ce4639bd6c27054247d9c39c575d05baa56a5c48943294a72823bd99',
         IDLER + '.sc': '068d93c6bf8b844c2156c94b757c9cfc8df5b7627275b2dbddb97c9fdab48de2',
-    },
-    CAMERA + '-square-nut-A1-mini.3mf': {
-        CAMERA + '-back.sc': 'eb8816d0cf1e1dba6fe9420386865c3f1c65be501b83cb45b9a017d5ce6bc210',
-        CAMERA + '-back.stl': 'e05b8b359aff8dfa1a4051a4976c6d5390437e04209bc2c98fc4f0e45905e109',
-        CAMERA + '-cover.sc': 'b6c8fbb1bd065be9f01dcddc0c4ba2ee19bb97b0fd65271cc5719cc1f59add67',
-        CAMERA + '-cover.stl': '32f6bcb565d5c9134dbe232f8d79e570cf1d15e77fd05e77f8997dc6acb2c162',
-        CAMERA + '-square-nut-A1-mini.3mf': '35f74618c88723f2e86eb081c10134312ee457027adde2a99db3dfe9c2788094',
-        'riser-camera-mount/kevin-riser-camera-mount.sc': 'fccb8bf1438eec52fb85531151a5973fac91434362fca585391baf6b0b2392e8',
-        'riser-camera-mount/kevin-riser-camera-mount.stl': '305e3a7fcd5801eaf05f49e0bf3bf7a8682faa5f2b063bb430329cbf2c903abc',
     },
 }
 # Preserve the original headers on source meshes. Their holds are in the register.

@@ -1,0 +1,23 @@
+Kevin fixed X camera · 2026-12-29 · PRINT HOLD
+Bambu Studio 02.09.02.65, Stuart A1 mini, textured PEI, 0.4 mm nozzle
+Black Generic PETG, 0.20 mm, Arachne, 4 walls, 30% gyroid, no supports or brim.
+kevin-ov5640-x-fixed-A1-mini.3mf
+SHA-256 26b20a2d357cda43813f90985737f80c82042d4ece02a87d5ea52f34006c8530
+78 layers, estimated 1 h 39 min 31 s and 32.74 g. No slicer warning.
+Mount beam face down, cover lens down, back flat with square nut entries up.
+
+Reviewed the resliced plate's extruded paths. No new disconnected layer
+island larger than 0.05 mm² lacked contact with the previous layer.
+The open wire slot divides the mount's first layer into two regions. The
+gabled closure at 10.4 and 10.6 mm has spans of 1.08 and 2.20 mm.
+The longest bridge centerline outside prior material was 7.64 mm on layer 3.
+The largest measured start and end distances from earlier material on
+bridge segments were 0.04 and 0.28 mm. The longest endpoint gap is on a
+1.68 mm segment at Z9.2. End distances refer to segments within a continuous
+toolpath. Real droop and the fit of the gate have not been tested.
+
+Housing screws go in on the bench before mounting. The forward screw
+is obstructed by the X cap in place. Both M5 seats remain accessible
+from below. Top tie slots are vertical through the neck. The three rear
+recesses close on 45° slopes. Real camera, cable, 2020 nuts, optical performance and motion
+remain untested. No print sent.

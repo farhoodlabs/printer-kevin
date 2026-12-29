@@ -5,8 +5,8 @@ __pycache__/
 
 # Private CAD references and generated build trees
 /cad/.~*.sc.lock
-/parts/riser-camera-mount/.~*.sc.lock
-/parts/riser-camera-mount/*.sc.bak
+/parts/x-camera/.~*.sc.lock
+/parts/x-camera/*.sc.bak
 /parts/psu-mount/*.sc
 !/parts/psu-mount/kevin-uhp350-reinforced.sc
 !/parts/psu-mount/kevin-uhp350-cap.sc
