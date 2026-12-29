@@ -13,7 +13,7 @@ whole, named by its SHA-256) and cache/ (the built model). This reads the zip as
    are searched for home-folder paths, e-mail addresses and network addresses.
 4. With an export folder (cad/export-stls.ts or a fresh SolidCraft run with --export): each against the print file in parts/, by
    volume and bounding dimensions after undoing the screen tilt. For the FBS set, two X ends, both rear PSU
-   parts, both arms and both camera parts, also sample both surfaces at vertices and face centres.
+   parts, both arms and all three camera parts, also sample both surfaces at vertices and face centres.
    Section all four frame bores independently in the installed and print meshes.
    For the riser camera use the installed rail datum and check the linked mount and fasteners.
 
@@ -45,6 +45,7 @@ PRINT_FILES = {
     "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl",
     "x-idler-14mm-9mm": "parts/x-idler-9mm/kevin-x-idler-9mm-18p8.stl",
     "riser-camera-mount": "parts/riser-camera-mount/kevin-riser-camera-mount.stl",
+    "ov5640-back": "parts/riser-camera-mount/kevin-ov5640-back.stl",
     "panzer-cover-x1": "parts/riser-camera-mount/kevin-ov5640-cover.stl",
     "kevin-fbs-backplate": "parts/eva-fbs-9mm/kevin-fbs-9mm-backplate.stl",
     "kevin-fbs-panel-left": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-left.stl",
@@ -61,6 +62,7 @@ LINKS = {
     "../parts/psu-mount/kevin-uhp350-rear.sc", "../parts/y-chain/kevin-y-chain.sc",
     "../parts/riser-camera-mount/kevin-riser-camera-mount.sc",
     "../parts/riser-camera-mount/kevin-ov5640-cover.sc",
+    "../parts/riser-camera-mount/kevin-ov5640-back.sc",
     "references/kevin-2510-references.sc", "references/kevin-4010-references.sc",
 }
 VOL_TOL = 2e-4        # 0.02 %: a drawn hole is round, the script's is a polygon
@@ -256,7 +258,7 @@ def surface_error(installed, printed, part):
     mounted = installed.copy()
     if part == 'riser-camera-mount':
         from riser_camera_mount import RAIL_OFFSET
-        mounted.apply_translation(-RAIL_OFFSET - [106.2, 0, 105.65])
+        mounted.apply_translation(-RAIL_OFFSET - [101.95, 0, 105.65])
         mounted.vertices = mounted.vertices[:, [2, 0, 1]]
     elif part == 'x-motor-cage-9mm':
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [-1, 1, 1]
@@ -272,7 +274,7 @@ def surface_error(installed, printed, part):
     elif part == 'kevin-fbs-panel-left':
         mounted.apply_translation([-47.75080174, 103.41975403, -204.59731545])
         mounted.vertices = mounted.vertices[:, [1, 2, 0]]
-    elif part != 'panzer-cover-x1':  # Cover already transformed for the size check.
+    elif part not in ('panzer-cover-x1', 'ov5640-back'):  # Both already in print pose.
         signs = [1, 1, -1] if part == 'psu-bracket-rear' else [1, -1, 1]
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * signs
         mounted.apply_translation(-mounted.bounds[0])
@@ -364,6 +366,9 @@ def compare_exports(folder):
         elif part == 'panzer-cover-x1':
             from riser_camera_mount import cover_in_print_pose
             a = cover_in_print_pose(a)
+        elif part == 'ov5640-back':
+            from riser_camera_mount import back_in_print_pose
+            a = back_in_print_pose(a)
         sa, sb = np.sort(a.extents), np.sort(b.extents)
         dv = (a.volume - b.volume) / b.volume
         ds = float(np.abs(sa - sb).max())
@@ -373,7 +378,7 @@ def compare_exports(folder):
         if not ok:
             fault("%s does not match %s" % (part, rel))
         elif part in ('kevin-fbs-backplate', 'kevin-fbs-panel-right', 'kevin-fbs-panel-left',
-                      'uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount', 'panzer-cover-x1',
+                      'uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount', 'panzer-cover-x1', 'ov5640-back',
                       'psu-bracket-front', 'psu-bracket-rear', 'x-idler-14mm-9mm', 'x-motor-cage-9mm'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
             if part == 'x-idler-14mm-9mm':
@@ -383,10 +388,10 @@ def compare_exports(folder):
                 check_plate(path.with_name('kevin-psu-arms-M5-A1-mini.3mf'),
                             {path.name: b, rear.name: trimesh.load(rear)})
             elif part == 'panzer-cover-x1':
-                from riser_camera_mount import tray_in_print_pose
-                tray = tray_in_print_pose(trimesh.load(folder / 'panzer-body-x1.stl'))
-                check_plate(path.with_name('kevin-ov5640-faceted-A1-mini.3mf'),
-                            {path.name: b, 'panzer-body-x1.stl': tray})
+                back = Path(REPO) / PRINT_FILES['ov5640-back']
+                mount = Path(REPO) / PRINT_FILES['riser-camera-mount']
+                check_plate(path.with_name('kevin-ov5640-square-nut-A1-mini.3mf'),
+                            {path.name: b, back.name: trimesh.load(back), mount.name: trimesh.load(mount)})
             error = surface_error(a, b, part)
             print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')
             if not np.isfinite(error) or error > .004:

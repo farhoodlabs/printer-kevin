@@ -605,6 +605,18 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   lens face, upright with the cable down. The assembly links the same cover used
   for export. The faceted revision replaces the round shell with tapered ends, a 1.5 mm perimeter bevel and a 45° lens seat. Both printed successfully on Stuart. Fit awaits the OV5640.
 
+**K12. Captive M3 square nuts and a clear cable bend** (2026-12-29, unprinted)
+
+- K11 changed the face and kept the insert tray. Both printed. The owner requested
+  a matching back and thin square nuts. The [keyed pair](../parts/riser-camera-mount/)
+  traps two DIN 562 nuts under the front. M3×10 pivots engage their full thickness.
+- The previous bracket spine obstructed the wire between the new outlet and lower
+  slot. Moving the axis 4.25 mm toward the bed and the slot 4.05 mm leaves room
+  for a trial Ø4.5 mm cable with an 8 mm bend. The two rail seats stay put.
+- All three parts changed. The [installed check](../tools/checks/results/2026-12-29-camera-square-assembly.txt)
+  includes the screws and nuts. Confirm the actual board, plug, wire and optical field
+  when the camera arrives. Keep the spool-off installation order.
+
 ## Power supply mount
 
 **Current trial, 2026-12-28, print hold.** See [parts and assembly](../parts/psu-mount/).

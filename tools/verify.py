@@ -62,7 +62,7 @@ for part,script,args in JOBS:
         except (ValueError, OSError) as error:
             print(f'   PSU mounting check failed: {error}')
             failed = True
-    if part in ('psu-mount', 'eva-fbs-9mm', 'rear-case'):
+    if part in ('psu-mount', 'eva-fbs-9mm', 'rear-case', 'riser-camera-mount'):
         # Flag generated parts that are absent from the current inventory.
         for g in sorted(glob.glob(f'{o}/kevin-*.stl')):
             if not os.path.isfile(os.path.join(p, os.path.basename(g))):

@@ -1,0 +1,56 @@
+Kevin OV5640 square nut housing and offset bracket, 2026-12-29
+All three revisions unprinted. Physical fit open in #54.
+Supersedes the insert housing and previous riser bracket. Those were printed.
+
+Assembly, installed surfaces, STL hashes and all three Bambu objects
+2026-12-29-camera-square-assembly.txt
+
+Native SolidCraft 0.73.0. All three are single closed solids with print
+faces marked. The 24 sketches have zero degrees of freedom. The bracket
+RailBore 6.5 to 6.6 mm, cover PivotBore 3.4 to 3.5 mm and back NutSlot
+2.4 to 2.3 mm trials each changed the solid and rebuilt to the original
+volume on return. Rebuilt all three print STLs with identical bytes.
+
+The two shell halves close along the optical axis. The front traps each
+5.5 x 5.5 x 1.8 mm nut in a 6 x 2.4 mm slot against a stop 2.85 mm past
+the screw centre. Each M3x10 has 0.8 mm to the blind end before clamping.
+Allowing 0.25 mm at each bracket ear and 0.2 mm between cheek and back
+leaves 0.35 mm per tip if the gaps close. Check actual screw lengths.
+
+The original spine blocked even a 3 mm cable trial directly below the
+rear outlet. The new pivot is X108.75, cable slot X117.60 in the rail
+frame. The sweep carries the two nuts with the housing. The stationary
+trial lead uses an 8 mm radius and a conservative 2.28 mm gauge radius
+for a nominal 4.5 mm cable. It checks space, not connector or flex life.
+Board gauge 62.5 x 13 x 1.6 mm. No physical camera dimensions supplied.
+
+SolidCraft detected one overlap with SPOOL_ARM_B (1), the hidden original
+holder replaced by DJ's front mount. The separate mesh check includes
+the installed replacement holder. The other skipped meshes (filament
+guide, left FBS panel and belt) have bounding boxes over 76 mm away at
+the installed pose. Travel uses conservative envelopes. Check spool
+runout, framing and real cable slack before operating the printer.
+
+Bambu Studio 02.09.02.65, A1 mini with 0.4 mm nozzle, textured PEI,
+black Generic PETG, 0.20 Standard, Arachne, elephant foot compensation
+zero, 4 walls, 30% gyroid, no supports or brim. Saved project reopened
+and sliced. 83 layers, 1h24m09s including setup, 27.57 g. No plate warning.
+Rail, lens and rear faces down. No isolated new island above 0.05 mm²
+after the first layer in the estimated bead footprints. The separated
+logo details and split bracket foot begin directly on the bed.
+
+Nut seats at Z2.0, 6.8 and 7.2 in the rear toolpaths measure 2.40 x 6.00 mm
+to 0.01 mm. The pivot passages interrupt the side walls at mid-height.
+The Ø3.4 CAD passages take a 3.38 mm gauge. Check sag and actual pickup.
+
+Longest estimated gap over previous plastic on bridge moves over 0.8 mm
+  Front logo at Z0.6      9.044 mm
+  Front at Z5.8           3.932 mm
+  Rear                    2.723 mm
+  Bracket                 3.449 mm
+  Bracket roof at Z12.6   2.800 mm
+
+Including earlier paths on each layer the largest bridge start offset was
+0.162 mm. One end on the bracket at Z3.4 was 0.309 mm off the estimated
+footprint. Inspect the underside of that internal skin and the 2.8 mm
+cable roof. These figures cannot predict printed shrinkage or stringing.

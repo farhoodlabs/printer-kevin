@@ -31,9 +31,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - The [revised OV5640 mount](../parts/riser-camera-mount/) is a linked SolidCraft part.
   The two M6 heads now sit inside the height of the camera. Both pivots have recessed
   M3 screws. The cable enters from behind before the mount goes on the rail.
-  The bracket is printed. The owner confirmed both housing halves printed successfully on Stuart.
-  The OV5640 has not arrived for the fit check. The linked cover replaces both inverted marks with one upright
-  Farhood Labs F below the lens. [Slice and fit checks](../tools/checks/results/2026-12-29-camera-faceted.txt). Physical fit is pending.
+  The previous bracket and insert housing were printed. All three current parts are unprinted.
+  The new front closes two square nut pockets and a side cable entry in the new back.
+  Moving the bracket pivots 4.25 mm toward the bed clears the trial cable bend.
+  The two M3×10 screws take thin DIN 562 nuts. Check the board and cable when the OV5640
+  arrives. [Slice and fit checks](../tools/checks/results/2026-12-29-camera-square.txt).
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
   Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
 - The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.
@@ -239,7 +241,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **Camera mount on the Z riser** (2026-12-26, the owner: a camera like Biny's Webcam mount for V-minion, Printables
   763681, "the front side of the 3060 Z riser vertically pointing at the bed"). `parts/riser-camera-mount/` is a strip
   on one T-slot of the riser's front face; Biny's OV5640 tray and cover stand upright between its two lugs and turn
-  to face the bed. Two M6 into T-nuts, two M3 × 8 into the tray's inserts. Unprinted.
+  to face the bed. That version used two M6 into T-nuts and two M3×8 into inserts. [K12](decisions.md#camera) supersedes it.
   Redrawn the same day, when the owner named the spool holder (DJ_Designs', on the face's other slot) and the LED
   strip's place (the riser's side slot facing the bed): a spool on that holder hangs with its flange 21.2 mm in front
   of the riser's face and covers this slot, and the first drawing stood 24 to 30 mm out. The housing now stands

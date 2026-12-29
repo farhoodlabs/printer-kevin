@@ -23,10 +23,14 @@ FIT_PROJECTS = {
         IDLER + '.stl': 'c58ee016ce4639bd6c27054247d9c39c575d05baa56a5c48943294a72823bd99',
         IDLER + '.sc': '068d93c6bf8b844c2156c94b757c9cfc8df5b7627275b2dbddb97c9fdab48de2',
     },
-    CAMERA + '-faceted-A1-mini.3mf': {
-        CAMERA + '-faceted-A1-mini.3mf': '0116a3c316a83b9c39799f307b122efda87952b1e64441d9caeb0c8554260aea',
-        CAMERA + '-cover.stl': '683b65140ce3ea1b7f514835f8595acc83a97675692d11ae0a9c61542e1a38e0',
-        CAMERA + '-cover.sc': 'e8d5d7dd7cce7153951d58920b05efa7f8c7b711a04d8a557b6faf3f6756e42c',
+    CAMERA + '-square-nut-A1-mini.3mf': {
+        CAMERA + '-back.sc': 'eb8816d0cf1e1dba6fe9420386865c3f1c65be501b83cb45b9a017d5ce6bc210',
+        CAMERA + '-back.stl': 'e05b8b359aff8dfa1a4051a4976c6d5390437e04209bc2c98fc4f0e45905e109',
+        CAMERA + '-cover.sc': 'b6c8fbb1bd065be9f01dcddc0c4ba2ee19bb97b0fd65271cc5719cc1f59add67',
+        CAMERA + '-cover.stl': '32f6bcb565d5c9134dbe232f8d79e570cf1d15e77fd05e77f8997dc6acb2c162',
+        CAMERA + '-square-nut-A1-mini.3mf': '35f74618c88723f2e86eb081c10134312ee457027adde2a99db3dfe9c2788094',
+        'riser-camera-mount/kevin-riser-camera-mount.sc': 'fccb8bf1438eec52fb85531151a5973fac91434362fca585391baf6b0b2392e8',
+        'riser-camera-mount/kevin-riser-camera-mount.stl': '305e3a7fcd5801eaf05f49e0bf3bf7a8682faa5f2b063bb430329cbf2c903abc',
     },
 }
 # Preserve the original headers on source meshes. Their holds are in the register.

@@ -62,7 +62,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, sixteen component links, 17 installed STL comparisons, the arm, idler and housing Bambu projects, PSU arm bores and two-way surface checks on eleven parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
+| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, seventeen component links, 18 installed STL comparisons, the arm, idler and housing Bambu projects, PSU arm bores and two-way surface checks on twelve parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
 | `x_drive.py` | `x_drive.py cad/kevin-printer.sc [--part motor or --part idler]` | Installed beam, rail and routed belt against the X ends, chain base against cage, idler hardware, roller insertion and axle reach. [Installed motor face and frame screws](results/2026-12-29-x-drive.txt) supplement the chain fastener checks. | SolidCraft CLI, NumPy, trimesh and manifold3d |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
@@ -78,7 +78,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 | `travel.py` | imported by the others; `travel.py` alone prints its table | The bed, its carriage plate and block, every screw under the plate and the belt mount, as solids, and how a firmware Y places them. The one model of what moves (issue #30) | Nothing |
 | `travel_from_step.py` | `travel_from_step.py occ.pkl` | Reads every number of `travel.py` again from Squirrelbrain's model, and moves his belt tensioner and carriage block against the idler to find the mechanical end of the travel. Exits non-zero if a number differs | `occ.pkl` |
 | `carriage_sweep.py` | `carriage_sweep.py out [bezel-frame.stl]` | `travel.py` swept through firmware Y -6 to 185 against both cases, the screen's plate and LCD, the supply's brackets and stand-in: the nearest moving part to each, the gap, where, the same with 2 mm more travel, and the gap to a print. Exits non-zero if anything shares volume with what moves | Nothing. The screen's printed front frame is optional and reported as skipped without it. The stored result used `waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl`; the earlier drafts of the frame give other numbers for its row |
-| `riser_camera_mount.py` | Run through `solidcraft_design.py cad/kevin-printer.sc --export` or supply an assembly export folder from `cad/export-stls.ts`. | Checks the linked bracket, pivot and rail screws, cable opening, driver access and the housing over 0–25° against the holder, spool and moving envelopes. | The design contains the external cover, tray and holder. The physical wire, T-nuts and inserts still need verification. |
+| `riser_camera_mount.py` | Run through `solidcraft_design.py cad/kevin-printer.sc --export` or supply an assembly export folder from `cad/export-stls.ts`. | Checks the linked bracket, pivot and rail screws, cable opening, driver access and the housing over 0–25° against the holder, spool and moving envelopes. | Also checks nut insertion, retention, screw tips, shell closure, a board gauge and a Ø4.5 mm cable trial. Actual hardware fit is pending. |
 | `x_motor_cage.py` | `x_motor_cage.py out/x-motor-cage-9mm-build [his-zx-base.stl]` | Squirrelbrain's chain base on the 9 mm X motor cage: the base's tongue, its two M3×16, its two square nuts (way in, seat, cannot turn, lift or move), the plastic left round each nut slot, overhangs as printed. Exits non-zero on a fault | Nothing. His `ZX_BASE` exported from his machine model is optional and reported as skipped without it |
 | `case_on_frame.py` | `case_on_frame.py out/front-case-build out/rear-case-build out/screen-mount-build [his-case.model]` | Each bottom moved 6 mm from its place in the six directions, and the front bottom along its way on, against the corner plate and its bolt heads, the extrusions, the joining plate, the cast bracket, the side leg and the idler; each lid raised 45 mm against the same; the cable baffle seated and pulled out; its four screws in their holes. Exits non-zero if a lid is held by anything but the seated baffle or the front bottom's way on meets anything | Nothing for the frame. Squirrelbrain's case file for the baffle; without it that part is reported as skipped |
 
@@ -292,10 +292,10 @@ assembly. The [carriage sweep](results/2026-12-28-carriage-sweep.txt) omits the 
 The [frame test](results/2026-12-28-case-on-frame.txt) **fails** on the front lid at two bolt heads
 and on the front base at the idler (#28, #67). It omits the external cable baffle.
 The [previous PSU check](results/2026-12-28-integrated-psu.txt) verified the cap screw head paths and seats.
-The [OV5640 bracket and cover](../../parts/riser-camera-mount/) use linked designs.
-The [assembly audit](results/2026-12-29-camera-faceted-assembly.txt) checks the tray,
-mark orientation and print surfaces. The [Bambu Studio checks](results/2026-12-29-camera-faceted.txt)
-cover both parts on Stuart. The earlier C920
+The [OV5640 bracket and both shells](../../parts/riser-camera-mount/) use linked designs.
+The [assembly audit](results/2026-12-29-camera-square-assembly.txt) checks the captive nuts, wire bend,
+mark orientation and print surfaces. The [Bambu Studio checks](results/2026-12-29-camera-square.txt)
+cover the three-part project on Stuart. The earlier C920
 results no longer apply.
 The [0.20 mm layer check](results/2026-12-28-layer-starts.txt) found no isolated starts.
 Retention and repeated service remain open in [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
