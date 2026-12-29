@@ -1,0 +1,93 @@
+Kevin 9 mm X drive and PSU arm review, 2026-12-29
+PRINT HOLD. No job sent. Static clearances in mm and overlap in mm³.
+
+SolidCraft CLI 0.73.0, cad/kevin-printer.sc
+SHA-256 1dfe19bbcf1713ccd48f3d0eb6e0fad08815e6eee8564b7e42c1c025c88d68fa
+See 2026-12-29-x-drive-assembly.txt for print hashes and sampled surface errors.
+12 links current, 17 installed meshes compared, 22 existing STLs rebuilt identical.
+The original single-body 3MF is compared directly. No new STL variant.
+
+python3 tools/checks/x_drive.py cad/kevin-printer.sc
+  SolidCraft checked 12 links
+Idler trial, assumed Ø17 flanges. Rolling contact and thread fit excluded.
+  housing / roller gap 0.4969 mm (search limit 5 mm)
+  housing / rear-shim gap 0.1000 mm (search limit 5 mm)
+  housing / front-shim gap 0.1000 mm (search limit 5 mm)
+  housing / washer gap 0.0000 mm (search limit 5 mm)
+  housing / axle gap 0.1469 mm (search limit 5 mm)
+  housing / mount-361 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-362 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-371 gap 0.0000 mm (search limit 5 mm)
+  housing / beam gap 0.0500 mm (search limit 5 mm)
+  housing / rail gap 0.0000 mm (search limit 5 mm)
+  housing / belt gap 2.3669 mm (search limit 5 mm)
+  axle / beam gap 0.6002 mm (search limit 5 mm)
+  housing / insertion gap 0.4969 mm (search limit 5 mm)
+  Nut thickness 5.000 mm, tip beyond nut 0.100 mm
+  Axial travel to beam core 1.049 mm (search limit 5 mm)
+Motor cage, with chain base. Motor and replacement pulley fit excluded.
+  FAULT: cage / beam share 570.1767 mm³
+  FAULT: cage / rail share 295.3653 mm³
+  FAULT: cage / belt share 13.6831 mm³
+  cage / chain gap 0.0070 mm (search limit 5 mm)
+3 faults. Static geometry only. PRINT HOLD.
+
+Motor cage #76
+The assembly-wide SolidCraft sweep reached its time budget. The targeted tests
+above use separate installed meshes, including the current FBS belt. The original
+chain-only test passes with the exported ZX_BASE and both M3×16 paths.
+Cage opening Y -66.976, beam rear Y -69.976. Temporary 3 mm rearward move
+clears rail and belt with a sub-micron seating discrepancy at the beam.
+Both M3×16 screws then hit by 45.12 mm³ each, both square nuts by 19.19 mm³
+each. No move saved. Check motor screws, shaft, 9 mm pulley and wire clearance
+after realigning the cage and moving its chain mounts. The drive pulley is
+still the old 6 mm reference. These checks do not clear the whole printer.
+
+Idler #77
+Original 3MF, 48.9 × 30 × 25 in print pose. Wall Y -86.7259 to -72.7259.
+Measured bearing width 12.8 + 2 × 0.5 shim = 13.8, 0.2 total before clamping.
+Belt centre Y -79.8259 and roller centre Y -79.7259. Trial shims Ø6.5 × Ø5.1.
+Ø17 × 12.8 full cylinder clears on insertion, Ø18 shares 0.104 mm³ seated.
+The trial Ø12 roller approximates rolling contact. The belt's chord faces
+reach R5.971. Check tooth form, flange clearance, inner race seating, free
+rotation, tension and tracking with the actual wheel and shims.
+M5×25 from seated head reaches only 1.1 into a 5 mm nut. Bare M5×30 has 0.049
+axial clearance to core. Model shows M5×30 with a separate 1 mm head washer.
+The radial gap to slot walls differs from axial clearance to the extrusion core.
+Check actual usable threads and screw length before clamping.
+
+PSU arms #27
+Frame pads 6 mm. Installed and print bores Ø5.497–5.499 at three depths each.
+The printed pair is unidentified. Ø7 tool access and Ø11.2 lower counterbore
+are common to both versions. At the current four seats the centered Ø8.5 head
+and optional Ø10 × Ø5.3 × 1 washer gauges clear the plastic and open ends
+with a trial M5×12. Washer edge margin 0.3 upper, 0.6 lower. Grip increases
+from 6 to 7. Verify the real part, captive nut reach, hardware and clamping.
+
+Bambu Studio 02.09.02.65, Stuart A1 mini, 0.4 nozzle, textured PEI, Generic PETG
+0.20 Standard, four walls, 30% gyroid, supports off, no brim. Saved orientations.
+Prior extrusion paths buffered by half line width. Bridge spans over 0.8 mm
+sampled against the preceding layer only. Same-layer ties excluded. This is
+a risk screen, with no test of adhesion, sag or as-printed hole dimensions.
+
+Idler, flat end down, socket up, 55m29s, 17.93 g, 125 layers
+Z 4.2 prior path bounds [ 67.65  76.1  112.35 103.9 ]
+Bridge 70 paths, longest gap 2.409 mm, endpoints off prev 16 of 140 max endpoint miss 0.293
+Z 5.2 prior path bounds [ 66.65  75.1  113.35 104.9 ]
+Bridge 44 paths, longest gap 2.618 mm, endpoints off prev 21 of 88 max endpoint miss 0.432
+Z 11.6 prior path bounds [ 65.55  75.   114.45 105.  ]
+Bridge 16 paths, longest gap 1.555 mm, endpoints off prev 7 of 32 max endpoint miss 0.343
+Z 17.8 prior path bounds [ 65.54  74.98 114.46 105.02]
+Bridge 22 paths, longest gap 1.405 mm, endpoints off prev 1 of 44 max endpoint miss 0.046
+Overhang wall 38 paths, longest gap 1.03 mm, endpoints off prev 76 of 76 max endpoint miss 0.186
+Z 24.2 prior path bounds [ 65.55  75.   114.45 105.  ]
+Bridge 37 paths, longest gap 2.748 mm, endpoints off prev 0 of 74 max endpoint miss 0.0
+
+Motor cage, rear down, 2h00m48s, 36.69 g, 245 layers
+Nut roofs at Z7.8 bridge 3.0, all 84 endpoints on the prior layer.
+At Z19.2 and Z26.2 there are 6 mm spans. At Z19.2, 10/40 endpoints
+lie outside the prior footprint by up to 1.529. Recheck after redesign.
+
+Both M5 arms together, 2h23m32s, 51.77 g, 180 layers
+At Z3.2 the longest span is 4.008. 19/348 endpoints outside prior footprint,
+maximum miss 0.658. Check real bores before considering any reprint.

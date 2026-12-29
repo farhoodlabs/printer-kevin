@@ -1,0 +1,106 @@
+"""Check the installed X ends against Kevin's actual gantry and routed belt.
+
+Run separately from print-file equivalence. A collision exits 1 even if the
+print meshes match perfectly. No adjustment of the installed placements.
+"""
+import argparse
+from itertools import combinations
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import manifold3d as md
+import numpy as np
+import trimesh
+
+import solidcraft_design as design
+
+GANTRY = {"beam": "2020 362 mm", "rail": "MGN12 rail 250mm", "belt": "kevin-fbs-belt"}
+MOTOR = {"cage": "x-motor-cage-9mm", "chain": "ZX_BASE"}
+IDLER = {
+    "housing": "x-idler-14mm-9mm", "roller": "9 mm roller reference",
+    "rear-shim": "Rear 0.5 mm shim", "front-shim": "Front 0.5 mm shim",
+    "washer": "M5 head washer 1 mm", "axle": "M5x30 trial axle",
+    **{f"mount-{i}": f'"DIN 912 M5 10 mm"@occ[2/4/6/320/357/{i}]' for i in (361, 362, 371)},
+}
+NUT = '"square_nut_M5_2020"@occ[2/4/6/320/357/372]'
+
+
+def solid(path):
+    mesh = trimesh.load(path, force="mesh")
+    if not mesh.is_volume:
+        raise ValueError(f"{path.stem} is not a closed volume")
+    body = md.Manifold(md.Mesh(np.asarray(mesh.vertices, np.float32), np.asarray(mesh.faces, np.uint32)))
+    if body.status() != md.Error.NoError or body.is_empty():
+        raise ValueError(f"{path.stem} could not be converted to a solid")
+    return body
+
+
+def check(parts, left, right):
+    a, b = parts[left], parts[right]
+    common = a ^ b
+    if common.status() != md.Error.NoError:
+        raise ValueError(f"Intersection failed for {left} and {right}")
+    shared = common.volume()
+    if shared > .001:
+        design.fault(f"{left} / {right} share {shared:.4f} mm³")
+    elif left in ("cage", "housing") or (left, right) == ("axle", "beam"):
+        print(f"  {left} / {right} gap {a.min_gap(b, 5):.4f} mm (search limit 5 mm)")
+
+
+def check_axle(parts):
+    # The trial points along +Y. Bound the nut independently of the bolt length.
+    nut = np.array(parts["slot-nut"].bounding_box()).reshape(2, 3)
+    axle = np.array(parts["axle"].bounding_box()).reshape(2, 3)
+    if np.linalg.norm((axle.mean(0) - nut.mean(0))[[0, 2]]) > .01:
+        design.fault("Axle centre misses the slot nut")
+    end = axle[1, 1]
+    print(f"  Nut thickness {nut[1, 1]-nut[0, 1]:.3f} mm, tip beyond nut {end-nut[1, 1]:.3f} mm")
+    if end < nut[1, 1]:
+        design.fault("Axle does not span the nominal slot nut")
+    # Measure along the axle separately from the radial clearance to the slot walls.
+    a, b = 0., 5.
+    for _ in range(16):
+        move = (a + b) / 2
+        if (parts["axle"].translate([0, move, 0]) ^ parts["beam"]).volume() > 1e-6:
+            b = move
+        else:
+            a = move
+    print(f"  Axial travel to beam core {a:.3f} mm (search limit 5 mm)")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("assembly", type=Path)
+    parser.add_argument("--part", choices=("motor", "idler", "all"), default="all")
+    args = parser.parse_args()
+    names = GANTRY.copy()
+    if args.part != "motor":
+        names.update(IDLER)
+        names["slot-nut"] = NUT
+    if args.part != "idler":
+        names.update(MOTOR)
+    with TemporaryDirectory() as tmp:
+        design.export_bodies(args.assembly.resolve(), Path(tmp), names)
+        parts = {name: solid(Path(tmp) / f"{name}.stl") for name in names}
+    if "housing" in parts:
+        print("Idler trial, assumed Ø17 flanges. Rolling contact and thread fit excluded.")
+        for a, b in combinations(IDLER, 2):
+            check(parts, a, b)
+        for a in IDLER:
+            for b in GANTRY:
+                if (a, b) != ("roller", "belt"):
+                    check(parts, a, b)
+        wheel = parts["roller"]
+        parts["insertion"] = md.Manifold.batch_hull([wheel, wheel.translate([36, 0, 0])])
+        check(parts, "housing", "insertion")
+        check_axle(parts)
+    if "cage" in parts:
+        print("Motor cage, with chain base. Motor and replacement pulley fit excluded.")
+        for other in [*GANTRY, "chain"]:
+            check(parts, "cage", other)
+    print(f"{design.faults} faults. Static geometry only. PRINT HOLD.")
+    return int(bool(design.faults))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

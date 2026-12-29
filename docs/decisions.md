@@ -886,6 +886,18 @@ superseded. Evidence for P1 to P8:
   exported from his machine model: 0 mm³ shared, both nuts held.
 - **Not known:** how Dan's cage itself fits kevin's gantry and motor; which of his two idlers kevin needs.
 
+**X2. Verify both X ends on the installed beam** (2026-12-29, **print hold**)
+
+- [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The chain joint in X1 passed in isolation.
+  The [installed cage](../parts/x-motor-cage-9mm/) interferes with the beam, rail and belt.
+  Moving it 3 mm rearward puts both chain screws and square nuts into the cage.
+  Leave the original chain base intact and review a revised deck and mount positions.
+- [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) The owner measured 12.8 mm across the bearing.
+  Trial the [14 mm pocket](../parts/x-idler-9mm/) with equal 0.5 mm shims and a longer
+  axle. The Ø17 mm flanges are assumed. The original 6 mm pulley remains at the motor.
+- [Installed clearance and slicer evidence](../tools/checks/results/2026-12-29-x-drive.txt)
+  and [print file comparisons](../tools/checks/results/2026-12-29-x-drive-assembly.txt).
+
 ## Mistakes made and corrected
 
 Listed together because an audit should find them easily.

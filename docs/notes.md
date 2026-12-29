@@ -14,6 +14,14 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-29
 
+- **9 mm X drive on hold.** The owner measured 12.8 mm across the bearing.
+  The [14 mm housing](../parts/x-idler-9mm/) leaves 0.2 mm total with two 0.5 mm shims.
+  Confirm flange size, shim contact and the M5×30 trial with a 1 mm head washer.
+  The [motor cage](../parts/x-motor-cage-9mm/) conflicts with the beam, rail and belt.
+  The chain base alone passed. [Installed checks and Bambu Studio review](../tools/checks/results/2026-12-29-x-drive.txt)
+- The owner reports an M5 head almost passes through the printed PSU arms. The
+  [frame pad and tool opening](../parts/psu-mount/) have different diameters.
+  The physical pair needs identification before considering a reprint.
 - The [revised OV5640 mount](../parts/riser-camera-mount/) is a linked SolidCraft part.
   The two M6 heads now sit inside the height of the camera. Both pivots have recessed
   M3 screws. The cable enters from behind before the mount goes on the rail.

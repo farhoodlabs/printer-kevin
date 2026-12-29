@@ -133,7 +133,8 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | [P1S slice and mesh review](../tools/checks/results/2026-12-29-camera-revision.txt). Check the cable channel and pivot roofs. | Verify 83 mm lug spacing, screw engagement, tool access and clearance to the actual spool. |
 | **HOLD** | `riser-camera-mount/kevin-ov5640-cover.sc` | [Linked black cover](riser-camera-mount/) with a 0.4 mm blind recess under the lens. | Verify lens alignment, tray engagement and wire exit. |
 | **HOLD** | `riser-camera-mount/kevin-ov5640-cover.stl` | Check the face-down mark, first-layer detail and bridge anchors. | Verify the cover closes over the actual OV5640 and pivots freely. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Check bridges, pad, screw bores and nut slots. | Fit the chain base, verify fastener engagement and check belt tracking. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Check bridges, pad, screw bores and nut slots. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) Blocked by beam, rail and belt interference. Moving the cage alone loses the chain mounts. |
+| **HOLD** | `x-idler-9mm/14mm_idler_9mm_v1.3mf` | Original [14 mm pocket](x-idler-9mm/), 9 mm belt. Check flat face and axle bore roofs. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Check roller OD, shims, axle reach, free spin and tracking. |
 | **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
 
 ## References, personal copies and CAD

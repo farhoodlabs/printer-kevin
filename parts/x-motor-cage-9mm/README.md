@@ -5,6 +5,18 @@
 
 **HOLD** [`kevin-x-motor-cage-9mm.stl`](kevin-x-motor-cage-9mm.stl)
 
+**Assembly blocked [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).**
+The [installed cage](installed.png) intersects the X beam by 570.18 mm³, the MGN12 rail by
+295.37 mm³ and the belt by 13.68 mm³. The chain base fits in this position.
+Moving the cage 3 mm rearward clears the rail and belt but fouls both chain screws
+and both square nuts. The beam seat also needs final alignment.
+
+The proposed correction is to locate the cage from the beam, move the chain
+mount holes and nut stops 3 mm forward within the cage and extend the flat pad.
+Preserve the chain base. Verify the shaft, motor flange, pulley and hardware
+before revisiting the slice. The cage STL is unchanged.
+[Full printer](../x-idler-9mm/x-whole.png) · [Installed checks and slice](../../tools/checks/results/2026-12-29-x-drive.txt)
+
 Dan Cernogorsky's 9 mm X motor cage with the two holes and two nut slots that Squirrelbrain's drag chain base
 bolts to. Drawn 2026-12-26. **Not printed: everything below was checked in the model only.**
 
@@ -49,7 +61,7 @@ What his chain base already uses: 2 × M3×16 cap screws and 2 × M3 square nuts
 nuts in from the rear face **before the motor goes on**: its flange shuts the slots. Then the motor, then the
 base.
 
-## Checked in the model
+## Chain joint in isolation
 
 [`tools/checks/x_motor_cage.py`](../../tools/checks/x_motor_cage.py):
 
@@ -62,16 +74,17 @@ base.
 
 ## Print
 
-As Dan's file: rear face on the bed. The nut slots then stand open on the bed and close 7.5 mm up with a
-5.8 mm bridge each; the two screw holes lie level. Faces flatter than 45° off the bed: 422 mm², against 349 mm²
+The rear face sits on the bed. The 5.8 × 3 mm nut slots open on the bed and close 7.5 mm up.
+Bambu Studio bridged the short direction at Z 7.8. The two screw holes lie level.
+Faces flatter than 45° off the bed: 422 mm², against 349 mm²
 on his cage as it comes.
 
 ## Not checked
 
-- Nothing is printed. How Dan's cage itself fits the gantry and the motor is his design and was not looked at.
+- The motor flange and shaft in a corrected cage remain unverified.
 - Squirrelbrain's X endstop plate bolts to the horn of his cage; Dan's horn is a different shape and the plate
   is left off. kevin homes X without a switch.
-- The 9 mm pulley on the motor, and which of Dan's two idlers kevin needs (14 mm, or 15 mm for Gates idlers).
+- The 9 mm drive pulley and full belt tracking with the [14 mm idler trial](../x-idler-9mm/).
 
 ## Licence
 

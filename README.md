@@ -195,8 +195,9 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **HOLD — DO NOT PRINT** |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
 | [Z riser camera mount and cover](parts/riser-camera-mount/) | Black OV5640 bracket, rear cable entry and a single recessed Farhood Labs F below the lens | **HOLD — DO NOT PRINT** |
-| [X motor cage](parts/x-motor-cage-9mm/) | 9 mm X belt and ZX chain base | **HOLD — DO NOT PRINT** |
-| [SolidCraft machine](cad/) | December 28 assembly with linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
+| [X motor cage](parts/x-motor-cage-9mm/) | 9 mm belt and ZX chain base. The cage intersects the beam, rail and belt [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
+| [X idler](parts/x-idler-9mm/) | 14 mm housing, 12.8 mm bearing and two 0.5 mm shims. Trial hardware [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **HOLD — DO NOT PRINT** |
+| [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **HOLD — DO NOT PRINT** |
 | [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |
 | [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
@@ -215,7 +216,8 @@ The four M5 frame screws have 6 mm of grip at the arms.
 
 A full rebuild requires `solidcraft-cli`. Run `KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py out`
 for all 22 outputs and the installed [Y-chain check](tools/checks/#y-chain).
-The [assembly audit](cad/#the-file) checks the links and compares 16 installed parts with the print files.
+The [assembly audit](cad/#the-file) compares 17 installed parts with 16 STLs and one 3MF.
+The [installed X drive check](tools/checks/results/2026-12-29-x-drive.txt) reports three motor cage collisions.
 Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The [PSU instructions](parts/psu-mount/#regenerate) cover print orientation, assembly coordinates, preview generation and the optional recessed marks.
 
 ### Not here
@@ -239,6 +241,7 @@ Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The 
 - `cad/kevin-printer.sc` holds other people's parts beside this repository's own. Each keeps its author's licence;
   [`cad/README.md`](cad/README.md) names every one.
 - `parts/x-motor-cage-9mm/` is a remix of Dan Cernogorsky's 9 mm X motor cage and carries its licence, CC BY-NC-SA 4.0.
+- [The original 14 mm idler housing](parts/x-idler-9mm/) is from Dan Cernogorsky's [9 mm X belt mod](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod), CC BY-NC-SA 4.0.
 - `parts/front-case/` and `parts/rear-case/` are remixes of Squirrelbrain's enclosure and carry its licence,
   **CC BY-NC-SA 4.0**: share and adapt with credit, not for sale, under the same licence. Each has its own
   `LICENSE`.

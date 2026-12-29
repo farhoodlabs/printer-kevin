@@ -16,6 +16,7 @@ const bodies = [
   "uhp-rear-shell",
   "iec-inlet-panel",
   "x-motor-cage-9mm",
+  "x-idler-14mm-9mm",
   "riser-camera-mount",
   "panzer-cover-x1",
   "kevin-fbs-backplate",

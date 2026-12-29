@@ -1,0 +1,130 @@
+kevin-printer.sc: 88.3 MB, 34 entries, solidcraft-container/1, design "kevin-printer", solidcraft/102
+
+1. Stored files against their names
+  30 stored files, 204.3 MB unpacked, 0 with a wrong hash
+
+2. What the design holds
+  V-Minion (Squirrelbrain's model)           v-minion-sb-mods.step            698 bodies   52.3 MB  7bc1f42657f9
+      placed [-1.0, 0.0, 0.0, -0.5, 0.0, -1.0, 0.0, -41.2, 0.0, 0.0, 1.0, 0.0]
+  kevin screen-plate                         screen-plate.step                  1 bodies    6.2 MB  770912987785
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-back-cartesian-9mm                 x-back-cartesian-9mm.step          1 bodies    9.2 MB  a75f653fea43
+      placed [1.0, 0.0, 0.0, -10.7, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-belt-grabber-9mm                   x-belt-grabber-9mm.step            1 bodies    0.6 MB  a7c03c717f50
+      placed [1.0, 0.0, 0.0, -10.7, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-belt-9mm (his 6 mm belt widened)   x-belt-9mm.step                    1 bodies    9.3 MB  4b2294c1c78a
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin x-motor-cage-9mm                     x-motor-cage-9mm.step              1 bodies    6.0 MB  3a7d6832b592
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  Phaetus Dragon HF                          dragon-hf.step                    11 bodies    8.0 MB  d40588b0844b
+      placed [0.0, -1.0, 0.0, 69.83, -1.0, 0.0, 0.0, -36.42, 0.0, 0.0, -1.0, 261.25]
+  AMZ Stealthburner (for its Orbiter 2)      amz-stealthburner-orbiter.step   164 bodies   53.5 MB  4a885d7f74e3
+      placed [-1.0, 0.0, 0.0, 69.23, 0.0, -1.0, 0.0, -44.74, 0.0, 0.0, 1.0, 190.0]
+  panzer-body-x1                             panzer-body-x1.stl                 1 bodies      mesh
+      placed [0.0, 0.2924, -0.9563, 106.5224, 0.0, -0.9563, -0.2924, 7.0535, -1.0, 0.0, 0.0, 152.78]
+  dj-spool-holder-front-mount                dj-spool-holder-front-mount.stl    1 bodies      mesh
+      placed [-1.0, 0.0, 0.0, -0.5, 0.0, -1.0, 0.0, -41.2, 0.0, 0.0, 1.0, 25.0]
+  filament-guide-belted-z-v2                 filament-guide-belted-z-v2.stl     1 bodies      mesh
+      placed [1.0, 0.0, 0.0, 83.89, 0.0, -1.0, 0.0, 41.94, 0.0, 0.0, -1.0, 361.5]
+  meanwell-uhp-350                           meanwell-uhp-350.step             35 bodies    3.2 MB  396c44169013
+      placed [0.0, -1.0, 0.0, -68.913, 0.0, 0.0, -1.0, 65.5, 1.0, 0.0, 0.0, -21.3188]
+  kevin-fbs-backplate                        kevin-fbs-backplate.stl            1 bodies      mesh
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin-fbs-panel-left                       kevin-fbs-panel-left.stl           1 bodies      mesh
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin-fbs-panel-right                      kevin-fbs-panel-right.stl          1 bodies      mesh
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  kevin-fbs-belt                             kevin-fbs-belt.stl                 1 bodies      mesh
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  Kevin | 2510 base                          kevin-rear-case-bottom.sc          1 bodies      link
+      placed [0.0, 1.0, 0.0, 0.0, -1.0, 0.0, 0.0, -30.0, 0.0, 0.0, 1.0, 0.0]
+  Kevin | 2510 lid                           kevin-rear-case-top.sc             1 bodies      link
+      placed [0.0, 1.0, 0.0, 0.0, -1.0, 0.0, 0.0, -30.0, 0.0, 0.0, 1.0, 0.0]
+  2510 x4 | Reference only                   kevin-2510-references.sc          20 bodies      link
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  Kevin | Pi 4010 lid                        kevin-front-case-top.sc            1 bodies      link
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  4010 fans | Reference only                 kevin-4010-references.sc          18 bodies      link
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  Kevin | Y drag chain · 3-hole              kevin-y-chain.sc                  30 bodies      link
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  UHP | DIN 562 brackets                     kevin-uhp350-reinforced.sc         2 bodies      link
+      placed [1.0, 0.0, 0.0, -3.0321, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, -0.0488]
+  Kevin | Pi M3 base                         kevin-front-case-bottom.sc         1 bodies      link
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  UHP | Front cap                            kevin-uhp350-cap.sc                1 bodies      link
+      placed [1.0, 0.0, 0.0, -3.0321, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, -0.0488]
+  UHP | Rear shell and IEC panel             kevin-uhp350-rear.sc               2 bodies      link
+      placed [1.0, 0.0, 0.0, -3.0321, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, -0.0488]
+  Kevin | OV5640 riser mount                 kevin-riser-camera-mount.sc        1 bodies      link
+      placed [1.0, 0.0, 0.0, -0.0321, 0.0, 1.0, 0.0, 0.0241, 0.0, 0.0, 1.0, 0.0]
+  OV5640RailLower                            ISO 4762 M6x12                    native
+      placed [1.0, 0.0, 0.0, 129.9679, 0.0, 0.0, 1.0, 4.0241, 0.0, -1.0, 0.0, 123.35]
+  OV5640RailUpper                            ISO 4762 M6x12                    native
+      placed [1.0, 0.0, 0.0, 129.9679, 0.0, 0.0, 1.0, 4.0241, 0.0, -1.0, 0.0, 183.35]
+  OV5640PivotLower                           ISO 4762 M3x8                     native
+      placed [1.0, 0.0, 0.0, 112.9679, 0.0, -1.0, 0.0, 9.0241, 0.0, 0.0, -1.0, 109.65]
+  OV5640PivotUpper                           ISO 4762 M3x8                     native
+      placed [1.0, 0.0, 0.0, 112.9679, 0.0, 1.0, 0.0, 9.0241, 0.0, 0.0, 1.0, 197.05]
+  Kevin | OV5640 cover                       kevin-ov5640-cover.sc              1 bodies      link
+      placed [0.0, -0.2924, 0.9563, 103.6439, 0.0, 0.9563, 0.2924, 6.1735, -1.0, 0.0, 0.0, 153.35]
+  14 mm X idler | fit check                  14mm_idler_9mm_v1.3mf              1 bodies      mesh
+      placed [0.0, 0.0, 1.0, -154.0321, 1.0, 0.0, 0.0, -68.0259, 0.0, 1.0, 0.0, 218.6973]
+  X idler | hardware trial only                                                native
+      placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
+  drawn in the design itself: 48 features (Groove lower collar, Groove neck, Groove upper collar, Groove mount with the toolhead, Remove1, ADXL toolhead board, ADXL bed board, Groove adapter foot, Spool flange inner, Spool core, Spool flange outer, Spool bore, EVA | Align M3 tension hardware, EVA | Centre grabber on 9 mm X belt, Sketch1, Revolve1, Sketch2, Extrude1, Thread1, Sketch3, Revolve2, Sketch4, Extrude2, Thread2, Sketch5, Revolve3, Sketch6, Extrude3, Thread3, Sketch7, Revolve4, Sketch8, Extrude4, Thread4, Roller envelope, Rear flange trial, Front flange trial, Idler bore, Rear 0.5 mm shim, Rear 0.5 mm shim | bore, Front 0.5 mm shim, Front 0.5 mm shim | bore, M5 head washer 1 mm, M5 head washer 1 mm | bore, M5x30 shaft, M5 socket head, 4 mm key, 4 mm hex socket)
+  hidden: 22 bodies by name, 59 placements
+
+3. Nothing secret
+  11 texts searched (the design's two, and 9 STEP headers): 0 hits
+  SolidCraft checked 12 links
+
+4. Exports against the print files (volume in mm3, box sizes in mm)
+  front-case-base      export   144828.00  print file   144828.00  +0.0000 %  sizes differ by at most 0.000  closed True
+  front-shell          export    47660.03  print file    47660.03  +0.0000 %  sizes differ by at most 0.000  closed True
+  rear-base            export   166140.67  print file   166140.66  +0.0000 %  sizes differ by at most 0.000  closed True
+  rear-shell           export    81438.03  print file    81438.03  -0.0000 %  sizes differ by at most 0.000  closed True
+  screen-plate         export    27509.81  print file    27509.81  +0.0000 %  sizes differ by at most 0.000  closed True
+  psu-bracket-front    export    29256.96  print file    29256.96  -0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-psu-bracket-front-M5.stl SHA-256 0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b
+    Installed frame bores at 3 depths each, Ø5.497–5.499 mm
+    Print STL frame bores at 3 depths each, Ø5.497–5.499 mm
+    Both directions, vertices and face centres, sampled surface bound 0.003760 mm
+  psu-bracket-rear     export    25826.17  print file    25826.17  -0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-psu-bracket-rear-M5.stl SHA-256 dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace
+    Installed frame bores at 3 depths each, Ø5.497–5.499 mm
+    Print STL frame bores at 3 depths each, Ø5.497–5.499 mm
+    Both directions, vertices and face centres, sampled surface bound 0.003901 mm
+  uhp-one-piece-cap    export    67659.74  print file    67659.75  -0.0000 %  sizes differ by at most 0.000  closed True
+  uhp-rear-shell       export    79998.29  print file    79998.28  +0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-psu-rear-cap.stl SHA-256 f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c
+    Both directions, vertices and face centres, sampled surface bound 0.002174 mm
+  iec-inlet-panel      export     8223.09  print file     8223.09  -0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-psu-iec-panel.stl SHA-256 87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b
+    Both directions, vertices and face centres, sampled surface bound 0.002758 mm
+  x-motor-cage-9mm     export    42187.32  print file    42187.32  -0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-x-motor-cage-9mm.stl SHA-256 5035647892150b5c5d01bfe9eb46f1da3e7e3e66c61ef3f10bd0f66365f2c75d
+    Both directions, vertices and face centres, sampled surface bound 0.000012 mm
+  x-idler-14mm-9mm     export    19889.66  print file    19889.65  +0.0000 %  sizes differ by at most 0.000  closed True
+    14mm_idler_9mm_v1.3mf SHA-256 c1d4e6ad165b1dacc08d3c545ff094ea9c421f918a8f20555a4bb1c5805a3216
+    Both directions, vertices and face centres, sampled surface bound 0.000011 mm
+  riser-camera-mount   export    16416.56  print file    16416.55  +0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-riser-camera-mount.stl SHA-256 f6890499afc9630856978594f32600266a0f14ee252430de0e55a47aa96cc85c
+    Both directions, vertices and face centres, sampled surface bound 0.003047 mm
+  panzer-cover-x1      export     4876.63  print file     4876.63  +0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-ov5640-cover.stl SHA-256 7401e3af2fac017ca778c0c3d9aade9b5bb9990448a92e679c822d2d0a628df7
+    Both directions, vertices and face centres, sampled surface bound 0.000010 mm
+  kevin-fbs-backplate  export    24947.81  print file    24947.80  +0.0000 %  sizes differ by at most 0.000  closed True
+  kevin-fbs-panel-left export     1088.90  print file     1088.90  -0.0000 %  sizes differ by at most 0.000  closed True
+  kevin-fbs-panel-right export     1088.90  print file     1088.90  -0.0002 %  sizes differ by at most 0.000  closed True
+
+5. OV5640 mount and screw access, spool removed
+  One upright 10.5 mm Farhood Labs mark below lens, 0.4 mm recessed.
+  Both M6 seats and Ø10.1 insertion paths clear with the housing fitted.
+  Open 6.2 mm cable entry, 2.8 mm roof. Both M3 head gauges clear.
+  Lower pivot, 50 mm key against lid: 22.58 mm³. Install pivots on bench first.
+  Camera 0–25° in 1° steps. Minimum bracket clearance 0.250 mm.
+  Minimum gaps in mm, spool 4.27, holder 6.00, toolhead 11.07, bed 30.06
+  Connector, wire bends, inserts, T-nuts, optical field and real travel unverified.
+
+0 faults

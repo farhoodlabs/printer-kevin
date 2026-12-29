@@ -12,8 +12,8 @@ whole, named by its SHA-256) and cache/ (the built model). This reads the zip as
 3. The repository is public, "nothing secret": the design's own text and the header of every stored STEP file
    are searched for home-folder paths, e-mail addresses and network addresses.
 4. With an export folder (cad/export-stls.ts or a fresh SolidCraft run with --export): each against the print file in parts/, by
-   volume and bounding dimensions after undoing the screen tilt. For both rear PSU parts and
-   both arms, also compare vertices and face centres against the opposite surface in both directions.
+   volume and bounding dimensions after undoing the screen tilt. For the two X ends, both rear PSU
+   parts, both arms and both camera parts, also sample both surfaces at vertices and face centres.
    Section all four frame bores independently in the installed and print meshes.
    For the riser camera use the installed rail datum and check the linked mount and fasteners.
 
@@ -43,6 +43,7 @@ PRINT_FILES = {
     "uhp-rear-shell": "parts/psu-mount/kevin-psu-rear-cap.stl",
     "iec-inlet-panel": "parts/psu-mount/kevin-psu-iec-panel.stl",
     "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl",
+    "x-idler-14mm-9mm": "parts/x-idler-9mm/14mm_idler_9mm_v1.3mf",
     "riser-camera-mount": "parts/riser-camera-mount/kevin-riser-camera-mount.stl",
     "panzer-cover-x1": "parts/riser-camera-mount/kevin-ov5640-cover.stl",
     "kevin-fbs-backplate": "parts/eva-fbs-9mm/kevin-fbs-9mm-backplate.stl",
@@ -185,13 +186,18 @@ def source_name(doc, blob):
 
 def export_assembly(path, folder):
     """Read the saved design without changing links, print faces or source STLs."""
+    from riser_camera_mount import CAMERA_REFERENCES
+    export_bodies(path, folder, {name: name for name in [*PRINT_FILES, *CAMERA_REFERENCES]})
+
+
+def export_bodies(path, folder, bodies):
+    """Export selected occurrences under short filenames in installed coordinates."""
     cli = shutil.which("solidcraft-cli") or "/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli"
     request, report = folder / "request.json", folder / "report.json"
     commands = [{"command": "component.links", "params": {}}]
-    from riser_camera_mount import CAMERA_REFERENCES
-    for body in [*PRINT_FILES, *CAMERA_REFERENCES]:
+    for filename, body in bodies.items():
         commands.append({"command": "file.export", "params": {
-            "bodies": [body], "path": str(folder / (body + ".stl")), "chord": .004,
+            "bodies": [body], "path": str(folder / (filename + ".stl")), "chord": .004,
             "flat_faces": "compact", "curved_faces": "chord"}})
     request.write_text(json.dumps(commands))
     subprocess.run([cli, "run", str(request), "--in", str(path), "--param-check", "strict",
@@ -248,6 +254,11 @@ def surface_error(installed, printed, part):
         from riser_camera_mount import RAIL_OFFSET
         mounted.apply_translation(-RAIL_OFFSET - [106.2, 0, 105.65])
         mounted.vertices = mounted.vertices[:, [2, 0, 1]]
+    elif part == 'x-motor-cage-9mm':
+        mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [-1, 1, 1]
+        mounted.apply_translation([145.768, -197.697, 95.976])
+    elif part == 'x-idler-14mm-9mm':
+        mounted.vertices = mounted.vertices[:, [1, 2, 0]] - [-68.025907252, 218.697316, -154.032136873]
     elif part != 'panzer-cover-x1':  # Cover already transformed for the size check.
         signs = [1, 1, -1] if part == 'psu-bracket-rear' else [1, -1, 1]
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * signs
@@ -270,6 +281,25 @@ def surface_error(installed, printed, part):
     return worst
 
 
+def idler_mesh(path):
+    """Read Dan's single mesh directly, including checks on units and build placement."""
+    import xml.etree.ElementTree as ET
+    import trimesh
+
+    with zipfile.ZipFile(path) as archive:
+        model = ET.fromstring(archive.read('3D/3dmodel.model'))
+    objects = model.findall('./{*}resources/{*}object')
+    items = model.findall('./{*}build/{*}item')
+    if (model.get('unit') != 'millimeter' or len(objects) != 1 or len(items) != 1
+            or items[0].get('objectid') != objects[0].get('id') or 'transform' in items[0].attrib):
+        raise ValueError('Expected one untransformed idler in millimetres')
+    vertices = [[float(v.get(k)) for k in ('x', 'y', 'z')]
+                for v in objects[0].findall('.//{*}vertex')]
+    faces = [[int(f.get(k)) for k in ('v1', 'v2', 'v3')]
+             for f in objects[0].findall('.//{*}triangle')]
+    return trimesh.Trimesh(vertices, faces)
+
+
 def compare_exports(folder):
     import numpy as np
     import trimesh
@@ -281,7 +311,8 @@ def compare_exports(folder):
             fault("no export for %s" % part)
             continue
         a = trimesh.load(mine, force="mesh")
-        b = trimesh.load(os.path.join(REPO, rel), force="mesh")
+        path = Path(REPO) / rel
+        b = idler_mesh(path) if part == 'x-idler-14mm-9mm' else trimesh.load(path, force="mesh")
         for m in (a, b):
             m.merge_vertices()
         # The other parts differ from their print poses by axis swaps or flips.
@@ -299,7 +330,7 @@ def compare_exports(folder):
         if not ok:
             fault("%s does not match %s" % (part, rel))
         elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount', 'panzer-cover-x1',
-                      'psu-bracket-front', 'psu-bracket-rear'):
+                      'psu-bracket-front', 'psu-bracket-rear', 'x-idler-14mm-9mm', 'x-motor-cage-9mm'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
             error = surface_error(a, b, part)
             print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')

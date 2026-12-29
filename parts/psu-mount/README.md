@@ -24,6 +24,18 @@ the files did not change their geometry. [Arm checks and identification](../../t
 The original smooth-pilot arms lack the cap joints.
 The [print history](../README.md#psu-print-history) distinguishes all three versions.
 
+The owner reports that an M5 head nearly passes through the printed part. Measure the
+**inner pad at the frame** and the screw head. With an Ø8.5 mm head centered on
+an Ø5.5 mm hole the radial bearing land is 1.5 mm. The Ø7 mm outer hole admits the
+hex key. An M6 shank passing through the inner pad would rule out a nominal Ø5.5 mm bore.
+
+[Installed pair with the supply and caps hidden](exposed.png) · [Front seats](front-seat.png) · [Rear seats](rear-seat.png)
+
+A centered Ø10 × Ø5.3 × 1 mm washer fits the current CAD seats. It adds 1 mm
+to the grip. Confirm the actual bore size, washer seating and T-nut engagement
+before choosing hardware. No arm geometry changed in this review.
+[Measurements](../../tools/checks/results/2026-12-29-x-drive.txt) · [Open arm check #27](https://git.farh.net/farhoodlabs/printer-kevin/issues/27)
+
 ## Cap fastening hold
 
 Both cap bodies use two front- or rear-facing **M3×16 socket heads**, each into a thin
@@ -151,8 +163,9 @@ checks can be made on the existing arms with the actual hardware.
 
 ## Proposed assembly sequence to validate
 
-1. Fit each bracket to the extrusion with two M5 screws and T-nuts. The four M5 bearing seats are 6 mm thick.
-   Use the Ø7 access holes in the supply plate before installing the PSU. The M5 pairs are 184 mm apart.
+1. With the PSU and caps off, load the two M5 screws through each arm's open end.
+   Pass the hex key through the Ø7 access holes in the supply plate. Fit the screws to
+   the T-nuts in the extrusion. The frame seats are 6 mm thick and the M5 pairs are 184 mm apart.
 2. With both covers off, slide two thin M3 square nuts into the front bracket from the front and two
    into the rear bracket from the rear. Hold each in position until its screw engages.
 3. Start all four M3×8 socket heads from the supply side through the 2 mm flange into the brackets.

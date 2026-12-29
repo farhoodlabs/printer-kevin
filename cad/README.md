@@ -55,6 +55,7 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `kevin-fbs-backplate`, `kevin-fbs-panel-left`, `kevin-fbs-panel-right`, `kevin-fbs-belt` | FBS backplate, covers and routed 9 mm belt | [EVA FBS revision and credits](../parts/eva-fbs-9mm/) | CC BY-NC-SA 4.0 | 1 |
 | `riser-camera-mount` | Linked OV5640 bracket with two M6×12 rail screws and two M3×8 pivots in the assembly | [Native design](../parts/riser-camera-mount/kevin-riser-camera-mount.sc) | GPL-3.0 | Translation [−0.032137, 0.024093, 0] to the riser |
 | `kevin x-motor-cage-9mm` | The 9 mm X motor cage with the chain base's mount | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | 1 |
+| `x-idler-14mm-9mm` | 14 mm housing for the 9 mm belt, embedded mesh | [Dan Cernogorsky's original 3MF](../parts/x-idler-9mm/) | CC BY-NC-SA 4.0 | `[0,0,1,-154.032137, 1,0,0,-68.025907, 0,1,0,218.697316]` |
 | `kevin x-back-cartesian-9mm`, `x-belt-grabber-9mm` | The 9 mm belt's carriage back and belt grabber | Dan Cernogorsky, [Printables 297798](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod) | CC BY-NC-SA 4.0 | shifted 10.7 mm toward −X with the toolhead |
 | `kevin x-belt-9mm` | Squirrelbrain's 6 mm X belt widened to 9 mm | from his model | CC BY-NC-SA 4.0 | 1 |
 | `Phaetus Dragon HF` | The hotend | Phaetus, [Printables 850269](https://www.printables.com/model/850269) | Public domain | `[0,-1,0,69.83, -1,0,0,-36.42, 0,0,-1,261.25]` |
@@ -76,7 +77,11 @@ groove-mount collar for the Dragon (hidden).
   Volcano, the EVA's front shroud, his accelerometer, the 6 mm carriage back, belt grabber and belt, the HD X motor
   cage with its endstop plate, and his spool arm. The earlier 9 mm backplate and belt are also hidden for the FBS revision.
 - The group that held his whole machine rigid is removed, so that parts can be moved.
-- The X pulley and idler are still his 6 mm ones.
+- The 6 mm X motor pulley remains as a reference. His original X idler housing,
+  roller assembly, axle and shims are hidden. The [14 mm housing](../parts/x-idler-9mm/)
+  uses his three M5×10 screws and slot nuts. The native `X idler | hardware trial only`
+  group shows the measured 12.8 mm bearing width with assumed Ø17 mm flanges,
+  two 0.5 mm shims, M5×30 axle and 1 mm head washer. See [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77).
 
 ## What in it is a guess
 
@@ -88,10 +93,11 @@ groove-mount collar for the Dragon (hidden).
 ## Print files
 
 Use the individual [part folders](../parts/) for build orientation and print history.
-The 22 outputs include samples and earlier driver fan accessories. Sixteen correspond
-to installed custom parts. The assembly check compares those 16 in their installed
-positions after accounting for print orientation. The comparison covers closed meshes,
-volume and dimensions. It cannot establish clearance or physical fit.
+Sixteen of the 22 rebuilt STLs correspond to installed parts. The other outputs include
+samples and earlier driver fan accessories. The assembly check compares the 16 installed
+exports and the original idler 3MF for closed meshes, volume and dimensions.
+Run `python3 tools/checks/x_drive.py cad/kevin-printer.sc` separately to check fit.
+It currently exits 1 for [three motor cage collisions](../tools/checks/results/2026-12-29-x-drive.txt).
 
 ## The file
 
@@ -103,9 +109,10 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-29-camera-cover-assembly.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-29-x-drive-assembly.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
-twelve links in SolidCraft and compares fresh exports with the STLs. For the camera bracket and cover, both PSU arms and both rear PSU parts,
+twelve links in SolidCraft and compares fresh exports with the print files.
+For the X motor cage and idler, camera bracket and cover, both PSU arms and both rear PSU parts,
 it rotates the installed bodies into print orientation and checks every vertex and triangle
 centre against the other surface in both directions. This check uses scipy and rtree.
 Other parts still require individual surface checks and [full-model review](../AGENTS.md).
