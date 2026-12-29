@@ -900,7 +900,8 @@ Listed together because an audit should find them easily.
 
 The [case print history](../parts/README.md#case-print-history) records both bottoms and both lids,
 including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
-the 50 mm pair started on Stuart, the front cap started on Gru and the scrapped rear shell.
+the earlier pair started on Stuart, both Ø5.5 mm arm prints confirmed on 2026-12-29,
+the front cap started on Gru and the scrapped rear shell.
 The revised flat-seat shell has its own entry.
 
 **Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera

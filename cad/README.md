@@ -14,7 +14,8 @@ a ten-link Y chain, the FBS backplate for the 9 mm X belt and the OV5640 riser m
 There is no relay. The buck mount is deferred. The heat sink trial is separate.
 
 The UHP-350 sits 50 mm from the 3060. Four M5 screws clamp the arms to the frame with
-6 mm grip. Future arm prints have Ø5.5 mm bores. Keep the 50 mm pair with Ø6.4 mm bores. The removable caps and the supply use separate M3 screws and thin square nuts.
+6 mm grip. The owner confirmed both Ø5.5 mm arm prints on 2026-12-29. The removable caps
+and the supply use separate M3 screws and thin square nuts.
 The rear shell has a closed return. The removable IEC face meets the shell along the full perimeter
 on matching relieved edges. Two locating lips sit in closed grooves behind the seam. See [PSU assembly](../parts/psu-mount/) for the hardware and print orientations.
 The named views `UHP | IEC on Kevin`, `UHP | Removable IEC panel` and `UHP | IEC face and screws`

@@ -69,12 +69,14 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
+**2026-12-29.** The owner confirmed successful prints of both 50 mm arms with Ø5.5 mm
+M5 clearance. The frame screws, square nuts and cap joints still need a physical fit check.
+
 **2026-12-28.** The owner abandoned the recessed-seat rear shell on Gru (P1S)
 and scrapped the part. Its ledge started 3.6 mm above the bed. The owner cancelled the
 next revision with a raised bezel. The [current pair](psu-mount/#short-rear-housing)
 has a 71 mm shell and a 4 mm removable face with two 2 mm locating lips. The owner confirmed the two grooves on the shell now printing. The separate face is unprinted.
 The old screw positions are incompatible.
-Keep the 50 mm arms started on Stuart (A1 mini). The Ø5.5 mm bores are for future prints.
 The [revised cap joint](psu-mount/#cap-fastening-hold) uses M3×16 screws and side-fed
 square nuts at both ends. The earlier printed arms have smooth pilots. The revisions
 keep the [M5 frame mounting locations](../docs/frame-geometry.md#y-belt-beside-the-psu).
@@ -95,8 +97,8 @@ Keep each printed revision in the table when the geometry changes.
 | Superseded short rear cap, open skirt | Unprinted | `dd75e3dd25cfe2d924641727d88e5df757a4cc53dbda1142e3f233a5153d7d86` |
 | Superseded plain rear cap with closed return and recessed removable panel | Unprinted | `bb11eea02b1155747a120bf23b9bac4087f3352482cba72dd99a5822c04541e0` |
 | Failed recessed-seat rear cap on Gru (P1S) | Abandoned, scrapped | `2a0142b8ada3dc9468fb599683aa867c4672cd45f83ec1b869572f5ba9ec45d5` |
-| Front arm, 50 mm, Ø5.5 mm M5 clearance | Unprinted | `0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b` |
-| Rear arm, 50 mm, Ø5.5 mm M5 clearance | Unprinted | `dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace` |
+| Front arm, 50 mm, Ø5.5 mm M5 clearance | Printed | `0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b` |
+| Rear arm, 50 mm, Ø5.5 mm M5 clearance | Printed | `dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace` |
 | Recessed F front cap, standard CAD export | No print reported | `884e3446b458fecd34ec6a4829e14a2b2ff0afbe4a24ba6b1651d41f73c3c0c9` |
 | Superseded 71.4 mm rear shell with proud bezel | Cancelled | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
 | Superseded 38 × 64 mm IEC bezel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |

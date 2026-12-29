@@ -142,7 +142,7 @@ the bracket at 11 positions. Wiring, the actual tool and the full removal route 
 `psu_mount.py` uses the [frame dimensions](../../docs/frame-geometry.md) as box envelopes and
 the supplied idler mesh. Its terminal tool paths use the UHP-350 assembly screw positions.
 For #26 the owner confirmed M5 arm screws and belt clearance. Check the four shanks,
-Ø6.4 mm bores, 6 mm bearing thickness and tool paths. Compare the upper pads with
+Ø5.5 mm bores, 6 mm bearing thickness and tool paths. Compare the upper pads with
 the X−36 outer face of the printed pair at and above Z50. The owner's belt height
 combined with the CAD X span is a screening envelope. The check reports distances
 from plastic and excludes the unmodeled screw heads. No installed gap is inferred.

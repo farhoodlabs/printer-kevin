@@ -11,8 +11,8 @@ unsupported ledge failed. The owner cancelled the next revision with a raised be
 The [71 mm shell](kevin-psu-rear-cap.stl) and [4 mm full face](kevin-psu-iec-panel.stl)
 form a matched pair. The previous diagonal fasteners will not line up.
 
-Keep the 50 mm side-entry arms started on Stuart. Only their M5 through bores have changed
-for future prints. The original smooth-pilot arms lack the cap joints.
+On 2026-12-29 the owner confirmed successful prints of both 50 mm side-entry arms
+with Ø5.5 mm M5 clearance. Fit remains open. The original smooth-pilot arms lack the cap joints.
 The [print history](../README.md#psu-print-history) distinguishes all three versions.
 
 ## Cap fastening hold
@@ -91,7 +91,7 @@ Both brackets have a 4 × 4 diagonal between the lower and middle ribs on the en
 A 1.75 mm bevel trims the upper frame seat. The lower seat has an Ø11.2 mm
 counterbore. The grip under each M5 head stays at 6 mm despite the wider frame pad.
 The `FrameBore` parameter controls all four Ø5.5 mm M5 clearance holes. The earlier 50 mm
-pair has Ø6.4 mm holes at the same centres. The tool holes remain Ø7 mm. No reprint is planned.
+pair has Ø6.4 mm holes at the same centres. The tool holes remain Ø7 mm.
 The middle rib has 3 mm root fillets. The 15 mm lane from X −67.2 to −52.2 stays open above Z 33
 for the bed accelerometer and its wire. The idler's 5 mm top bevel, lower bevel rising 10 over 13,
 and tapered cheeks carry across to the cap. The screw-side relief is 3 mm deep to preserve the

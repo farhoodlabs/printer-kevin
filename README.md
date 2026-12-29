@@ -21,9 +21,9 @@ The live Klipper and Moonraker configuration is in
 V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor/printers) under
 `parts/kevin/v-minion/`.
 
-Build notes and part revisions through 2026-12-28. The owner has printed [both cases](parts/README.md#case-print-history)
-and [both earlier PSU arms](parts/README.md#psu-print-history). Keep the 50 mm pair started on Stuart.
-Future builds use Ø5.5 mm M5 clearance. Gru's 75 mm rear cap failed at the unsupported panel seat.
+Build notes and part revisions through 2026-12-29. The owner has printed [both cases](parts/README.md#case-print-history)
+and [both current 50 mm PSU arms](parts/README.md#psu-print-history) with Ø5.5 mm M5 clearance.
+Hardware fit remains open. Gru's 75 mm rear cap failed at the unsupported panel seat.
 The next print was cancelled because the inlet bezel projected from the rear face.
 The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.
 The keyed rear shell is printing. The IEC face is unprinted. Review every finished part [on the full printer](cad/kevin-printer.sc)

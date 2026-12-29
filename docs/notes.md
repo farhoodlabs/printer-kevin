@@ -12,6 +12,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 [farhoodliquor/printer-configs](https://git.farh.net/farhoodliquor/printer-configs). File names such as
 `printer-kevin.cfg` are in that repository; `parts/kevin/...` paths are in `printers`.
 
+## 2026-12-29
+
+- The owner confirmed successful prints of both [50 mm PSU arms](../parts/README.md#psu-print-history)
+  with Ø5.5 mm frame bores. Hardware fit and assembly remain unverified.
+
 ## 2026-12-28
 
 - **[SolidCraft](../cad/).** The repo and personal printer assemblies now share the M3 Pi
@@ -30,8 +35,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   71 mm shell printing and identified both locating grooves. The 4 mm face remains unprinted.
   Completion, bridge quality and assembly fit remain open.
   Every print recommendation now requires showing the owner the finished part on Kevin and
-  checking the print mesh against the installed part. The front cap is unchanged. Keep the existing
-  50 mm arms from Stuart. Both M5 pairs change from Ø6.4 to Ø5.5 mm for future builds.
+  checking the print mesh against the installed part. The front cap is unchanged.
+  The frame bores on both 50 mm arms changed from Ø6.4 to Ø5.5 mm.
   The two recessed Farhood Labs marks are standard. See [P23 and P24](decisions.md#power-supply-mount).
 
 - **Camera.** The owner retired the C920. The [OV5640 riser mount](../parts/riser-camera-mount/)
