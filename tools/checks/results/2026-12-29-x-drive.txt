@@ -2,15 +2,15 @@ Kevin 9 mm X drive and PSU arm review, 2026-12-29
 PRINT HOLD. No job sent. Static clearances in mm and overlap in mm³.
 
 SolidCraft CLI 0.73.0, cad/kevin-printer.sc
-SHA-256 2e255bed653474f58b146875949140c7db884f1a2224dc635372183521dec803
+SHA-256 3b1db2fb0c2cf85711909632bbd4c853b66481ac6772a831e0e795f5457bf235
 See 2026-12-29-x-drive-assembly.txt for print hashes and sampled surface errors.
 13 links current, 17 installed meshes compared, 22 STLs rebuilt identical.
 The original single-body 3MF is compared directly. The motor STL comes from the linked SolidCraft design.
 
 python3 tools/checks/x_drive.py cad/kevin-printer.sc
   SolidCraft checked 13 links
-Idler trial, assumed Ø17 flanges. Rolling contact and thread fit excluded.
-  housing / roller gap 0.4969 mm (search limit 5 mm)
+Idler trial, measured Ø17.8 flanges. Rolling contact and thread fit excluded.
+  housing / roller gap 0.0969 mm (search limit 5 mm)
   housing / rear-shim gap 0.1000 mm (search limit 5 mm)
   housing / front-shim gap 0.1000 mm (search limit 5 mm)
   housing / washer gap 0.0000 mm (search limit 5 mm)
@@ -22,7 +22,8 @@ Idler trial, assumed Ø17 flanges. Rolling contact and thread fit excluded.
   housing / rail gap 0.0000 mm (search limit 5 mm)
   housing / belt gap 2.3669 mm (search limit 5 mm)
   axle / beam gap 0.6002 mm (search limit 5 mm)
-  housing / insertion gap 0.4969 mm (search limit 5 mm)
+  housing / insertion gap 0.0969 mm (search limit 5 mm)
+  HOLD: Ø17.8 envelope touches with 0.10 mm offset toward the closed end.
   Nut thickness 5.000 mm, tip beyond nut 0.100 mm
   Axial travel to beam core 1.049 mm (search limit 5 mm)
 Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.
@@ -68,7 +69,11 @@ Idler #77
 Original 3MF, 48.9 × 30 × 25 in print pose. Wall Y -86.7259 to -72.7259.
 Measured bearing width 12.8 + 2 × 0.5 shim = 13.8, 0.2 total before clamping.
 Belt centre Y -79.8259 and roller centre Y -79.7259. Trial shims Ø6.5 × Ø5.1.
-Ø17 × 12.8 full cylinder clears on insertion, Ø18 shares 0.104 mm³ seated.
+Owner measured Ø17.8 flanges. A Ø17.8 × 12.8 cylinder clears the original 3MF
+by 0.0969 seated and sliding in. A 0.10 shift toward the closed end causes contact.
+The Ø5.3 bores permit up to 0.15 nominal radial offset around a Ø5 axle before
+accounting for the slot nut. These are sensitivity checks, not a prediction of
+the actual axle position. Wider radial relief proposed in #77, print mesh unchanged.
 The trial Ø12 roller approximates rolling contact. The belt's chord faces
 reach R5.971. Check tooth form, flange clearance, inner race seating, free
 rotation, tension and tracking with the actual wheel and shims.

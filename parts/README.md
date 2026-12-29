@@ -135,7 +135,7 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `riser-camera-mount/kevin-ov5640-cover.stl` | Check the face-down mark, first-layer detail and bridge anchors. | Verify the cover closes over the actual OV5640 and pivots freely. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Linked original cage with two ZX chain attachments. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) Beam and rail locate the block. Check pulley reach and clearance. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Rear face down. Check slot roofs and original bridges. | [Revised mount](x-motor-cage-9mm/) uses two M3×16 and thin square nuts before fitting the motor. |
-| **HOLD** | `x-idler-9mm/14mm_idler_9mm_v1.3mf` | Original [14 mm pocket](x-idler-9mm/), 9 mm belt. Check flat face and axle bore roofs. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Check roller OD, shims, axle reach, free spin and tracking. |
+| **HOLD** | `x-idler-9mm/14mm_idler_9mm_v1.3mf` | Original [14 mm pocket](x-idler-9mm/), 9 mm belt. Check flat face and axle bore roofs. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Ø17.8 mm flanges can rub at 0.10 mm offset. Check shims, axle reach, free spin and tracking. |
 | **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
 
 ## References, personal copies and CAD

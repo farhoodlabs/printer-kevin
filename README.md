@@ -196,7 +196,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
 | [Z riser camera mount and cover](parts/riser-camera-mount/) | Black OV5640 bracket, rear cable entry and a single recessed Farhood Labs F below the lens | **HOLD — DO NOT PRINT** |
 | [X motor cage](parts/x-motor-cage-9mm/) | 9 mm belt and ZX chain base. Block seated on the beam, 1.65 mm belt clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
-| [X idler](parts/x-idler-9mm/) | 14 mm housing, 12.8 mm bearing and two 0.5 mm shims. Trial hardware [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **HOLD — DO NOT PRINT** |
+| [X idler](parts/x-idler-9mm/) | Measured Ø17.8 mm flanges have only 0.097 mm radial clearance in the original 14 mm housing. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **HOLD — DO NOT PRINT** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **HOLD — DO NOT PRINT** |
 | [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |

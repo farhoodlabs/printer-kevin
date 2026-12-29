@@ -74,6 +74,29 @@ def check_axle(parts):
     print(f"  Axial travel to beam core {a:.3f} mm (search limit 5 mm)")
 
 
+def check_flanges(parts):
+    """Check both rims and the measured cylinder independently of the CAD chord setting."""
+    bounds = np.array(parts["roller"].bounding_box()).reshape(2, 3)
+    centre = bounds.mean(0)
+    vertices = np.asarray(parts["roller"].to_mesh().vert_properties)[:, :3]
+    radius = np.linalg.norm((vertices - centre)[:, [0, 2]], axis=1)
+    for y in bounds[:, 1]:
+        rim = radius[np.abs(vertices[:, 1] - y) < .001]
+        if abs(rim.max() - 8.9) > .004:
+            design.fault("Idler flange differs from the measured Ø17.8 mm")
+    if abs(bounds[1, 1] - bounds[0, 1] - 12.8) > .004:
+        design.fault("Trial roller envelope differs from the 12.8 mm bearing width")
+    # The convex envelope covers both flanges as well as the middle. The
+    # 1024-sided gauge has <0.00005 mm chord error at the measured radius.
+    gauge = md.Manifold.cylinder(12.8, 8.9, 8.9, 1024, center=True)
+    gauge = gauge.rotate([-90, 0, 0]).translate(centre)
+    parts["insertion"] = md.Manifold.batch_hull([gauge, gauge.translate([36, 0, 0])])
+    check(parts, "housing", "insertion")
+    # A sensitivity test, not a claim about where the slot nut locates the axle.
+    if not (parts["housing"] ^ gauge.translate([-.1, 0, 0])).is_empty():
+        print("  HOLD: Ø17.8 envelope touches with 0.10 mm offset toward the closed end.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("assembly", type=Path)
@@ -89,16 +112,14 @@ def main():
         design.export_bodies(args.assembly.resolve(), Path(tmp), names)
         parts = {name: solid(Path(tmp) / f"{name}.stl") for name in names}
     if "housing" in parts:
-        print("Idler trial, assumed Ø17 flanges. Rolling contact and thread fit excluded.")
+        print("Idler trial, measured Ø17.8 flanges. Rolling contact and thread fit excluded.")
         for a, b in combinations(IDLER, 2):
             check(parts, a, b)
         for a in IDLER:
             for b in GANTRY:
                 if (a, b) != ("roller", "belt"):
                     check(parts, a, b)
-        wheel = parts["roller"]
-        parts["insertion"] = md.Manifold.batch_hull([wheel, wheel.translate([36, 0, 0])])
-        check(parts, "housing", "insertion")
+        check_flanges(parts)
         check_axle(parts)
     if "cage" in parts:
         print("Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.")

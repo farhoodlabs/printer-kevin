@@ -80,7 +80,7 @@ groove-mount collar for the Dragon (hidden).
 - The 6 mm X motor pulley remains as a reference. His original X idler housing,
   roller assembly, axle and shims are hidden. The [14 mm housing](../parts/x-idler-9mm/)
   uses his three M5×10 screws and slot nuts. The native `X idler | hardware trial only`
-  group shows the measured 12.8 mm bearing width with assumed Ø17 mm flanges,
+  group shows the measured 12.8 mm bearing width and Ø17.8 mm flanges,
   two 0.5 mm shims, M5×30 axle and 1 mm head washer. See [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77).
 
 ## What in it is a guess

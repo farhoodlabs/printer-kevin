@@ -16,10 +16,20 @@ Combining 1 mm and 0.5 mm would overfill this pocket by 0.3 mm.
 
 The original [Dan Cernogorsky housing](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod)
 is unchanged, under [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0). The 3MF is the print source.
-The trial hardware in [Kevin](../../cad/kevin-printer.sc) uses assumed Ø17 mm flanges,
-a Ø12 mm roller with 10.4 mm between flanges and Ø6.5 × Ø5.1 mm shims. The flange
-envelope clears the pocket by 0.50 mm during insertion at Ø17 mm. Ø18 mm interferes.
-Check the actual flange diameter, width across the flanges, shim diameters and inner-race contact.
+The owner measured **Ø17.8 mm across the flanges**. The original 18 mm opening
+leaves just 0.10 mm per side. The faceted inner curve reduces the minimum to
+0.097 mm, both seated and along the insertion path. A 0.10 mm offset toward the
+closed end produces contact. The Ø5.3 mm bores allow that offset around a nominal
+Ø5 mm axle. The nut position, print accuracy and flange runout affect actual clearance.
+
+The proposed change in [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77)
+opens the throat to 18.8 mm and the curved seat to R9.4 for 0.50 mm nominal radial
+clearance. Keep the 14 mm axial spacing, axle centre, shims and mounting faces.
+This proposal is unbuilt. The 3MF and installed housing are still original.
+
+The [trial hardware](../../cad/kevin-printer.sc) uses the measured OD.
+The Ø12 mm roller, 10.4 mm between flanges, 12.8 mm overall envelope and
+Ø6.5 × Ø5.1 mm shim diameters remain assumptions. Check inner-race contact.
 
 The two Ø5.3 mm bores take a trial M5×30 socket head with a **separate 1 mm
 flat washer under the head**. The original M5×25 only reaches 1.1 mm into the

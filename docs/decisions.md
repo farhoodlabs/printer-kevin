@@ -895,7 +895,8 @@ superseded. Evidence for P1 to P8:
   Two thin square nuts and two 0.5 mm seats support the unchanged chain base.
 - [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) The owner measured 12.8 mm across the bearing.
   Trial the [14 mm pocket](../parts/x-idler-9mm/) with equal 0.5 mm shims and a longer
-  axle. The Ø17 mm flanges are assumed. The original 6 mm pulley remains at the motor.
+  axle. The measured Ø17.8 mm flange leaves 0.097 mm minimum radial clearance.
+  Keep the original housing on hold. The original 6 mm pulley remains at the motor.
 - [Installed clearance and slicer evidence](../tools/checks/results/2026-12-29-x-drive.txt)
   and [print file comparisons](../tools/checks/results/2026-12-29-x-drive-assembly.txt).
 

@@ -16,7 +16,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 - **9 mm X drive on hold.** The owner measured 12.8 mm across the bearing.
   The [14 mm housing](../parts/x-idler-9mm/) leaves 0.2 mm total with two 0.5 mm shims.
-  Confirm flange size, shim contact and the M5×30 trial with a 1 mm head washer.
+  The measured Ø17.8 mm flange clears by just 0.097 mm radially. Discuss an
+  18.8 mm opening. Confirm shim contact and the M5×30 trial with a 1 mm head washer.
   The [motor block](../parts/x-motor-cage-9mm/) was 3 mm forward. The correction seats
   it on the beam, brings the motor back with it and keeps the chain screws fixed.
   The belt clears by 1.65 mm. [Installed checks and Bambu Studio review](../tools/checks/results/2026-12-29-x-drive.txt)
