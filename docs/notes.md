@@ -14,7 +14,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-29
 
-- **2026-12-29 · In progress on Gru (P1S).** The owner started the X motor block and idler together. Exact plate files, completion and hardware fit are unconfirmed.
+- **2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
   The owner measured 12.8 mm across the bearing.
   The [14 mm housing](../parts/x-idler-9mm/) leaves 0.2 mm total with two 0.5 mm shims.
   The revised 18.8 mm opening clears the measured Ø17.8 mm flange by 0.496 mm in CAD. Confirm shim contact and the M5×30 trial with a 1 mm head washer.

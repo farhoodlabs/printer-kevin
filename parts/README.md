@@ -1,6 +1,6 @@
 # Print register
 
-**2026-12-29 · In progress on Gru (P1S).** The owner started the X motor block and idler together. Exact plate files, completion and hardware fit are unconfirmed.
+**2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
 
 [**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
 
@@ -22,6 +22,36 @@ The notes below identify what to investigate first. **Every row also needs the f
 Before recommending **any** print, show the owner the finished part on the full
 [Kevin assembly](../cad/kevin-printer.sc), verify its actual print surfaces against that
 installed body and review the slice. Repeat after every change. [Review procedure](../AGENTS.md)
+
+## Build status
+
+Updated 2026-12-29. A completed print records the part on hand. Hardware fit is tracked separately.
+The next bench check is the two X ends. The next design to review is the FBS backplate.
+
+| Part | Print | Next check |
+|---|---|---|
+| [X motor block](x-motor-cage-9mm/) | Printed on Gru | Load two thin M3 square nuts before the motor, check the chain base and 9 mm pulley. |
+| [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
+| [FBS 9 mm backplate](eva-fbs-9mm/) | No print reported | Review the 13.6 mm pocket bridge and cantilever in Bambu Studio. Check grabber travel. |
+| FBS left and right panels | No print reported | Check clips and assembly sequence around the chain and blowers. |
+| 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
+| [Camera bracket](riser-camera-mount/) | Printed | Fit both pivots on the bench. |
+| Camera cover and tray | Printing on Stuart | Check board, lens, inserts, wire exit and spool clearance. |
+| Spool holder angle | Proposal only | Confirm actual sightlines at both Y limits before changing the holder. |
+| [Front bottom](front-case/) | Printed | Check Pi M3 seats and installation past the Y idler. |
+| Front lid | Printed | Check fan, screen and lift past the corner bolts. |
+| [Screen bezel and back plate](screen-mount/) | Bezel printed, plate unprinted | Check screw access, cable bend and lid removal. |
+| [Rear bottom](rear-case/) | Printed | Fit the SKR 2 and four 2510s. Check nut pickup. |
+| Rear lid | Original printed and kept | Bevel revision unprinted. Check fan and lift with the base populated. |
+| [Front and rear PSU arms](psu-mount/) | Both printed, bore revision uncertain | Check the load-bearing holes against the Ø5.5 mm M5 exports before any reprint. |
+| Front PSU cap | Printed | Check the two M3 joints and removal. |
+| Rear PSU shell | Printed | Check lead space and attachment to the arm. |
+| IEC face | Printed, fits shell | Check inlet retention and insert engagement. |
+| [Y chain and mounts](y-chain/) | Reference assembly | Check actual link count, rear reach and cable bend. Lid access tradeoff accepted. |
+| Front buck converter mount | Deferred | Select converter and location. |
+| SKR fan clip and duct | Previously printed | Earlier cooling options. The new base carries four fans. |
+| Rear split-post sample | Printed, nut fits | Confirm access in the printed base. |
+| 2510 pocket, SKR post and PSU nut samples | No print reported | Check the full parts already on hand first. |
 
 ## Cases and display
 

@@ -32,6 +32,7 @@ The next print was cancelled because the inlet bezel projected from the rear fac
 The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.
 The recessed front cap, keyed rear shell and removable IEC face are printed.
 The owner confirmed the IEC face fits the shell.
+Both [9 mm X ends](parts/README.md#build-status) printed successfully on Gru. The first check is the motor-side nut fit and free rotation of the shimmed idler.
 Review every finished part [on the full printer](cad/kevin-printer.sc)
 against its actual print mesh before recommending a print.
 

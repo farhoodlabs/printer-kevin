@@ -1,6 +1,6 @@
 Kevin 9 mm X drive and PSU arm review, 2026-12-29
-Idler A1 mini project reviewed for first fit only. Owner started both X ends on Gru.
-Gru plate files and results unconfirmed. Static clearances in mm and overlap in mm³.
+Idler A1 mini project reviewed for first fit only. Owner confirmed both X ends printed well on Gru.
+Exact Gru files and physical fit unconfirmed. Static clearances in mm and overlap in mm³.
 
 SolidCraft CLI 0.73.0, cad/kevin-printer.sc
 SHA-256 279ec60739716c4014f4bcedae188bcd498b63c7d002a06c83426e5690c209c6
