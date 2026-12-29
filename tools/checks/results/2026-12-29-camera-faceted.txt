@@ -1,0 +1,30 @@
+OV5640, 2026-12-29. Bracket printed. Owner reports housing printing on Stuart.
+The rounded cover review is superseded. No physical housing fit reported.
+
+Kevin assembly SHA-256 a5ffde0730f0d9a24e2dce636e5dc0e380bee46d02929a7ee5b5aeb02d75ee57
+See 2026-12-29-camera-faceted-assembly.txt for installed comparisons, hashes
+and motion checks. The cover is a new native SolidCraft solid. The tray is
+the unmodified panzer-body-x1 mesh from Kevin with its flat back down.
+Tray STL SHA-256 d5cbe19940ea88731d0e434cfc5aece0832fcf0622a3d0f7fcd6f9e296eec17a
+Both plate meshes checked including all internal triangles. No bracket change.
+
+The 1.5 mm front bevel matches the bracket. Tapered ends and pivot cheeks
+keep the 82.5 mm height and M3 axis. The 0.4 mm recessed F moved 2.5 mm
+toward the lens, clear of the cable pocket. The 19.6 mm shoulders reduce
+minimum modeled spool clearance from 4.27 to 2.38 mm. The 0–25° sweep is
+sampled every degree. Confirm actual spool runout and wire clearance.
+Tray and cover have about 0.093 mm minimum modeled separation. Check the
+fit before tightening. The lens, PCB, cable, inserts and slot nuts are absent.
+Seat both pivots on the bench before mounting to the riser with the spool off.
+
+Bambu Studio 02.09.02.65, Stuart A1 mini, 0.4 nozzle, textured PEI, black
+Generic PETG, 0.20 Standard, Arachne, zero elephant foot compensation, four
+walls, 30% gyroid, no brim or supports. Reloaded project, 69 layers, 43m26s,
+12.73 g. No plate warning. The 45° octagonal lead into the Ø10.75 bore
+eliminates the unsupported ring seen on the discarded flat recess at Z0.8.
+At Z0.6 the longest bridge across the mark is 9.04 mm. Including earlier
+extrusion on that layer, all starts on bridge segments longer than 0.8 mm
+touch the estimated footprint and the largest end offset is 0.155 mm.
+The long internal tray passes at Z3 run over gyroid. Counting bead overlap
+on the previous layer leaves gaps up to 2.45 mm on those passes.
+Check logo detail, sag, pivot fit and lens alignment on the actual print.

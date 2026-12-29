@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **Print hold except for the [X idler first-fit project](../parts/x-idler-9mm/).** Treat every design and variant as suspect.
+> **Print hold except for the [two first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -594,11 +594,11 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
 **K11. Black camera and single recessed mark** (2026-12-29)
 
 - The owner wants the camera to blend into the riser. The bracket changes color only.
-  The owner plans to print it in black. Completion is unconfirmed.
+  The owner confirmed the black bracket is printed.
 - The modified [OV5640 cover](../parts/riser-camera-mount/) retains Biny's tray
   interface and lens opening. One 10.5 mm Farhood Labs F sits 0.4 mm below the
   lens face, upright with the cable down. The assembly links the same cover used
-  for export. The cover is unprinted and remains on hold for detail and fit checks.
+  for export. The faceted revision replaces the round shell with tapered ends, a 1.5 mm perimeter bevel and a 45° lens seat. The cover and tray are printing on Stuart.
 
 ## Power supply mount
 

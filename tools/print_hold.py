@@ -7,12 +7,20 @@ import sys
 from zipfile import ZipFile
 
 PARTS = Path(__file__).resolve().parents[1] / 'parts'
-# Only this reviewed Bambu plate can be used for a first fit. Any change needs review.
-FIT_PROJECT = 'x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf'
-FIT_INPUTS = {
-    FIT_PROJECT: 'f55b26d2946b4b4cdfb889dbf12448e01a5c1d70b66d89aa517fb67e928cb424',
-    FIT_PROJECT.replace('-A1-mini.3mf', '.stl'): 'c58ee016ce4639bd6c27054247d9c39c575d05baa56a5c48943294a72823bd99',
-    FIT_PROJECT.replace('-A1-mini.3mf', '.sc'): '068d93c6bf8b844c2156c94b757c9cfc8df5b7627275b2dbddb97c9fdab48de2',
+# A changed plate or source needs a fresh review before a fit print.
+IDLER = 'x-idler-9mm/kevin-x-idler-9mm-18p8'
+CAMERA = 'riser-camera-mount/kevin-ov5640'
+FIT_PROJECTS = {
+    IDLER + '-A1-mini.3mf': {
+        IDLER + '-A1-mini.3mf': 'f55b26d2946b4b4cdfb889dbf12448e01a5c1d70b66d89aa517fb67e928cb424',
+        IDLER + '.stl': 'c58ee016ce4639bd6c27054247d9c39c575d05baa56a5c48943294a72823bd99',
+        IDLER + '.sc': '068d93c6bf8b844c2156c94b757c9cfc8df5b7627275b2dbddb97c9fdab48de2',
+    },
+    CAMERA + '-faceted-A1-mini.3mf': {
+        CAMERA + '-faceted-A1-mini.3mf': '0116a3c316a83b9c39799f307b122efda87952b1e64441d9caeb0c8554260aea',
+        CAMERA + '-cover.stl': '683b65140ce3ea1b7f514835f8595acc83a97675692d11ae0a9c61542e1a38e0',
+        CAMERA + '-cover.sc': 'e8d5d7dd7cce7153951d58920b05efa7f8c7b711a04d8a557b6faf3f6756e42c',
+    },
 }
 # Preserve the original headers on source meshes. Their holds are in the register.
 REFERENCES = {'x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl',
@@ -45,15 +53,19 @@ def audit():
     models.update({p.relative_to(PARTS.parent).as_posix(): p
                    for p in (PARTS.parent / 'cad').rglob('*.sc')})
     errors = []
-    fit_errors = [name for name, digest in FIT_INPUTS.items()
-                  if name not in models or hashlib.sha256(models[name].read_bytes()).hexdigest() != digest]
-    for name in fit_errors:
-        errors.append(f'Idler fit review invalidated by missing or changed {name}')
+    reviewed = set()
+    for project, inputs in FIT_PROJECTS.items():
+        changed = [n for n, digest in inputs.items()
+                   if n not in models or hashlib.sha256(models[n].read_bytes()).hexdigest() != digest]
+        if changed:
+            errors.append(f'Fit review invalidated for {project} by {changed}')
+        else:
+            reviewed.add(project)
     for name, path in sorted(models.items()):
-        if name == FIT_PROJECT:
+        if name in FIT_PROJECTS:
             if not any('**FIT PRINT ONLY**' in line and f'`{name}`' in line for line in register.splitlines()):
                 errors.append(f'Missing fit print entry for {name}')
-            elif not fit_errors:
+            elif name in reviewed:
                 print(f'FIT PRINT ONLY  {name}')
             continue
         if not any('**HOLD**' in line and f'`{name}`' in line for line in register.splitlines()):
@@ -77,8 +89,9 @@ def audit():
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             detail = '  ' + history.get(digest, 'No print reported for this revision')
         print(f'HOLD  {name}{detail}')
+    fit_folders = {(PARTS / name).parent for name in FIT_PROJECTS}
     for path in sorted(PARTS.glob('*/README.md')):
-        notice = 'PRINT HOLD — ALL OTHER FILES' if path.parent == (PARTS / FIT_PROJECT).parent else 'PRINT HOLD — ALL PARTS'
+        notice = 'PRINT HOLD — ALL OTHER FILES' if path.parent in fit_folders else 'PRINT HOLD — ALL PARTS'
         if notice not in path.read_text():
             errors.append(f'Missing hold in {path}')
     print(f'{len(models)} local files checked. Zero production releases. Status check only.')

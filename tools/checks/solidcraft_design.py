@@ -283,21 +283,35 @@ def surface_error(installed, printed, part):
     return worst
 
 
-def check_idler_plate(path, mesh):
-    """Check the saved single-part Bambu plate including its print transforms."""
+def check_plate(project, meshes):
+    """Verify each single-body object in a reviewed Bambu project, in print pose."""
     import xml.etree.ElementTree as ET
+
+    print(f'    {project.name} SHA-256 {hashlib.sha256(project.read_bytes()).hexdigest()}')
+    with zipfile.ZipFile(project) as archive:
+        root = ET.fromstring(archive.read('3D/3dmodel.model'))
+        settings = ET.fromstring(archive.read('Metadata/model_settings.config'))
+        names = {o.get('id'): o.find("metadata[@key='name']").get('value')
+                 for o in settings.findall('object')}
+        items = root.findall('./{*}build/{*}item')
+        if (root.get('unit', 'millimeter') != 'millimeter'
+                or sorted(names[item.get('objectid')] for item in items) != sorted(meshes)):
+            raise ValueError(f'Unexpected units or object list in {project.name}')
+        for item in items:
+            oid = item.get('objectid')
+            name = names[oid]
+            component, = root.findall(f"./{{*}}resources/{{*}}object[@id='{oid}']/{{*}}components/{{*}}component")
+            source = next(v for k, v in component.items() if k.endswith('}path'))
+            model = ET.fromstring(archive.read(source.lstrip('/')))
+            if item.get('printable', '1') != '1':
+                raise ValueError(f'{name} excluded from plate')
+            check_plate_mesh(name, meshes[name], model, component, item)
+
+
+def check_plate_mesh(name, mesh, model, component, item):
     import numpy as np
     from scipy.spatial import cKDTree
 
-    project = path.with_name(path.stem + '-A1-mini.3mf')
-    with zipfile.ZipFile(project) as archive:
-        root = ET.fromstring(archive.read('3D/3dmodel.model'))
-        component, = root.findall('.//{*}component')
-        item, = root.findall('./{*}build/{*}item')
-        source = next(value for key, value in component.items() if key.endswith('}path'))
-        model = ET.fromstring(archive.read(source.lstrip('/')))
-    if root.get('unit', 'millimeter') != 'millimeter' or item.get('printable', '1') != '1':
-        raise ValueError('Expected a printable idler in millimetres')
     vertices = np.array([[float(v.get(k)) for k in 'xyz'] for v in model.findall('.//{*}vertex')])
     faces = [[int(f.get(k)) for k in ('v1', 'v2', 'v3')] for f in model.findall('.//{*}triangle')]
     for node in (component, item):
@@ -308,15 +322,14 @@ def check_idler_plate(path, mesh):
     actual, expected = vertices[faces], mesh.triangles
     _, index = cKDTree(expected.mean(axis=1)).query(actual.mean(axis=1))
     if actual.shape != expected.shape or len(np.unique(index)) != len(expected):
-        fault('Idler plate faces differ from the STL')
+        fault(f'{name} plate faces differ from the print mesh')
         return
     # A cyclic permutation preserves winding. Reversed faces must fail.
     error = np.minimum.reduce([np.linalg.norm(np.roll(actual, i, axis=1) - expected[index],
                                               axis=2).max(axis=1) for i in range(3)]).max()
-    print(f'    {project.name} SHA-256 {hashlib.sha256(project.read_bytes()).hexdigest()}')
-    print(f'    Bambu plate, {len(actual)} triangles, maximum corner difference {error:.8f} mm')
+    print(f'    {name}, {len(actual)} triangles, maximum corner difference {error:.8f} mm')
     if not np.isfinite(error) or error > .0001:
-        fault('Idler plate geometry or orientation changed')
+        fault(f'{name} plate geometry or orientation changed')
 
 
 def compare_exports(folder):
@@ -352,7 +365,12 @@ def compare_exports(folder):
                       'psu-bracket-front', 'psu-bracket-rear', 'x-idler-14mm-9mm', 'x-motor-cage-9mm'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
             if part == 'x-idler-14mm-9mm':
-                check_idler_plate(path, b)
+                check_plate(path.with_name(path.stem + '-A1-mini.3mf'), {path.name: b})
+            elif part == 'panzer-cover-x1':
+                from riser_camera_mount import tray_in_print_pose
+                tray = tray_in_print_pose(trimesh.load(folder / 'panzer-body-x1.stl'))
+                check_plate(path.with_name('kevin-ov5640-faceted-A1-mini.3mf'),
+                            {path.name: b, 'panzer-body-x1.stl': tray})
             error = surface_error(a, b, part)
             print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')
             if not np.isfinite(error) or error > .004:

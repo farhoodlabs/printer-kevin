@@ -3,7 +3,10 @@
 **2026-12-29 · In progress on Gru (P1S).** The owner started the X motor block and idler together. Exact plate files, completion and hardware fit are unconfirmed.
 
 [**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
-This single reviewed Bambu project is the only exception to the print hold.
+
+**2026-12-29 · Camera bracket printed.** [Faceted housing and tray](riser-camera-mount/kevin-ov5640-faceted-A1-mini.3mf) printing on Stuart. [Fit and assembly](riser-camera-mount/).
+
+Only these two Bambu projects have been reviewed for first fit.
 
 > [!CAUTION]
 > **All other files on hold.** Treat every design as suspect. Every part requires extensive
@@ -134,10 +137,11 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, both 2.3 mm bridges, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
+| **FIT PRINT ONLY** | `riser-camera-mount/kevin-ov5640-faceted-A1-mini.3mf` | In progress on Stuart. Black PETG, lens down, tray back down. | Check lens, board, cable, inserts and spool clearance. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.sc` | [Linked camera mount](riser-camera-mount/) with a 6.2 mm rear cable entry and four recessed screws. | Check real cable bends, housing and T-nuts. Install pivots on the bench with the spool removed. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | [P1S slice and mesh review](../tools/checks/results/2026-12-29-camera-revision.txt). Check the cable channel and pivot roofs. | Verify 83 mm lug spacing, screw engagement, tool access and clearance to the actual spool. |
 | **HOLD** | `riser-camera-mount/kevin-ov5640-cover.sc` | [Linked black cover](riser-camera-mount/) with a 0.4 mm blind recess under the lens. | Verify lens alignment, tray engagement and wire exit. |
-| **HOLD** | `riser-camera-mount/kevin-ov5640-cover.stl` | Check the face-down mark, first-layer detail and bridge anchors. | Verify the cover closes over the actual OV5640 and pivots freely. |
+| **HOLD** | `riser-camera-mount/kevin-ov5640-cover.stl` | Faceted shell verification export. Use the two-part project above. | Verify the cover closes over the actual OV5640 and pivots freely. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Linked original cage with two ZX chain attachments. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) Beam and rail locate the block. Check pulley reach and clearance. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Rear face down. Check slot roofs and original bridges. | [Revised mount](x-motor-cage-9mm/) uses two M3×16 and thin square nuts before fitting the motor. |
 | **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |

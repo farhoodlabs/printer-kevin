@@ -1,7 +1,7 @@
 # Running notes
 
 > [!CAUTION]
-> **Print hold except for the [X idler first-fit project](../parts/x-idler-9mm/).** Treat every design and variant as suspect.
+> **Print hold except for the [two first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -27,10 +27,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - The [revised OV5640 mount](../parts/riser-camera-mount/) is a linked SolidCraft part.
   The two M6 heads now sit inside the height of the camera. Both pivots have recessed
   M3 screws. The cable enters from behind before the mount goes on the rail.
-  The owner chose black for the mount. Its print mesh is unchanged and completion
-  is unconfirmed. The linked cover replaces both inverted marks with one upright
-  Farhood Labs F below the lens. [Slice and fit checks](../tools/checks/results/2026-12-29-camera-cover.txt)
-  remain open for the unprinted cover.
+  The owner confirmed the bracket is printed. The faceted housing is printing on Stuart. The linked cover replaces both inverted marks with one upright
+  Farhood Labs F below the lens. [Slice and fit checks](../tools/checks/results/2026-12-29-camera-faceted.txt). Physical fit is pending.
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
   Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
 - The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.

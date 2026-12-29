@@ -1,7 +1,7 @@
 # kevin in SolidCraft
 
 > [!CAUTION]
-> **Print hold except for the [X idler first-fit project](../parts/x-idler-9mm/).** The December 29 assembly shows the current
+> **Print hold except for the [two first-fit plates](../parts/README.md).** The December 29 assembly shows the current
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
@@ -60,7 +60,7 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `kevin x-belt-9mm` | Squirrelbrain's 6 mm X belt widened to 9 mm | from his model | CC BY-NC-SA 4.0 | 1 |
 | `Phaetus Dragon HF` | The hotend | Phaetus, [Printables 850269](https://www.printables.com/model/850269) | Public domain | `[0,-1,0,69.83, -1,0,0,-36.42, 0,0,-1,261.25]` |
 | `AMZ Stealthburner (for its Orbiter 2)` | Only its Orbiter 2 mock-up is in the tree; the stored file is the whole toolhead | djos_1475, [Printables 345237](https://www.printables.com/model/345237) | GPL-3.0 | `[-1,0,0,69.23, 0,-1,0,-44.74, 0,0,1,190]` |
-| `panzer-cover-x1` | Linked OV5640 cover with a blind 0.4 mm recess | [SolidCraft cover](../parts/riser-camera-mount/kevin-ov5640-cover.sc) adapted from Biny's housing | Original housing public domain, Farhood Labs mark | 17° toward bed, aligned to tray |
+| `panzer-cover-x1` | Faceted OV5640 cover with a 45° lens bevel and recessed F | [SolidCraft cover](../parts/riser-camera-mount/kevin-ov5640-cover.sc) adapted from Biny's housing | Original housing public domain, Farhood Labs mark | 17° toward bed, aligned to tray |
 | `panzer-body-x1` | Original OV5640 tray | Biny, [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain | on the mount's axis, X 112.967863, Y 9.024093 |
 | `dj-spool-holder-front-mount` | The spool holder | DJ_Designs, [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA | `[-1,0,0,-0.5, 0,-1,0,-41.2, 0,0,1,25]` |
 | `filament-guide-belted-z-v2` | The filament guide on the belted Z's top | Marcin Miszewski, [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC | `[1,0,0,83.89, 0,-1,0,41.94, 0,0,-1,361.5]` |
@@ -95,7 +95,7 @@ groove-mount collar for the Dragon (hidden).
 Use the individual [part folders](../parts/) for build orientation and print history.
 Seventeen of the 23 rebuilt STLs correspond to installed parts. The other outputs include
 samples and earlier driver fan accessories. The assembly check compares the 17 installed
-exports for closed meshes, volume and dimensions. The idler plate is also checked triangle by triangle.
+exports for closed meshes, volume and dimensions. The idler and camera plates are checked triangle by triangle.
 Run `python3 tools/checks/x_drive.py cad/kevin-printer.sc` separately to check fit.
 The [revised block](../tools/checks/results/2026-12-29-x-drive.txt) clears the 9 mm belt by 1.65 mm.
 Select `9 mm X | Chain attachment` or `9 mm X | Flange clearance` in Named Views to inspect the joints.

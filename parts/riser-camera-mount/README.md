@@ -1,10 +1,12 @@
 # OV5640 camera mount on the Z riser
 
-> [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** The owner selected black for the bracket.
-> Completion is unconfirmed. The revised cover is unprinted.
-> [Check the physical assembly](https://git.farh.net/farhoodlabs/printer-kevin/issues/54)
-> before release. [All holds](../README.md)
+**Bracket printed. Housing printing on Stuart, 2026-12-29.**
+
+**FIT PRINT ONLY** · [Bambu Studio project with the new cover and the matching rear tray](kevin-ov5640-faceted-A1-mini.3mf).
+Black PETG, A1 mini, 0.4 mm nozzle, textured PEI, 0.20 mm Standard, Arachne, zero elephant foot compensation,
+four walls, 30% gyroid, supports and brim off. Estimate 43m26s and 12.73 g.
+
+> **PRINT HOLD — ALL OTHER FILES.** [Physical fit still open](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
 [![Camera on Kevin with the spool removed](on-kevin.png)](../../cad/kevin-printer.sc)
 
@@ -17,10 +19,11 @@ The bracket is 95.4 mm tall, 27.3 mm shorter than the original strip.
 
 ![Mount, recessed screws and housing on the assembled riser](installed.png)
 
-The [cover](lens.png) carries one [Farhood Labs F](https://git.farh.net/farhoodlabs/logos/src/branch/main/alternates/f-side/farhood-labs-f-mark-mono.svg)
-below the lens. It reads upright with the cable at the bottom. The 10.5 mm mark
-is recessed 0.4 mm into the black lens face. The original tray, opening and
-pivot positions are unchanged. The assembly omits the camera board and lens.
+The [cover](lens.png) has the same 1.5 mm bevel as the bracket, tapered ends and
+19.6 mm wide shoulders. A 45° octagonal bevel leads into the Ø10.75 mm lens hole.
+The lens centre, pivots and original rear tray stay in place. One [Farhood Labs F](https://git.farh.net/farhoodlabs/logos/src/branch/main/alternates/f-side/farhood-labs-f-mark-mono.svg)
+sits below the lens. It reads upright with the cable at the bottom. The 10.5 mm mark
+is recessed 0.4 mm into the black lens face. The mark clears the cable pocket by 1.1 mm. The assembly omits the camera board and lens.
 
 ## Design and hardware
 
@@ -29,7 +32,7 @@ pivot positions are unchanged. The assembly omits the camera board and lens.
 | **HOLD** [`kevin-riser-camera-mount.sc`](kevin-riser-camera-mount.sc) | Native SolidCraft source linked into [Kevin](../../cad/kevin-printer.sc) |
 | **HOLD** [`kevin-riser-camera-mount.stl`](kevin-riser-camera-mount.stl) | Exported bracket, 95.4 × 34.8 × 16.6 mm, riser face down |
 | **HOLD** [`kevin-ov5640-cover.sc`](kevin-ov5640-cover.sc) | Linked SolidCraft cover with the lens face marked as the print face |
-| **HOLD** [`kevin-ov5640-cover.stl`](kevin-ov5640-cover.stl) | Cover, 82.5 × 15.8 × 13.86 mm, lens face down |
+| **HOLD** [`kevin-ov5640-cover.stl`](kevin-ov5640-cover.stl) | Cover, 82.5 × 19.6 × 13.85 mm, lens face down |
 | [`build.py`](build.py) | Exports both linked parts in their print orientations |
 
 The bracket and cover use a single black filament. The camera turns about a vertical axis
@@ -63,20 +66,19 @@ T-nuts are absent.
 
 ## Verification
 
-The [assembly check](../../tools/checks/results/2026-12-29-camera-cover-assembly.txt) uses
+The [assembly check](../../tools/checks/results/2026-12-29-camera-faceted-assembly.txt) uses
 the installed housing, holder, screws and both print meshes. The modeled
-minimum gap to the spool is 4.27 mm over a 0–25° sweep in 1° steps. This assumes a
+minimum gap to the spool is 2.38 mm over a 0–25° sweep in 1° steps. This assumes a
 flat flange starting 21.2 mm forward in the assembly. Spool runout, cable clearance,
 insert grip, optical framing and the real moving envelope need hands-on checks.
 
-The [cover review](../../tools/checks/results/2026-12-29-camera-cover.txt) compares
-first-layer detail and bridge support in Bambu Studio. The [bracket review](../../tools/checks/results/2026-12-29-camera-revision.txt) records
+The [housing review](../../tools/checks/results/2026-12-29-camera-faceted.txt) covers the two-part slice. The [bracket review](../../tools/checks/results/2026-12-29-camera-revision.txt) records
 the print hash, bridge spans and unverified features. The [earlier review](../../tools/checks/results/2026-12-29-camera-fit.txt)
 applies only to the superseded strip with the closed cable window.
 
 ## Sources
 
-The camera tray and the source for the modified cover come from Biny's
+The rear tray and interface dimensions come from Biny's
 [OV5640 housing](https://www.printables.com/model/763681-webcam-mount-for-v-minion),
 after Slidr's PanzerObserver. The [spool holder](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted)
 is DJ_Designs' front mount. The original Kevin bracket and the revised bracket

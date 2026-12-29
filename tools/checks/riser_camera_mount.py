@@ -21,24 +21,45 @@ def cover_in_print_pose(mesh):
     c, s = np.cos(np.radians(17)), np.sin(np.radians(17))
     origin = RAIL_OFFSET + PIVOT + [-9.75*c, -9.75*s, 153.35]
     axes = np.array([[0, 0, -1], [-s, c, 0], [c, s, 0]])
-    mesh.vertices = (mesh.vertices - origin) @ axes.T + [41.25, 7.9, 0]
+    mesh.vertices = (mesh.vertices - origin) @ axes.T + [41.25, 9.8, 0]
+    return mesh
+
+
+def tray_in_print_pose(mesh):
+    """Return the unchanged embedded tray with the flat back on the bed."""
+    c, s = np.cos(np.radians(17)), np.sin(np.radians(17))
+    axes = np.array([[0, 0, -1], [s, -c, 0], [-c, -s, 0]])
+    mesh.vertices = mesh.vertices @ axes.T
+    mesh.apply_translation(-mesh.bounds[0])
+    if (not mesh.is_volume or mesh.body_count != 1
+            or not np.allclose(mesh.extents, [78.5, 13.2, 10.0], atol=.001)):
+        raise ValueError('Unexpected OV5640 tray size or topology')
     return mesh
 
 
 def check_cover(mesh):
     """Verify the blind mark and the orientation of the asymmetric artwork."""
-    if not np.allclose(mesh.bounds, [[0, 0, 0], [82.5, 15.8, 13.86447]], atol=.001):
+    if not np.allclose(mesh.bounds, [[0, 0, 0], [82.5, 19.6, 13.85]], atol=.001):
         raise ValueError('Unexpected cover size or position')
     floor = np.all(np.abs(mesh.triangles[:, :, 2] - .4) < .0001, axis=1)
     area = mesh.area_faces[floor].sum()
     points = mesh.triangles[floor].reshape(-1, 3)
     if (abs(area - 75.97644) > .002 or
-            not np.allclose(points.min(0), [57.5, 2.65, .4], atol=.001) or
-            not np.allclose(points.max(0), [68., 13.15, .4], atol=.001)):
+            not np.allclose(points.min(0), [55, 4.55, .4], atol=.001) or
+            not np.allclose(points.max(0), [65.5, 15.05, .4], atol=.001)):
         raise ValueError('Unexpected Farhood Labs mark size, location or depth')
+    # The bevel must narrow continuously into the lens bore without a flat roof.
+    for z, width in ((.1, 14.1), (.8, 12.7), (1.4, 11.5), (2.4, 10.75)):
+        section = mesh.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1])
+        holes = [v[:, :2] for v in section.discrete if v[:, 0].min() > 34 and v[:, 0].max() < 51]
+        if len(holes) != 1 or not np.allclose(np.ptp(holes[0], axis=0), width, atol=.012):
+            raise ValueError(f'Unexpected lens bevel at Z{z}')
+        if not np.allclose((holes[0].max(0) + holes[0].min(0)) / 2, [42.65, 9.8], atol=.01):
+            raise ValueError('Lens centre moved')
+    print('  Octagonal seat tapers into the 10.75 mm lens bore.')
     # Top plane and two asymmetric corners of the >_ knockout in SVG coordinates.
     for u, v in [(72.1, 15), (41.5, 112.8), (146.5, 178)]:
-        expected = [62.75 + (v-120)*.05, 7.9 - (u-120)*.05, .4]
+        expected = [60.25 + (v-120)*.05, 9.8 - (u-120)*.05, .4]
         if np.linalg.norm(points - expected, axis=1).min() > .001:
             raise ValueError('Cover mark missing or inverted')
     print('  One upright 10.5 mm Farhood Labs mark below lens, 0.4 mm recessed.')
@@ -81,6 +102,9 @@ def check_installed(folder):
     print('\n5. OV5640 mount and screw access, spool removed')
     check_cover(cover_in_print_pose(trimesh.load(folder / 'panzer-cover-x1.stl')))
     clear('Cover against tray', cover, tray)
+    for bolt in (bottom, top):
+        clear('Pivot screw against tray', bolt, tray)
+        clear('Pivot screw against cover', bolt, cover)
     rail = box([115, -30, 0], [175, 0, 345])
     limits = [106.2, 0, 105.65, 141, 16.6, 201.05]
     if not np.allclose(bracket.bounding_box(), limits, atol=.002, rtol=0):
