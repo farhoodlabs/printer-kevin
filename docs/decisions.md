@@ -617,6 +617,25 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   includes the screws and nuts. Confirm the actual board, plug, wire and optical field
   when the camera arrives. Keep the spool-off installation order.
 
+**K13. Keep the nozzle in view on the first layer** (2026-12-29, sightline study only)
+
+- Save the [TinyCastleCreations handle](https://www.printables.com/model/1405265-ratrig-v-minion-handle)
+  for a later fit to Squirrelbrain’s belted Z cap. Keep the existing cap. The linked
+  model also supplies a replacement top for a lead screw. No handle has been fitted.
+- The proposed high camera at frame XYZ (80, 35, 330) frames the bed but the
+  Dragon blocks the extrusion point. The existing low side position also loses
+  that point behind the duct or hotend. Neither is recommended for nozzle monitoring.
+- A candidate front view puts the lens at (−14.5, 210, 143.2) mm, centered across
+  the sheet, 52.6 mm beyond its forward limit and 45 mm above it. Aim straight
+  back and 10.6° down. The [full plate sweep](../tools/checks/travel.py) needs
+  about 110° horizontal and 60° vertical under an equidistant projection. Check
+  the camera's actual field, crop and focus when it arrives.
+- In the assembly at `32ed98d`, cast rays to the sheet 0.2 mm below the Dragon
+  tip at Y −29.93 mm, moving the head from X −104.5 to 75.5 mm in 1 mm steps.
+  The high and side views each cleared 0/181 rays. The front view cleared 181/181
+  against the Dragon, EVA duct, front, side panels, backplate and blower. A print
+  can hide the tip as it grows. The front mount and its clearances are untested.
+
 ## Power supply mount
 
 **Current trial, 2026-12-28, print hold.** See [parts and assembly](../parts/psu-mount/).
