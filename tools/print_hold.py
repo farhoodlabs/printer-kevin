@@ -10,7 +10,14 @@ PARTS = Path(__file__).resolve().parents[1] / 'parts'
 # A changed plate or source needs a fresh review before a fit print.
 IDLER = 'x-idler-9mm/kevin-x-idler-9mm-18p8'
 CAMERA = 'riser-camera-mount/kevin-ov5640'
+ARMS = 'psu-mount/kevin-psu-arms-M5-A1-mini.3mf'
 FIT_PROJECTS = {
+    ARMS: {
+        ARMS: '8be0292b437d79a0397fde1187571fa73a1fd5ca51960c36ed4f786c625d9b7e',
+        'psu-mount/kevin-psu-bracket-front-M5.stl': '0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b',
+        'psu-mount/kevin-psu-bracket-rear-M5.stl': 'dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace',
+        'psu-mount/kevin-uhp350-reinforced.sc': '9d23fa9c9e715aa357416ea89fb7a3253802a1d3a74082c3d7fa9c6c26768b50',
+    },
     IDLER + '-A1-mini.3mf': {
         IDLER + '-A1-mini.3mf': 'f55b26d2946b4b4cdfb889dbf12448e01a5c1d70b66d89aa517fb67e928cb424',
         IDLER + '.stl': 'c58ee016ce4639bd6c27054247d9c39c575d05baa56a5c48943294a72823bd99',

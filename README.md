@@ -1,7 +1,7 @@
 # kevin
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [three first-fit plates](parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](parts/README.md)
@@ -184,7 +184,7 @@ running log it draws on.
 
 ## Parts in this repository
 
-**Two first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
+**Three first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
 The owner reported that both M3 screws and nuts failed to fit the [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
 The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut insertion](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) is a separate issue.
 
@@ -199,7 +199,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [X motor cage](parts/x-motor-cage-9mm/) | 9 mm belt and ZX chain base. Block seated on the beam, 1.65 mm belt clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
 | [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
-| [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **HOLD — DO NOT PRINT** |
+| [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **FIT PRINT ONLY** · [M5 arms on Stuart](parts/psu-mount/kevin-psu-arms-M5-A1-mini.3mf). All other files held. |
 | [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and 12 moving links. [Travel and service checks](tools/checks/results/2026-12-29-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |
 | [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
 

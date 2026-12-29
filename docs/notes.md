@@ -1,7 +1,7 @@
 # Running notes
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [three first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)

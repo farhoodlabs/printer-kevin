@@ -378,6 +378,10 @@ def compare_exports(folder):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
             if part == 'x-idler-14mm-9mm':
                 check_plate(path.with_name(path.stem + '-A1-mini.3mf'), {path.name: b})
+            elif part == 'psu-bracket-front':
+                rear = Path(REPO) / PRINT_FILES['psu-bracket-rear']
+                check_plate(path.with_name('kevin-psu-arms-M5-A1-mini.3mf'),
+                            {path.name: b, rear.name: trimesh.load(rear)})
             elif part == 'panzer-cover-x1':
                 from riser_camera_mount import tray_in_print_pose
                 tray = tray_in_print_pose(trimesh.load(folder / 'panzer-body-x1.stl'))

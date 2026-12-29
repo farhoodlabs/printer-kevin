@@ -1,0 +1,38 @@
+Kevin UHP-350, 50 mm arms. Fit print only. No geometry change.
+Source assembly d06dcca, fresh SolidCraft export of both installed arms.
+The A1 mini project was opened and sliced locally in Bambu Studio 02.09.02.65.
+The two unrotated objects match their STLs after undoing the XY plate offsets.
+
+    kevin-psu-arms-M5-A1-mini.3mf SHA-256 8be0292b437d79a0397fde1187571fa73a1fd5ca51960c36ed4f786c625d9b7e
+    kevin-psu-bracket-front-M5.stl, 40234 triangles, maximum corner difference 0.00000009 mm
+    kevin-psu-bracket-rear-M5.stl, 38438 triangles, maximum corner difference 0.00000102 mm
+psu-bracket-front 0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b
+    Installed frame bores at 3 depths each, Ø5.497–5.499 mm
+    Print STL frame bores at 3 depths each, Ø5.497–5.499 mm
+surface bound 0.003759994449855996
+psu-bracket-rear dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace
+    Installed frame bores at 3 depths each, Ø5.497–5.499 mm
+    Print STL frame bores at 3 depths each, Ø5.497–5.499 mm
+surface bound 0.003901223214904522
+
+Generic PETG, black, textured PEI, 0.4 mm nozzle, 0.20 mm layers, 4 walls,
+30% gyroid, no brim or supports. 180 layers, 51.77 g, 2h23m34s. No plate warning.
+One connected first layer per arm, about 1201 mm² each. Front right, rear left.
+At three depths in each pad the mid-height opening in the buffered toolpaths
+is 5.495 to 5.499 mm. The adjoining two layers measure 5.482 to 5.484 mm.
+These are calculated extrusion footprints. Actual shrink and sag are unknown.
+
+Longest gap over the preceding layer on bridge moves longer than 0.8 mm was
+4.008 mm at Z3.2. Including earlier paths on the same layer the largest start
+offset was 0.087 mm. One 0.808 mm move at the diagonal changes direction
+0.593 mm outside the existing footprint before continuing back across it.
+Inspect this short turn on the front brace. The bridge moves at Z16.2
+and Z20.2 span up to 2.956 mm with both ends on the preceding layer.
+
+All four 6 mm frame seats accept a centered 8.5 mm head with 1.5 mm radial
+land. Trial M5x12 shank, head, optional 10 x 5.3 x 1 mm washer and 4 mm key
+envelopes clear the arms, including open-end loading before mounting the PSU.
+The 7 mm holes admit the key. The 11.2 mm lower recess houses the head.
+Actual screw heads, T-nuts and washer stack not supplied. Confirm engagement.
+Load flange nuts before the supply and cap nuts before the caps. Check nut
+retention, lead clearance, load and heat on the actual machine. Issue #27 open.

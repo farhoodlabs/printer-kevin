@@ -1,7 +1,7 @@
 # kevin in SolidCraft
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](../parts/README.md).** The December 29 assembly shows the current
+> **Print hold except for the [three first-fit plates](../parts/README.md).** The December 29 assembly shows the current
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.

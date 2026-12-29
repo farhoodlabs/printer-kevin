@@ -10,7 +10,7 @@ This set was designed for Squirrelbrain's front-fixed FBS 1.1 toolhead and Kevin
 `x-belt-grabber-9mm`. Keep `duct 1.0`, the twin 5015 housing, brace, chain mount and spacer.
 **All EVA toolhead parts use ABS.** Pair the revised backplate with the revised right cover.
 The left cover is unchanged. Remove the previous backplate and right cover from any saved
-slicer plate before importing these revisions. All three are unprinted.
+slicer plate before importing these revisions. The owner reported the ABS job in progress on December 29. The exact cover selection and print outcome are unconfirmed.
 
 ![Duct face, belt face and covers](preview.png)
 

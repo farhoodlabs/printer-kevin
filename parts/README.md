@@ -6,7 +6,9 @@
 
 **2026-12-29 · Camera bracket printed.** [Faceted housing and tray](riser-camera-mount/kevin-ov5640-faceted-A1-mini.3mf) printed successfully on Stuart. Waiting for the OV5640 to check [fit and assembly](riser-camera-mount/).
 
-Only these two Bambu projects have been reviewed for first fit.
+[**M5 PSU arms on Stuart**](psu-mount/kevin-psu-arms-M5-A1-mini.3mf) · Black PETG, both arms on one plate. [Bore and slice checks](psu-mount/#m5-arm-fit-print).
+
+Only these three Bambu projects have been reviewed for first fit.
 
 > [!CAUTION]
 > **All other files on hold.** Treat every design as suspect. Every part requires extensive
@@ -32,8 +34,8 @@ The next bench check is the two X ends. The revised FBS backplate and right cove
 |---|---|---|
 | [X motor block](x-motor-cage-9mm/) | Printed on Gru | Load two thin M3 square nuts before the motor, check the chain base and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
-| [FBS 9 mm backplate](eva-fbs-9mm/) | Unprinted · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | [Layer 61 now bridges straight across](eva-fbs-9mm/landing.png) on Gru with ABS. Check bridge sag and slider travel. |
-| FBS left and right panels | No print reported | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
+| [FBS 9 mm backplate](eva-fbs-9mm/) | Printing in ABS · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | [Layer 61 now bridges straight across](eva-fbs-9mm/landing.png) on Gru with ABS. Check bridge sag and slider travel. |
+| FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
 | [Camera bracket](riser-camera-mount/) | Printed | Fit both pivots on the bench. |
 | Camera cover and tray | Both printed on Stuart | Waiting for the OV5640. Check board, lens, inserts, wire exit and spool clearance. |
@@ -43,7 +45,7 @@ The next bench check is the two X ends. The revised FBS backplate and right cove
 | [Screen bezel and back plate](screen-mount/) | Bezel printed, plate unprinted | Check screw access, cable bend and lid removal. |
 | [Rear bottom](rear-case/) | Printed | Fit the SKR 2 and four 2510s. Check nut pickup. |
 | Rear lid | Original printed and kept | Bevel revision unprinted. Check fan and lift with the base populated. |
-| [Front and rear PSU arms](psu-mount/) | Both printed, bore revision uncertain | Check the load-bearing holes against the Ø5.5 mm M5 exports before any reprint. |
+| [Front and rear PSU arms](psu-mount/) | Earlier pair printed, bore revision uncertain | [M5 first-fit plate](psu-mount/kevin-psu-arms-M5-A1-mini.3mf). Compare the 6 mm inner pads before replacing the pair. |
 | Front PSU cap | Printed | Check the two M3 joints and removal. |
 | Rear PSU shell | Printed | Check lead space and attachment to the arm. |
 | IEC face | Printed, fits shell | Check inlet retention and insert engagement. |
@@ -161,6 +163,7 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 
 | Status | File | Printability concern | Assembly check still needed |
 |---|---|---|---|
+| **FIT PRINT ONLY** | `psu-mount/kevin-psu-arms-M5-A1-mini.3mf` | Stuart, black PETG, 0.20 mm, no supports. Both Ø5.5 mm arms verified. | Check actual head seating, T-nut engagement and square nut entry before loading. |
 | **HOLD** | `psu-mount/kevin-psu-bracket-front-M5.stl` | Check both 6 × 2.4 mm square nut slots, diagonal and rib roots. | Load DIN 562 nuts, start M3×8 screws and check cap clearance, tools, sensor cable and deflection under load. |
 | **HOLD** | `psu-mount/kevin-psu-bracket-rear-M5.stl` | Check both flat stops and flared entries at the rear end. | Check rear screw access, short cap, IEC clearance, creep and retention under load. |
 | **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |

@@ -1,7 +1,7 @@
 # UHP-350 power supply mount
 
 > [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> **PRINT HOLD — ALL OTHER FILES.** Only the M5 arm project below has a fit-print review.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../README.md)
@@ -15,7 +15,18 @@ unsupported ledge failed. The owner cancelled the next revision with a raised be
 The [71 mm shell](kevin-psu-rear-cap.stl) and [4 mm full face](kevin-psu-iec-panel.stl)
 form a matched pair. The previous diagonal fasteners will not line up.
 
-**Arm fit unresolved.** The owner reports M6-sized holes on the printed arms.
+## M5 arm fit print
+
+**[Stuart · both M5 arms in Bambu Studio](kevin-psu-arms-M5-A1-mini.3mf)** · A1 mini,
+black Generic PETG, 0.4 mm nozzle, 0.20 mm layers, four walls, 30% gyroid and no supports.
+2 h 24 min estimated, 51.77 g. Open the project with its saved orientation.
+[Plate and bore checks](../../tools/checks/results/2026-12-29-arms-stuart.txt).
+
+The project contains the existing Ø5.5 mm revision. If the frame pads on the old pair
+already measure 5.5 mm, printing the same shape again will not increase head support.
+If the old pads have the 6.4 mm holes, this is the replacement pair for a bench fit.
+
+**Earlier pair unidentified.** The owner reports M6-sized holes on the printed arms.
 The current STLs have Ø5.5 mm holes through the 6 mm frame pads. The earlier
 50 mm files have Ø6.4 mm holes there. Both versions have Ø7 mm access holes
 on the supply side and an Ø11.2 mm lower head recess on each arm.
