@@ -3,6 +3,16 @@
 Work directly on `master` in this checkout. Do not create or switch branches or create a second checkout.
 Make geometry changes in SolidCraft. Refresh the linked printer assembly, exports, checks and documentation together.
 
+## SolidCraft skills
+
+The seven project skills in [`.agents/skills/`](.agents/skills/) come from
+[Tangency Labs’ SolidCraft skills at 4600a93](https://github.com/tangency-labs/solidcraft/tree/4600a93f718c179f54d26b02d50c1ab47f8a4b3b/skills)
+under the [MIT license](.agents/LICENSE-MIT). Use modeling or editing together with
+checking for CAD work. Mechanisms, sheet metal, plugins and reporting cover their respective tasks.
+
+SolidCraft CLI 0.73.0 returns fewer point IDs for `sketch.slot.overall` than the
+upstream reference expects. Read the returned IDs before constraining a slot.
+
 ## Before recommending any print
 
 1. Show the owner each finished part installed in the full `cad/kevin-printer.sc` assembly from this checkout.
