@@ -26,13 +26,13 @@ installed body and review the slice. Repeat after every change. [Review procedur
 ## Build status
 
 Updated 2026-12-29. A completed print records the part on hand. Hardware fit is tracked separately.
-The next bench check is the two X ends. The next design to review is the FBS backplate.
+The next bench check is the two X ends. The FBS backplate needs a supported corner at the grabber opening.
 
 | Part | Print | Next check |
 |---|---|---|
 | [X motor block](x-motor-cage-9mm/) | Printed on Gru | Load two thin M3 square nuts before the motor, check the chain base and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
-| [FBS 9 mm backplate](eva-fbs-9mm/) | No print reported | Review the 13.6 mm pocket bridge and cantilever in Bambu Studio. Check grabber travel. |
+| [FBS 9 mm backplate](eva-fbs-9mm/) | Hold · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | Classic skips a 0.35 mm wall. [Layer 61 turns in midair](eva-fbs-9mm/pocket-layers.png). Check the right cover and slider travel after redesign. |
 | FBS left and right panels | No print reported | Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
 | [Camera bracket](riser-camera-mount/) | Printed | Fit both pivots on the bench. |

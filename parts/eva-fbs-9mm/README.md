@@ -21,11 +21,22 @@ This set was designed for Squirrelbrain's front-fixed FBS 1.1 toolhead and Kevin
 | **HOLD** [Right cable cover](kevin-fbs-9mm-panel-right.stl) | Outside of cover | 26.29 × 47.10 × 7.4 |
 
 The STLs are already oriented. The left cover is on the lower-X side in the machine.
-The covers sliced cleanly without supports. For the plate, OrcaSlicer warned about a
-cantilever with supports off. The grabber pocket has a 13.6 mm bridge and just 0.25 mm
-clearance on each broad face. With a 0.4 mm nozzle and 0.20 mm layers, **normal automatic
-supports, snug, 25° threshold, build plate only off, 0.20 mm top gap** cleared the warning.
-The supported trial is not a release. The no-support target remains unresolved. Check the grabber pocket, insert bores and actual slide travel.
+
+## Why the backplate is on hold
+
+**[Issue #78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78)** · Bambu Studio
+skips the 0.35 mm wall at the right end of the grabber pocket on layers 53–60
+with Classic walls and 0.20 mm layers. On layer 61 the nozzle crosses the opening
+and turns 90° in midair. It travels another 7.4 mm before reaching the side wall.
+The bridge infill comes later.
+
+![P1S toolpaths showing the missing landing and unsupported corner](pocket-layers.png)
+
+Both the P1S and A1 mini warn. Arachne restores a single line and still warns.
+All six principal bed faces warned on the P1S. Snug supports fill parts of the
+grabber and return passages, with only 0.25 mm of clearance per broad face for
+the slider. Support removal and free travel are unverified.
+[Bambu Studio checks and STL hash](../../tools/checks/results/2026-12-29-fbs-pocket.txt)
 
 ## Fit
 

@@ -1,0 +1,34 @@
+HOLD  parts/eva-fbs-9mm/kevin-fbs-9mm-backplate.stl  #78
+SHA-256 1910db0c4a4edd64ca4d6544fe90e3d3326d62e6c6767f765dfbb3c23e3610c2
+
+SolidCraft 0.73.0, cad/kevin-printer.sc at 6acd6e1, body kevin-fbs-backplate.
+Subtract (47.75080174, -73.62858896, 185.19731545) from installed XYZ in mm,
+then map (x,y,z) to (x,z,-y). All 25,530 triangles match including internal
+surfaces. Maximum corresponding vertex displacement below 0.000009 mm.
+
+Bambu Studio 02.09.02.65, 0.4 mm nozzle, Generic PETG, 0.20 mm Standard,
+two walls, 15% grid, no brim, automatic orientation off. Independent local
+slices. The owner's exact project settings are unknown.
+
+Flat carriage face down, supports off, P1S and A1 mini
+  Classic     floating cantilever, wall omitted on layers 53 through 60
+  Arachne     floating cantilever, one line retained through these layers
+Other principal faces down, Classic, P1S
+  Left, right, top, duct end and logo face all warn of floating cantilever.
+Flat carriage face, Classic, both machines, normal automatic snug supports,
+25 degree threshold, build plate only off, 0.20 mm top gap
+  Warning clears. P1S paths include supports in the grabber and belt return.
+  Removal and slider clearance unverified. No print recommended.
+
+Inspect the opening in STL coordinates, X 36.6 to 44, Y 49.5 to 49.85.
+Check for a wall across X 37 to 43.5 at Y 49.52 to 49.83, before the roof.
+On both Classic slices no perimeter crosses this strip on layers 53 to 60.
+On layer 61 (Z 12.2) the first inner perimeter goes from (43.398,36.100)
+to (43.398,49.248) to (35.998,49.248) before bridge infill. The unsupported
+turn is 6.81 mm from the nearest previous-layer extrusion footprint. A check
+for isolated starts alone misses the change of direction within this path.
+Offsets from STL XY to G-code XY are (106,92.75) on P1S and (68,56.75) on
+A1 mini for these slices. See parts/eva-fbs-9mm/pocket-layers.png.
+
+The warning itself names the object only. The toolpaths identify a concrete
+failure. Other features still need checking after the corner is corrected.
