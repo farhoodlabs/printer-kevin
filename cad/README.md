@@ -5,7 +5,7 @@
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
-SolidCraft links nine designs in [parts/](../parts/) and two simplified fan sets in
+SolidCraft links ten designs in [parts/](../parts/) and two simplified fan sets in
 [references/](references/). Edit the linked part, refresh its link in the assembly and
 rerun the [checks](#the-file) when it changes. The printer and supply STEP models are embedded.
 
@@ -19,7 +19,9 @@ There is no relay. The buck mount is deferred. The heat sink trial is separate.
 
 For the [camera joint](../parts/riser-camera-mount/), hide the 200 mm spool reference and
 select `OV5640 | Spool removed`. The other two views show the lens side and the whole printer.
-The screws are ISO 4762 references. The tray inserts, T-nuts and cable are absent.
+The bracket, tray and cover are black. The cover has one recessed Farhood Labs F
+below the lens. The screws are ISO 4762 references. The tray inserts, T-nuts,
+camera electronics and cable are absent.
 
 The UHP-350 sits 50 mm from the 3060. Four M5 screws clamp the arms to the frame with
 6 mm grip. The Ø5.5 mm frame bores are unconfirmed on the [physical pair](../parts/README.md#psu-print-history). The removable caps
@@ -57,7 +59,8 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `kevin x-belt-9mm` | Squirrelbrain's 6 mm X belt widened to 9 mm | from his model | CC BY-NC-SA 4.0 | 1 |
 | `Phaetus Dragon HF` | The hotend | Phaetus, [Printables 850269](https://www.printables.com/model/850269) | Public domain | `[0,-1,0,69.83, -1,0,0,-36.42, 0,0,-1,261.25]` |
 | `AMZ Stealthburner (for its Orbiter 2)` | Only its Orbiter 2 mock-up is in the tree; the stored file is the whole toolhead | djos_1475, [Printables 345237](https://www.printables.com/model/345237) | GPL-3.0 | `[-1,0,0,69.23, 0,-1,0,-44.74, 0,0,1,190]` |
-| `panzer-cover-x1`, `panzer-body-x1` | The OV5640 camera's housing, turned 17° to the bed | Biny, [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain | on the mount's axis, X 112.967863, Y 9.024093 |
+| `panzer-cover-x1` | Linked OV5640 cover with a blind 0.4 mm recess | [SolidCraft cover](../parts/riser-camera-mount/kevin-ov5640-cover.sc) adapted from Biny's housing | Original housing public domain, Farhood Labs mark | 17° toward bed, aligned to tray |
+| `panzer-body-x1` | Original OV5640 tray | Biny, [Printables 763681](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | Public domain | on the mount's axis, X 112.967863, Y 9.024093 |
 | `dj-spool-holder-front-mount` | The spool holder | DJ_Designs, [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA | `[-1,0,0,-0.5, 0,-1,0,-41.2, 0,0,1,25]` |
 | `filament-guide-belted-z-v2` | The filament guide on the belted Z's top | Marcin Miszewski, [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC | `[1,0,0,83.89, 0,-1,0,41.94, 0,0,-1,361.5]` |
 | `meanwell-uhp-350` | The UHP-350 power supply, 35 bodies | Mean Well, the 3D file on their UHP-350(R) product page (`UHP-350(201111).stp`) | Mean Well's | `[0,-1,0,-68.913, 0,0,-1,65.5, 1,0,0,-21.3188]` |
@@ -85,8 +88,8 @@ groove-mount collar for the Dragon (hidden).
 ## Print files
 
 Use the individual [part folders](../parts/) for build orientation and print history.
-The 21 outputs include samples and earlier driver fan accessories. Fifteen correspond
-to installed custom parts. The assembly check compares those 15 in their installed
+The 22 outputs include samples and earlier driver fan accessories. Sixteen correspond
+to installed custom parts. The assembly check compares those 16 in their installed
 positions after accounting for print orientation. The comparison covers closed meshes,
 volume and dimensions. It cannot establish clearance or physical fit.
 
@@ -100,9 +103,9 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-29-camera-assembly.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-29-camera-cover-assembly.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
-eleven links in SolidCraft and compares fresh exports with the STLs. For the camera bracket, both PSU arms and both rear PSU parts,
+twelve links in SolidCraft and compares fresh exports with the STLs. For the camera bracket and cover, both PSU arms and both rear PSU parts,
 it rotates the installed bodies into print orientation and checks every vertex and triangle
 centre against the other surface in both directions. This check uses scipy and rtree.
 Other parts still require individual surface checks and [full-model review](../AGENTS.md).

@@ -17,12 +17,13 @@ const bodies = [
   "iec-inlet-panel",
   "x-motor-cage-9mm",
   "riser-camera-mount",
+  "panzer-cover-x1",
   "kevin-fbs-backplate",
   "kevin-fbs-panel-left",
   "kevin-fbs-panel-right",
   // Assembly-only references for riser_camera_mount.py. The last four are
   // the rail and pivot screws, identified by their checked centres.
-  "panzer-cover-x1", "panzer-body-x1", "dj-spool-holder-front-mount",
+  "panzer-body-x1", "dj-spool-holder-front-mount",
   "Body1", "Body2", "Body3", "Body4",
 ];
 const done: any[] = [];

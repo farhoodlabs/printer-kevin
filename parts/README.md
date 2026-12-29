@@ -131,6 +131,8 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.sc` | [Linked camera mount](riser-camera-mount/) with a 6.2 mm rear cable entry and four recessed screws. | Check real cable bends, housing and T-nuts. Install pivots on the bench with the spool removed. |
 | **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | [P1S slice and mesh review](../tools/checks/results/2026-12-29-camera-revision.txt). Check the cable channel and pivot roofs. | Verify 83 mm lug spacing, screw engagement, tool access and clearance to the actual spool. |
+| **HOLD** | `riser-camera-mount/kevin-ov5640-cover.sc` | [Linked black cover](riser-camera-mount/) with a 0.4 mm blind recess under the lens. | Verify lens alignment, tray engagement and wire exit. |
+| **HOLD** | `riser-camera-mount/kevin-ov5640-cover.stl` | Check the face-down mark, first-layer detail and bridge anchors. | Verify the cover closes over the actual OV5640 and pivots freely. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Check bridges, pad, screw bores and nut slots. | Fit the chain base, verify fastener engagement and check belt tracking. |
 | **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
 

@@ -11,9 +11,37 @@ import trimesh
 from manifold3d import Manifold, Mesh
 
 RAIL_OFFSET = np.array([-.032136873, .02409274758, 0.])
-CAMERA_REFERENCES = ('panzer-cover-x1', 'panzer-body-x1', 'dj-spool-holder-front-mount',
+CAMERA_REFERENCES = ('panzer-body-x1', 'dj-spool-holder-front-mount',
                      'Body1', 'Body2', 'Body3', 'Body4')
 PIVOT = np.array([113., 9., 0.])
+
+
+def cover_in_print_pose(mesh):
+    """Undo the installed 17° pose. Local X runs down, Y left and Z into the lens."""
+    c, s = np.cos(np.radians(17)), np.sin(np.radians(17))
+    origin = RAIL_OFFSET + PIVOT + [-9.75*c, -9.75*s, 153.35]
+    axes = np.array([[0, 0, -1], [-s, c, 0], [c, s, 0]])
+    mesh.vertices = (mesh.vertices - origin) @ axes.T + [41.25, 7.9, 0]
+    return mesh
+
+
+def check_cover(mesh):
+    """Verify the blind mark and the orientation of the asymmetric artwork."""
+    if not np.allclose(mesh.bounds, [[0, 0, 0], [82.5, 15.8, 13.86447]], atol=.001):
+        raise ValueError('Unexpected cover size or position')
+    floor = np.all(np.abs(mesh.triangles[:, :, 2] - .4) < .0001, axis=1)
+    area = mesh.area_faces[floor].sum()
+    points = mesh.triangles[floor].reshape(-1, 3)
+    if (abs(area - 75.97644) > .002 or
+            not np.allclose(points.min(0), [57.5, 2.65, .4], atol=.001) or
+            not np.allclose(points.max(0), [68., 13.15, .4], atol=.001)):
+        raise ValueError('Unexpected Farhood Labs mark size, location or depth')
+    # Top plane and two asymmetric corners of the >_ knockout in SVG coordinates.
+    for u, v in [(72.1, 15), (41.5, 112.8), (146.5, 178)]:
+        expected = [62.75 + (v-120)*.05, 7.9 - (u-120)*.05, .4]
+        if np.linalg.norm(points - expected, axis=1).min() > .001:
+            raise ValueError('Cover mark missing or inverted')
+    print('  One upright 10.5 mm Farhood Labs mark below lens, 0.4 mm recessed.')
 
 
 def box(a, b):
@@ -47,9 +75,12 @@ def check_installed(folder):
         return solid
 
     bracket = load('riser-camera-mount')
-    cover, tray, holder, lower, upper, bottom, top = map(load, CAMERA_REFERENCES)
+    cover = load('panzer-cover-x1')
+    tray, holder, lower, upper, bottom, top = map(load, CAMERA_REFERENCES)
     lid, screen = load('front-shell'), load('screen-plate')
     print('\n5. OV5640 mount and screw access, spool removed')
+    check_cover(cover_in_print_pose(trimesh.load(folder / 'panzer-cover-x1.stl')))
+    clear('Cover against tray', cover, tray)
     rail = box([115, -30, 0], [175, 0, 345])
     limits = [106.2, 0, 105.65, 141, 16.6, 201.05]
     if not np.allclose(bracket.bounding_box(), limits, atol=.002, rtol=0):

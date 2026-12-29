@@ -62,7 +62,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, ten component links, 15 installed exports against the print files by dimensions and volume. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy and trimesh for fresh exports. Omit the flag for archive and path checks only. |
+| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, twelve component links, 16 installed exports, PSU arm bores and two-way surface checks on six parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build` | Short rear housing, closed return, removable inlet panel, snap lip and insert pilots | Both generated bodies |
@@ -287,7 +287,10 @@ assembly. The [carriage sweep](results/2026-12-28-carriage-sweep.txt) omits the 
 The [frame test](results/2026-12-28-case-on-frame.txt) **fails** on the front lid at two bolt heads
 and on the front base at the idler (#28, #67). It omits the external cable baffle.
 The [previous PSU check](results/2026-12-28-integrated-psu.txt) verified the cap screw head paths and seats.
-The [OV5640 mount](../../parts/riser-camera-mount/) uses a native linked design. The [assembly audit](results/2026-12-29-camera-assembly.txt) includes its checks. The earlier C920
+The [OV5640 bracket and cover](../../parts/riser-camera-mount/) use linked designs.
+The [assembly audit](results/2026-12-29-camera-cover-assembly.txt) checks the tray,
+mark orientation and print surfaces. The [Bambu Studio checks](results/2026-12-29-camera-cover.txt)
+compare the first layers of the recessed cover. The earlier C920
 results no longer apply.
 The [0.20 mm layer check](results/2026-12-28-layer-starts.txt) found no isolated starts.
 Retention and repeated service remain open in [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).

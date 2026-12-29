@@ -1,0 +1,59 @@
+Kevin OV5640 camera cover, 2026-12-29. PRINT HOLD. Unprinted.
+
+Source     parts/riser-camera-mount/kevin-ov5640-cover.sc
+Print STL  parts/riser-camera-mount/kevin-ov5640-cover.stl
+SHA-256    7401e3af2fac017ca778c0c3d9aade9b5bb9990448a92e679c822d2d0a628df7
+Installed  cad/kevin-printer.sc, panzer-cover-x1
+Artwork    farhoodlabs/logos, alternates/f-side/farhood-labs-f-mark-mono.svg
+SVG blob   86e324cd726e52e7129b360325909b0015927abb
+
+The bracket changed to black. Only appearances changed in its native CAD document.
+Bracket STL SHA-256 f6890499afc9630856978594f32600266a0f14ee252430de0e55a47aa96cc85c.
+Owner plans a black bracket print. Completion and physical fit unconfirmed.
+
+SolidCraft 0.73.0
+
+Converted Biny's original cover to a solid. Both 0.6 mm marks were filled
+flush. A single fully constrained sketch cuts the upright 10.5 mm F below
+the lens. The 0.4 mm blind recess has 75.9764 mm² of floor. MarkDepth rebuilt
+at 0.6 mm and back at 0.4 mm without errors. Lens face marked and used for
+export. The STL is one closed solid, 82.5 × 15.8 × 13.8645 mm.
+
+Compared original cover and revised print outside the artwork at vertices
+and triangle centres in both directions. Excluded only the first 0.61 mm
+of depth within local |Y| < 5.44 and X in (-34,-14) or (16,27) mm.
+27,476 original and 27,445 revised samples. Maximum distance below 0.000001 mm.
+Installed against print, all surfaces including the artwork, sampled maximum
+0.000010 mm. The rebuild reproduced all 22 files byte for byte.
+
+See 2026-12-29-camera-cover-assembly.txt for the full audit. The CAD interference
+check omitted seven mesh references. The independent mesh check covered the
+tray, spool holder, bracket, screws and envelopes from 0 to 25 degrees.
+No cover/tray overlap. Minimum bracket clearance 0.250 mm. Minimum modeled
+spool clearance 4.27 mm. The toolhead sweep uses an envelope. The electronic
+module, cable bend, optical field, inserts, T-nuts and real travel remain open.
+Fit pivots on the bench. Remove the spool for access to the rail screws.
+
+Bambu Studio 02.09.02.65, P1S 0.4 mm, Generic PETG, 0.20 mm layers,
+four walls, 30% gyroid, lens face down, no supports or brim. No job sent.
+
+Both slices have 69 layers and no slicer warning. Estimated prior-layer
+support from extrusion paths buffered by half their commanded line width.
+The bridge comparison counts segments longer than 0.8 mm. An endpoint
+outside the prior footprint can still overlap it by part of a line width.
+
+Classic walls, 0.15 mm elephant foot compensation, 5.24 g
+At Z0.6 mm the longest unsupported bridge segment was 10.50 mm. Eleven
+of 90 endpoints missed the prior footprint by over 0.005 mm, up to 1.158 mm.
+Four tiny first-layer islands near the side strokes were below 0.32 mm².
+
+Arachne walls, zero elephant foot compensation, 5.28 g
+At Z0.6 mm the longest unsupported bridge segment was 7.46 mm. Five of 90
+endpoints missed the prior footprint by over 0.005 mm, up to 0.172 mm.
+The tiny side islands disappeared. The two isolated prompt details are
+about 2.15 and 4.23 mm². All bridge and overhang segments at this layer
+touch prior extrusion when the new bead width is included. At Z2.8 mm the
+longest bridge gap was 1.57 mm and all 276 endpoints landed on prior paths.
+
+Two slicer settings changed together. First-layer retention, fine detail,
+bridge sag, actual lens and tray fit and cable routing need physical review.

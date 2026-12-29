@@ -44,6 +44,7 @@ PRINT_FILES = {
     "iec-inlet-panel": "parts/psu-mount/kevin-psu-iec-panel.stl",
     "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl",
     "riser-camera-mount": "parts/riser-camera-mount/kevin-riser-camera-mount.stl",
+    "panzer-cover-x1": "parts/riser-camera-mount/kevin-ov5640-cover.stl",
     "kevin-fbs-backplate": "parts/eva-fbs-9mm/kevin-fbs-9mm-backplate.stl",
     "kevin-fbs-panel-left": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-left.stl",
     "kevin-fbs-panel-right": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl",
@@ -54,6 +55,7 @@ LINKS = {
     "../parts/psu-mount/kevin-uhp350-reinforced.sc", "../parts/psu-mount/kevin-uhp350-cap.sc",
     "../parts/psu-mount/kevin-uhp350-rear.sc", "../parts/y-chain/kevin-y-chain.sc",
     "../parts/riser-camera-mount/kevin-riser-camera-mount.sc",
+    "../parts/riser-camera-mount/kevin-ov5640-cover.sc",
     "references/kevin-2510-references.sc", "references/kevin-4010-references.sc",
 }
 VOL_TOL = 2e-4        # 0.02 %: a drawn hole is round, the script's is a polygon
@@ -246,7 +248,7 @@ def surface_error(installed, printed, part):
         from riser_camera_mount import RAIL_OFFSET
         mounted.apply_translation(-RAIL_OFFSET - [106.2, 0, 105.65])
         mounted.vertices = mounted.vertices[:, [2, 0, 1]]
-    else:
+    elif part != 'panzer-cover-x1':  # Cover already transformed for the size check.
         signs = [1, 1, -1] if part == 'psu-bracket-rear' else [1, -1, 1]
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * signs
         mounted.apply_translation(-mounted.bounds[0])
@@ -285,6 +287,9 @@ def compare_exports(folder):
         # The other parts differ from their print poses by axis swaps or flips.
         if part == "screen-plate":
             a.apply_transform(trimesh.transformations.rotation_matrix(np.radians(-25), [1, 0, 0]))
+        elif part == 'panzer-cover-x1':
+            from riser_camera_mount import cover_in_print_pose
+            a = cover_in_print_pose(a)
         sa, sb = np.sort(a.extents), np.sort(b.extents)
         dv = (a.volume - b.volume) / b.volume
         ds = float(np.abs(sa - sb).max())
@@ -293,7 +298,7 @@ def compare_exports(folder):
               % (part, a.volume, b.volume, dv * 100, ds, a.is_watertight))
         if not ok:
             fault("%s does not match %s" % (part, rel))
-        elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount',
+        elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount', 'panzer-cover-x1',
                       'psu-bracket-front', 'psu-bracket-rear'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
             error = surface_error(a, b, part)

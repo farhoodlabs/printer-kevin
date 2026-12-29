@@ -587,9 +587,18 @@ are retired. Earlier arrangements below are historical. Verify spool and tool ac
   threading a plug through it. The actual bend and pinch clearance still need checking.
 - The adjustable tray and cover keep their 17° pose. The linked bracket, housing and
   four screws share the small translation to the actual 3060 face and slot centre.
-  Only the housing carries logos. Discussion of their orientation and treatment is pending.
+  The original housing had two inverted marks. See K11 for the replacement.
 - [Installed views and sequence](../parts/riser-camera-mount/) · [Assembly checks](../tools/checks/results/2026-12-29-camera-assembly.txt)
   · [P1S slice](../tools/checks/results/2026-12-29-camera-revision.txt). No physical result yet.
+
+**K11. Black camera and single recessed mark** (2026-12-29)
+
+- The owner wants the camera to blend into the riser. The bracket changes color only.
+  The owner plans to print it in black. Completion is unconfirmed.
+- The modified [OV5640 cover](../parts/riser-camera-mount/) retains Biny's tray
+  interface and lens opening. One 10.5 mm Farhood Labs F sits 0.4 mm below the
+  lens face, upright with the cable down. The assembly links the same cover used
+  for export. The cover is unprinted and remains on hold for detail and fit checks.
 
 ## Power supply mount
 

@@ -17,7 +17,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - The [revised OV5640 mount](../parts/riser-camera-mount/) is a linked SolidCraft part.
   The two M6 heads now sit inside the height of the camera. Both pivots have recessed
   M3 screws. The cable enters from behind before the mount goes on the rail.
-  The imported cover still carries the inverted marks. The new bracket is unprinted.
+  The owner chose black for the mount. Its print mesh is unchanged and completion
+  is unconfirmed. The linked cover replaces both inverted marks with one upright
+  Farhood Labs F below the lens. [Slice and fit checks](../tools/checks/results/2026-12-29-camera-cover.txt)
+  remain open for the unprinted cover.
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
   Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
 - The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.
