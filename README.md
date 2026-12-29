@@ -44,7 +44,7 @@ against its actual print mesh before recommending a print.
 | Frame | 3060 extrusion: 270 mm under the bed, a 115 mm cross piece, a 345 mm column |
 | Travel in the config | X −4 to 180, Y −6 to 185, Z −1 to 180 mm |
 | Z drive | Squirrelbrain's belted Z ("Z Drive V2"), 80:16 reduction, 8 mm of travel per motor turn |
-| Cable chains | Squirrelbrain's Z and X drag chains and [three-hole Y chain](parts/y-chain/) on 6d6178's fixed frame mount. The installed link count and rear travel need confirmation. |
+| Cable chains | Squirrelbrain's Z and X drag chains and [three-hole Y chain](parts/y-chain/) on 6d6178's fixed frame mount. The existing foot fits. Kevin has 12 moving links. |
 | Toolhead | EVA 3 with Squirrelbrain's front-fixed hotend mod (FBS/Narrow), Orbiter 2 extruder, two 5015 part-cooling blowers |
 | Hotend | Trianglelab CHC V6 with an ATC Semitec 104NT thermistor, 0.4 mm nozzle. A Phaetus Dragon HF is planned |
 | Probe | BLTouch, also the Z endstop |
@@ -200,7 +200,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **HOLD — DO NOT PRINT** |
-| [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and ten moving links. [Travel and service checks](tools/checks/results/2026-12-28-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |
+| [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and 12 moving links. [Travel and service checks](tools/checks/results/2026-12-29-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |
 | [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
 
 Both [front case halves](parts/front-case/), the [rear case and three samples](parts/rear-case/#held-files)

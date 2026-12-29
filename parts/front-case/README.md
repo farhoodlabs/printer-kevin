@@ -128,7 +128,7 @@ This check omits the external cable baffle. Review both paths before changing ei
 
 At Y185 on the 25° mount, the [Y-chain bed bracket](../y-chain/) clears the back plate
 by 2.73 mm and the 123 mm bezel by 7.68 mm. The links stay over 28 mm from the plate
-at the sampled positions that fit the bend. Verify the home offset, loose wires and actual link count. DJ_Designs' spool
+at all 192 sampled positions with 12 links. Verify the home offset and loose wires. DJ_Designs' spool
 holder (Printables 548546) is a separate reference on this side of the printer.
 
 ## Inside

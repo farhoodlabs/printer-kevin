@@ -34,7 +34,7 @@ The [original cap rebuild](results/2026-12-28-cap-rebuild.txt) and [initial chec
 ## Y chain
 
 `python3 tools/checks/y_chain.py` reads the [SolidCraft reference](../../parts/y-chain/)
-and checks the 30 closed bodies. For the [installed check](results/2026-12-28-cad-y-chain.txt)
+and checks the 32 closed bodies. For the [installed check](results/2026-12-29-cad-y-chain.txt)
 pass the [linked printer assembly](../../cad/) as the argument. The script uses SolidCraft exports in
 a temporary directory and needs NumPy, SciPy, trimesh, Shapely and manifold3d.
 
@@ -45,7 +45,7 @@ python3 tools/checks/y_chain.py cad/kevin-printer.sc \
 
 `tools/verify.py` includes the reference check and accepts the same printer path in
 `KEVIN_ASSEMBLY` for the installed check, e.g. `KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py out`. Without it the travel check is explicitly skipped.
-The optional `--bezel` takes the flat 123 mm front frame for the 25° screen. Without it the script still checks the back plate. The ten-link reach limit remains open (#65). The checker records rear lid overlap for
+The optional `--bezel` takes the flat 123 mm front frame for the 25° screen. Without it the script still checks the back plate. The 12-link model reaches both limits. Loaded cable routing remains open (#65). The checker records rear lid overlap for
 reference. The owner accepted the access tradeoff in #66. `psu_mount.py` checks
 the belt and accelerometer lane separately.
 
@@ -266,8 +266,8 @@ The [rebuild](results/2026-12-28-cad-verify.txt) checked 37 files for holds, rep
 21 STLs byte for byte and ran the installed carrier check. The [fresh SolidCraft exports](results/2026-12-28-cad-sync.txt)
 matched the volume and dimensions of all 15 installed custom parts within 0.02% and 0.02 mm.
 The [case checks](results/2026-12-28-cad-cases.txt) and [arm and cap checks](results/2026-12-28-cad-psu.txt)
-use installed geometry. The [bezel run](results/2026-12-28-cad-y-chain.txt) includes the separate screen frame.
-The [frame issues](results/2026-12-28-case-on-frame.txt) and ten-link reach limit remain open.
+use installed geometry. The [bezel run](results/2026-12-29-cad-y-chain.txt) includes the separate screen frame.
+The [frame issues](results/2026-12-28-case-on-frame.txt) remain open. The 12-link Y chain reaches both ends in the model.
 
 ### Earlier 50 mm revision with the failed ledge
 

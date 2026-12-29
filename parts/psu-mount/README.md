@@ -158,8 +158,8 @@ checks can be made on the existing arms with the actual hardware.
   was closed as a false positive. No countersink or arm reprint is required for the belt.
 - **Y drag chain ([#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65)).**
   The [bed bracket](../y-chain/) comes closest at 39.21 mm from each reinforced arm.
-  The estimated rear travel exceeds the ten-link reference's reach. Verify the installed
-  count and loose cable exits separately from the drive belt and accelerometer lead.
+  The installed 12-link count reaches both limits in the model. Verify loose cable exits
+  separately from the drive belt and accelerometer lead.
 
 ## Proposed assembly sequence to validate
 

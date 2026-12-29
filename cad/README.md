@@ -14,7 +14,7 @@ The yellow accents use **Inland Yellow PETG**. The assembly, linked lids and PSU
 more orange than Bob's lemon yellow. No measured filament swatch is available.
 
 Both caps include the recessed Farhood Labs F. The printer assembly has the M3 Pi base, 24 V entries, four rear driver fans, two lid fans,
-a ten-link Y chain, the FBS backplate for the 9 mm X belt and the OV5640 riser mount.
+a 12-link Y chain, the FBS backplate for the 9 mm X belt and the OV5640 riser mount.
 There is no relay. The buck mount is deferred. The heat sink trial is separate.
 
 For the [camera joint](../parts/riser-camera-mount/), hide the 200 mm spool reference and
@@ -32,7 +32,7 @@ The named views `UHP | IEC on Kevin`, `UHP | Removable IEC panel` and `UHP | IEC
 show the whole printer, installed joint and head-on view. The bought inlet and wires are absent.
 
 The [front lid and base](../parts/front-case/#how-it-sits-on-the-frame) still have frame
-access issues. The [Y chain](../parts/y-chain/) is a reference pose with rear reach unresolved.
+access issues. The [Y chain](../parts/y-chain/) shows all 12 links. The simulated bend reaches both limits.
 Rear lid removal with the chain installed is an accepted compromise.
 
 ## Frame
@@ -118,7 +118,7 @@ it rotates the installed bodies into print orientation and checks every vertex a
 centre against the other surface in both directions. This check uses scipy and rtree.
 Other parts still require individual surface checks and [full-model review](../AGENTS.md).
 Omit `--export` for
-an archive and path check without opening SolidCraft. The [installed Y check](../tools/checks/results/2026-12-28-cad-y-chain.txt)
+an archive and path check without opening SolidCraft. The [installed Y check](../tools/checks/results/2026-12-29-cad-y-chain.txt)
 also used the external screen bezel.
 
 For inspection in the app, set `OUT` in [export-stls.ts](export-stls.ts) to an empty

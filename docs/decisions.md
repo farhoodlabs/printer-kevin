@@ -63,8 +63,7 @@ See [Open and unverified](#open-and-unverified) for the remaining checks.
 The frame, belt, carriage and bed are from Squirrelbrain's machine model (Printables 310673), read with
 `tools/stepbox.py` and written up in [`frame-geometry.md`](frame-geometry.md). Kevin's SolidCraft
 assembly adds the spool holder and, on 2026-12-28, the [three-hole Y chain](../parts/y-chain/).
-The source carrier has ten links. Keep this as a reference pose pending confirmation of the actual
-count and rear reach (#65).
+The owner confirmed 12 moving links and a working frame foot on December 29. The assembly adds two copies of the original link and keeps both mounts fixed. Loaded cable routing remains open (#65).
 Only the owner has measured the hardware. A clash check here measures shared volume. It says nothing about printed
 tolerances, wire bend radius or stiffness unless the entry says so.
 

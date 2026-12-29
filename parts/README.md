@@ -47,7 +47,7 @@ The next bench check is the two X ends. The next design to review is the FBS bac
 | Front PSU cap | Printed | Check the two M3 joints and removal. |
 | Rear PSU shell | Printed | Check lead space and attachment to the arm. |
 | IEC face | Printed, fits shell | Check inlet retention and insert engagement. |
-| [Y chain and mounts](y-chain/) | Reference assembly | Check actual link count, rear reach and cable bend. Lid access tradeoff accepted. |
+| [Y chain and mounts](y-chain/) | Existing foot fits and works, 12 links confirmed | Check cable slack under load at both ends. Lid access tradeoff accepted. |
 | Front buck converter mount | Deferred | Select converter and location. |
 | SKR fan clip and duct | Previously printed | Earlier cooling options. The new base carries four fans. |
 | Rear split-post sample | Printed, nut fits | Confirm access in the printed base. |
@@ -189,7 +189,7 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `eva-fbs-9mm/reference/right.stl` | Source only. Verify right clip geometry, interference and placement. |
 | **HOLD** | `psu-mount/ratrig-y_idler.stl` | Original reference only. Check actual idler, frame datums and fastener access. |
 | **HOLD** | `psu-mount/kevin-uhp350-reinforced.sc` | Source for both revised brackets and the upper pocket sample. Verify the four flange seats and the four cap seats with their respective hardware. |
-| **HOLD** | `y-chain/kevin-y-chain.sc` | Assembly reference only. Confirm actual link count, end fittings, full Y travel and wire bends. [Rear lid access is an accepted tradeoff](y-chain/). |
+| **HOLD** | `y-chain/kevin-y-chain.sc` | Existing foot fits. Check the installed 12-link chain for cable slack and end fitting clearance at both Y limits. [Rear lid access is an accepted tradeoff](y-chain/). |
 | **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 29 assembly. Check frame access, Y travel, wiring and fit. All installed and hidden components remain on hold. |
 | **HOLD** | `cad/references/kevin-2510-references.sc` | Four driver fan references. Verify actual hole pitch, screws, nuts, rotor and wire clearance. |
 | **HOLD** | `cad/references/kevin-4010-references.sc` | Two lid fan references. Verify actual bodies, fasteners, inlet clearance and cable routing. |

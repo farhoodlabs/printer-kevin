@@ -5,8 +5,9 @@
 > hardware, cable routing and travel. [Review register](../README.md)
 
 **HOLD** [`kevin-y-chain.sc`](kevin-y-chain.sc) is a SolidCraft subassembly at Kevin’s
-saved bed position. The file contains 30 closed solids with the source geometry embedded.
-The ten moving links are the count in the source STEP. Kevin’s count is unconfirmed.
+saved bed position. The file contains 32 closed solids with the source geometry embedded.
+The owner confirmed **12 moving links** and that the existing frame foot works and fits.
+The model uses the ten original links plus two copies, with both end fittings unchanged.
 
 ![Carrier between the bed plate and column, seen from behind with the heated bed hidden](installed.png)
 
@@ -23,7 +24,7 @@ Confirm the real head seats and insert engagement before relying on this fit.
 The saved pose is static. The links have 17 mm pin spacing. Their XY positions were
 refitted to the installed anchors, with the bed end square to its three holes.
 See [frame coordinates](../../docs/frame-geometry.md#y-drag-chain) and the
-[recorded measurements](../../tools/checks/results/2026-12-28-cad-y-chain.txt).
+[recorded measurements](../../tools/checks/results/2026-12-29-cad-y-chain.txt).
 
 ## Findings
 
@@ -31,7 +32,7 @@ See [frame coordinates](../../docs/frame-geometry.md#y-drag-chain) and the
 |---|---|
 | UHP-350 brackets | The moving bed bracket comes closest at 39.21 mm to either arm. The links stay at least 41 mm away in X on a simple U path. |
 | Cases and screen | The moving bracket clears the lid tops by at least 5.95 mm. At Y185 it is 2.73 mm from the 25° back plate and 7.68 mm from the bezel. The fitting stays over 13 mm and the links over 28 mm from the plate at valid sampled positions. Check loose wires and actual home offset. |
-| Rear limit [#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65) | Assuming the centre is Y90, the rear stop requires 104.14 mm longitudinal separation. Ten links with a straight bed end and 55° maximum turn give at most 97.48 mm. An eleven-link comparison reaches all 192 sampled positions. Confirm the actual count and home offset before changing anything. |
+| Rear limit [#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65) | Assuming the centre is Y90, the rear stop requires 104.14 mm longitudinal separation. The 12-link bend reaches all 192 stations from Y−6 to Y185. Maximum turn is 52.50° against a 55° limit. The last link stays straight. |
 | Rear lid [#66](https://git.farh.net/farhoodlabs/printer-kevin/issues/66) | **Closed as accepted.** The fixed foot blocks a straight lift. Allow for moving it during service to keep the footprint small. The 0.049 mm vertical overlap in CAD is recorded for reference. |
 
 Wire exits, loaded bend, sag and cable slack at both limits remain open. The
@@ -48,4 +49,4 @@ lead have separate checks.
 
 Both sources and this arranged CAD reference carry [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/).
 The changes are selection, placement, link angles, names and appearance. The original
-part shapes are unchanged. The [December 28 assembly](../../cad/) links this carrier at the origin.
+part shapes are unchanged. The [printer assembly](../../cad/) links this carrier at the origin.

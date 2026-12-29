@@ -1,0 +1,25 @@
+Y-chain reference (HOLD). SolidCraft read 32 closed bodies including 12 moving links.
+PRINT HOLD. CAD reference only. Wires, sag and installed hardware remain unverified.
+Bed centre Y-7.037, nozzle Y-29.931. Assumed display position Y112.895.
+front arm to bed bracket minimum 39.210 mm, e.g. Y165.846. Links alone at least 41.001 mm away in X.
+rear arm to bed bracket minimum 39.210 mm, e.g. Y25.729. Links alone at least 41.001 mm away in X.
+Bed bracket above lid tops by at least 5.951 mm. Link undersides by 6.151 mm.
+Bed bracket to screen plate YZ lower bound 2.729 mm.
+End fitting to screen plate YZ lower bound 13.330 mm.
+Final moving link to screen plate YZ lower bound 28.287 mm.
+Y185 bed bracket to back plate 2.729 mm.
+Y185 bed bracket to bezel 7.679 mm.
+Corrected foot clears cast corner. Foot / rear lid overlap in mm³
+  lift 0 mm -> 18.972
+  lift 1 mm -> 435.478
+12 links. Rear reach upper bound 131.484 mm, required 104.135 mm.
+  192/192 one-mm stations fit the trial bend. Max turn 52.50°. Worst bed-end mismatch 0.00°.
+OPEN #65 loaded cable routing and travel. CLOSED #66 rear lid access accepted for compact footprint.
+
+Owner confirms the existing frame foot fits and works. 12 links exclude both end fittings.
+SolidCraft 0.73.0, saved pose. Two copies added from the original link geometry.
+Both anchors unchanged. Seven straight pin pairs show less than 0.00044 mm³ overlap
+each, consistent with the five straight pairs in the source pose. The existing imported
+foot still reports a STEP edge tolerance warning. No foot geometry was edited.
+Command from repo root with the original private 123 mm bezel in the downloads folder
+python3 tools/checks/y_chain.py cad/kevin-printer.sc --bezel "$HOME/Downloads/printables-waveshare-4.3-dsi-v-minion/waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl"

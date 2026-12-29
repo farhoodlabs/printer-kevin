@@ -21,6 +21,7 @@ import trimesh
 # On the moving end, the fixed fitting and last link must stay straight.
 FIRST = np.array([72.8174824, -51.8264])
 LAST = np.array([35.119125, -37.067028])
+LINKS = 12  # owner count, excluding both fittings
 PITCH = 17.
 LIMIT = 55.  # adjacent bodies clear at 55°, interfere at 56° in SolidCraft
 Y_MIN, Y_MAX = -6, 185
@@ -32,7 +33,7 @@ NAMES = {
     'moving': 'Y chain · Bed end', 'swivel': 'Y chain · Frame end',
     'front_screw': 'Y chain · Plate M3x12 front', 'rear_screw': 'Y chain · Plate M3x12 rear',
     'corner': '"cast_corner"@occ[2/4/6/129/170/217/222]',
-    **{f'link{i}': f'Y chain · Link {i:02}' for i in range(1, 11)},
+    **{f'link{i}': f'Y chain · Link {i:02}' for i in range(1, LINKS + 1)},
 }
 
 
@@ -41,10 +42,11 @@ def reference(cli, folder):
     report = folder / 'carrier.json'
     subprocess.run([cli, 'run', str(source), '--json-out', str(report), '--quiet'], check=True)
     bodies = json.loads(report.read_text())['bodies']
-    check(len(bodies) == 30 and all(b['closed'] for b in bodies), 'Expected 30 closed Y-chain bodies')
+    check(len(bodies) == 20 + LINKS and all(b['closed'] for b in bodies),
+          f'Expected {20 + LINKS} closed Y-chain bodies')
     names = {b['name'] for b in bodies}
     check(all(v in names for v in NAMES.values() if v.startswith('Y chain ·')), 'Missing carrier body')
-    print('Y-chain reference (HOLD). SolidCraft read 30 closed bodies including ten moving links.')
+    print(f'Y-chain reference (HOLD). SolidCraft read {len(bodies)} closed bodies including {LINKS} moving links.')
 
 
 def export(assembly, cli, folder):
@@ -112,7 +114,7 @@ def screen_clearance(m, current, bezel):
     """Check the case-mounted 25 degree screen. Local bezel uses its print frame."""
     front = Y_MAX - current
     plate = projected(m['screen'], [1, 2])
-    for key, label in [('bed', 'Bed bracket'), ('moving', 'End fitting'), ('link10', 'Final moving link')]:
+    for key, label in [('bed', 'Bed bracket'), ('moving', 'End fitting'), (f'link{LINKS}', 'Final moving link')]:
         # The locked last link translates with the end fitting.
         yz = m[key].vertices[:, 1:]
         sweep = np.vstack([yz + [y-current, 0] for y in (Y_MIN, Y_MAX)])
@@ -148,7 +150,7 @@ def review(m, bezel=None):
     current = cy - nozzle_y + 90  # assume the centre of 180 mm usable area is Y90
     print('PRINT HOLD. CAD reference only. Wires, sag and installed hardware remain unverified.')
     print(f'Bed centre Y{cy:.3f}, nozzle Y{nozzle_y:.3f}. Assumed display position Y{current:.3f}.')
-    pins, angles = solve(0, 10)
+    pins, angles = solve(0, LINKS)
     for i in range(len(angles)):
         link = m[f'link{i+1}']
         # A symmetric pair of circular pivot bores on each link, nominal radius 2.5.
@@ -181,36 +183,32 @@ def review(m, bezel=None):
     print('Corrected foot clears cast corner. Foot / rear lid overlap in mm³')
     for dz in (0, 1):
         print(f'  lift {dz} mm -> {(foot ^ lid.translate([0, 0, dz])).volume():.3f}')
-    for count in (10, 11):
-        # A necessary reach condition independent of the equal-angle trial.
-        # Walk back from a locked 180° last link at the steepest legal turn.
-        minima = np.maximum(0., 180. - np.arange(count) * LIMIT)
-        reach = PITCH * np.cos(np.deg2rad(minima)).sum()
-        required = FIRST[1] - (LAST[1] + Y_MIN - current)
-        print(f'{count} links. Rear reach upper bound {reach:.3f} mm, required {required:.3f} mm.')
-        poses = [solve(y-current, count) for y in range(Y_MIN, Y_MAX+1)]
-        a = np.array([pose[1] for pose in poses])
-        turns = np.diff(a, axis=1, prepend=0)
-        valid = (turns.max(1) <= LIMIT) & (abs(a[:, -1]-180) < 1e-5)
-        # The last link runs straight forward. Bound all others by the maximum
-        # vertex radius around the starting pin, including throughout a bend.
-        other_pins = np.array([p[:-2, 1] for p, _ in poses])[valid]
-        other_front = other_pins.max() + link_radius
-        check(other_front < m['link10'].bounds[1, 1] + Y_MAX-current,
-              'Another link may extend past the final link toward the screen')
-        check(m['screen'].bounds[0, 1] - other_front > 28, 'Review link clearance at the screen')
-        print(f'  {valid.sum()}/{len(poses)} one-mm stations fit the trial bend. '
-              f'Max turn {turns.max():.2f}°. Worst fixed-end mismatch {(180-a[:,-1]).max():.2f}°.')
-        if count == 10:
-            check(required > reach, 'Revisit recorded ten-link reach finding')
-        else:
-            check(valid.all(), 'Revisit eleven-link comparison')
-    print('OPEN #65 rear travel and cable routing. CLOSED #66 rear lid access accepted for compact footprint.')
+    # A necessary reach condition independent of the equal-angle trial.
+    # Walk back from a locked 180° last link at the steepest legal turn.
+    minima = np.maximum(0., 180. - np.arange(LINKS) * LIMIT)
+    reach = PITCH * np.cos(np.deg2rad(minima)).sum()
+    required = FIRST[1] - (LAST[1] + Y_MIN - current)
+    print(f'{LINKS} links. Rear reach upper bound {reach:.3f} mm, required {required:.3f} mm.')
+    poses = [solve(y-current, LINKS) for y in range(Y_MIN, Y_MAX+1)]
+    a = np.array([pose[1] for pose in poses])
+    turns = np.diff(a, axis=1, prepend=0)
+    valid = (turns.max(1) <= LIMIT) & (abs(a[:, -1]-180) < 1e-5)
+    check(required <= reach and valid.all(), 'Twelve-link chain cannot reach the full sampled travel')
+    # The last link runs straight forward. Bound all others by the maximum
+    # vertex radius around the starting pin, including throughout a bend.
+    other_pins = np.array([p[:-2, 1] for p, _ in poses])[valid]
+    other_front = other_pins.max() + link_radius
+    check(other_front < m[f'link{LINKS}'].bounds[1, 1] + Y_MAX-current,
+          'Another link may extend past the final link toward the screen')
+    check(m['screen'].bounds[0, 1] - other_front > 28, 'Review link clearance at the screen')
+    print(f'  {valid.sum()}/{len(poses)} one-mm stations fit the trial bend. '
+          f'Max turn {turns.max():.2f}°. Worst bed-end mismatch {(180-a[:,-1]).max():.2f}°.')
+    print('OPEN #65 loaded cable routing and travel. CLOSED #66 rear lid access accepted for compact footprint.')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('assembly', type=Path, nargs='?', help='Kevin .sc with the ten-link reference installed')
+    parser.add_argument('assembly', type=Path, nargs='?', help='Kevin .sc with the installed Y chain')
     parser.add_argument('--bezel', type=Path, help='123 mm Waveshare bezel STL in print orientation')
     parser.add_argument('--cli', default=shutil.which('solidcraft-cli') or
                         '/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli')

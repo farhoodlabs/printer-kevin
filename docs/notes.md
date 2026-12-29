@@ -14,6 +14,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-29
 
+- **[Y chain](../parts/y-chain/).** The existing frame foot fits and works. The owner counted 12 links.
+  The updated assembly reaches both Y limits in the [travel check](../tools/checks/results/2026-12-29-cad-y-chain.txt).
+  The earlier rear reach warning applied to the ten-link STEP.
+
 - **2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
   The owner measured 12.8 mm across the bearing.
   The [14 mm housing](../parts/x-idler-9mm/) leaves 0.2 mm total with two 0.5 mm shims.
