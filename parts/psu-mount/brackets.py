@@ -21,6 +21,12 @@ FRONT = (55., 69.5, 88., YFRONT)
 REAR = (-129., -114.5, -126., YREAR)
 
 
+def print_filename(name):
+    """Keep the M5 arms distinct from older Ø6.4 mm exports in slicer history."""
+    suffix = '-M5' if name in ('bracket-front', 'bracket-rear') else ''
+    return f'kevin-psu-{name}{suffix}.stl'
+
+
 def solidcraft():
     cli = shutil.which('solidcraft-cli') or '/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli'
     if not Path(cli).is_file():

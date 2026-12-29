@@ -25,7 +25,8 @@ V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor
 `parts/kevin/v-minion/`.
 
 Build notes and part revisions through 2026-12-29. The owner has printed [both cases](parts/README.md#case-print-history)
-and [both current 50 mm PSU arms](parts/README.md#psu-print-history) with Ø5.5 mm M5 clearance.
+and [both 50 mm PSU arms](parts/README.md#psu-print-history). The owner reports oversized
+holes on the physical arms. The current Ø5.5 mm frame bores are verified in the files only.
 Hardware fit remains open. Gru's 75 mm rear cap failed at the unsupported panel seat.
 The next print was cancelled because the inlet bezel projected from the rear face.
 The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.

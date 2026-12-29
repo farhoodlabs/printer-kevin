@@ -243,6 +243,14 @@ exports in both directions with scipy and rtree. The [rebuild](results/2026-12-2
 covers all 21 STLs. [Bambu Studio](results/2026-12-28-full-face-bambu.txt) sliced both parts on
 both printers. All parts remain on hold pending [review](../../AGENTS.md).
 
+### PSU arm identification, December 29
+
+The current arm files end in `-M5.stl`. Run `solidcraft_design.py cad/kevin-printer.sc --export`
+with Python to check both installed arms and both print files. Each frame bore is
+measured 0.1, 3 and 5.9 mm into the 6 mm pad. The same check rejected the Ø6.4 mm
+pair from `f82b1b2`. The Ø7 mm tool openings and Ø11.2 mm lower head seats are
+common to both revisions. The physical pair remains unidentified under [#27](https://git.farh.net/farhoodlabs/printer-kevin/issues/27).
+
 ### Superseded flat rear seat and current M5 clearances, December 28
 
 The [fit checks](results/2026-12-28-flat-seat-fit.txt) cover Ø5.5 mm bores, the two marks,

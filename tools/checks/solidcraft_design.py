@@ -12,8 +12,9 @@ whole, named by its SHA-256) and cache/ (the built model). This reads the zip as
 3. The repository is public, "nothing secret": the design's own text and the header of every stored STEP file
    are searched for home-folder paths, e-mail addresses and network addresses.
 4. With an export folder (cad/export-stls.ts or a fresh SolidCraft run with --export): each against the print file in parts/, by
-   volume and bounding dimensions after undoing the screen tilt. For both rear PSU parts,
-   also compare vertices and face centres against the opposite surface in both directions.
+   volume and bounding dimensions after undoing the screen tilt. For both rear PSU parts and
+   both arms, also compare vertices and face centres against the opposite surface in both directions.
+   Section all four frame bores independently in the installed and print meshes.
    For the riser camera use the installed rail datum and check the linked mount and fasteners.
 
 Exit status 1 on any fault."""
@@ -36,8 +37,8 @@ PRINT_FILES = {
     "rear-base": "parts/rear-case/kevin-rear-case-bottom.stl",
     "rear-shell": "parts/rear-case/kevin-rear-case-top.stl",
     "screen-plate": "parts/screen-mount/kevin-screen-plate.stl",
-    "psu-bracket-front": "parts/psu-mount/kevin-psu-bracket-front.stl",
-    "psu-bracket-rear": "parts/psu-mount/kevin-psu-bracket-rear.stl",
+    "psu-bracket-front": "parts/psu-mount/kevin-psu-bracket-front-M5.stl",
+    "psu-bracket-rear": "parts/psu-mount/kevin-psu-bracket-rear-M5.stl",
     "uhp-one-piece-cap": "parts/psu-mount/kevin-psu-front-cap.stl",
     "uhp-rear-shell": "parts/psu-mount/kevin-psu-rear-cap.stl",
     "iec-inlet-panel": "parts/psu-mount/kevin-psu-iec-panel.stl",
@@ -202,7 +203,34 @@ def export_assembly(path, folder):
     print("  SolidCraft checked %d links" % len(links))
 
 
-def surface_error(installed, printed, camera=False):
+def check_arm_bores(mesh, part, source):
+    """Section each 6 mm grip near both faces and midway, in print coordinates."""
+    import numpy as np
+
+    # The front prints from Y55 and the rear from Y-104, in opposite directions.
+    # Frame screw centres sit at Z15 and Z45 in the idler frame.
+    centres = ([(49.1, 14.5), (19.1, 14.5)] if part == 'psu-bracket-front'
+               else [(14.65, 10.5), (44.65, 10.5)])
+    diameters = []
+    for x in (44.1, 47., 49.9):
+        section = mesh.section(plane_normal=[1, 0, 0], plane_origin=[x, 0, 0])
+        loops = [] if section is None else section.discrete
+        for centre in centres:
+            matches = [points[:, 1:] for points in loops
+                       if np.allclose(points[0], points[-1]) and
+                       np.allclose((points.min(0)[1:] + points.max(0)[1:]) / 2, centre, atol=.01)]
+            if len(matches) != 1:
+                fault(f'{part} {source} missing unique closed frame bore at X{x}, YZ{centre}')
+                return
+            radii = np.linalg.norm(matches[0] - centre, axis=1)
+            if np.max(abs(radii - 2.75)) > .005:
+                fault(f'{part} {source} frame bore at X{x}, YZ{centre} outside Ø5.5 ±0.01 mm')
+                return
+            diameters.extend(np.ptp(matches[0], axis=0))
+    print(f'    {source} frame bores at 3 depths each, Ø{min(diameters):.3f}–{max(diameters):.3f} mm')
+
+
+def surface_error(installed, printed, part):
     """Bound the distance of every vertex and triangle centroid to the other mesh.
 
     Use the known print rotation. No best-fit alignment or reflection. A matching
@@ -214,13 +242,17 @@ def surface_error(installed, printed, camera=False):
     from scipy.spatial import cKDTree
 
     mounted = installed.copy()
-    if camera:
+    if part == 'riser-camera-mount':
         from riser_camera_mount import RAIL_OFFSET
         mounted.apply_translation(-RAIL_OFFSET - [106.2, 0, 105.65])
         mounted.vertices = mounted.vertices[:, [2, 0, 1]]
     else:
-        mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [1, -1, 1]
+        signs = [1, 1, -1] if part == 'psu-bracket-rear' else [1, -1, 1]
+        mounted.vertices = mounted.vertices[:, [0, 2, 1]] * signs
         mounted.apply_translation(-mounted.bounds[0])
+    if part.startswith('psu-bracket-'):
+        check_arm_bores(mounted, part, 'Installed')
+        check_arm_bores(printed, part, 'Print STL')
     worst = 0.
     for src, dst in ((mounted, printed), (printed, mounted)):
         for samples, reference in ((src.vertices, dst.vertices),
@@ -261,8 +293,10 @@ def compare_exports(folder):
               % (part, a.volume, b.volume, dv * 100, ds, a.is_watertight))
         if not ok:
             fault("%s does not match %s" % (part, rel))
-        elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount'):
-            error = surface_error(a, b, camera=part == 'riser-camera-mount')
+        elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount',
+                      'psu-bracket-front', 'psu-bracket-rear'):
+            print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
+            error = surface_error(a, b, part)
             print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')
             if not np.isfinite(error) or error > .004:
                 fault(f'{part} differs from the print surface by more than the 0.004 mm export chord')

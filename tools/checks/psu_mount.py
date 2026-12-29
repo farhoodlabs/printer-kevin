@@ -15,7 +15,7 @@ from manifold3d import Manifold, Mesh
 
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / 'parts/psu-mount'))
-from brackets import CAD_TO_FRAME_X
+from brackets import CAD_TO_FRAME_X, print_filename
 from endcap import box, cyl_x
 from psu_nuts import check as check_nuts
 import travel
@@ -180,7 +180,7 @@ print('Cap exit clears two 24 V pairs at Ø4.5 mm per lead. Terminations and ben
 
 parts['nut-sample'] = solid(trimesh.load(d / 'assembled-nut-sample.stl'))
 for name, body in parts.items():
-    p = trimesh.load(d / f'kevin-psu-{name}.stl')
+    p = trimesh.load(d / print_filename(name))
     check(name+' print mesh', p.is_volume and p.body_count == 1 and abs(p.bounds[0, 2]) < .001)
     check(name+' print volume', np.isclose(p.volume, body.volume(), rtol=1e-5))
     down = p.face_normals[:, 2]

@@ -69,8 +69,10 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
-**2026-12-29.** The owner confirmed both 50 mm arms with Ø5.5 mm M5 clearance,
-the recessed front cap and the keyed 71 mm rear shell are printed. The owner also confirmed
+**2026-12-29.** Both arms printed. The owner reports M6-sized holes. The earlier
+entry incorrectly assigned the prints to the Ø5.5 mm files. The submitted plate
+has not been matched to either pair of hashes. The recessed front cap and the
+keyed 71 mm rear shell are printed. The owner also confirmed
 the printed 4 mm IEC face fits the shell. The frame screws, square nuts, cap joints, inlet
 retention, insert seating and removal with leads attached still need a physical check.
 
@@ -99,8 +101,8 @@ Keep each printed revision in the table when the geometry changes.
 | Superseded short rear cap, open skirt | Unprinted | `dd75e3dd25cfe2d924641727d88e5df757a4cc53dbda1142e3f233a5153d7d86` |
 | Superseded plain rear cap with closed return and recessed removable panel | Unprinted | `bb11eea02b1155747a120bf23b9bac4087f3352482cba72dd99a5822c04541e0` |
 | Failed recessed-seat rear cap on Gru (P1S) | Abandoned, scrapped | `2a0142b8ada3dc9468fb599683aa867c4672cd45f83ec1b869572f5ba9ec45d5` |
-| Front arm, 50 mm, Ø5.5 mm M5 clearance | Printed | `0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b` |
-| Rear arm, 50 mm, Ø5.5 mm M5 clearance | Printed | `dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace` |
+| Front arm, 50 mm, Ø5.5 mm M5 clearance | Print unconfirmed | `0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b` |
+| Rear arm, 50 mm, Ø5.5 mm M5 clearance | Print unconfirmed | `dd9f1a23f26a1adf4c7d42c65c85c5be650709a53fc0168775f8fe462ed18ace` |
 | Recessed F front cap, standard CAD export | Same geometry as printed | `884e3446b458fecd34ec6a4829e14a2b2ff0afbe4a24ba6b1651d41f73c3c0c9` |
 | Superseded 71.4 mm rear shell with proud bezel | Cancelled | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
 | Superseded 38 × 64 mm IEC bezel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
@@ -119,8 +121,8 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 
 | Status | File | Printability concern | Assembly check still needed |
 |---|---|---|---|
-| **HOLD** | `psu-mount/kevin-psu-bracket-front.stl` | Check both 6 × 2.4 mm square nut slots, diagonal and rib roots. | Load DIN 562 nuts, start M3×8 screws and check cap clearance, tools, sensor cable and deflection under load. |
-| **HOLD** | `psu-mount/kevin-psu-bracket-rear.stl` | Check both flat stops and flared entries at the rear end. | Check rear screw access, short cap, IEC clearance, creep and retention under load. |
+| **HOLD** | `psu-mount/kevin-psu-bracket-front-M5.stl` | Check both 6 × 2.4 mm square nut slots, diagonal and rib roots. | Load DIN 562 nuts, start M3×8 screws and check cap clearance, tools, sensor cable and deflection under load. |
+| **HOLD** | `psu-mount/kevin-psu-bracket-rear-M5.stl` | Check both flat stops and flared entries at the rear end. | Check rear screw access, short cap, IEC clearance, creep and retention under load. |
 | **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |
 | **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Test both M3×16 joints on the revised front arm (#57). Check supply and idler clearances and cap removal with wiring in place. |
 | **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×16 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |

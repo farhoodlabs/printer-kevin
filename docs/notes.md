@@ -23,8 +23,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.
   The owner also confirmed the printed 4 mm IEC face fits the keyed rear shell.
   Inlet retention, fastening and removal with leads attached remain unverified.
-- The owner confirmed successful prints of both [50 mm PSU arms](../parts/README.md#psu-print-history)
-  with Ø5.5 mm frame bores. Hardware fit and assembly remain unverified.
+- The owner reported successful prints of both [50 mm PSU arms](../parts/README.md#psu-print-history)
+  and then reported M6-sized holes. The initial log incorrectly attributed the prints
+  to the Ø5.5 mm exports. The submitted plate and physical bore sizes remain unverified.
 
 ## 2026-12-28
 

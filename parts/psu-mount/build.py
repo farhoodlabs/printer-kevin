@@ -9,7 +9,7 @@ import pickle
 from pathlib import Path
 import numpy as np
 import trimesh
-from brackets import CAD_TO_FRAME_X, brackets, cap_mesh, FRONT, REAR, SLOT_Z, XP, YFRONT, YREAR, ZP, M3_Z
+from brackets import CAD_TO_FRAME_X, brackets, cap_mesh, FRONT, REAR, SLOT_Z, XP, YFRONT, YREAR, ZP, M3_Z, print_filename
 from endcap import box, FACE, LEFT, X_BOLT, END_Z, DEPTH
 import sys
 
@@ -54,7 +54,7 @@ def export(name, body, rotation):
     q.apply_translation(-q.bounds[0])
     if not q.is_volume or not np.isclose(t.volume, q.volume):
         raise ValueError(f'{name}: invalid print transform')
-    export_held(q, out / f'kevin-psu-{name}.stl')
+    export_held(q, out / print_filename(name))
     print(f'{name:20s} {q.volume/1000:6.2f} cm³   print size {q.extents.round(3)} mm')
 
 

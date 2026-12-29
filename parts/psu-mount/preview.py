@@ -42,8 +42,8 @@ tile(1, 'Terminal access', 'Move the whole cap forward 25 mm',
      [part('assembled-front-cap', YEL, (0, 25, 0)), bracket,
       part('ref-psu', (0.45, 0.48, 0.52))], (22, 147))
 tile(2, 'Reinforced brackets', 'Both bed faces with 4 x 4 mm braces',
-     [part('kevin-psu-bracket-front', BLACK),
-      part('kevin-psu-bracket-rear', BLACK, (57, 0, 0))], (-68, -100))
+     [part('kevin-psu-bracket-front-M5', BLACK),
+      part('kevin-psu-bracket-rear-M5', BLACK, (57, 0, 0))], (-68, -100))
 tile(3, 'Front cap', 'Front face on the bed, cavity up',
      [part('kevin-psu-front-cap', YEL)], (42, -55))
 tile(4, 'Full-width rear face', 'Centred inlet   /   41 mm screw spacing',

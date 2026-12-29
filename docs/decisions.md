@@ -914,8 +914,9 @@ Listed together because an audit should find them easily.
 The [case print history](../parts/README.md#case-print-history) records both bottoms and both lids,
 including the earlier rear bevel. The [PSU history](../parts/README.md#psu-print-history) records
 the earlier pair started on Stuart and the superseded rear shell attempts. The owner
-confirmed both Ø5.5 mm arms, the recessed front cap and the keyed rear shell printed
-on 2026-12-29 and confirmed the printed IEC face fits the keyed shell.
+confirmed both arms, the recessed front cap and the keyed rear shell printed
+on 2026-12-29 and confirmed the printed IEC face fits the keyed shell. The owner
+reports M6-sized holes on the arms. The printed revision remains unidentified.
 
 **Physical fit remains unverified** for both revised bases, the front and rear lids, the screen's plate, the riser camera
 mount, the 9 mm X motor cage, both supply brackets, both cap-to-arm joints, the IEC inlet and hardware,

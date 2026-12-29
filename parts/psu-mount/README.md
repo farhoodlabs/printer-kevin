@@ -15,8 +15,13 @@ unsupported ledge failed. The owner cancelled the next revision with a raised be
 The [71 mm shell](kevin-psu-rear-cap.stl) and [4 mm full face](kevin-psu-iec-panel.stl)
 form a matched pair. The previous diagonal fasteners will not line up.
 
-On 2026-12-29 the owner confirmed successful prints of both 50 mm side-entry arms
-with Ø5.5 mm M5 clearance. Fit remains open. The original smooth-pilot arms lack the cap joints.
+**Arm fit unresolved.** The owner reports M6-sized holes on the printed arms.
+The current STLs have Ø5.5 mm holes through the 6 mm frame pads. The earlier
+50 mm files have Ø6.4 mm holes there. Both versions have Ø7 mm access holes
+on the supply side and an Ø11.2 mm lower head recess on each arm.
+The `-M5.stl` suffix distinguishes the current pair in Bambu Studio. Renaming
+the files did not change their geometry. [Arm checks and identification](../../tools/checks/#psu-arm-identification-december-29)
+The original smooth-pilot arms lack the cap joints.
 The [print history](../README.md#psu-print-history) distinguishes all three versions.
 
 ## Cap fastening hold
@@ -53,8 +58,8 @@ on Z = 0. The PETG assumptions, first layers and short bridges need validation.
 
 | Held design | Bed face | Size |
 |---|---|---|
-| **HOLD** [Front bracket](kevin-psu-bracket-front.stl) | Rear end with diagonal | 50 × 63.75 × 36 |
-| **HOLD** [Rear bracket](kevin-psu-bracket-rear.stl) | Front end with diagonal | 50 × 63.75 × 25 |
+| **HOLD** [Front bracket](kevin-psu-bracket-front-M5.stl) | Rear end with diagonal | 50 × 63.75 × 36 |
+| **HOLD** [Rear bracket](kevin-psu-bracket-rear-M5.stl) | Front end with diagonal | 50 × 63.75 × 25 |
 | **HOLD** [Upper seat sample](kevin-psu-nut-sample.stl) | Cut end down, slot opening up | 7 × 11.6 × 10 |
 | **HOLD** [Standard front cap](kevin-psu-front-cap.stl) | Flat front face, cavity up | 57.2 × 66.5 × 60.02 |
 | **HOLD** [Short rear cap](kevin-psu-rear-cap.stl) | Flat IEC mounting face down, tabs up | 57.2 × 68.2 × 71 |

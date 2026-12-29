@@ -22,7 +22,7 @@ select `OV5640 | Spool removed`. The other two views show the lens side and the 
 The screws are ISO 4762 references. The tray inserts, T-nuts and cable are absent.
 
 The UHP-350 sits 50 mm from the 3060. Four M5 screws clamp the arms to the frame with
-6 mm grip. The owner confirmed both Ø5.5 mm arm prints on 2026-12-29. The removable caps
+6 mm grip. The Ø5.5 mm frame bores are unconfirmed on the [physical pair](../parts/README.md#psu-print-history). The removable caps
 and the supply use separate M3 screws and thin square nuts.
 The rear shell has a closed return. The removable IEC face meets the shell along the full perimeter
 on matching relieved edges. Two locating lips sit in closed grooves behind the seam. See [PSU assembly](../parts/psu-mount/) for the hardware and print orientations.
@@ -102,7 +102,7 @@ KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 
 The [assembly check](../tools/checks/results/2026-12-29-camera-assembly.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
-eleven links in SolidCraft and compares fresh exports with the STLs. For the camera bracket and both rear PSU parts,
+eleven links in SolidCraft and compares fresh exports with the STLs. For the camera bracket, both PSU arms and both rear PSU parts,
 it rotates the installed bodies into print orientation and checks every vertex and triangle
 centre against the other surface in both directions. This check uses scipy and rtree.
 Other parts still require individual surface checks and [full-model review](../AGENTS.md).

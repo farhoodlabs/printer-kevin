@@ -26,7 +26,7 @@ def export_held(mesh, path):
 
 def print_history(register):
     """Read reported status by STL digest so revised parts start with no reported print."""
-    rows = re.findall(r'\|\s*(Printed|Same geometry as printed|In progress|Started, outcome unknown|Abandoned, scrapped|Cancelled|Unprinted|No print reported)\s*\|\s*`([0-9a-f]{64})`\s*\|', register)
+    rows = re.findall(r'\|\s*(Printed|Print unconfirmed|Same geometry as printed|In progress|Started, outcome unknown|Abandoned, scrapped|Cancelled|Unprinted|No print reported)\s*\|\s*`([0-9a-f]{64})`\s*\|', register)
     return {digest: status for status, digest in rows}
 
 
@@ -56,7 +56,7 @@ def audit():
                 if 'PRINT HOLD' not in component.get('metadata', {}).get('description', ''):
                     errors.append(f'Missing CAD warning in {name} on {component.get("name")}')
         detail = ''
-        if re.fullmatch(r'kevin-((front|rear)-case-(top|bottom)|psu-(bracket-(front|rear)|(front|rear)-cap|iec-panel))\.stl', path.name):
+        if re.fullmatch(r'kevin-((front|rear)-case-(top|bottom)|psu-(bracket-(front|rear)-M5|(front|rear)-cap|iec-panel))\.stl', path.name):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             detail = '  ' + history.get(digest, 'No print reported for this revision')
         print(f'HOLD  {name}{detail}')
