@@ -9,7 +9,7 @@
 kevin is a RatRig V-Minion, black and yellow, carrying most of Squirrelbrain's V-Minion mods and a growing set of
 its own parts. This repository holds what is known about the build and unvalidated designs for it.
 
-Kevin's yellow parts use [Inland Yellow PETG](https://www.microcenter.com/product/503781/inland-175mm-yellow-petg-3d-printer-filament-1kg-spool-%2822-lbs%29).
+Kevin's EVA toolhead parts use **ABS**. The other yellow parts use [Inland Yellow PETG](https://www.microcenter.com/product/503781/inland-175mm-yellow-petg-3d-printer-filament-1kg-spool-%2822-lbs%29).
 The [SolidCraft preview](cad/) uses `#FFB51B` as an estimate of this warmer yellow.
 
 - **What is fitted**, with part numbers and the numbers it runs at: this page.
@@ -53,7 +53,7 @@ against its actual print mesh before recommending a print.
 | Spool holder | DJ_Designs' front-mounted holder |
 | Lighting | A 14-LED Neopixel strip inside a 3030 slot, in andre2000's holders under Biny's clear diffuser |
 | Extras | Orbiter filament sensor with an unload button, a USB webcam |
-| Colours and material | Black and yellow. kevin's own parts are PETG |
+| Colours and material | Black and yellow. ABS for the EVA toolhead, PETG for the case and frame parts |
 
 ### Motion
 
@@ -190,7 +190,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 
 | Folder | What | State |
 |---|---|---|
-| [`parts/eva-fbs-9mm/`](parts/eva-fbs-9mm/) | FBS 1.1 Cartesian backplate and two cable covers for the 9 mm X belt, retaining the twin blower duct | **HOLD — DO NOT PRINT** |
+| [`parts/eva-fbs-9mm/`](parts/eva-fbs-9mm/) | ABS toolhead parts. FBS 1.1 backplate with a 1 mm landing and matching right cover, original left cover | **HOLD — DO NOT PRINT** |
 | [`parts/front-case/`](parts/front-case/) | Front case with four M3 posts for the owner's reamed Pi, 5 V exhaust fan and recessed screen leaning back 25° | **HOLD — DO NOT PRINT** |
 | [`parts/rear-case/`](parts/rear-case/) | SKR 2 moved forward 12 mm, four upright 2510s in the raised black rear panel and a recessed 4010 exhaust mount in the lid | **HOLD — DO NOT PRINT** |
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **HOLD — DO NOT PRINT** |

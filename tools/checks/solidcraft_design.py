@@ -12,7 +12,7 @@ whole, named by its SHA-256) and cache/ (the built model). This reads the zip as
 3. The repository is public, "nothing secret": the design's own text and the header of every stored STEP file
    are searched for home-folder paths, e-mail addresses and network addresses.
 4. With an export folder (cad/export-stls.ts or a fresh SolidCraft run with --export): each against the print file in parts/, by
-   volume and bounding dimensions after undoing the screen tilt. For the two X ends, both rear PSU
+   volume and bounding dimensions after undoing the screen tilt. For the FBS set, two X ends, both rear PSU
    parts, both arms and both camera parts, also sample both surfaces at vertices and face centres.
    Section all four frame bores independently in the installed and print meshes.
    For the riser camera use the installed rail datum and check the linked mount and fasteners.
@@ -51,6 +51,8 @@ PRINT_FILES = {
     "kevin-fbs-panel-right": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl",
 }
 LINKS = {
+    "../parts/eva-fbs-9mm/kevin-fbs-9mm-backplate.sc",
+    "../parts/eva-fbs-9mm/kevin-fbs-9mm-panel-right.sc",
     "../parts/x-idler-9mm/kevin-x-idler-9mm-18p8.sc",
     "../parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc",
     "../parts/front-case/kevin-front-case-bottom.sc", "../parts/front-case/kevin-front-case-top.sc",
@@ -261,6 +263,15 @@ def surface_error(installed, printed, part):
         mounted.apply_translation([145.767863127, -197.697316, 98.975907252])
     elif part == 'x-idler-14mm-9mm':
         mounted.vertices = mounted.vertices[:, [1, 2, 0]] - [-68.025907252, 218.697316, -154.032136873]
+    elif part == 'kevin-fbs-backplate':
+        mounted.apply_translation([-47.75080174, 73.62858896, -185.19731545])
+        mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [1, 1, -1]
+    elif part == 'kevin-fbs-panel-right':
+        mounted.apply_translation([-91.75080174, 77.12858896, -204.59731545])
+        mounted.vertices = mounted.vertices[:, [1, 2, 0]] * [-1, 1, -1]
+    elif part == 'kevin-fbs-panel-left':
+        mounted.apply_translation([-47.75080174, 103.41975403, -204.59731545])
+        mounted.vertices = mounted.vertices[:, [1, 2, 0]]
     elif part != 'panzer-cover-x1':  # Cover already transformed for the size check.
         signs = [1, 1, -1] if part == 'psu-bracket-rear' else [1, -1, 1]
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * signs
@@ -361,7 +372,8 @@ def compare_exports(folder):
               % (part, a.volume, b.volume, dv * 100, ds, a.is_watertight))
         if not ok:
             fault("%s does not match %s" % (part, rel))
-        elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount', 'panzer-cover-x1',
+        elif part in ('kevin-fbs-backplate', 'kevin-fbs-panel-right', 'kevin-fbs-panel-left',
+                      'uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount', 'panzer-cover-x1',
                       'psu-bracket-front', 'psu-bracket-rear', 'x-idler-14mm-9mm', 'x-motor-cage-9mm'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
             if part == 'x-idler-14mm-9mm':

@@ -3,10 +3,13 @@
 python build.py OUT
 The Squirrelbrain FBS 1.1 plate and panels are taken from the mounted machine
 (Printables 310673, EVA mod 301153). Preserve both air interfaces and the
-chain mount. Rebuild the belt section and both removable wiring covers.
+chain mount. Export the native plate and right cover. Preserve the original left cover.
 Mesh derivatives CC BY-NC-SA 4.0. See README for attribution.
 """
 import argparse
+import json
+import shutil
+import subprocess
 from pathlib import Path
 import numpy as np
 import trimesh
@@ -21,7 +24,6 @@ REFERENCE = Path(__file__).with_name('reference')
 # Centre of the FBS front face on the bottom edge in the machine STEP.
 ORIGIN = np.array([69.75080174, -73.62858896, 185.19731545])
 WIDTH = 9.0
-PITCH = 2.0
 # The wider belt grows toward -Y. The idler-side datum stays fixed.
 # The grabber has a 9.1 mm wide blind groove. Centre it on the belt
 # at Y=-6.2, accounting for the 0.45 offset to the screw centre.
@@ -61,49 +63,6 @@ def arc(x, z, radius, start, end, points=17):
     return list(zip(x+radius*np.cos(a), z+radius*np.sin(a)))
 
 
-def belt_end():
-    # One end folds down the left wall, around a 1.5 mm radius and
-    # back into the rack. The other end lives in the sliding 9 mm grabber.
-    p = [(-23, 39.55)]
-    p += arc(-18.7, 38.55, 1, 90, 0)
-    p += arc(-14.5, 35.4, 3.2, 180, 270)
-    for k in range(13):
-        x = -14.5 + k*PITCH
-        p += [(x, 32.95), (x+1, 32.95), (x+1, 32.2)]
-        if k != 12:
-            p.append((x+PITCH, 32.2))
-    p += [(12, 32.2), (12, 33.9)]
-    p += arc(-14.5, 35.4, 1.5, 270, 180)
-    p += arc(-17.7, 39.55, 1.7, 0, 90)
-    p += [(-23, 41.25)]
-    return through_y(p, -WIDTH-2.2, 1)
-
-
-def backplate():
-    stock = read(REFERENCE/'plate.stl')
-    # Keep the FBS spine behind the belt. The entire new band is 44 wide,
-    # with backing at both ends so the widened pockets have a floor.
-    body = stock - box(-23, WEB, BOTTOM, 23, 1, TOP)
-    plan = [(-22, WEB), (22, WEB), (22, -.2), (21.8, 0), (-21.8, 0), (-22, -.2)]
-    band = Manifold.extrude(CrossSection.even_odd([np.array(plan)]), TOP-BOTTOM)
-    body += band.translate([0, 0, BOTTOM])
-    # Flare the return passage at the ends, preserving the 0.6 mm front skin.
-    lower = [(-23, 21.6), (-20, 24.6), (20, 24.6), (23, 21.6),
-             (23, 32.6), (20, 29.6), (-20, 29.6), (-23, 32.6)]
-    body -= through_y(lower, -WIDTH-2.6, -.6)
-    body -= belt_end()
-    body -= box(-14, AXIS_Y-5.25, 35.9, 23, AXIS_Y+5.25, 49.5)
-    # M3 x 40 socket screw, captive square nut in the sliding grabber.
-    body -= through_x(-23, -18, 3.0) + through_x(-19, -13, 1.7)
-    return body
-
-
-def side(name):
-    # Keep the existing screw tab and wire clips. Recess the forward edge
-    # around the thicker band and clear the moving belt and grabber.
-    return read(REFERENCE/f'{name}.stl') - box(-24, WEB-GAP, BOTTOM-GAP, 24, 1, TOP+GAP)
-
-
 def mesh(m):
     g = m.to_mesh()
     t = trimesh.Trimesh(g.vert_properties[:, :3], g.tri_verts)
@@ -112,21 +71,48 @@ def mesh(m):
     return t
 
 
+def export_cad(out, name, rotation, offset):
+    """Keep the SolidCraft print face and check it against the assembly datum."""
+    body = f'kevin-fbs-{name}'
+    target = out / f'kevin-fbs-9mm-{name}.stl'
+    source = Path(__file__).resolve().with_name(target.with_suffix('.sc').name)
+    local = out / f'assembled-{name}.stl'
+    settings = dict(bodies=[body], chord=.002, flat_faces='compact', curved_faces='chord')
+    commands = [
+        dict(command='body.print_faces', params=dict(bodies=[body])),
+        dict(command='file.export', params=dict(settings, path=str(target), lay_on_print_faces=True)),
+        dict(command='file.export', params=dict(settings, path=str(local))),
+    ]
+    cli = shutil.which('solidcraft-cli') or '/Applications/SolidCraft.app/Contents/MacOS/solidcraft-cli'
+    report = out / f'{name}-export.json'
+    subprocess.run([cli, 'run', '-', '--in', str(source), '--quiet', '--param-check', 'strict',
+                    '--results', '--json-out', str(report)], input=json.dumps(commands), text=True, check=True)
+    faces, plate, world = json.loads(report.read_text())
+    if not faces['all_set'] or plate.get('print_faces') != [body] or plate.get('warnings') or world.get('warnings'):
+        raise ValueError(f'Inspect SolidCraft export in {report}')
+    flat, model = (trimesh.load(f, process=False) for f in (target, local))
+    flat.apply_translation(-flat.bounds[0])
+    if not np.allclose(flat.triangles, model.triangles, atol=.00005, rtol=0):
+        raise ValueError(f'{name} print face no longer matches the local datum')
+    model.vertices = model.vertices @ np.transpose(rotation) + ORIGIN + offset
+    for obj, path in [(flat, target), (model, local)]:
+        obj.merge_vertices()
+        if not obj.is_volume or obj.body_count != 1:
+            raise ValueError(f'{name} must be one closed body')
+        export_held(obj, path)
+
+
 def build(out):
+    out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    for name, body, turn in [
-        ('backplate', backplate(), [[1, 0, 0], [0, 0, 1], [0, -1, 0]]),
-        ('panel-left', side('left'), [[0, 1, 0], [0, 0, 1], [1, 0, 0]]),
-        ('panel-right', side('right'), [[0, -1, 0], [0, 0, 1], [-1, 0, 0]]),
-    ]:
-        t = mesh(body)
-        export_held(t.copy().apply_translation(ORIGIN), out/f'assembled-{name}.stl')
-        q = trimesh.Trimesh(t.vertices @ np.transpose(turn), t.faces)
-        q.apply_translation(-q.bounds[0])
-        if not q.is_volume or not np.isclose(t.volume, q.volume):
-            raise ValueError(name)
-        export_held(q, out/f'kevin-fbs-9mm-{name}.stl')
-        print(name, 'print size', q.extents.round(2), 'volume', round(q.volume, 1))
+    export_cad(out, 'backplate', [[1, 0, 0], [0, 0, -1], [0, 1, 0]], [-22, 0, 0])
+    export_cad(out, 'panel-right', [[0, 0, -1], [-1, 0, 0], [0, 1, 0]], [22, -3.5, 19.4])
+    # The left panel remains the original mesh derivative.
+    left = read(REFERENCE/'left.stl') - box(-24, WEB-GAP, BOTTOM-GAP, 24, 1, TOP+GAP)
+    t = mesh(left)
+    export_held(t.copy().apply_translation(ORIGIN), out/'assembled-panel-left.stl')
+    q = trimesh.Trimesh(t.vertices[:, [1, 2, 0]], t.faces)
+    export_held(q.apply_translation(-q.bounds[0]), out/'kevin-fbs-9mm-panel-left.stl')
 
 
 if __name__ == '__main__':

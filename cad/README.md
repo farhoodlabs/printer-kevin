@@ -5,17 +5,22 @@
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
-SolidCraft links twelve designs in [parts/](../parts/) and two simplified fan sets in
+SolidCraft links fourteen designs in [parts/](../parts/) and two simplified fan sets in
 [references/](references/). Edit the linked part, refresh its link in the assembly and
 rerun the [checks](#the-file) when it changes. The printer and supply STEP models are embedded.
 
-The yellow accents use **Inland Yellow PETG**. The assembly, linked lids and PSU covers use
+The EVA toolhead parts are **ABS**. Other yellow accents use **Inland Yellow PETG**. The assembly, linked lids and PSU covers use
 `#FFB51B` (RGB 255, 181, 27) as a visual estimate. The owner describes Kevin's yellow as
 more orange than Bob's lemon yellow. No measured filament swatch is available.
 
 Both caps include the recessed Farhood Labs F. The printer assembly has the M3 Pi base, 24 V entries, four rear driver fans, two lid fans,
 a 12-link Y chain, the FBS backplate for the 9 mm X belt and the OV5640 riser mount.
 There is no relay. The buck mount is deferred. The heat sink trial is separate.
+
+The [FBS backplate and right cable cover](../parts/eva-fbs-9mm/) are linked SolidCraft
+parts. Use the saved views `EVA | On Kevin`, `EVA | Belt grabber and right cover`
+and `EVA | Tension screw`. Both cable covers fit around the 9 mm belt band.
+The right cover follows the new 45° lead-in with 0.30 mm clearance.
 
 For the [camera joint](../parts/riser-camera-mount/), hide the 200 mm spool reference and
 select `OV5640 | Spool removed`. The other two views show the lens side and the whole printer.
@@ -52,7 +57,7 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `kevin-2510-references.sc`, `kevin-4010-references.sc` | Fan and fastener envelopes only, no rotor or cables | [Fit references](references/) | GPL-3.0 | 1 |
 | `psu-bracket-front`, `psu-bracket-rear`, `uhp-one-piece-cap`, `uhp-rear-shell`, `iec-inlet-panel` | M5 frame mounts and both end assemblies | [PSU mount](../parts/psu-mount/), front cap adapted from Rat Rig | GPL-3.0, front cap CC BY-NC-SA 4.0 | X −3.0321, Z −0.0488 from the part datum |
 | `kevin-y-chain.sc` | Three-hole carrier and corrected frame foot | [Squirrelbrain and 6d6178](../parts/y-chain/) | CC BY-SA 4.0 | 1 |
-| `kevin-fbs-backplate`, `kevin-fbs-panel-left`, `kevin-fbs-panel-right`, `kevin-fbs-belt` | FBS backplate, covers and routed 9 mm belt | [EVA FBS revision and credits](../parts/eva-fbs-9mm/) | CC BY-NC-SA 4.0 | 1 |
+| `kevin-fbs-backplate`, `kevin-fbs-panel-left`, `kevin-fbs-panel-right`, `kevin-fbs-belt` | Linked ABS backplate and right cover, embedded left cover and routed 9 mm belt | [EVA FBS revision and credits](../parts/eva-fbs-9mm/) | CC BY-NC-SA 4.0 | Plate `[1,0,0,47.7508, 0,0,-1,-73.6286, 0,1,0,185.1973]`, right `[0,0,-1,91.7508, -1,0,0,-77.1286, 0,1,0,204.5973]`, others 1 |
 | `riser-camera-mount` | Linked OV5640 bracket with two M6×12 rail screws and two M3×8 pivots in the assembly | [Native design](../parts/riser-camera-mount/kevin-riser-camera-mount.sc) | GPL-3.0 | Translation [−0.032137, 0.024093, 0] to the riser |
 | `Kevin | 9 mm X motor cage` | Linked 9 mm X motor block with two chain mounts | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | `[-1,0,0,124.767863, 0,0,1,-95.975907, 0,1,0,218.697316]` |
 | `x-idler-14mm-9mm` | 14 mm axial pocket, 18.8 mm throat, linked solid | [Kevin’s adaptation of Dan Cernogorsky’s housing](../parts/x-idler-9mm/) | CC BY-NC-SA 4.0 | `[0,0,1,-154.032137, 1,0,0,-68.025907, 0,1,0,218.697316]` |
@@ -110,10 +115,10 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-29-x-drive-assembly.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-29-fbs-assembly.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
-fourteen links in SolidCraft and compares fresh exports with the print files.
-For the X motor cage and idler, camera bracket and cover, both PSU arms and both rear PSU parts,
+sixteen links in SolidCraft and compares fresh exports with the print files.
+For all three FBS parts, the X motor cage and idler, camera bracket and cover, both PSU arms and both rear PSU parts,
 it rotates the installed bodies into print orientation and checks every vertex and triangle
 centre against the other surface in both directions. This check uses scipy and rtree.
 Other parts still require individual surface checks and [full-model review](../AGENTS.md).

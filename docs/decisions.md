@@ -82,7 +82,7 @@ These came from the owner over the period and were applied to every part.
 | The repository is public: "nothing secret" | 2026-12-25, on creating it | No host names, addresses, user names or credentials in any file |
 | Parts of unknown licence stay out; a CC BY-ND part may not be passed on changed | Each Printables page, read 2026-12-25 | The camera's old arm, the DIN holders and Aldoale's supply supports are named, not included. New parts are drawn from scratch round them |
 | Prefer thin square nuts for side insertion and hex nuts when loaded from the opposite face. Use heat-sets selectively when they solve a real access, retention or service problem. | Owner, clarified 2026-12-27 | Check the loading path, tool access and retention on each joint. Keep simple joints simple. |
-| kevin's own parts are PETG | 2026-12-21 | No ABS shrink allowance in any part here |
+| PETG for frame and cases, ABS for EVA toolhead parts | 2026-12-29 | Owner confirmed EVA material. The CAD uses nominal dimensions. Verify compensation with the chosen ABS profile. |
 | No supports | Throughout; sharpest on 2026-12-26 | Original goal in P8. See P23 for the rear shell correction and the [FBS plate warning](../parts/eva-fbs-9mm/) |
 | Match the neighbours: Squirrelbrain's and Rat Rig's style | 2026-12-25 ("quality matching aesthetics") | Cases follow his exterior. The PSU cap follows the idler's front facets |
 | kevin is black and yellow | 2026-12-24 | Pictures, KlipperScreen theme |
@@ -388,8 +388,14 @@ The [print register](../parts/README.md) identifies the affected files. No repri
   A new middle section carries the belt return, rack and sliding grabber. Both covers are relieved.
   The M3×40 and square nut move 1.65 mm toward the rear. The upper M3×35 heads seat 0.5 mm farther back.
 - [Fit results](../tools/checks/results/2026-12-27-eva-fbs-9mm.txt) cover the machine exports and
-  the rerouted belt backing. The no-support target for the grabber pocket remains unresolved.
+  the rerouted belt backing. The original grabber pocket lost a wall in the slice. See X3 below.
   Belt teeth, physical tension, motion limits and input shaping remain to be checked.
+
+**X3. ABS toolhead and grabber bridge** (2026-12-29, **unprinted**)
+- In Classic mode the 0.35 mm wall disappeared on eight layers, leaving the next wall to turn
+  over empty space. [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) widened the
+  outside of the wall to 1 mm with a 45° lead-in. The matching right cover clears it by 0.30 mm.
+  The pocket and left cover are unchanged. See the [ABS slice](../parts/eva-fbs-9mm/#abs-bridge-check).
 
 ## Driver cooling
 

@@ -26,14 +26,14 @@ installed body and review the slice. Repeat after every change. [Review procedur
 ## Build status
 
 Updated 2026-12-29. A completed print records the part on hand. Hardware fit is tracked separately.
-The next bench check is the two X ends. The FBS backplate needs a supported corner at the grabber opening.
+The next bench check is the two X ends. The revised FBS backplate and right cover are a matched pair.
 
 | Part | Print | Next check |
 |---|---|---|
 | [X motor block](x-motor-cage-9mm/) | Printed on Gru | Load two thin M3 square nuts before the motor, check the chain base and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
-| [FBS 9 mm backplate](eva-fbs-9mm/) | Hold · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | Classic skips a 0.35 mm wall. [Layer 61 turns in midair](eva-fbs-9mm/pocket-layers.png). Check the right cover and slider travel after redesign. |
-| FBS left and right panels | No print reported | Check clips and assembly sequence around the chain and blowers. |
+| [FBS 9 mm backplate](eva-fbs-9mm/) | Unprinted · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | [Layer 61 now bridges straight across](eva-fbs-9mm/landing.png) on Gru with ABS. Check bridge sag and slider travel. |
+| FBS left and right panels | No print reported | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
 | [Camera bracket](riser-camera-mount/) | Printed | Fit both pivots on the bench. |
 | Camera cover and tray | Both printed on Stuart | Waiting for the OV5640. Check board, lens, inserts, wire exit and spool clearance. |
@@ -97,7 +97,9 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 | Status | File | Printability concern | Assembly check still needed |
 |---|---|---|---|
-| **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-backplate.stl` | Unsupported cantilever warning, 13.6 mm pocket bridge, small rack teeth. | Measure slider travel, belt grip and tracking under tension, screw seating and duct seal. |
+| **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-backplate.sc` | Native 1 mm landing and 45° lead-in. | Check the bridge underside and grabber travel. |
+| **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-panel-right.sc` | Matching 0.30 mm relief. | Verify access to the screw above the opening. |
+| **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-backplate.stl` | Bambu warning cleared. Check the 13.6 mm pocket bridge and small rack teeth. | Measure slider travel, belt grip and tracking under tension, screw seating and duct seal. |
 | **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-panel-left.stl` | Inspect clip roots and the 0.30 mm relief. | Check actual installation and removal around the chain mount, wire bundle and blower. |
 | **HOLD** | `eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl` | Inspect clip roots and the recessed edge. | Check housing engagement, screw access and moving belt clearance through travel. |
 | **HOLD** | `skr2-driver-fan-clip/skr2-fan-clip.stl` | Nominal zero clearance on the heatsink width and tight nut recesses. | Check fan screws, heatsink grip, retention when warm and cooling with this exact revision. |

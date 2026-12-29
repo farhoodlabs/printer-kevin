@@ -8,7 +8,9 @@
 
 This set was designed for Squirrelbrain's front-fixed FBS 1.1 toolhead and Kevin's existing
 `x-belt-grabber-9mm`. Keep `duct 1.0`, the twin 5015 housing, brace, chain mount and spacer.
-**HOLD.** The backplate triggered a cantilever warning and neither cover has a proven installation sequence.
+**All EVA toolhead parts use ABS.** Pair the revised backplate with the revised right cover.
+The left cover is unchanged. Remove the previous backplate and right cover from any saved
+slicer plate before importing these revisions. All three are unprinted.
 
 ![Duct face, belt face and covers](preview.png)
 
@@ -22,28 +24,41 @@ This set was designed for Squirrelbrain's front-fixed FBS 1.1 toolhead and Kevin
 
 The STLs are already oriented. The left cover is on the lower-X side in the machine.
 
-## Why the backplate is on hold
+## ABS bridge check
 
-**[Issue #78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78)** · Bambu Studio
-skips the 0.35 mm wall at the right end of the grabber pocket on layers 53–60
-with Classic walls and 0.20 mm layers. On layer 61 the nozzle crosses the opening
-and turns 90° in midair. It travels another 7.4 mm before reaching the side wall.
-The bridge infill comes later.
+The [SolidCraft backplate](kevin-fbs-9mm-backplate.sc) has a 1 mm wall and a 45° lead-in
+at the right opening. The [right cover](kevin-fbs-9mm-panel-right.sc) clears the new wall
+by 0.30 mm. The 13.6 × 10.5 mm grabber opening and the screw axis are unchanged.
 
-![P1S toolpaths showing the missing landing and unsupported corner](pocket-layers.png)
+Bambu Studio on Gru's P1S profile, 0.4 mm nozzle, 0.20 mm Standard, Classic walls and
+supports off. Generic ABS and Bambu ABS both flagged the [old corner](pocket-layers.png).
+Both sliced the three current STLs without a warning. On layer 61 each perimeter
+reaches the opposite wall before turning. The 13.6 mm bridge still needs a physical
+sag check. The slider only has 0.25 mm nominal clearance on each broad face.
 
-Both the P1S and A1 mini warn. Arachne restores a single line and still warns.
-All six principal bed faces warned on the P1S. Snug supports fill parts of the
-grabber and return passages, with only 0.25 mm of clearance per broad face for
-the slider. Support removal and free travel are unverified.
-[Bambu Studio checks and STL hash](../../tools/checks/results/2026-12-29-fbs-pocket.txt)
+![Generic ABS toolpaths at the right end of the opening](landing.png)
+
+[ABS results](../../tools/checks/results/2026-12-29-fbs-abs.txt) ·
+[Installed surfaces and STL hashes](../../tools/checks/results/2026-12-29-fbs-assembly.txt) ·
+[Issue #78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78)
+
+## On Kevin
+
+![Kevin with the revised backplate and covers installed](installed.png)
+
+| Right cover installed | Pocket exposed for inspection |
+|---|---|
+| ![Right cover, screw and slider](right-cover.png) | ![Section with the cover, slider, tension hardware and belt hidden](grabber-opening.png) |
+
+The [tension screw](tension-screw.png) enters from the other side. In
+[Kevin](../../cad/kevin-printer.sc), the three saved views start with `EVA |`.
 
 ## Fit
 
 The previous 9 mm backplate widened to 57.2 mm at the blowers and intersected both FBS
 covers. The original 44 mm FBS plate took a narrower belt. The new plate keeps the FBS
 ports, through holes and chain interface and rebuilds the section 20.4–49.85 mm above the
-bottom. The covers retain their screw tabs and clips with 0.30 mm relief at the new band.
+bottom, extending to 50.50 mm at the right landing. The covers retain their screw tabs and clips with 0.30 mm relief at the new band.
 
 - Reuse the four M3×35 mounting screws. The upper pair seat 0.5 mm farther back than
   in the supplied assembly. Mount the covers before the blower housing and chain mount.
@@ -58,7 +73,7 @@ bottom. The covers retain their screw tabs and clips with 0.30 mm relief at the 
 
 ## Regenerate
 
-From the repository root with numpy, trimesh, manifold3d and shapely installed, plus Pillow
+From the repository root with SolidCraft CLI, numpy, trimesh, manifold3d and shapely installed, plus Pillow
 for the preview, run
 
 ```sh
@@ -69,7 +84,7 @@ python parts/eva-fbs-9mm/preview.py out/eva-fbs-9mm-build parts/eva-fbs-9mm/prev
 
 `assembled-*.stl` keeps machine coordinates for CAD. The `kevin-fbs-9mm-*.stl` files are held for review.
 The [optional assembly check](../../tools/checks/README.md#external-inputs) also rebuilds the
-belt display mesh. [Measured results](../../tools/checks/results/2026-12-27-eva-fbs-9mm.txt).
+belt display mesh. [Initial fit study](../../tools/checks/results/2026-12-27-eva-fbs-9mm.txt).
 
 ## Sources
 
@@ -77,6 +92,6 @@ Squirrelbrain's [EVA 3 FBS/Narrow front-fixed mod](https://www.printables.com/mo
 and [RatRig V-Minion with SB mods](https://www.printables.com/model/310673-ratrig_v-minion-with-sb-mods),
 based on EVA 3. The three unmodified reference shapes in `reference/` are triangulated from the
 mounted FBS 1.1 assembly. `plate.stl` is `back_cartesian_fi (1)` and the two covers are
-`CABLE_PANELS` and `CABLE_PANELS (2)`. These inputs and the modified printable meshes carry
+`CABLE_PANELS` and `CABLE_PANELS (2)`. These inputs, the SolidCraft derivatives and the modified meshes carry
 [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0). The complete machine, blower and external
 9 mm hardware stay outside this folder.

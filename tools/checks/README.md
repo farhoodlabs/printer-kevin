@@ -62,14 +62,14 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, fourteen component links, 17 installed STL comparisons, the idler and housing Bambu projects, PSU arm bores and two-way surface checks on eight parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
+| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, sixteen component links, 17 installed STL comparisons, the idler and housing Bambu projects, PSU arm bores and two-way surface checks on eleven parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
 | `x_drive.py` | `x_drive.py cad/kevin-printer.sc [--part motor or --part idler]` | Installed beam, rail and routed belt against the X ends, chain base against cage, idler hardware, roller insertion and axle reach. [Installed motor face and frame screws](results/2026-12-29-x-drive.txt) supplement the chain fastener checks. | SolidCraft CLI, NumPy, trimesh and manifold3d |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
 | `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build` | Short rear housing, closed return, removable inlet panel, snap lip and insert pilots | Both generated bodies |
 | `pi_mounts.py` | `pi_mounts.py out/front-case-build [alternate-base.stl]` | Continuous floor at the old post locations, M3 bores, Pi height, nut and screw insertion, slim hex key access. Also runs in `verify.py`. | None after the build |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
-| `eva_fbs_9mm.py` | `eva_fbs_9mm.py out/eva-fbs-9mm-build` | FBS interfaces, fastener seats, belt and grabber envelopes, covers, print faces | Optional `--assembly DIR` for the actual toolhead meshes |
+| `eva_fbs_9mm.py` | `eva_fbs_9mm.py out/eva-fbs-9mm-build` | FBS interfaces, 1 mm landing, matching 0.30 mm cover gap, fastener seats, belt and grabber envelopes, print faces | Optional `--assembly DIR` for the actual toolhead meshes |
 | `skr_mounts.py` | `skr_mounts.py out/rear-case-build [assembly-base.stl]` | SKR 2 positions, base width, thin square nut paths and stops, two bridge steps, raised washers, M3×8 and matching sample. Also runs in `verify.py`. | Optional SolidCraft world-space export of `rear-base` at 0.004 mm chord |
 | `rear_case_fans.py` | `rear_case_fans.py out/rear-case-build [--assembly DIR]` | Four 2510 pockets, 28 cells, roof, board, lid lift with exhaust, screw and nut paths, upper baffle insert depth, isolated layer starts and sample. Also runs in `verify.py`. | Optional world-space exports below |
 | `lid_fans.py` | `lid_fans.py out/front-case-build out/rear-case-build [--assembly DIR]` | Both 4010 mounts, grille cells, 32 mm hole spacing, hex seats, bridge steps, installation, screw heads and lift. Included in `verify.py`. | Optional world-space exports below |
@@ -105,7 +105,7 @@ tool access or the assembly sequence. All variants remain on hold.
 
 ## External inputs
 
-- **FBS fit** uses the [three reference meshes](../../parts/eva-fbs-9mm/#sources). For the full check
+- **FBS fit** checks the [ABS backplate and covers](../../parts/eva-fbs-9mm/). The build exports the plate and right cover from SolidCraft. The original inputs are the [three reference meshes](../../parts/eva-fbs-9mm/#sources). For the full check
   add `--assembly DIR` with these separate STL exports from the **original** assembly at the parked
   carriage position, in machine coordinates before any hardware moves. The check writes
   `assembled-belt.stl` for display in the build directory.

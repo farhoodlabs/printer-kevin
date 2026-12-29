@@ -1,0 +1,46 @@
+#78   Kevin EVA 3 FBS 9 mm   ABS   Unprinted
+
+SolidCraft 0.73.0. The updated plate and right cover replace the imported copies in
+cad/kevin-printer.sc with two linked solids. Each sketch has zero remaining degrees
+of freedom. Print faces are set. The left panel STL is unchanged.
+See 2026-12-29-fbs-assembly.txt for all three STL hashes and mounted surface checks.
+
+Bambu Studio 02.09.02.65, P1S 0.4, 0.20 mm Standard, two Classic walls, 15% grid,
+Textured PEI, no supports, no brim, 100% filament shrink setting. Test slices only.
+Each object placed separately with automatic orientation off. Checked the G-code
+filament type and the plate warning field in result.json for both presets.
+
+                                  Generic ABS GFB99     Bambu ABS GFB00
+  1910db0c original backplate     floating cantilever  floating cantilever
+  88240e5d revised backplate      clear                clear
+  ea02ac46 revised right cover    clear                clear
+  16a27760 unchanged left cover   clear                clear
+
+Both P1S ABS runs
+  Layers 53 to 60, opening at X 36.6 to 44 in the flat STL. Two continuous
+  perimeter paths at Y 49.71 and 50.29 replace the missing 0.35 mm edge.
+  Layer 61, Z 12.2. Two straight wall crossings at X 43.398 and 43.790.
+  Both continue onto supported perimeter paths before turning. 93 bridge lines
+  across the opening. Endpoint centres at most 0.124 mm from prior material,
+  inside the 0.211 mm extrusion half-width. Maximum free span 13.60 mm.
+  Layer 59 belt return and layer 57 rack region. The 112 and 79 bridge lines
+  checked respectively have both endpoint centres on prior material.
+
+Geometry
+  Installed plate and right cover against the originals. Material added only to
+  plate in X 84.351..91.751, Y -87.229..-82.579, Z 235.047..235.697 mm.
+  Material removed only from cover in X 90.551..91.751, Y -87.529..-82.299,
+  Z 235.347..235.997. Minimum gap from added material to cover 0.299995 mm.
+  SolidCraft's timed interference pass was incomplete. Independent closed-mesh
+  intersection checks against the installed grabber, M3 nut and tension screw,
+  routed belt, chain mount, duct, blower housing, brace and upper mount found no
+  new interference. Existing insert press fits remain. Two unrelated threaded
+  screw meshes were open and outside the modified region.
+  Both covers clear the plate, belt, slider, tension hardware, upper mount, duct
+  and four mounting screws on 41 lateral bench positions each (0 to 10 mm,
+  0.25 mm increments), blower and chain off. The 6 mm right screw access gauge
+  clears the adjacent toolhead parts. Final clip flex and wire paths untested.
+
+Open physical checks
+  Real ABS sag and shrink, slider travel, clip engagement, insert seating, wire
+  bundle, belt teeth and tension. The user's exact ABS brand and profile are unknown.

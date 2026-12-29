@@ -107,7 +107,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   from SolidCraft. The lid is unchanged. The [check](../tools/checks/pi_mounts.py) tests nominal
   hardware paths. Check the real nut slots, board clearances and access under the screen support.
 
-- **EVA 3 FBS and 9 mm X belt, model only.** Kept Squirrelbrain's FBS 1.1 duct. The
+- **EVA 3 FBS and 9 mm X belt, ABS, unprinted.** Kept Squirrelbrain's FBS 1.1 duct. The
   [combined backplate and two covers](../parts/eva-fbs-9mm/) mate with the 9 mm grabber.
   The assembly splits the belt at its two clamps. See [X1](decisions.md#x-carriage).
 - **Rear cooling revision.** [#58](https://git.farh.net/farhoodlabs/printer-kevin/issues/58)
@@ -300,7 +300,7 @@ RatRig V-Minion, cartesian. Named `hellonurse` until 2026-11-28; the files were 
 | Probe | BLTouch, also used as the Z endstop |
 | X/Y homing | Sensorless (TMC2209 virtual endstops), 40 mm/s |
 | Motors | X and Y: OMC 17HM19-2004S (0.9°, 2.0 A, 46 N·cm), fitted by 2026-12-24 (the owner). Z, and X and Y before: OMC 17HM15-0904S (0.9°, 0.9 A, 36 N·cm) per the config comments; RatRig's parts list specifies 1.8° motors of 61 oz·in (43 N·cm). Z is belted: 16-tooth pulley driving an 80-tooth one, 8 mm of travel per motor turn. |
-| Drivers | TMC2209. X and Y at 1.7 A from 2026-12-24 (the new motors and the SKR 2; see the plan below), Z 0.8 A, extruder 0.85 A; X and Y still home at 0.6 A, set by the `G28` macro, to be re-measured. Before: 0.8 A on X/Y/Z since 2026-12-17, 0.6 A before that. At 0.8 A the motors got almost too hot to touch late in a 56-minute print (the owner); the printed parts are PETG. |
+| Drivers | TMC2209. X and Y at 1.7 A from 2026-12-24 (the new motors and the SKR 2; see the plan below), Z 0.8 A, extruder 0.85 A; X and Y still home at 0.6 A, set by the `G28` macro, to be re-measured. Before: 0.8 A on X/Y/Z since 2026-12-17, 0.6 A before that. At 0.8 A the motors got almost too hot to touch late in a 56-minute print (the owner); the frame parts are PETG. The EVA toolhead uses ABS. |
 | Accelerometers | Two permanently connected BTT ADXL345 V2.0 boards on USB. Toolhead measures X and Z, bed measures Y. |
 | Bed | Fabreeko HoneyBadger, 180 W heater at 24 V (the owner, 2026-12-24), so the supply is 24 V. It draws 7.5 A, within the 10 A BTT allows on an SKR 2's bed output. |
 | Extras | Filament switch sensor (not plugged in on 2026-12-24, the owner), filament unload button, 14-LED neopixel strip with LED effects |

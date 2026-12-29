@@ -37,6 +37,10 @@ for part,script,args in JOBS:
         failed = True
         print(r.stderr.strip()[-800:])
         continue
+    if part == 'eva-fbs-9mm':
+        # Run separately so the part-specific build module is loaded from the FBS folder.
+        check = subprocess.run([py, '-B', f'{repo}/tools/checks/eva_fbs_9mm.py', o])
+        failed |= check.returncode != 0
     if part == 'front-case':
         try:
             check_pi_mounts(Path(o), Path(o)/'kevin-front-case-bottom.stl')

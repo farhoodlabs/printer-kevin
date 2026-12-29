@@ -46,12 +46,24 @@ def check(out, assembly):
         print(f'{name}: one closed part, {m.volume:.1f} mm3, bed contact {bed:.1f} mm2')
     plate = parts['backplate']
     original = read(REFERENCE/'plate.stl')
+    # Right opening in mounted coordinates. Only this local strip may grow
+    # above the former belt band. Preserve the pocket and the cover screw tab.
+    strip = box(14.59, -13.61, 49.49, 22.01, -8.94, 50.51)
     for label, region in [('duct', box(-23, -18, -1, 23, 1, 20.39)),
                           ('chain', box(-23, -18, 49.86, 23, 1, 67))]:
         # Check both directions so filling a port fails just like cutting it away.
-        clear(label, plate-original, region, .05)
+        clear(label, plate-original, region-strip, .05)
         clear(label, original-plate, region, .05)
-    print('FBS duct and upper mount match reference outside the belt band')
+    print('FBS duct and upper mount match reference outside the belt band and right landing')
+    landing = box(14.61, -13.59, 49.501, 21.99, -9.46, 50.499)
+    cover = parts['panel-right']
+    relief = box(20.81, -13.59, 50.501, 21.99, -9.46, 50.799)
+    lip = box(20.81, -11.5, 50.801, 21.99, -9.5, 51.0)
+    if (landing-plate).volume() > .001 or (lip-cover).volume() > .001:
+        raise ValueError('Missing 1.00 mm landing or right cover lip')
+    clear('right cover relief', plate + cover, relief)
+    clear('full grabber opening', plate, box(14.61, -11.899, 35.901, 22.01, -1.401, 49.499))
+    print('1.00 mm bridge landing, 0.30 mm cover relief and 13.60 x 10.50 mm mouth checked')
     for x in (-18, 18):
         for z, seat in [(16.5, 3), (59.5, 3.5)]:
             head = Manifold.cylinder(3, 2.75, 2.75, 64).rotate([90, 0, 0])
