@@ -1,7 +1,7 @@
 # Checks
 
 > [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> **Print hold except for the [X idler first-fit project](../../parts/x-idler-9mm/).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../../parts/README.md)
@@ -14,7 +14,7 @@ Check the hold labels with `python3 tools/print_hold.py`. It also matches the [c
 and [PSU arms, public caps and IEC panel](../../parts/README.md#psu-print-history) by SHA-256.
 Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
-A zero exit code means the labels are in place. All designs remain on hold. The current rebuild
+A zero exit code checks the labels and the hashes of the X idler first-fit project, STL and CAD. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
 four rear fan pockets and both 4010 lid mounts. Earlier front assembly logs predate
 the Pi mounting change, relay removal and switch to one 24 V pair. No check approves printing.
@@ -62,7 +62,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, thirteen component links, 17 installed exports including the idler 3MF, PSU arm bores and two-way surface checks on eight parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
+| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, fourteen component links, 17 installed STL comparisons, the idler Bambu project, PSU arm bores and two-way surface checks on eight parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
 | `x_drive.py` | `x_drive.py cad/kevin-printer.sc [--part motor or --part idler]` | Installed beam, rail and routed belt against the X ends, chain base against cage, idler hardware, roller insertion and axle reach. [Installed motor face and frame screws](results/2026-12-29-x-drive.txt) supplement the chain fastener checks. | SolidCraft CLI, NumPy, trimesh and manifold3d |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |

@@ -88,13 +88,22 @@ def check_flanges(parts):
         design.fault("Trial roller envelope differs from the 12.8 mm bearing width")
     # The convex envelope covers both flanges as well as the middle. The
     # 1024-sided gauge has <0.00005 mm chord error at the measured radius.
-    gauge = md.Manifold.cylinder(12.8, 8.9, 8.9, 1024, center=True)
-    gauge = gauge.rotate([-90, 0, 0]).translate(centre)
+    def envelope(radius):
+        # The installed axle runs along +Y.
+        return md.Manifold.cylinder(12.8, radius, radius, 1024, center=True).rotate(
+            [-90, 0, 0]).translate(centre)
+
+    gauge = envelope(8.9)
     parts["insertion"] = md.Manifold.batch_hull([gauge, gauge.translate([36, 0, 0])])
     check(parts, "housing", "insertion")
-    # A sensitivity test, not a claim about where the slot nut locates the axle.
-    if not (parts["housing"] ^ gauge.translate([-.1, 0, 0])).is_empty():
-        print("  HOLD: Ø17.8 envelope touches with 0.10 mm offset toward the closed end.")
+    # Allow for the 0.004 mm chord used in the assembly export. Inflate the
+    # envelope for every possible radial offset of a nominal M5 in the Ø5.3 bore.
+    gap = parts["housing"].min_gap(parts["insertion"], 1.)
+    radial_limit = envelope(8.9 + .15)
+    offset_gap = parts["housing"].min_gap(radial_limit, 1.)
+    print(f"  Ø17.8 flange with 0.15 mm radial displacement, minimum gap {offset_gap:.4f} mm")
+    if gap < .495 or offset_gap < .345:
+        design.fault("Insufficient flange clearance in the 18.8 mm throat")
 
 
 def main():

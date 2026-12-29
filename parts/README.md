@@ -1,7 +1,12 @@
-# PRINT HOLD — every part
+# Print register
+
+**2026-12-29 · In progress on Gru (P1S).** The owner started the X motor block and idler together. Exact plate files, completion and hardware fit are unconfirmed.
+
+[**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
+This single reviewed Bambu project is the only exception to the print hold.
 
 > [!CAUTION]
-> **Zero parts released. Do not print.** Treat every design as suspect. Every part requires extensive
+> **All other files on hold.** Treat every design as suspect. Every part requires extensive
 > printability and hands-on assembly validation. This includes parts previously fitted, private variants,
 > all CAD bodies, hidden alternatives, historical revisions, references, and any new or unlisted output.
 > Earlier advice to print the rear lid is withdrawn. The owner reported unusable nut pockets and
@@ -135,6 +140,9 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `riser-camera-mount/kevin-ov5640-cover.stl` | Check the face-down mark, first-layer detail and bridge anchors. | Verify the cover closes over the actual OV5640 and pivots freely. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Linked original cage with two ZX chain attachments. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) Beam and rail locate the block. Check pulley reach and clearance. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Rear face down. Check slot roofs and original bridges. | [Revised mount](x-motor-cage-9mm/) uses two M3×16 and thin square nuts before fitting the motor. |
+| **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |
+| **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.sc` | Linked housing with 18.8 mm throat. | CAD source only. |
+| **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.stl` | Verification mesh. | Use the reviewed Bambu project above for the fit. |
 | **HOLD** | `x-idler-9mm/14mm_idler_9mm_v1.3mf` | Original [14 mm pocket](x-idler-9mm/), 9 mm belt. Check flat face and axle bore roofs. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Ø17.8 mm flanges can rub at 0.10 mm offset. Check shims, axle reach, free spin and tracking. |
 | **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
 

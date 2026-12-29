@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
+> **Print hold except for the [X idler first-fit project](../parts/x-idler-9mm/).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -895,7 +895,8 @@ superseded. Evidence for P1 to P8:
   Two thin square nuts and two 0.5 mm seats support the unchanged chain base.
 - [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) The owner measured 12.8 mm across the bearing.
   Trial the [14 mm pocket](../parts/x-idler-9mm/) with equal 0.5 mm shims and a longer
-  axle. The measured Ø17.8 mm flange leaves 0.097 mm minimum radial clearance.
+  axle. The original throat left 0.097 mm clearance. The 18.8 mm throat and R9.4 seat
+  now clear the measured Ø17.8 mm flange by at least 0.496 mm during insertion.
   Keep the original housing on hold. The original 6 mm pulley remains at the motor.
 - [Installed clearance and slicer evidence](../tools/checks/results/2026-12-29-x-drive.txt)
   and [print file comparisons](../tools/checks/results/2026-12-29-x-drive-assembly.txt).

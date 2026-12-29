@@ -1,5 +1,7 @@
 # 9 mm X motor block with the ZX chain attachment
 
+**2026-12-29 · In progress on Gru (P1S).** The owner started the X motor block and idler together. Exact plate files, completion and hardware fit are unconfirmed.
+
 > [!CAUTION]
 > **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Physical fit and the replacement pulley are unverified.
 

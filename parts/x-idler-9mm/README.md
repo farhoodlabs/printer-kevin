@@ -1,9 +1,17 @@
 # X idler housing for the 9 mm belt
 
-> [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** [Fit review #77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77)
+**2026-12-29 · In progress on Gru (P1S).** The owner started the X motor block and idler together. Exact plate files, completion and hardware fit are unconfirmed.
 
-**HOLD** [`14mm_idler_9mm_v1.3mf`](14mm_idler_9mm_v1.3mf)
+**FIT PRINT ONLY** · [Open the finished housing in Bambu Studio](kevin-x-idler-9mm-18p8-A1-mini.3mf)
+
+Stuart · A1 mini, 0.4 mm nozzle, textured PEI, black Generic PETG, 0.20 mm Standard,
+four walls and 30% gyroid. Flat end down, beam socket up. No supports or brim.
+Slice Plate gives 55m29s, 17.92 g and 125 layers. [Physical fit pending in #77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77).
+
+> **PRINT HOLD — ALL OTHER FILES.** This review applies only to the linked Bambu project.
+
+- **HOLD** `kevin-x-idler-9mm-18p8.stl` · verification export of [the linked design](kevin-x-idler-9mm-18p8.sc)
+- **HOLD** [`14mm_idler_9mm_v1.3mf`](14mm_idler_9mm_v1.3mf) · original reference
 
 The 14 mm dimension is the space **between the housing walls along the axle**.
 Kevin's bearing measures 12.8 mm across. Use one 0.5 mm shim on each inner race for
@@ -14,18 +22,13 @@ Combining 1 mm and 0.5 mm would overfill this pocket by 0.3 mm.
 
 [Whole printer](x-whole.png) · [Axle seat](x-idler.png) · [Opposite face](x-idler-front.png) · [Belt entry](x-throat.png)
 
-The original [Dan Cernogorsky housing](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod)
-is unchanged, under [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0). The 3MF is the print source.
-The owner measured **Ø17.8 mm across the flanges**. The original 18 mm opening
-leaves just 0.10 mm per side. The faceted inner curve reduces the minimum to
-0.097 mm, both seated and along the insertion path. A 0.10 mm offset toward the
-closed end produces contact. The Ø5.3 mm bores allow that offset around a nominal
-Ø5 mm axle. The nut position, print accuracy and flange runout affect actual clearance.
-
-The proposed change in [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77)
-opens the throat to 18.8 mm and the curved seat to R9.4 for 0.50 mm nominal radial
-clearance. Keep the 14 mm axial spacing, axle centre, shims and mounting faces.
-This proposal is unbuilt. The 3MF and installed housing are still original.
+Kevin's housing adapts [Dan Cernogorsky’s original](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod).
+Both are licensed under [CC BY-NC-SA 4.0](LICENSE-CC-BY-NC-SA-4.0). The source 3MF is unchanged.
+The owner measured **Ø17.8 mm across the flanges**. The original housing left 0.097 mm
+radially. The SolidCraft revision opens only the throat and seat to 18.8 mm and R9.4.
+The installed part clears the roller by at least 0.496 mm through insertion, or
+0.346 mm allowing for 0.15 mm radial play in the Ø5.3 mm bores. The axle centre,
+mounting faces and 14 mm axial pocket stay fixed.
 
 The [trial hardware](../../cad/kevin-printer.sc) uses the measured OD.
 The Ø12 mm roller, 10.4 mm between flanges, 12.8 mm overall envelope and
@@ -45,5 +48,6 @@ centre is 0.10 mm off the nominal roller centre in CAD. The motor end still need
 the actual 9 mm pulley on the [corrected motor block](../x-motor-cage-9mm/).
 
 The [Bambu Studio review](../../tools/checks/results/2026-12-29-x-drive.txt)
-used the saved orientation with the broad flat end down and beam socket up.
-Inspect the axle bore roofs and bridged layers before release.
+found a maximum 3.4 mm bridge span. Check for sag at the bore roofs and pocket
+before assembly. Rebuild the comparison STL with `python3 build.py <output-directory>`.
+Changes to the source, mesh or plate require a fresh installed and sliced review.

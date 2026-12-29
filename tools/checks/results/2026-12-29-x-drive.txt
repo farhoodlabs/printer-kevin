@@ -1,16 +1,16 @@
 Kevin 9 mm X drive and PSU arm review, 2026-12-29
-PRINT HOLD. No job sent. Static clearances in mm and overlap in mm³.
+Idler A1 mini project reviewed for first fit only. Owner started both X ends on Gru.
+Gru plate files and results unconfirmed. Static clearances in mm and overlap in mm³.
 
 SolidCraft CLI 0.73.0, cad/kevin-printer.sc
-SHA-256 3b1db2fb0c2cf85711909632bbd4c853b66481ac6772a831e0e795f5457bf235
+SHA-256 279ec60739716c4014f4bcedae188bcd498b63c7d002a06c83426e5690c209c6
 See 2026-12-29-x-drive-assembly.txt for print hashes and sampled surface errors.
-13 links current, 17 installed meshes compared, 22 STLs rebuilt identical.
-The original single-body 3MF is compared directly. The motor STL comes from the linked SolidCraft design.
+14 links current, 17 installed meshes compared, all 23 STLs rebuilt byte for byte. Both X ends use linked SolidCraft designs.
 
 python3 tools/checks/x_drive.py cad/kevin-printer.sc
-  SolidCraft checked 13 links
+  SolidCraft checked 14 links
 Idler trial, measured Ø17.8 flanges. Rolling contact and thread fit excluded.
-  housing / roller gap 0.0969 mm (search limit 5 mm)
+  housing / roller gap 0.4962 mm (search limit 5 mm)
   housing / rear-shim gap 0.1000 mm (search limit 5 mm)
   housing / front-shim gap 0.1000 mm (search limit 5 mm)
   housing / washer gap 0.0000 mm (search limit 5 mm)
@@ -20,10 +20,10 @@ Idler trial, measured Ø17.8 flanges. Rolling contact and thread fit excluded.
   housing / mount-371 gap 0.0000 mm (search limit 5 mm)
   housing / beam gap 0.0500 mm (search limit 5 mm)
   housing / rail gap 0.0000 mm (search limit 5 mm)
-  housing / belt gap 2.3669 mm (search limit 5 mm)
+  housing / belt gap 2.4000 mm (search limit 5 mm)
   axle / beam gap 0.6002 mm (search limit 5 mm)
-  housing / insertion gap 0.0969 mm (search limit 5 mm)
-  HOLD: Ø17.8 envelope touches with 0.10 mm offset toward the closed end.
+  housing / insertion gap 0.4961 mm (search limit 5 mm)
+  Ø17.8 flange with 0.15 mm radial displacement, minimum gap 0.3461 mm
   Nut thickness 5.000 mm, tip beyond nut 0.100 mm
   Axial travel to beam core 1.049 mm (search limit 5 mm)
 Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.
@@ -66,14 +66,15 @@ as printed: [42.0, 48.0, 49.0] mm, on the bed 1183 mm2, other faces flatter than
 0 faults
 
 Idler #77
-Original 3MF, 48.9 × 30 × 25 in print pose. Wall Y -86.7259 to -72.7259.
+Kevin 18.8 mm opening, R9.4 seat, 48.9 × 30 × 25 in print pose. Wall Y -86.7259 to -72.7259.
 Measured bearing width 12.8 + 2 × 0.5 shim = 13.8, 0.2 total before clamping.
 Belt centre Y -79.8259 and roller centre Y -79.7259. Trial shims Ø6.5 × Ø5.1.
-Owner measured Ø17.8 flanges. A Ø17.8 × 12.8 cylinder clears the original 3MF
-by 0.0969 seated and sliding in. A 0.10 shift toward the closed end causes contact.
-The Ø5.3 bores permit up to 0.15 nominal radial offset around a Ø5 axle before
-accounting for the slot nut. These are sensitivity checks, not a prediction of
-the actual axle position. Wider radial relief proposed in #77, print mesh unchanged.
+Original 3MF minimum Ø17.8 flange clearance 0.0969. The revised housing
+removes 243.62 mm³ from the pocket only, no added material. In print coordinates
+the removed material spans X -18.7 to -4.7, Y -9.4 to 9.4, Z 5.55 to 22.4.
+The Ø17.8 × 12.8 envelope clears the print STL by 0.498 and the coarser
+installed export by 0.4961 through insertion. The Ø5.3 bores permit nominal
+0.15 radial displacement around Ø5. The expanded gauge clears by 0.3461.
 The trial Ø12 roller approximates rolling contact. The belt's chord faces
 reach R5.971. Check tooth form, flange clearance, inner race seating, free
 rotation, tension and tracking with the actual wheel and shims.
@@ -96,18 +97,24 @@ Prior extrusion paths buffered by half line width. Bridge spans over 0.8 mm
 sampled against the preceding layer only. Same-layer ties excluded. This is
 a risk screen, with no test of adhesion, sag or as-printed hole dimensions.
 
-Idler, flat end down, socket up, 55m29s, 17.93 g, 125 layers
+Idler, kevin-x-idler-9mm-18p8-A1-mini.3mf, flat end down, socket up.
+Reloaded black PETG project, Bambu Studio success, no plate warning.
+55m29s, 17.92 g, 125 layers
 Z 4.2 prior path bounds [ 67.65  76.1  112.35 103.9 ]
 Bridge 70 paths, longest gap 2.409 mm, endpoints off prev 16 of 140 max endpoint miss 0.293
-Z 5.2 prior path bounds [ 66.65  75.1  113.35 104.9 ]
-Bridge 44 paths, longest gap 2.618 mm, endpoints off prev 21 of 88 max endpoint miss 0.432
+Z 4.8 prior path bounds [ 67.05  75.5  112.95 104.5 ]
+Bridge 51 paths, longest gap 3.404 mm, endpoints off prev 35 of 102 max endpoint miss 0.571
 Z 11.6 prior path bounds [ 65.55  75.   114.45 105.  ]
-Bridge 16 paths, longest gap 1.555 mm, endpoints off prev 7 of 32 max endpoint miss 0.343
+Bridge 16 paths, longest gap 1.526 mm, endpoints off prev 7 of 32 max endpoint miss 0.343
 Z 17.8 prior path bounds [ 65.54  74.98 114.46 105.02]
 Bridge 22 paths, longest gap 1.405 mm, endpoints off prev 1 of 44 max endpoint miss 0.046
 Overhang wall 38 paths, longest gap 1.03 mm, endpoints off prev 76 of 76 max endpoint miss 0.186
 Z 24.2 prior path bounds [ 65.55  75.   114.45 105.  ]
 Bridge 37 paths, longest gap 2.748 mm, endpoints off prev 0 of 74 max endpoint miss 0.0
+Counting earlier paths on the same layer, maximum start and end offsets
+are 0.293 and 0.332 mm. Every bridge at Z4.8 starts on an earlier path.
+The short spans still need a physical check for sag around the bores.
+These results apply to the A1 mini review. No Gru slice was provided.
 
 Corrected motor block, motor face down, 2h01m59s, 36.77 g, 245 layers
 Z10.8 nut roofs 3.0 mm span, all 82 bridge endpoints inside preceding layer.

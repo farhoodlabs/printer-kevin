@@ -1,5 +1,5 @@
 """Rebuild and check the Pi, SKR 2, UHP mounts, samples, rear cooling geometry and 24 V entry.
-All parts remain on print hold.
+All rebuilt STLs remain on print hold.
 usage: verify.py out-dir (needs numpy, scipy, trimesh, manifold3d, shapely and solidcraft-cli)
 Set KEVIN_ASSEMBLY to the full printer .sc to include installed Y-chain checks.
 Exit nonzero on failed builds, missing or changed meshes, or a mounting check failure."""
@@ -24,6 +24,7 @@ ALIAS={'skr2-fan-clip.stl':'fan-clip-print.stl','skr2-fan-duct.stl':'fan-duct-pr
 SOURCE={'ratrig-y_idler.stl','x_motor_cage-9mm-dan-cernogorsky.stl'}                                                              # an input, not an output
 JOBS=[('eva-fbs-9mm','build.py',['{o}']),('front-case','build.py',['{o}']),('rear-case','build.py',['{o}']),('screen-mount','build.py',['{o}']),('riser-camera-mount','build.py',['{o}']),
       ('psu-mount','build.py',['{o}','{p}/ratrig-y_idler.stl']),('x-motor-cage-9mm','build.py',['{o}','{p}/x_motor_cage-9mm-dan-cernogorsky.stl']),
+      ('x-idler-9mm','build.py',['{o}']),
       ('skr2-driver-fan-clip','clip.py',['{o}']),('skr2-driver-fan-clip','duct.py',['{o}'])]
 def sig(f):
     m=trimesh.load(f); v=np.round(m.vertices[np.lexsort(m.vertices.T)],3); return len(m.faces),round(float(abs(m.volume)),1),np.round(m.extents,2).tolist(),hashlib.sha1(v.tobytes()).hexdigest()[:10]
@@ -81,5 +82,5 @@ for part,script,args in JOBS:
 assembly = os.environ.get('KEVIN_ASSEMBLY')
 carrier = [py, '-B', f'{repo}/tools/checks/y_chain.py']
 failed |= subprocess.run(carrier + ([assembly] if assembly else [])).returncode != 0
-print('Rebuild and geometry checks only. No physical fit or printability approval. All parts on HOLD.')
+print('Rebuild and geometry checks only. No physical fit or printability approval. All rebuilt STLs on HOLD.')
 sys.exit(int(failed))

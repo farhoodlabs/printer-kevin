@@ -43,7 +43,7 @@ PRINT_FILES = {
     "uhp-rear-shell": "parts/psu-mount/kevin-psu-rear-cap.stl",
     "iec-inlet-panel": "parts/psu-mount/kevin-psu-iec-panel.stl",
     "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl",
-    "x-idler-14mm-9mm": "parts/x-idler-9mm/14mm_idler_9mm_v1.3mf",
+    "x-idler-14mm-9mm": "parts/x-idler-9mm/kevin-x-idler-9mm-18p8.stl",
     "riser-camera-mount": "parts/riser-camera-mount/kevin-riser-camera-mount.stl",
     "panzer-cover-x1": "parts/riser-camera-mount/kevin-ov5640-cover.stl",
     "kevin-fbs-backplate": "parts/eva-fbs-9mm/kevin-fbs-9mm-backplate.stl",
@@ -51,6 +51,7 @@ PRINT_FILES = {
     "kevin-fbs-panel-right": "parts/eva-fbs-9mm/kevin-fbs-9mm-panel-right.stl",
 }
 LINKS = {
+    "../parts/x-idler-9mm/kevin-x-idler-9mm-18p8.sc",
     "../parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc",
     "../parts/front-case/kevin-front-case-bottom.sc", "../parts/front-case/kevin-front-case-top.sc",
     "../parts/rear-case/kevin-rear-case-bottom.sc", "../parts/rear-case/kevin-rear-case-top.sc",
@@ -282,23 +283,40 @@ def surface_error(installed, printed, part):
     return worst
 
 
-def idler_mesh(path):
-    """Read Dan's single mesh directly, including checks on units and build placement."""
+def check_idler_plate(path, mesh):
+    """Check the saved single-part Bambu plate including its print transforms."""
     import xml.etree.ElementTree as ET
-    import trimesh
+    import numpy as np
+    from scipy.spatial import cKDTree
 
-    with zipfile.ZipFile(path) as archive:
-        model = ET.fromstring(archive.read('3D/3dmodel.model'))
-    objects = model.findall('./{*}resources/{*}object')
-    items = model.findall('./{*}build/{*}item')
-    if (model.get('unit') != 'millimeter' or len(objects) != 1 or len(items) != 1
-            or items[0].get('objectid') != objects[0].get('id') or 'transform' in items[0].attrib):
-        raise ValueError('Expected one untransformed idler in millimetres')
-    vertices = [[float(v.get(k)) for k in ('x', 'y', 'z')]
-                for v in objects[0].findall('.//{*}vertex')]
-    faces = [[int(f.get(k)) for k in ('v1', 'v2', 'v3')]
-             for f in objects[0].findall('.//{*}triangle')]
-    return trimesh.Trimesh(vertices, faces)
+    project = path.with_name(path.stem + '-A1-mini.3mf')
+    with zipfile.ZipFile(project) as archive:
+        root = ET.fromstring(archive.read('3D/3dmodel.model'))
+        component, = root.findall('.//{*}component')
+        item, = root.findall('./{*}build/{*}item')
+        source = next(value for key, value in component.items() if key.endswith('}path'))
+        model = ET.fromstring(archive.read(source.lstrip('/')))
+    if root.get('unit', 'millimeter') != 'millimeter' or item.get('printable', '1') != '1':
+        raise ValueError('Expected a printable idler in millimetres')
+    vertices = np.array([[float(v.get(k)) for k in 'xyz'] for v in model.findall('.//{*}vertex')])
+    faces = [[int(f.get(k)) for k in ('v1', 'v2', 'v3')] for f in model.findall('.//{*}triangle')]
+    for node in (component, item):
+        matrix = np.fromstring(node.get('transform'), sep=' ').reshape(4, 3)
+        vertices = vertices @ matrix[:3] + matrix[3]
+    # Undo only the XY placement on the plate. Keep the actual height above the bed.
+    vertices[:, :2] -= matrix[3, :2]
+    actual, expected = vertices[faces], mesh.triangles
+    _, index = cKDTree(expected.mean(axis=1)).query(actual.mean(axis=1))
+    if actual.shape != expected.shape or len(np.unique(index)) != len(expected):
+        fault('Idler plate faces differ from the STL')
+        return
+    # A cyclic permutation preserves winding. Reversed faces must fail.
+    error = np.minimum.reduce([np.linalg.norm(np.roll(actual, i, axis=1) - expected[index],
+                                              axis=2).max(axis=1) for i in range(3)]).max()
+    print(f'    {project.name} SHA-256 {hashlib.sha256(project.read_bytes()).hexdigest()}')
+    print(f'    Bambu plate, {len(actual)} triangles, maximum corner difference {error:.8f} mm')
+    if not np.isfinite(error) or error > .0001:
+        fault('Idler plate geometry or orientation changed')
 
 
 def compare_exports(folder):
@@ -313,7 +331,7 @@ def compare_exports(folder):
             continue
         a = trimesh.load(mine, force="mesh")
         path = Path(REPO) / rel
-        b = idler_mesh(path) if part == 'x-idler-14mm-9mm' else trimesh.load(path, force="mesh")
+        b = trimesh.load(path, force="mesh")
         for m in (a, b):
             m.merge_vertices()
         # The other parts differ from their print poses by axis swaps or flips.
@@ -333,6 +351,8 @@ def compare_exports(folder):
         elif part in ('uhp-rear-shell', 'iec-inlet-panel', 'riser-camera-mount', 'panzer-cover-x1',
                       'psu-bracket-front', 'psu-bracket-rear', 'x-idler-14mm-9mm', 'x-motor-cage-9mm'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
+            if part == 'x-idler-14mm-9mm':
+                check_idler_plate(path, b)
             error = surface_error(a, b, part)
             print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')
             if not np.isfinite(error) or error > .004:

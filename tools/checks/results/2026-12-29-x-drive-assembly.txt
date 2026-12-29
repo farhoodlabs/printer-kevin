@@ -1,7 +1,7 @@
-kevin-printer.sc: 87.6 MB, 34 entries, solidcraft-container/1, design "kevin-printer", solidcraft/102
+kevin-printer.sc: 87.8 MB, 34 entries, solidcraft-container/1, design "kevin-printer", solidcraft/102
 
 1. Stored files against their names
-  30 stored files, 204.1 MB unpacked, 0 with a wrong hash
+  30 stored files, 205.1 MB unpacked, 0 with a wrong hash
 
 2. What the design holds
   V-Minion (Squirrelbrain's model)           v-minion-sb-mods.step            698 bodies   52.3 MB  7bc1f42657f9
@@ -66,18 +66,18 @@ kevin-printer.sc: 87.6 MB, 34 entries, solidcraft-container/1, design "kevin-pri
       placed [1.0, 0.0, 0.0, 112.9679, 0.0, 1.0, 0.0, 9.0241, 0.0, 0.0, 1.0, 197.05]
   Kevin | OV5640 cover                       kevin-ov5640-cover.sc              1 bodies      link
       placed [0.0, -0.2924, 0.9563, 103.6439, 0.0, 0.9563, 0.2924, 6.1735, -1.0, 0.0, 0.0, 153.35]
-  14 mm X idler | fit check                  14mm_idler_9mm_v1.3mf              1 bodies      mesh
-      placed [0.0, 0.0, 1.0, -154.0321, 1.0, 0.0, 0.0, -68.0259, 0.0, 1.0, 0.0, 218.6973]
   X idler | hardware trial only                                                native
       placed [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0]
   Kevin | 9 mm X motor cage                  kevin-x-motor-cage-9mm.sc          1 bodies      link
       placed [-1.0, 0.0, 0.0, 124.7679, 0.0, 0.0, 1.0, -95.9759, 0.0, 1.0, 0.0, 218.6973]
+  Kevin | 18.8 mm X idler                    kevin-x-idler-9mm-18p8.sc          1 bodies      link
+      placed [0.0, 0.0, 1.0, -154.0321, 1.0, 0.0, 0.0, -68.0259, 0.0, 1.0, 0.0, 218.6973]
   drawn in the design itself: 48 features (Groove lower collar, Groove neck, Groove upper collar, Groove mount with the toolhead, Remove1, ADXL toolhead board, ADXL bed board, Groove adapter foot, Spool flange inner, Spool core, Spool flange outer, Spool bore, EVA | Align M3 tension hardware, EVA | Centre grabber on 9 mm X belt, Sketch1, Revolve1, Sketch2, Extrude1, Thread1, Sketch3, Revolve2, Sketch4, Extrude2, Thread2, Sketch5, Revolve3, Sketch6, Extrude3, Thread3, Sketch7, Revolve4, Sketch8, Extrude4, Thread4, Roller envelope, Rear flange trial, Front flange trial, Idler bore, Rear 0.5 mm shim, Rear 0.5 mm shim | bore, Front 0.5 mm shim, Front 0.5 mm shim | bore, M5 head washer 1 mm, M5 head washer 1 mm | bore, M5x30 shaft, M5 socket head, 4 mm key, 4 mm hex socket)
   hidden: 22 bodies by name, 60 placements
 
 3. Nothing secret
   10 texts searched (the design's two, and 8 STEP headers): 0 hits
-  SolidCraft checked 13 links
+  SolidCraft checked 14 links
 
 4. Exports against the print files (volume in mm3, box sizes in mm)
   front-case-base      export   144828.00  print file   144828.00  +0.0000 %  sizes differ by at most 0.000  closed True
@@ -105,9 +105,11 @@ kevin-printer.sc: 87.6 MB, 34 entries, solidcraft-container/1, design "kevin-pri
   x-motor-cage-9mm     export    42087.20  print file    42087.20  +0.0000 %  sizes differ by at most 0.000  closed True
     kevin-x-motor-cage-9mm.stl SHA-256 838d7b83dd53fa04d8d20757a5561384fced0d4f21c13f89a9f83a4ab4be72ed
     Both directions, vertices and face centres, sampled surface bound 0.003421 mm
-  x-idler-14mm-9mm     export    19889.66  print file    19889.65  +0.0000 %  sizes differ by at most 0.000  closed True
-    14mm_idler_9mm_v1.3mf SHA-256 c1d4e6ad165b1dacc08d3c545ff094ea9c421f918a8f20555a4bb1c5805a3216
-    Both directions, vertices and face centres, sampled surface bound 0.000011 mm
+  x-idler-14mm-9mm     export    19646.39  print file    19646.03  +0.0019 %  sizes differ by at most 0.000  closed True
+    kevin-x-idler-9mm-18p8.stl SHA-256 c58ee016ce4639bd6c27054247d9c39c575d05baa56a5c48943294a72823bd99
+    kevin-x-idler-9mm-18p8-A1-mini.3mf SHA-256 f55b26d2946b4b4cdfb889dbf12448e01a5c1d70b66d89aa517fb67e928cb424
+    Bambu plate, 12710 triangles, maximum corner difference 0.00000100 mm
+    Both directions, vertices and face centres, sampled surface bound 0.003885 mm
   riser-camera-mount   export    16416.56  print file    16416.55  +0.0000 %  sizes differ by at most 0.000  closed True
     kevin-riser-camera-mount.stl SHA-256 f6890499afc9630856978594f32600266a0f14ee252430de0e55a47aa96cc85c
     Both directions, vertices and face centres, sampled surface bound 0.003047 mm
