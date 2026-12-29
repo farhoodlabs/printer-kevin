@@ -53,7 +53,8 @@ def render(items, views, out, cols=3, px=700, titles=None, bounds=None):
         im=Image.fromarray(view(items,e,a,px,bounds=bounds)); sheet.paste(im,((i%cols)*px,(i//cols)*px))
         if titles: dr.text(((i%cols)*px+10,(i//cols)*px+8),titles[i],fill=(20,20,20))
     sheet.save(out)
-GREEN=(0.48,0.76,0.26); BLACK=(0.22,0.22,0.24); GREY=(0.72,0.72,0.74); YEL=(1.0,0.82,0.0); ORANGE=(0.95,0.45,0.1); PCB=(0.1,0.45,0.2)
+YEL = (1.0, 181/255, 27/255)  # Inland Yellow PETG, SolidCraft estimate #FFB51B
+GREEN=(0.48,0.76,0.26); BLACK=(0.22,0.22,0.24); GREY=(0.72,0.72,0.74); ORANGE=(0.95,0.45,0.1); PCB=(0.1,0.45,0.2)
 if __name__=='__main__':
     out=sys.argv[1]; cols_=[GREEN,BLACK,GREY,YEL]
     ms=[(trimesh.load(f),cols_[i%4]) for i,f in enumerate(sys.argv[2:])]

@@ -9,7 +9,12 @@ A strip that screws to the front face of the Z riser and holds an OV5640 strip c
 housing, at the riser's corner nearer the bed. The housing turns about its own long axis to face the bed, and the whole
 thing stays behind a spool hanging on the spool holder.
 
-![The mount on the riser, with a spool in front, from above, and as printed](preview.png)
+[![Camera installed on Kevin with the spool removed](on-kevin.png)](../../cad/kevin-printer.sc)
+
+[Installed camera and both M6 holes](installed.png) · [Lower pivot and cable window](cable-window.png)
+
+Only the spool is hidden in these views. The holder stays in place. The camera housing
+is shown at 17°. The pivot screws, cable and connector are absent.
 
 **Selected for this build.** Installation remains unverified. Check access with the spool and holder in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
@@ -51,7 +56,7 @@ That leaves 4.3 mm to a spool's flange.
 | | |
 |---|---|
 | Print file | `kevin-riser-camera-mount.stl`, 122.7 × 33.8 × 16.0 mm, 11.9 cm³ (about 15 g of PETG) |
-| Prints | lying on the face that goes against the riser, lugs up. No supports: the one bridge is the top of the cable's window, 5.5 mm long |
+| Orientation reviewed | Riser face down, lugs up. The cable window spans 5.5 mm. The pivot recesses also have short bridges. |
 | On the riser | two M6 × 12 into two T-nuts in the front face's slot nearer the bed, 108.7 mm apart |
 | Camera | two M3 × 8, one through each lug and ear into the tray's inserts |
 
@@ -97,14 +102,25 @@ so the view is level, and how much of the bed it takes in depends on the lens.
 block both M6 screws and the hex key, even though it clears the installed camera.
 See [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
-1. Press the two inserts into the tray, fit the camera, close the cover (Biny's page).
-2. Slide two M6 T-nuts into the slot nearer the bed. Screw the mount on loosely with two M6 × 12, lugs towards the bed.
-3. Put the housing between the lugs, lens towards the bed, cable end at the lug with the window, and pass the cable
-   through the window.
-4. An M3 × 8 through each lug and ear into the tray. Turn the housing to the bed, tighten the two M3.
-5. Set the height and tighten the two M6 screws. Refit the spool and check that it turns freely.
+Proposed order for the fit check, pending real hardware.
+
+1. Check that one end of the camera cable can pass through the 8.5 × 5.5 mm window,
+   including the plug and strain relief. The 82.7 mm lug spacing leaves only 0.1 mm
+   per end around the nominal 82.5 mm cover. Measure the actual cover.
+2. Fit the two tray inserts and route the cable through the lower lug before closing the housing.
+3. Fit the camera to the loose mount on the bench. Start an M3 × 8 through each lug and
+   ear into the tray. Set the angle before mounting. At the modeled height, a long
+   straight key approaching the lower pivot from below hits the front lid.
+4. Install the two M6 T-nuts in the nearer riser slot. Secure the assembled mount with
+   two M6 × 12 screws, lugs toward the bed. Check cable slack before refitting the spool.
+5. Refit the spool and check that it turns freely. To service the lower pivot with a
+   long key, remove the spool and undo the two accessible M6 screws first.
 
 ## Checked
+
+The [December 29 review](../../tools/checks/results/2026-12-29-camera-fit.txt)
+compares the print surfaces with the installed body, checks both driver approaches
+and records the Bambu Studio slice. Physical connector fit and pivot clearance remain open.
 
 [`tools/checks/riser_camera_mount.py`](../../tools/checks/riser_camera_mount.py), results in
 [`tools/checks/results/2026-12-26-riser-camera-mount.txt`](../../tools/checks/results/2026-12-26-riser-camera-mount.txt):

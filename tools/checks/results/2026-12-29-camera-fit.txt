@@ -1,0 +1,42 @@
+Kevin OV5640 riser mount, 2026-12-29. HOLD. No print sent.
+
+Print STL  parts/riser-camera-mount/kevin-riser-camera-mount.stl
+SHA-256    14c9131874be71d1fe35a10dddcb699d1b7df90b029a46532d4212da8cf209df
+Installed  cad/kevin-printer.sc, riser-camera-mount, 0.004 mm chord
+SHA-256    8e1aee73996c2d4a555849c67290b5ca981369f52e894dc3d219858f34322cae
+
+Print coordinates (x,y,z) map to (y+106.05,z,x+92) in the assembly.
+Both meshes have one closed body. Compare vertices, edge midpoints and face
+centres, including internal faces, to the opposing triangles in each direction.
+Maximum sampled distances in mm were 0.004365 from CAD and 0.006546 from STL.
+The mount, cover, tray, front lid and screen exports were byte-identical
+before and after the change to the Inland Yellow PETG preview.
+
+The installed cover at 17 degrees has 0.10 mm at each end. The cable window
+is 8.5 x 5.5 mm. The connector and actual cable are missing from the model.
+Measure the plug, strain relief and assembled cover before committing filament.
+
+Driver access at the modeled height, spool removed
+Two 10.1 mm diameter cylinders at X130, Z99 and Z207.7 from Y4 to Y114
+clear the mount, housing, front lid and screen. Use the two M6 x 12 screws
+after fitting both pivots. The spool can block both axes when installed.
+The M3 pivots at X113 Y9 have 6.5 mm counterbores. A 5.5 mm head gauge
+enters each. A straight 3.1 mm diameter key extending 50 mm from the lower
+lug (Z58 to Z108) overlaps the front lid by 15.08 mm3. The upper approach
+clears. Fit both M3 x 8 screws off the printer. Test the real tools and
+fastener engagement. A short key could work in place.
+
+Bambu Studio 02.09.02.65, P1S, 0.4 mm nozzle, 0.20 mm layers, Generic PETG
+Textured PEI, riser face down, no brim, supports off, 4 walls, 30% gyroid.
+80 layers, 35m 31s including setup, 10.92 g. No slicer warning.
+For straight paths tagged Bridge over 0.8 mm, compare each end with the
+previous layer's extrusions buffered by half their width. Longest continuous
+unsupported span in mm and endpoints on the prior layer by height
+
+Z  3.2   4.00    668/668   top of infill
+Z 12.4   1.92      8/8     pivot recesses (span rounded up)
+Z 13.4   5.50      4/4     cable window
+
+Overhang wall segments are separate from these bridge counts. Their centre
+lines can run up to 0.284 mm outside the prior paths near the curved holes.
+Roof sag, printed bore size, plug passage and lug strength remain unverified.

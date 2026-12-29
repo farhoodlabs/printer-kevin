@@ -5,9 +5,7 @@ import trimesh
 from PIL import Image, ImageDraw, ImageFont
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'tools'))
-from render import view, BLACK
-
-YEL = (242/255, 196/255, 13/255)  # SolidCraft #f2c40d
+from render import view, BLACK, YEL
 
 build = Path(sys.argv[1])
 bg = (247, 248, 249)

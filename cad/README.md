@@ -1,13 +1,17 @@
 # kevin in SolidCraft
 
 > [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** The December 28 assembly shows the current
+> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** The December 29 assembly shows the current
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
 SolidCraft links eight designs in [parts/](../parts/) and two simplified fan sets in
 [references/](references/). Edit the linked part, refresh its link in the assembly and
 rerun the [checks](#the-file) when it changes. The printer and supply STEP models are embedded.
+
+The yellow accents use **Inland Yellow PETG**. The assembly, linked lids and PSU covers use
+`#FFB51B` (RGB 255, 181, 27) as a visual estimate. The owner describes Kevin's yellow as
+more orange than Bob's lemon yellow. No measured filament swatch is available.
 
 Both caps include the recessed Farhood Labs F. The printer assembly has the M3 Pi base, 24 V entries, four rear driver fans, two lid fans,
 a ten-link Y chain, the FBS backplate for the 9 mm X belt and the OV5640 riser mount.

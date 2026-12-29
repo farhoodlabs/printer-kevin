@@ -9,6 +9,9 @@
 kevin is a RatRig V-Minion, black and yellow, carrying most of Squirrelbrain's V-Minion mods and a growing set of
 its own parts. This repository holds what is known about the build and unvalidated designs for it.
 
+Kevin's yellow parts use [Inland Yellow PETG](https://www.microcenter.com/product/503781/inland-175mm-yellow-petg-3d-printer-filament-1kg-spool-%2822-lbs%29).
+The [SolidCraft preview](cad/) uses `#FFB51B` as an estimate of this warmer yellow.
+
 - **What is fitted**, with part numbers and the numbers it runs at: this page.
 - **How it got there**, incidents and measurements: [`docs/notes.md`](docs/notes.md), the running log.
 - **The frame, measured**: [`docs/frame-geometry.md`](docs/frame-geometry.md), for anyone drawing parts that bolt

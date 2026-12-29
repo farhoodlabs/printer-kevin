@@ -14,6 +14,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 ## 2026-12-29
 
+- Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
+  Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
 - The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.
   The owner also confirmed the printed 4 mm IEC face fits the keyed rear shell.
   Inlet retention, fastening and removal with leads attached remain unverified.

@@ -62,7 +62,7 @@ on Z = 0. The PETG assumptions, first layers and short bridges need validation.
 
 Both standard caps have the Farhood Labs F recessed 0.8 mm. The front keeps 2.4 mm
 of backing and lies flat on the bed. The rear side keeps 3 mm of backing. The caps and
-inlet panel are yellow PETG (SolidCraft `#f2c40d`). Use black for the brackets. The bracket source and printer assembly show
+inlet panel use Inland Yellow PETG (SolidCraft estimate `#FFB51B`). Use black for the brackets. The bracket source and printer assembly show
 grey with highlighted faces for inspection. The PSU review shows the black finish.
 STL files carry geometry only, so select the filament in the slicer.
 

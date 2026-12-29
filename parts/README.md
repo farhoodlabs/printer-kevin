@@ -127,7 +127,7 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, both 2.3 mm bridges, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
-| **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | Check layer direction, lug holes and root strength. | Confirm camera, cable, spool and bed clearances throughout travel. |
+| **HOLD** | `riser-camera-mount/kevin-riser-camera-mount.stl` | [P1S slice and mesh review](../tools/checks/results/2026-12-29-camera-fit.txt). Check the cable window and pivot roofs. | Check plug and cover size. Fit the pivots on the bench. Verify spool, driver and cable clearance. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Check bridges, pad, screw bores and nut slots. | Fit the chain base, verify fastener engagement and check belt tracking. |
 | **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
 
@@ -141,7 +141,7 @@ Review spool and tool access in [#54](https://git.farh.net/farhoodlabs/printer-k
 | **HOLD** | `psu-mount/ratrig-y_idler.stl` | Original reference only. Check actual idler, frame datums and fastener access. |
 | **HOLD** | `psu-mount/kevin-uhp350-reinforced.sc` | Source for both revised brackets and the upper pocket sample. Verify the four flange seats and the four cap seats with their respective hardware. |
 | **HOLD** | `y-chain/kevin-y-chain.sc` | Assembly reference only. Confirm actual link count, end fittings, full Y travel and wire bends. [Rear lid access is an accepted tradeoff](y-chain/). |
-| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 28 assembly. Check frame access, Y travel, wiring and fit. All installed and hidden components remain on hold. |
+| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 29 assembly. Check frame access, Y travel, wiring and fit. All installed and hidden components remain on hold. |
 | **HOLD** | `cad/references/kevin-2510-references.sc` | Four driver fan references. Verify actual hole pitch, screws, nuts, rotor and wire clearance. |
 | **HOLD** | `cad/references/kevin-4010-references.sc` | Two lid fan references. Verify actual bodies, fasteners, inlet clearance and cable routing. |
 | **HOLD** | Personal recessed F-mark caps | Check both 0.8 mm recesses, the front bridge, the rear side wall and both sets of screw seats. |
