@@ -107,11 +107,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 - **DC routing plan.** Both cases will receive 24 V. The Pi's 24 V to 5 V buck converter will
   go inside the front case. The rear SKR 2 gets 24 V only. The converter mount is deferred.
-  [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25) tracks the cable paths.
+  [#25](https://github.com/farhoodlabs/printer-kevin/issues/25) tracks the cable paths.
 
 - **All parts on print hold.** The owner reported about ten hours of wasted printing. Both M3
-  screws and nuts failed to fit the printed [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
-  The [rear case](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) had a separate nut
+  screws and nuts failed to fit the printed [front Pi mounts](https://github.com/farhoodlabs/printer-kevin/issues/53).
+  The [rear case](https://github.com/farhoodlabs/printer-kevin/issues/31) had a separate nut
   insertion problem. All earlier print recommendations are withdrawn, including the
   rear lid. See the [register](../parts/README.md) for the open tests. Earlier slice and rebuild
   records predate the STL hold headers. No part has been cleared by these results.
@@ -127,14 +127,14 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - **EVA 3 FBS and 9 mm X belt, ABS, unprinted.** Kept Squirrelbrain's FBS 1.1 duct. The
   [combined backplate and two covers](../parts/eva-fbs-9mm/) mate with the 9 mm grabber.
   The assembly splits the belt at its two clamps. See [X1](decisions.md#x-carriage).
-- **Rear cooling revision.** [#58](https://git.farh.net/farhoodlabs/printer-kevin/issues/58)
+- **Rear cooling revision.** [#58](https://github.com/farhoodlabs/printer-kevin/issues/58)
   supersedes the earlier lid trial. The [new base](../parts/rear-case/) carries all four upright
   2510s, four honeycombs and the SKR 2 shifted 12 mm toward the cross piece. The yellow lid
   clears the black panel. Both flat faces stay on the bed. Cooling and hardware fit remain open.
 - **4010 lid hardware.** Both [exhaust grilles](../parts/rear-case/#lid-exhaust) now carry
   recessed hex seats, with four socket screws per fan installed from inside. This supersedes
   the earlier countersunk fan hardware. The closest modeled gap at the Pi is 5.1 mm.
-  [#59](https://git.farh.net/farhoodlabs/printer-kevin/issues/59) tracks hardware and wiring checks.
+  [#59](https://github.com/farhoodlabs/printer-kevin/issues/59) tracks hardware and wiring checks.
 - **UHP-350 mount, model only.** The [current files](../parts/psu-mount/) replace the solid-cap
   version below. Both brackets have a 4 × 4 mm diagonal below the sensor lane and filleted rib roots.
   The PSU runs from Y −129 to 91, Z 2.1 to 64.1. The hollow cap lines up with the Y idler at both ends

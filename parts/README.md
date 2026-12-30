@@ -44,22 +44,22 @@ Updated 2026-12-30. A completed print records the part on hand. Hardware fit is 
 |---|---|---|
 | [X motor block](x-motor-cage-9mm/) | Original printed. Earlier replacements superseded. Clean block print and fit unconfirmed. | Use `4xM5-clean` with the full upper wall. Move 35.3 mm toward Z. Attach the chain only to the XZ carrier. Verify the longer belt and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
-| [FBS 9 mm backplate](eva-fbs-9mm/) | ABS job started Dec 29, outcome unconfirmed | [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) closed for the slicer defect. Check [bridge sag](eva-fbs-9mm/landing.png) and slider travel on the print. |
+| [FBS 9 mm backplate](eva-fbs-9mm/) | ABS job started Dec 29, outcome unconfirmed | [#78](https://github.com/farhoodlabs/printer-kevin/issues/78) closed for the slicer defect. Check [bridge sag](eva-fbs-9mm/landing.png) and slider travel on the print. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
 | [Fixed camera bracket](x-camera/) | First fit on Stuart, print unconfirmed | Check two M5 nuts on 12 mm centers, two thin square M3 chain nuts and the tie path. Leave the camera inserts out during this check. |
 | OV5640 horizontal cover and keyed back | Unprinted | Verify the board, lens, lead, focus and two square nuts on the bench. |
-| [Front bottom](front-case/) | Printed | [#67](https://git.farh.net/farhoodlabs/printer-kevin/issues/67) · Y idler blocks the tested installation path. Check Pi M3 seats on the bench. |
-| Front lid | Printed | [#28](https://git.farh.net/farhoodlabs/printer-kevin/issues/28) · Straight lift hits a corner bolt after 2 mm in CAD. Check fan and screen fit separately. |
+| [Front bottom](front-case/) | Printed | [#67](https://github.com/farhoodlabs/printer-kevin/issues/67) · Y idler blocks the tested installation path. Check Pi M3 seats on the bench. |
+| Front lid | Printed | [#28](https://github.com/farhoodlabs/printer-kevin/issues/28) · Straight lift hits a corner bolt after 2 mm in CAD. Check fan and screen fit separately. |
 | [Screen bezel and back plate](screen-mount/) | Bezel printed, plate unprinted | Check screw access, cable bend and lid removal. |
 | [Rear bottom](rear-case/) | Printed | Fit the SKR 2 and four 2510s. Check nut pickup. |
 | Rear lid | Original printed and kept | Bevel revision unprinted. Check fan and lift with the base populated. |
 | [Front and rear PSU arms](psu-mount/) | Both printed, oversized holes reported | M5 head seating unresolved. The Ø5.5 mm bores are verified in the current files only. |
 | Front PSU cap | Printed | Check the two M3 joints and removal. |
-| [Rear PSU shell](psu-mount/#short-rear-housing) | **Cancelled** · 71 mm square-nut revision | [#56](https://git.farh.net/farhoodlabs/printer-kevin/issues/56) · Check both DIN 562 nuts slide into place, screw pickup and lead space. |
+| [Rear PSU shell](psu-mount/#short-rear-housing) | **Cancelled** · 71 mm square-nut revision | [#56](https://github.com/farhoodlabs/printer-kevin/issues/56) · Check both DIN 562 nuts slide into place, screw pickup and lead space. |
 | IEC face | Printed, fits the earlier shell | Reuse with two M3×8 buttons. Check both keyed lips on the revised shell. |
 | [Y chain and mounts](y-chain/) | Existing foot fits and works, 12 links confirmed | Check cable slack under load at both ends. Lid access tradeoff accepted. |
-| 24 V feeds to both cases | Routing pending | [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25) · Check both routes and service slack. Manual power, no relay. |
+| 24 V feeds to both cases | Routing pending | [#25](https://github.com/farhoodlabs/printer-kevin/issues/25) · Check both routes and service slack. Manual power, no relay. |
 | Front 24 V to 5 V buck converter mount | Deferred | Select converter and location inside the Pi case. |
 | SKR fan clip and duct | Previously printed | Earlier cooling options. The new base carries four fans. |
 | Rear split-post sample | Printed, nut fits | Confirm access in the printed base. |
@@ -79,11 +79,11 @@ Only the rear split-post sample has confirmed nut fit. Full assembly checks rema
 
 | Part and revision | Print status | STL SHA-256 |
 |---|---|---|
-| [Front bottom #62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62), 13 mm Pi feet | Printed | `4fdc82310e6d9709c2bedac348723b093704736afa34e09c9ba2dffb62fefcad` |
-| [Rear bottom #61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61), four square lid seats | Printed | `88a51312d78e10e7cef3c866581eb47c7f20cc93f81a1035230c5b9599fb07d8` |
+| [Front bottom #62](https://github.com/farhoodlabs/printer-kevin/issues/62), 13 mm Pi feet | Printed | `4fdc82310e6d9709c2bedac348723b093704736afa34e09c9ba2dffb62fefcad` |
+| [Rear bottom #61](https://github.com/farhoodlabs/printer-kevin/issues/61), four square lid seats | Printed | `88a51312d78e10e7cef3c866581eb47c7f20cc93f81a1035230c5b9599fb07d8` |
 | Rear lid, original bevel with visible marks | Printed | `9da13cc661c6961dddc007fc32bfe84751b2e8d71c043ba746cdf4e49297abf8` |
-| [Rear lid #64](https://git.farh.net/farhoodlabs/printer-kevin/issues/64), corrected bevel | Unprinted | `0f9c8f6713945b7e0a97e82d8243d659d83d8d1f2492c51880bd00ad45224c04` |
-| [Front lid #63](https://git.farh.net/farhoodlabs/printer-kevin/issues/63), recessed 4010 nuts | Printed | `736bb149227ccf3d48eb03777dc4f57c5e45abf8d59d86d5911821402448c766` |
+| [Rear lid #64](https://github.com/farhoodlabs/printer-kevin/issues/64), corrected bevel | Unprinted | `0f9c8f6713945b7e0a97e82d8243d659d83d8d1f2492c51880bd00ad45224c04` |
+| [Front lid #63](https://github.com/farhoodlabs/printer-kevin/issues/63), recessed 4010 nuts | Printed | `736bb149227ccf3d48eb03777dc4f57c5e45abf8d59d86d5911821402448c766` |
 
 The hashes identify the files supplied for each reported print and the current revisions.
 The actual slicer inputs were not independently verified. A new STL has its own print history.
@@ -97,11 +97,11 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 | **HOLD** | `rear-case/kevin-2510-pocket-sample.stl` | Inspect seven cells, the hex corners, floor, dividers and screw roofs. | Lower a 2510 onto the shelf, load two hex nuts from behind and check M3×16 pickup from the board side. |
 | **HOLD** | `rear-case/kevin-skr2-post-sample.stl` | Check the flush entry, bridge sag, square seat and washer on this 28 × 16 mm floor section. | [Test sequence](rear-case/#skr-2-post-sample) for a thin DIN 562 M3 nut and M3×8 screw. Record fit before extending the design. |
 | **HOLD** | `rear-case/kevin-rear-lid-nut-sample.stl` | Check the two bridges over the split post's side slot. | Test a 5.5 × 5.5 × 1.8 mm DIN 562 nut, M3 pickup and removal. |
-| **HOLD** | `rear-case/kevin-rear-case-bottom.stl` | [#61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61) covers four stepped square-nut seats for the lid. [#31](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) covers the separate SKR 2 posts. | Verify bridges and real nut fit. Check all three samples, screw starts, board, wiring and removal. |
-| **HOLD** | `rear-case/kevin-rear-case-top.stl` | [#64](https://git.farh.net/farhoodlabs/printer-kevin/issues/64) tracks the bevel marks. Check finish on the next needed lid, plus the 19 open cells, eight bridge steps and tie bridges. | Fit four M3×16 socket screws from inside. Check exhaust wiring, lift past the base grille, baffle and any endstop hardware. |
+| **HOLD** | `rear-case/kevin-rear-case-bottom.stl` | [#61](https://github.com/farhoodlabs/printer-kevin/issues/61) covers four stepped square-nut seats for the lid. [#31](https://github.com/farhoodlabs/printer-kevin/issues/31) covers the separate SKR 2 posts. | Verify bridges and real nut fit. Check all three samples, screw starts, board, wiring and removal. |
+| **HOLD** | `rear-case/kevin-rear-case-top.stl` | [#64](https://github.com/farhoodlabs/printer-kevin/issues/64) tracks the bevel marks. Check finish on the next needed lid, plus the 19 open cells, eight bridge steps and tie bridges. | Fit four M3×16 socket screws from inside. Check exhaust wiring, lift past the base grille, baffle and any endstop hardware. |
 | **HOLD** | `front-case/kevin-front-case-top.sc` | Check the 4010 land, four external hex seats and screw recess. | Check the lower fan position against the Pi, plugs and wire exits. |
 | **HOLD** | `front-case/kevin-front-case-bottom.sc` | Inspect the four 13 mm bevelled feet, Ø6.8 mm rings, Ø3.4 mm bores and square nut bridges. | Verify access under the screen support with the reamed Pi, actual DIN 562 nuts and M3×10 screws. Check the lower screen nut path beside the joined foot. |
-| **HOLD** | `front-case/kevin-front-case-bottom.stl` | [#53](https://git.farh.net/farhoodlabs/printer-kevin/issues/53) covers the Pi fit failure. [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62) covers the four Pi and three lid nut roofs. | Check Pi, screen and lid hardware in assembly order, including the buried M5 and SD access. Verify the 24 V pair at the tie-down. Buck converter fit and mounting are deferred. |
+| **HOLD** | `front-case/kevin-front-case-bottom.stl` | [#53](https://github.com/farhoodlabs/printer-kevin/issues/53) covers the Pi fit failure. [#62](https://github.com/farhoodlabs/printer-kevin/issues/62) covers the four Pi and three lid nut roofs. | Check Pi, screen and lid hardware in assembly order, including the buried M5 and SD access. Verify the 24 V pair at the tie-down. Buck converter fit and mounting are deferred. |
 | **HOLD** | `front-case/kevin-front-case-top.stl` | Check seam flatness, grille webs, two bridge layers over each 4010 nut and split post. | Fit four M3×16 socket screws from inside, check baffle, wires, plugs and screen wedge, then remove the lid. |
 | **FIT PRINT ONLY** | `screen-mount/kevin-screen-plate-A1-mini.3mf` | Stuart, black PETG, 0.20 mm, six walls, no supports. | Check standoff engagement, both screw lengths and DSI folds. |
 | **HOLD** | `screen-mount/kevin-screen-plate.stl` | Inspect the wedge, thin edge, recessed seats and two upper tool holes. | Check bezel, all four standoffs, both screw lengths, thread engagement, DSI bend and service path. |
@@ -172,7 +172,7 @@ different triangulation. They represent one confirmed print. The older attempt
 
 ### PSU and camera checks
 
-The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
+The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](https://github.com/farhoodlabs/printer-kevin/issues/54).
 
 | Status | File | Printability concern | Assembly check still needed |
 |---|---|---|---|
@@ -181,7 +181,7 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `psu-mount/kevin-psu-bracket-rear-M5.stl` | Check both flat stops and flared entries at the rear end. | Check rear screw access, short cap, IEC clearance, creep and retention under load. |
 | **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |
 | **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Test both M3×16 joints on the revised front arm (#57). Check supply and idler clearances and cap removal with wiring in place. |
-| **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×16 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |
+| **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×16 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://github.com/farhoodlabs/printer-kevin/issues/60). |
 | **FIT PRINT ONLY** | `psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf` | Gru, yellow PETG, two walls, 35% gyroid, no supports. Use the saved settings. | Check both drop slots and screw engagement with the existing panel. |
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | Raw mesh. A five-wall slice turned over open space at L26. | Test the inlet latch, 53 mm wired depth, insulation, lead bends and shell joints. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
@@ -194,13 +194,13 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `x-camera/kevin-ov5640-cover.stl` | Lens face down. | Check board nest and keyed wire gate. |
 | **HOLD** | `x-camera/kevin-ov5640-back.sc` | Two DIN 562 square nuts. | Confirm insertion and cable entry. |
 | **HOLD** | `x-camera/kevin-ov5640-back.stl` | Back flat, seats open up. | Check four M3×8 screws, rear component height and tip clearance. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Four M5×10 screws. No rail stop, chain pads, M3 bores or nut pockets. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Four M5×10 screws. No rail stop, chain pads, M3 bores or nut pockets. | [#76](https://github.com/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
 | **FIT PRINT ONLY** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean-P1S.3mf` | Gru, motor face down, Inland Yellow PETG, four walls, 35% gyroid, supports off. | Load four M5 slot nuts. Check the four seats, pulley access and tracking. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean.stl` | Motor face down. Upper M5 bore and recess bridge on layers 209 and 218. | The two M3×16 screws and thin square nuts now go in the [XZ carrier](x-camera/). |
-| **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |
+| **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://github.com/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.sc` | Linked housing with 18.8 mm throat. | CAD source only. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.stl` | Verification mesh. | Use the reviewed Bambu project above for the fit. |
-| **HOLD** | `x-idler-9mm/14mm_idler_9mm_v1.3mf` | Original [14 mm pocket](x-idler-9mm/), 9 mm belt. Check flat face and axle bore roofs. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Ø17.8 mm flanges can rub at 0.10 mm offset. Check shims, axle reach, free spin and tracking. |
+| **HOLD** | `x-idler-9mm/14mm_idler_9mm_v1.3mf` | Original [14 mm pocket](x-idler-9mm/), 9 mm belt. Check flat face and axle bore roofs. | [#77](https://github.com/farhoodlabs/printer-kevin/issues/77) Ø17.8 mm flanges can rub at 0.10 mm offset. Check shims, axle reach, free spin and tracking. |
 | **HOLD** | `x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl` | Unmodified reference for the cage. | Source only. |
 
 ## References, personal copies and CAD

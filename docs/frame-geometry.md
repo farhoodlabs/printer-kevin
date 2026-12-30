@@ -43,7 +43,7 @@ Slot centres are 15 and 45 mm above the underside.
 ### Y belt beside the PSU
 
 The owner confirms the **M5** arm screws clear the belt on the machine. The M6 on the
-rear motor mount also clears. [#26](https://git.farh.net/farhoodlabs/printer-kevin/issues/26)
+rear motor mount also clears. [#26](https://github.com/farhoodlabs/printer-kevin/issues/26)
 was closed as a false positive. An earlier test assumed an Ø10 mm head on each arm.
 
 The [printed pair](../parts/README.md#psu-print-history) and the 50 mm revision share

@@ -40,7 +40,7 @@ sag check. The slider only has 0.25 mm nominal clearance on each broad face.
 
 [ABS results](../../tools/checks/results/2026-12-29-fbs-abs.txt) ·
 [Installed surfaces and STL hashes](../../tools/checks/results/2026-12-29-fbs-assembly.txt) ·
-[Issue #78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78)
+[Issue #78](https://github.com/farhoodlabs/printer-kevin/issues/78)
 
 ## On Kevin
 

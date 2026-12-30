@@ -14,7 +14,7 @@ past the clipped upper corners. The two lids use the same [4010 exhaust mount](#
 are printed. The current lid with the corrected bevel is **unprinted**. The owner is keeping
 the earlier lid. Full assembly fit remains open.
 
-**Y-chain access ([#66](https://git.farh.net/farhoodlabs/printer-kevin/issues/66), accepted).**
+**Y-chain access ([#66](https://github.com/farhoodlabs/printer-kevin/issues/66), accepted).**
 The [fixed foot](../y-chain/) extends over the lid to keep the footprint small.
 Move the foot clear before lifting the lid straight up. The 0.049 mm overlap at rest
 is a CAD measurement. No physical seating problem has been reported.
@@ -35,7 +35,7 @@ is a CAD measurement. No physical seating problem has been reported.
 
 ### Lid-nut seats in the rear bottom
 
-**[HOLD #61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61)**. Use four thin
+**[HOLD #61](https://github.com/farhoodlabs/printer-kevin/issues/61)**. Use four thin
 M3 DIN 562 square nuts (5.5 × 5.5 × 1.8 mm) for the lid, plus four of the same size for the
 SKR. The eight fan nuts in the rear face stay hex. The three M5 frame holes, lid screw axes,
 lid screws and lid geometry are unchanged.
@@ -82,18 +82,18 @@ and wires. Check the actual corner holes and orientation before relying on the m
 | Rear intake openings | Seven hexagonal cells per fan, 203 mm² geometric face area per bank |
 | Driver heatsink tops | Estimated Z34.2, with 19.1 mm between the fan outlet and the nearest sink edge |
 
-The upper bevel is solid. [#58](https://git.farh.net/farhoodlabs/printer-kevin/issues/58) documents
+The upper bevel is solid. [#58](https://github.com/farhoodlabs/printer-kevin/issues/58) documents
 the previous angled fan cuts breaking through the roof. The black panel rises into a matching
 opening with 0.4 mm nominal clearance at the top. The Y-motor lead exits beside it.
 The four intakes stay in the base when the lid comes off. Keep fan leads clear of the rotor
 and provide a disconnect for the lid exhaust. The old single-plug lid harness is superseded.
 Check actual fan ratings, total output load and wiring before connecting the five fans.
 The earlier 1.7 A test used a separate clip. Closed-case performance is open in
-[#32](https://git.farh.net/farhoodlabs/printer-kevin/issues/32).
+[#32](https://github.com/farhoodlabs/printer-kevin/issues/32).
 
 ## Lid exhaust
 
-The [rear bevel revision](https://git.farh.net/farhoodlabs/printer-kevin/issues/64) of 2026-12-28
+The [rear bevel revision](https://github.com/farhoodlabs/printer-kevin/issues/64) of 2026-12-28
 removes a 0.43 mm step where the old vents were filled. The centre now follows both end faces
 with a 3 mm wall throughout the 45° slope. The owner is keeping the existing lid. Inspect the
 finish on the next lid made for normal use.
@@ -117,7 +117,7 @@ flat at Z60. The mount assumes a 40 × 40 × 10 mm frame with holes on a 32 mm s
    The hardware remains visible from directly above. Check the rotor and wire exit.
 3. Check nut pickup, removal and the two bridge layers over each pocket. At 0.20 mm the
    straight spans run across the opening on layers 23 and 24 before the round Ø3.4 bore.
-   [#59](https://git.farh.net/farhoodlabs/printer-kevin/issues/59) tracks bridge sag,
+   [#59](https://github.com/farhoodlabs/printer-kevin/issues/59) tracks bridge sag,
    first-layer spread, actual screw lengths and wiring.
 
 ## Board
@@ -129,7 +129,7 @@ a Ø6.8 × 1.2 mm raised washer including the 45° root. The board underside sta
 The model uses a 109.67 × 84.30 × 1.6 mm board on a 101.85 × 76.30 pattern.
 The plugs have 9 mm to the fans and 6 mm to the nearest screw head in the model.
 Check actual connectors, cable turns, tie points, access beside the corner bracket and
-the single 24 V pair to the board under [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25).
+the single 24 V pair to the board under [#25](https://github.com/farhoodlabs/printer-kevin/issues/25).
 The Pi and buck converter stay in the front case.
 
 ## Hardware and proposed assembly order
@@ -159,8 +159,8 @@ wire exit, removal and rattling. A single bay cannot verify clearance to the SKR
 
 ## SKR 2 post sample
 
-**HOLD.** [#31](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) tracks insertion and
-[#52](https://git.farh.net/farhoodlabs/printer-kevin/issues/52) tracks the square seats.
+**HOLD.** [#31](https://github.com/farhoodlabs/printer-kevin/issues/31) tracks insertion and
+[#52](https://github.com/farhoodlabs/printer-kevin/issues/52) tracks the square seats.
 Check the [lid-nut seats](#lid-nut-seats-in-the-rear-bottom) separately.
 
 ![Raised washer and flared slot on the 28 × 16 mm floor sample](preview-skr-square.png)

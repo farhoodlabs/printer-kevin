@@ -70,7 +70,7 @@ tolerances, wire bend radius or stiffness unless the entry says so.
 ### Rear lid access, 2026-12-28
 
 The owner accepted the obstruction to a straight lid lift to keep the printer's footprint
-small. [#66](https://git.farh.net/farhoodlabs/printer-kevin/issues/66) is closed. Keep the
+small. [#66](https://github.com/farhoodlabs/printer-kevin/issues/66) is closed. Keep the
 existing mount and lid. Revisit seating if the physical parts show a fit problem.
 
 ## Standing instructions that shaped the rest
@@ -166,6 +166,17 @@ These came from the owner over the period and were applied to every part.
 - The initial linked assembly used two plain caps. P23 replaced them with the recessed designs. The [assembly check](../tools/checks/results/2026-12-28-cad-sync.txt)
   covers all ten public links and 15 installed parts. R5 records the earlier snapshot.
 
+**R7. Move Kevin to GitHub** (2026-12-30)
+
+- [farhoodlabs/printer-kevin](https://github.com/farhoodlabs/printer-kevin) is the public
+  repository. Work on `master`. The [issue tracker](https://github.com/farhoodlabs/printer-kevin/issues)
+  keeps all 34 issue numbers and their open or closed state.
+- The 44 pull requests merged on Gitea appear as closed issues labeled
+  `merged on Gitea`. Each record links to its original merge commit, so references
+  in older commits still lead to the corresponding change.
+- The separate printer configuration, upstream printer files and logos retain
+  their original locations.
+
 ## Electronics and firmware
 
 The config is in `farhoodliquor/printer-configs`; numbers and method are in [`notes.md`](notes.md) under the
@@ -190,7 +201,7 @@ machine**)
 - The owner wants 24 V at both cases. The front case will house a 24 V to 5 V buck converter
   for the Pi. Its 5 V output stays inside the front case. The rear SKR 2 takes 24 V.
 - Allow one supply and return pair at each case for the clearance checks. The branch point,
-  harness and protection are still open in [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25).
+  harness and protection are still open in [#25](https://github.com/farhoodlabs/printer-kevin/issues/25).
   The converter mount is deferred. The case geometry stays unchanged.
 
 **E3. X direction: changed, then put back** (2026-12-24, PRs #18 and #19, **on the machine**)
@@ -249,14 +260,14 @@ machine**)
 
 **C2a. M3 fasteners for the owner's reamed Pi** (2026-12-27, **HOLD**)
 - The owner confirmed that both the screws and nuts failed to fit the printed Pi posts. The print
-  revision is unknown. The front base at `37947a3` still has M2.5 mounts. [#53](https://git.farh.net/farhoodlabs/printer-kevin/issues/53)
+  revision is unknown. The front base at `37947a3` still has M2.5 mounts. [#53](https://github.com/farhoodlabs/printer-kevin/issues/53)
   tracks the change to M3 and physical checks.
 - The four posts retain their 58 × 49 mm pattern and 17.3 mm board seat. The base has Ø3.4 mm
   passages for M3×10 socket screws. Side entry calls for thin M3 DIN 562 square nuts. One upper screen
   block restricts overhead access. See the [fit checks and insertion sequence](../parts/front-case/README.md#pi-m3-mounts).
 - The native SolidCraft file embeds the earlier shell. The build exports that design directly.
   Confirm the actual board, screw heads, nut slots and driver access before any release.
-- [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62) covers the four Pi pockets and three
+- [#62](https://github.com/farhoodlabs/printer-kevin/issues/62) covers the four Pi pockets and three
   lid fasteners in the front base. All seven reuse the rear split-post seat, stop, flare and stepped roof.
   The straight entrance extends another 3.1 mm on the Pi and 1.1 mm on the lid blocks. Removing the Pi lip lets the nuts
   slide in flat. Keep the base level until the screws engage. The lid and tilted screen mounts are unchanged.
@@ -357,11 +368,11 @@ The [print register](../parts/README.md) identifies the affected files. No repri
   13 mm square with bevelled corners. The washer contact stays Ø6.8 mm at Z9. The M3×8 screws
   reach thin DIN 562 square nuts loaded along the floor. A flat stop replaces each pointed end.
 - The two bridge steps follow the 0.20 mm slice. Test the [one-post sample](../parts/rear-case/#skr-2-post-sample)
-  for [#52](https://git.farh.net/farhoodlabs/printer-kevin/issues/52).
+  for [#52](https://github.com/farhoodlabs/printer-kevin/issues/52).
   The nut has room to slide out until the screw starts. Check that on the physical sample.
 
 **C6b. Rear base lid seats** (2026-12-27, **HOLD**)
-- [#61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61) found circular paths starting
+- [#61](https://github.com/farhoodlabs/printer-kevin/issues/61) found circular paths starting
   before the bridges over all four side slots. The revised base uses four DIN 562 M3 square
   nuts, flat stops and two 0.20 mm bridge steps. The lid and screw locations stay fixed.
   The [split-post sample](../parts/rear-case/#lid-nut-seats-in-the-rear-bottom) covers the
@@ -393,7 +404,7 @@ The [print register](../parts/README.md) identifies the affected files. No repri
 
 **X3. ABS toolhead and grabber bridge** (2026-12-29, **unprinted**)
 - In Classic mode the 0.35 mm wall disappeared on eight layers, leaving the next wall to turn
-  over empty space. [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) widened the
+  over empty space. [#78](https://github.com/farhoodlabs/printer-kevin/issues/78) widened the
   outside of the wall to 1 mm with a 45° lead-in. The matching right cover clears it by 0.30 mm.
   The pocket and left cover are unchanged. See the [ABS slice](../parts/eva-fbs-9mm/#abs-bridge-check).
 
@@ -411,7 +422,7 @@ The [print register](../parts/README.md) identifies the affected files. No repri
   mount 2-3 2510 fans there in the lid pointing at the steppers?"
 - The earlier design used three 45° shelves behind a slotted chamfer with one lid harness.
   The aperture and upper bore cuts extended through the roof. The layer-start check missed
-  severed ribs that began on the bed. See [#58](https://git.farh.net/farhoodlabs/printer-kevin/issues/58).
+  severed ribs that began on the bed. See [#58](https://github.com/farhoodlabs/printer-kevin/issues/58).
 - The model's heatsink height was corrected from 20 to 23.6 mm above the board in doing this.
 
 **F3. Four upright 2510s on the base** (2026-12-27, **model and slice only**)
@@ -422,7 +433,7 @@ The [print register](../parts/README.md) identifies the affected files. No repri
 - On 2026-12-28 the owner reported marks where the old vents were filled. The centre bevel
   started 0.43 mm early along the top. Both faces now match the adjacent sections in SolidCraft.
   The owner is keeping the printed lid. The corrected revision remains unprinted.
-  [#64](https://git.farh.net/farhoodlabs/printer-kevin/issues/64)
+  [#64](https://github.com/farhoodlabs/printer-kevin/issues/64)
   tracks the finish on the next needed lid.
 - Moving the SKR 2 12 mm toward the cross piece kept the outside envelope and gave the
   modelled plugs 6 mm to the nearest head. Wire turns, real frame tolerances, two-screw
@@ -469,7 +480,7 @@ Five designs. The first three were rejected for the same reason: each hung the s
 ## Camera
 
 **Current choice, 2026-12-29.** The [fixed OV5640 on the X beam](../parts/x-camera/)
-follows the nozzle in Z. See K14 for placement and [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54)
+follows the nozzle in Z. See K14 for placement and [#54](https://github.com/farhoodlabs/printer-kevin/issues/54)
 for physical fit. The riser bracket and earlier C920 hardware are retired.
 
 **K1. An adapter for the C920, not a changed arm** (2026-12-25, **model only**)
@@ -519,7 +530,7 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
 - The arm on the cap had been given as 11 mm from the bed; it is 6.3 mm, not 11. Getting 11 would take a lower
   foot on the cap or more than 15 mm, neither of which was asked for.
 - Evidence: [`carriage-sweep`](../tools/checks/results/2026-12-26-carriage-sweep.txt),
-  [`camera-arm`](https://git.farh.net/farhoodlabs/printer-kevin/src/commit/e4e37b8b576a9f8131144a880dd322bf68767854/tools/checks/results/2026-12-26-camera-arm.txt),
+  [`camera-arm`](https://github.com/farhoodlabs/printer-kevin/blob/e4e37b8b576a9f8131144a880dd322bf68767854/tools/checks/results/2026-12-26-camera-arm.txt),
   [`psu-mount`](../tools/checks/results/2026-12-26-psu-mount.txt). Both still print as before: the idler arm
   with its idler face on the bed, the cap's arm lying on its lower edge.
 
@@ -658,7 +669,7 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
   has no supports. The end washers give the M3×8 screws 1.1 mm tip clearance.
 - Trial barrel projection is 5 mm. Verify the board, cable loop under the
   motor, chain entry, tie access, beam nuts, focus and motion. Physical validation remains
-  open in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
+  open in [#54](https://github.com/farhoodlabs/printer-kevin/issues/54).
 
 - The [carrier-only plate](../parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) separates
   the chain joint fit from the unverified camera module. The 30% gyroid trial had
@@ -696,13 +707,13 @@ and removable IEC panel. P15–P19 record the earlier spacing and covers.
 
 **P17. Camera variant retired, 2026-12-28.**
 - The owner selected the OV5640 on the Z riser. The earlier C920 tilt claim was withdrawn
-  in [#33](https://git.farh.net/farhoodlabs/printer-kevin/issues/33). The camera arm, adapter
+  in [#33](https://github.com/farhoodlabs/printer-kevin/issues/33). The camera arm, adapter
   and alternate cap have been removed from the build. Deleting the four suppressed camera
   features in SolidCraft left the public cap STL byte-identical. The recessed version had no
   camera features. Fastening remains open under P19.
 
 **P18. Replace the four end-fed hex pockets on the reinforced brackets.**
-- [#51](https://git.farh.net/farhoodlabs/printer-kevin/issues/51) found 0.128 mm³ of interference
+- [#51](https://github.com/farhoodlabs/printer-kevin/issues/51) found 0.128 mm³ of interference
   at each upper nut. The old pointed stops also obstruct a square nut. Flat stops and flared
   entries now accept 5.5 × 5.5 × 1.8 mm M3 DIN 562 nuts at the original four axes. The covers
   stay unchanged. Each M3×8 screw passes through the 2 mm flange and 2 mm bearing wall.
@@ -963,13 +974,13 @@ superseded. Evidence for P1 to P8:
 
 **X2. Verify both X ends on the installed beam** (2026-12-29, **print hold**)
 
-- [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The chain joint in X1 passed in isolation.
+- [#76](https://github.com/farhoodlabs/printer-kevin/issues/76) The chain joint in X1 passed in isolation.
   The previous assembly located the cage from that joint and put it 3 mm too far forward.
   The [revised block](../parts/x-motor-cage-9mm/) seats on the beam with the motor
   moved back 3 mm. The chain screws stay fixed, 7.636 mm from the new rear face.
   K14 moves this block over Z. The camera carrier now takes the two thin
   square nuts and the unchanged chain base.
-- [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) The owner measured 12.8 mm across the bearing.
+- [#77](https://github.com/farhoodlabs/printer-kevin/issues/77) The owner measured 12.8 mm across the bearing.
   Trial the [14 mm pocket](../parts/x-idler-9mm/) with equal 0.5 mm shims and a longer
   axle. The original throat left 0.097 mm clearance. The 18.8 mm throat and R9.4 seat
   now clear the measured Ø17.8 mm flange by at least 0.496 mm during insertion.
@@ -984,7 +995,7 @@ superseded. Evidence for P1 to P8:
   existing 45° bevel. The idler, sensorless home and chain attachment remain unchanged.
 - The [X3 check](../tools/checks/results/2026-12-30-x-no-stop.txt) tested the
   maximum deck height and the empty space under the old lip. The original block fails both.
-  The replacement pulley and hardware fit remain open in [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).
+  The replacement pulley and hardware fit remain open in [#76](https://github.com/farhoodlabs/printer-kevin/issues/76).
 
 **X4. Restore the upper wall and fourth beam screw** (2026-12-30, supersedes X3)
 - Removing the stop still left a cutout for a rail that ends inboard of the motor.

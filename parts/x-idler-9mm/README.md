@@ -6,7 +6,7 @@
 
 Stuart · A1 mini, 0.4 mm nozzle, textured PEI, black Generic PETG, 0.20 mm Standard,
 four walls and 30% gyroid. Flat end down, beam socket up. No supports or brim.
-Slice Plate gives 55m29s, 17.92 g and 125 layers. [Physical fit pending in #77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77).
+Slice Plate gives 55m29s, 17.92 g and 125 layers. [Physical fit pending in #77](https://github.com/farhoodlabs/printer-kevin/issues/77).
 
 > **PRINT HOLD — ALL OTHER FILES.** This review applies only to the linked Bambu project.
 

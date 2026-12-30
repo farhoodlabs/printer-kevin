@@ -47,12 +47,12 @@ hex key. An M6 shank passing through the inner pad would rule out a nominal Ø5.
 A centered Ø10 × Ø5.3 × 1 mm washer fits the current CAD seats. It adds 1 mm
 to the grip. Confirm the actual bore size, washer seating and T-nut engagement
 before choosing hardware. No arm geometry changed in this review.
-[Measurements](../../tools/checks/results/2026-12-29-x-drive.txt) · [Open arm check #27](https://git.farh.net/farhoodlabs/printer-kevin/issues/27)
+[Measurements](../../tools/checks/results/2026-12-29-x-drive.txt) · [Open arm check #27](https://github.com/farhoodlabs/printer-kevin/issues/27)
 
 ## Cap fastening hold
 
 Both cap bodies use two front- or rear-facing **M3×16 socket heads**, each into a thin
-**M3 DIN 562 square nut** seated in the matching arm. See [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
+**M3 DIN 562 square nut** seated in the matching arm. See [#57](https://github.com/farhoodlabs/printer-kevin/issues/57).
 This joint is independent of the four M3×8 screws holding the PSU to its arms.
 
 | Joint dimension | Nominal mm |
@@ -133,7 +133,7 @@ upper fixing, the outer one 5 mm. Rounded lands enclose the relocated head tunne
 
 ### Square nut sample
 
-**HOLD** for [#51](https://git.farh.net/farhoodlabs/printer-kevin/issues/51). The old upper hex
+**HOLD** for [#51](https://github.com/farhoodlabs/printer-kevin/issues/51). The old upper hex
 corners intersected the covers. The new slots take a **5.5 × 5.5 × 1.8 mm** square nut from the
 open end. Each 6 × 2.4 mm slot flares to 7.2 × 2.9 over the outer 1.5 mm. The flat stop is
 2.85 mm past the screw axis, giving 0.10 mm of travel past centre. A centred nut sits **0.25 mm**
@@ -153,7 +153,7 @@ checks can be made on the existing arms with the actual hardware.
 
 ### Outstanding installation checks
 
-- **DC leads ([#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25)).** Both cases receive
+- **DC leads ([#25](https://github.com/farhoodlabs/printer-kevin/issues/25)).** Both cases receive
   24 V. The Pi's 5 V converter goes inside the front case. Allow for two pairs through the lower
   slot if the feeds split at the supply. Check the actual terminals, bend space, strain relief
   and both routes with the covers and feet installed. The earlier straight 9 × 9 mm bundle
@@ -167,9 +167,9 @@ checks can be made on the existing arms with the actual hardware.
   A 50 mm wide sink leaves no space for adhesive. No product or higher rating has been selected.
 - **Y belt.** The owner confirms clearance at the M5 arm screws and the separate rear
   motor mount M6. The [printed and revised arms](../../docs/frame-geometry.md#y-belt-beside-the-psu)
-  share the same frame screw locations. [#26](https://git.farh.net/farhoodlabs/printer-kevin/issues/26)
+  share the same frame screw locations. [#26](https://github.com/farhoodlabs/printer-kevin/issues/26)
   was closed as a false positive. No countersink or arm reprint is required for the belt.
-- **Y drag chain ([#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65)).**
+- **Y drag chain ([#65](https://github.com/farhoodlabs/printer-kevin/issues/65)).**
   The [bed bracket](../y-chain/) comes closest at 39.21 mm from each reinforced arm.
   The installed 12-link count reaches both limits in the model. Verify loose cable exits
   separately from the drive belt and accelerometer lead.
@@ -278,7 +278,7 @@ The shell still overlaps the last 23 mm of the supply.
 The [front SolidCraft design](kevin-uhp350-cap.sc) includes the recessed mark. The continuous wall
 and 45° inner ramp replace the 1.27 mm corner of the old door. The section measures
 about 9.4 mm normal to the unchanged 7 × 7 mm bevel, between the top and bottom edge bands.
-The four M3×10 side screws and separate front panel are retired. The rear shell also has no side door. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60).
+The four M3×10 side screws and separate front panel are retired. The rear shell also has no side door. See [#60](https://github.com/farhoodlabs/printer-kevin/issues/60).
 
 At +25 mm each of the four Ø8 mm terminal tool gauges has 3.75 mm of clearance.
 The closed cap blocks outward slip of the flange nuts. The front M3×8 screws

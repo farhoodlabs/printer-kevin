@@ -1,4 +1,8 @@
-# kevin
+# Kevin
+
+![Kevin in SolidCraft, showing the EVA toolhead, X and Z cable chains, side spool and yellow power supply caps](cad/kevin.png)
+
+[SolidCraft assembly](cad/) · [Build and assembly chart](parts/README.md#build-status) · [Open issues](https://github.com/farhoodlabs/printer-kevin/issues)
 
 > [!CAUTION]
 > **Print hold except for the [six first-fit plates](parts/README.md).** Treat every design and variant as suspect.
@@ -92,7 +96,7 @@ against its actual print mesh before recommending a print.
 | Bootloader | Katapult on the same UART and baud, so the board is updated from the host with no power cycle |
 | Screen | Waveshare 4.3" DSI, 800 × 480, capacitive touch, running KlipperScreen |
 | Supply | Mean Well UHP-350-24 on 120 VAC. The bed alone draws 7.5 A at 24 V. |
-| Planned DC feeds | Both cases receive 24 V. A buck converter inside the [front case](parts/front-case/) supplies 5 V to the Pi. The [rear case](parts/rear-case/) takes 24 V for the SKR 2. The converter mount and [cable routes](https://git.farh.net/farhoodlabs/printer-kevin/issues/25) are pending. |
+| Planned DC feeds | Both cases receive 24 V. A buck converter inside the [front case](parts/front-case/) supplies 5 V to the Pi. The [rear case](parts/rear-case/) takes 24 V for the SKR 2. The converter mount and [cable routes](https://github.com/farhoodlabs/printer-kevin/issues/25) are pending. |
 | Power control | Manual. No power relay or Moonraker power device. |
 
 ### What plugs in where on the SKR 2
@@ -185,8 +189,8 @@ running log it draws on.
 ## Parts in this repository
 
 **Four first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
-The owner reported that both M3 screws and nuts failed to fit the [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
-The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut insertion](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) is a separate issue.
+The owner reported that both M3 screws and nuts failed to fit the [front Pi mounts](https://github.com/farhoodlabs/printer-kevin/issues/53).
+The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut insertion](https://github.com/farhoodlabs/printer-kevin/issues/31) is a separate issue.
 
 | Folder | What | State |
 |---|---|---|
@@ -196,8 +200,8 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **FIT PRINT ONLY** · [A1 mini plate](parts/screen-mount/kevin-screen-plate-A1-mini.3mf) |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
 | [Fixed OV5640 on the X beam](parts/x-camera/) | XZ chain carrier only. Camera housing and combined plate on hold. | **FIT PRINT ONLY** · [Stuart](parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) |
-| [X motor cage](parts/x-motor-cage-9mm/) | Four M5×10 screws, no rail stop or chain mount. Motor over Z. Allow for a longer 9 mm belt. 1.65 mm clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **FIT PRINT ONLY** · [Gru](parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean-P1S.3mf) |
-| [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
+| [X motor cage](parts/x-motor-cage-9mm/) | Four M5×10 screws, no rail stop or chain mount. Motor over Z. Allow for a longer 9 mm belt. 1.65 mm clearance [#76](https://github.com/farhoodlabs/printer-kevin/issues/76) | **FIT PRINT ONLY** · [Gru](parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean-P1S.3mf) |
+| [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://github.com/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **FIT PRINT ONLY** · [Rear shell on Gru](parts/psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf) and [arms on Stuart](parts/psu-mount/kevin-psu-arms-M5-A1-mini.3mf). All other files held. |
 | [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and 12 moving links. [Travel and service checks](tools/checks/results/2026-12-29-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |

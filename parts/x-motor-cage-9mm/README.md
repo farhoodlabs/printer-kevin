@@ -39,7 +39,7 @@ three-screw mesh (`611084a70e14`) and four-screw mesh with chain holes
 3. Check the replacement pulley and set screw access before fitting the motor.
    The CAD pulley is still the original reference. The two straight runs gain
    about 70.6 mm total. Measure before cutting the belt. Verify pulley alignment,
-   tracking and sensorless travel at the idler. [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76)
+   tracking and sensorless travel at the idler. [#76](https://github.com/farhoodlabs/printer-kevin/issues/76)
    stays open for the physical checks.
 
 The [drive check](../../tools/checks/results/2026-12-30-x-clean.txt) tests the upper wall,

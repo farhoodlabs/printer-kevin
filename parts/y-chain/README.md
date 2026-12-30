@@ -32,8 +32,8 @@ See [frame coordinates](../../docs/frame-geometry.md#y-drag-chain) and the
 |---|---|
 | UHP-350 brackets | The moving bed bracket comes closest at 39.21 mm to either arm. The links stay at least 41 mm away in X on a simple U path. |
 | Cases and screen | The moving bracket clears the lid tops by at least 5.95 mm. At Y185 it is 2.73 mm from the 25° back plate and 7.68 mm from the bezel. The fitting stays over 13 mm and the links over 28 mm from the plate at valid sampled positions. Check loose wires and actual home offset. |
-| Rear limit [#65](https://git.farh.net/farhoodlabs/printer-kevin/issues/65) | Assuming the centre is Y90, the rear stop requires 104.14 mm longitudinal separation. The 12-link bend reaches all 192 stations from Y−6 to Y185. Maximum turn is 52.50° against a 55° limit. The last link stays straight. |
-| Rear lid [#66](https://git.farh.net/farhoodlabs/printer-kevin/issues/66) | **Closed as accepted.** The fixed foot blocks a straight lift. Allow for moving it during service to keep the footprint small. The 0.049 mm vertical overlap in CAD is recorded for reference. |
+| Rear limit [#65](https://github.com/farhoodlabs/printer-kevin/issues/65) | Assuming the centre is Y90, the rear stop requires 104.14 mm longitudinal separation. The 12-link bend reaches all 192 stations from Y−6 to Y185. Maximum turn is 52.50° against a 55° limit. The last link stays straight. |
+| Rear lid [#66](https://github.com/farhoodlabs/printer-kevin/issues/66) | **Closed as accepted.** The fixed foot blocks a straight lift. Allow for moving it during service to keep the footprint small. The 0.049 mm vertical overlap in CAD is recorded for reference. |
 
 Wire exits, loaded bend, sag and cable slack at both limits remain open. The
 [drive belt](../../docs/frame-geometry.md#y-belt-beside-the-psu) and bed accelerometer

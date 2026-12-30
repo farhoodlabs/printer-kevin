@@ -22,7 +22,7 @@ includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plu
 four rear fan pockets and both 4010 lid mounts. Earlier front assembly logs predate
 the Pi mounting change, relay removal and switch to one 24 V pair. No check approves printing.
 
-For [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25), `pi_mounts.py` and
+For [#25](https://github.com/farhoodlabs/printer-kevin/issues/25), `pi_mounts.py` and
 `front_case_and_screen.py` use two Ø4.5 mm gauges through the front floor and over the tie-down
 with a 9 mm trial centreline radius. `psu_mount.py` checks both cap exits with four straight
 gauges in case the two 24 V pairs split at the supply. These are separate local checks.
@@ -88,7 +88,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 ### Historical assembly checks
 
-Use the [December 26 version](https://git.farh.net/farhoodlabs/printer-kevin/src/commit/37947a36560834768053ff90e13de337f9eb3ed3) for
+Use the [December 26 version](https://github.com/farhoodlabs/printer-kevin/commit/37947a36560834768053ff90e13de337f9eb3ed3) for
 the original hex seats, relay, stock front cover and complete machine. These results do not
 establish fit on the revised pieces.
 
@@ -173,12 +173,12 @@ the modeled Pi components by 8.1 mm, falling to 5.1 mm at the closest screw head
 
 In the 0.20 mm PETG slices, straight paths over the seats change direction between layers
 23 and 24. Both exterior faces stay flat on the bed. Check actual bridge sag, screw length,
-wire exits and hardware fit under [#59](https://git.farh.net/farhoodlabs/printer-kevin/issues/59).
+wire exits and hardware fit under [#59](https://github.com/farhoodlabs/printer-kevin/issues/59).
 The lift checks omit the baffles and real wires. The front check omits the screen and converter.
 
 ## SKR 2 sample and assembly
 
-**Front bottom [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62).**
+**Front bottom [#62](https://github.com/farhoodlabs/printer-kevin/issues/62).**
 `pi_mounts.py` checks the four Pi seats and `lid_fans.py` checks the three front lid seats.
 Each check aligns the slot with `kevin-rear-lid-nut-sample.stl` and compares the cavity, flare,
 stop and two bridge steps in both directions within 0.002 mm³. Separate gauges check the flat
@@ -189,7 +189,7 @@ screws because one foot now joins the lower screen support. The owner confirmed 
 Check the [Bambu Studio toolpaths](results/2026-12-27-front-bottom-bambu.txt) for two perpendicular
 spans before the round walls on the A1 mini and P1S. Full assembly remains unverified.
 
-**Rear bottom [#61](https://git.farh.net/farhoodlabs/printer-kevin/issues/61).**
+**Rear bottom [#61](https://github.com/farhoodlabs/printer-kevin/issues/61).**
 The old hex sweep and whole-layer test passed despite the [unsupported loops](results/2026-12-27-rear-nut-roofs.svg).
 `rear_case_fans.py` now gauges the DIN 562 insertion and pickup paths, anti-rotation walls,
 flat stops, bearing lands and both roof steps. Check extrusion order separately in the
@@ -212,7 +212,7 @@ it, with a 13 mm slide from the cross-piece side for each thin square nut. The f
 passes nominal frames down onto the shelf before lowering the board. It checks each grille
 at three depths and gauges all 28 openings. The 203 mm² per bank is face area only.
 The roof and bevel checks reject both earlier versions of the damaged lid.
-For [#64](https://git.farh.net/farhoodlabs/printer-kevin/issues/64), `check_lid_bevel` also compares
+For [#64](https://github.com/farhoodlabs/printer-kevin/issues/64), `check_lid_bevel` also compares
 the full wall across both ends of the filled area against the adjoining 45° planes. It checks for
 both excess and missing volume within 0.02 mm³. The [slice comparison](results/2026-12-28-rear-bevel.txt)
 records the former step and the updated Bambu Studio outer walls.
@@ -282,7 +282,7 @@ The current arm files end in `-M5.stl`. Run `solidcraft_design.py cad/kevin-prin
 with Python to check both installed arms and both print files. Each frame bore is
 measured 0.1, 3 and 5.9 mm into the 6 mm pad. The same check rejected the Ø6.4 mm
 pair from `f82b1b2`. The Ø7 mm tool openings and Ø11.2 mm lower head seats are
-common to both revisions. The physical pair remains unidentified under [#27](https://git.farh.net/farhoodlabs/printer-kevin/issues/27).
+common to both revisions. The physical pair remains unidentified under [#27](https://github.com/farhoodlabs/printer-kevin/issues/27).
 
 ### Superseded flat rear seat and current M5 clearances, December 28
 
@@ -321,7 +321,7 @@ The [frame test](results/2026-12-28-case-on-frame.txt) **fails** on the front li
 and on the front base at the idler (#28, #67). It omits the external cable baffle.
 The [previous PSU check](results/2026-12-28-integrated-psu.txt) verified the cap screw head paths and seats.
 The [0.20 mm layer check](results/2026-12-28-layer-starts.txt) found no isolated starts.
-Retention and repeated service remain open in [#57](https://git.farh.net/farhoodlabs/printer-kevin/issues/57).
+Retention and repeated service remain open in [#57](https://github.com/farhoodlabs/printer-kevin/issues/57).
 These separate assembly checks are outside the default mesh rebuild.
 
 ### Earlier records

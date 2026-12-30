@@ -15,7 +15,7 @@ with the wider Pi feet and the lid with recessed fan nuts. Fit on the reamed Pi 
 removal past the screen plate remain unverified.
 The M3 screw and nut failures were on an earlier base of unknown revision.
 
-**Front bottom [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62).**
+**Front bottom [#62](https://github.com/farhoodlabs/printer-kevin/issues/62).**
 The earlier slice started circular walls over seven open slots. The four Pi mounts and
 three lid mounts now use the nut seat from the [rear split post](../rear-case/#lid-nut-seats-in-the-rear-bottom).
 The owner confirmed nut fit in that printed sample. All seven front pockets have a flat
@@ -117,10 +117,10 @@ and from the cross piece's front face forward (Y), in mm:
 [December 26 changes](../../docs/decisions.md#cases). The [frame check](../../tools/checks/results/2026-12-28-case-on-frame.txt)
 finds three obstructions with the currently committed files.
 
-- [#28](https://git.farh.net/farhoodlabs/printer-kevin/issues/28) covers the two corner plate bolt heads
+- [#28](https://github.com/farhoodlabs/printer-kevin/issues/28) covers the two corner plate bolt heads
   at X130 and Z45/75. They catch the rising lid at 2 and 11 mm respectively. The screen plate
-  clearance in [#63](https://git.farh.net/farhoodlabs/printer-kevin/issues/63) is separate.
-- [#67](https://git.farh.net/farhoodlabs/printer-kevin/issues/67) covers the base. It clears when seated.
+  clearance in [#63](https://github.com/farhoodlabs/printer-kevin/issues/63) is separate.
+- [#67](https://github.com/farhoodlabs/printer-kevin/issues/67) covers the base. It clears when seated.
   On the previous installation path, even with both idler M6 heads absent, the base intersects
   the idler by 1137.5 mm³ at 6 mm forward. Other paths and physical fit remain unverified.
 
@@ -176,7 +176,7 @@ holder (Printables 548546) is a separate reference on this side of the printer.
   from the bed extrusion, between the Pi and the screen foot. The [entry check](../../tools/checks/pi_mounts.py)
   follows two Ø4.5 mm gauges around a trial 9 mm radius bend over the tie-down under the Pi.
   The bridge takes ties up to 3.6 mm wide. Check the actual leads, bend radius, tie and installed
-  route in [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25). The 5 V wiring stays inside.
+  route in [#25](https://github.com/farhoodlabs/printer-kevin/issues/25). The 5 V wiring stays inside.
 - **Air.** A 40 × 40 × 10 mm exhaust fan (5 V from the Pi's supply) hangs under a honeycomb
   grille in the lid at the back, 8.1 mm above the tallest modeled socket. Air comes
   in through twelve slots in the floor under the screen's foot, 3 × 7.5 mm each, rises in front of the Pi, crosses
@@ -232,8 +232,8 @@ Only nut fit in the rear split-post sample has been checked physically.
 
 ## Pi M3 mounts
 
-[Issue #53](https://git.farh.net/farhoodlabs/printer-kevin/issues/53) tracks both fit failures.
-The [published base at 37947a3](https://git.farh.net/farhoodlabs/printer-kevin/src/commit/37947a36560834768053ff90e13de337f9eb3ed3/parts/front-case)
+[Issue #53](https://github.com/farhoodlabs/printer-kevin/issues/53) tracks both fit failures.
+The [published base at 37947a3](https://github.com/farhoodlabs/printer-kevin/tree/37947a36560834768053ff90e13de337f9eb3ed3/parts/front-case)
 has Ø2.9 mm bores and 5.3 mm wide hex seats for M2.5 hardware. Both interfere with the intended M3
 hardware. The local revision changes all four bores and seats. Its pockets require thin square nuts.
 

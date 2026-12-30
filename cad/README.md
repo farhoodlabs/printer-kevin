@@ -5,6 +5,7 @@
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
+The [README render](kevin.png) uses the saved view `EVA | On Kevin`, with the grid and axes hidden.
 SolidCraft links fifteen designs in [parts/](../parts/) and two simplified fan sets in
 [references/](references/). Edit the linked part, refresh its link in the assembly and
 rerun the [checks](#the-file) when it changes. The printer and supply STEP models are embedded.
@@ -95,7 +96,7 @@ groove-mount collar for the Dragon (hidden).
   roller assembly, axle and shims are hidden. The [14 mm housing](../parts/x-idler-9mm/)
   uses his three M5×10 screws and slot nuts. The native `X idler | hardware trial only`
   group shows the measured 12.8 mm bearing width and Ø17.8 mm flanges,
-  two 0.5 mm shims, M5×30 axle and 1 mm head washer. See [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77).
+  two 0.5 mm shims, M5×30 axle and 1 mm head washer. See [#77](https://github.com/farhoodlabs/printer-kevin/issues/77).
 
 ## What in it is a guess
 
@@ -149,5 +150,5 @@ unzip -p cad/kevin-printer.sc blobs/7bc1f42657f97e8a05659585ed9884d4366d4c021043
 unzip -p cad/kevin-printer.sc blobs/396c44169013ec79860b6707cdf136536b4c9e27d7fa20214d4632aff16e8dcd.step > meanwell-uhp-350.step
 ```
 
-The [December 26 snapshot and nine-part export recipe](https://git.farh.net/farhoodlabs/printer-kevin/src/commit/2d39dc931c4793b79ff31b753fe8d1460716d96c/cad)
+The [December 26 snapshot and nine-part export recipe](https://github.com/farhoodlabs/printer-kevin/tree/2d39dc931c4793b79ff31b753fe8d1460716d96c/cad)
 remain available in history.
