@@ -1,7 +1,7 @@
 # Checks
 
 > [!CAUTION]
-> **Print hold except for the [six first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [seven first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../../parts/README.md)
@@ -17,7 +17,7 @@ paint or unverified settings. These block fit prints. Inspect the actual Bambu S
 paths for stable starts and anchored bridges before recommending any print.
 Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
-A zero exit code checks the labels and the hashes of all six first-fit projects and their linked sources. The current rebuild
+A zero exit code checks the labels and the hashes of all seven first-fit projects and their linked sources. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
 four rear fan pockets and both 4010 lid mounts. Earlier front assembly logs predate
 the Pi mounting change, relay removal and switch to one 24 V pair. No check approves printing.
@@ -81,7 +81,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 | `travel.py` | imported by the others; `travel.py` alone prints its table | The bed, its carriage plate and block, every screw under the plate and the belt mount, as solids, and how a firmware Y places them. The one model of what moves (issue #30) | Nothing |
 | `travel_from_step.py` | `travel_from_step.py occ.pkl` | Reads every number of `travel.py` again from Squirrelbrain's model, and moves his belt tensioner and carriage block against the idler to find the mechanical end of the travel. Exits non-zero if a number differs | `occ.pkl` |
 | `carriage_sweep.py` | `carriage_sweep.py out [bezel-frame.stl]` | `travel.py` swept through firmware Y -6 to 185 against both cases, the screen's plate and LCD, the supply's brackets and stand-in: the nearest moving part to each, the gap, where, the same with 2 mm more travel, and the gap to a print. Exits non-zero if anything shares volume with what moves | Nothing. The screen's printed front frame is optional and reported as skipped without it. The stored result used `waveshare-4.3-dsi-v-minion-bezel-frame-colour1.stl`; the earlier drafts of the frame give other numbers for its row |
-| `x_camera.py` | Called by `solidcraft_design.py cad/kevin-printer.sc --export` | Housing assembly, screw paths, trial barrel, gate and fixed seat | Verify physical hardware and cable. |
+| `x_camera.py` | Called by `solidcraft_design.py cad/kevin-printer.sc --export` | PCB bearing and side stops, connector turn, screw paths, trial barrel, gate and fixed seat | Verify physical hardware and cable. |
 | `x_camera_sightlines.py` | `python3 tools/checks/x_camera_sightlines.py cad/kevin-printer.sc` | XZ carrier, chain seats, tie, trial lead, swept Z clearance, end-of-X fit, nozzle and centered bed field for 0…10 mm projection | No live video or moving cable. |
 | `x_motor_cage.py` | `x_motor_cage.py out/x-motor-cage-9mm-build` | Compares both former chain attachment regions with Dan’s unmodified solid, including below the surface. Rejects residual holes, slots or pads and tests the restored upper wall on the print and assembly meshes. Runs in `verify.py`. | NumPy, trimesh and manifold3d |
 | `case_on_frame.py` | `case_on_frame.py out/front-case-build out/rear-case-build out/screen-mount-build [his-case.model]` | Each bottom moved 6 mm from its place in the six directions, and the front bottom along its way on, against the corner plate and its bolt heads, the extrusions, the joining plate, the cast bracket, the side leg and the idler; each lid raised 45 mm against the same; the cable baffle seated and pulled out; its four screws in their holes. Exits non-zero if a lid is held by anything but the seated baffle or the front bottom's way on meets anything | Nothing for the frame. Squirrelbrain's case file for the baffle; without it that part is reported as skipped |
@@ -238,13 +238,12 @@ Use an empty build directory to avoid stale outputs from retired parts.
 ### Fixed X camera, December 30
 
 The [OV5640 bracket and both shells](../../parts/x-camera/) use linked designs.
-The [assembly audit](results/2026-12-29-camera-x-assembly.txt) checks the captive nuts, wire exit,
-two internal M3×8 screws, pilot walls, mark orientation and print surfaces. The [sightline study](results/2026-12-29-camera-x-rays.txt)
-uses a trial lens and sampled nozzle positions. The [Bambu Studio checks](results/2026-12-29-camera-x-slice.txt)
-cover the replacement plate with supports off. The motor-side face lies flat.
-The [carrier-only plate for Stuart](results/2026-12-30-camera-stuart.txt) has a separate
-triangle comparison and first-fit record. The housing, raw exports and combined
-plate remain on hold. Check the actual camera, inserts and wire before assembly.
+The [two-part housing review](results/2026-12-30-camera-housing-stuart.txt) checks the PCB
+seat and side stops, a trial lead turn, both nut slots and the heads below the board.
+The assembly audit compares both installed halves with the plate via their print STLs.
+The [carrier](results/2026-12-30-camera-stuart.txt) has a separate plate. Both projects
+are for first fit only. Check the connected module, inserts and wire in hand.
+The [sightline study](results/2026-12-29-camera-x-rays.txt) uses a trial lens and sampled nozzle positions.
 
 ### Screen back plate, December 29
 

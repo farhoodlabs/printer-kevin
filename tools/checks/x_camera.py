@@ -40,7 +40,7 @@ def back_in_print_pose(mesh):
     mesh = cover_in_print_pose(mesh)
     mesh.vertices = (mesh.vertices - [42., 9.8, 0]) * [1, -1, -1] + [39.15, 8, 14.2]
     if (not mesh.is_volume or mesh.body_count != 1 or
-            not np.allclose(mesh.bounds, [[0, 0, 0], [78.3, 16, 9]], atol=.001)):
+            not np.allclose(mesh.bounds, [[0, 0, 0], [78.3, 16, 9.2]], atol=.001)):
         raise ValueError('Unexpected OV5640 back size or placement')
     return mesh
 
@@ -100,8 +100,32 @@ def check_housing(folder):
     front, back = local('panzer-cover-x1'), local('ov5640-back')
     for z in np.arange(0, 8.1, .2):
         clear('Shell closure', front, back.translate([0, 0, z]))
-    # Datum gauges, not a model of the undelivered electronics.
-    board = box([-31.25, -6.5, 3.5], [31.25, 6.5, 5.1])
+    # Match the tray that closed with the module plugged in. A loose board
+    # inside an empty cavity would also pass a collision-only check.
+    board = box([-31.25, -4.5, 5.], [31.25, 4.5, 6.])
+    clear('PCB register', back, box([-31.2, -4.59, 5.01], [31.2, 4.59, 5.99]))
+    supported = (board.translate([0, 0, .1]) ^ back).volume() / .1
+    if back.min_gap(board, 1.) > .002 or supported < 380:
+        raise ValueError(f'Missing board seat, {supported:.1f} mm² bearing')
+    for shift in (-.2, .2):
+        if (board.translate([0, shift, 0]) ^ back).volume() < 3:
+            raise ValueError('Missing PCB side register')
+    clear('Plug recess', front, box([25.36, -4.59, 1.11], [35.34, 4.59, 4.99]))
+    clear('Front bend relief', front, box([35.34, -4.2, 3.51], [37.65, 4.2, 4.04]))
+    clear('Back bend relief', back, box([27, -4.2, 6.61], [33.54, 4.2, 6.99]))
+    # A trial row of loose leads after the plug, turning around the PCB end.
+    # This checks for obstructions. Actual insulation and bend radius can differ.
+    # 1.5 mm centerline radius on the return. Follow the outlet inboard.
+    path = [(32., 3.0)]
+    path.extend((33.0 + 1.5*np.sin(t), 4.5 - 1.5*np.cos(t))
+                for t in np.linspace(0, np.pi * .92, 18))
+    path.extend([(32.35, 6.21), (31.7, 6.51), (31.02, 6.84),
+                 (30., 7.45), (27., 9.7), (25., 12.), (25., 15.)])
+    sections = [cylinder(x, -3., z, 6., .45, along_y=True) for x, z in path]
+    for a, b in zip(sections, sections[1:]):
+        sweep = (a + b).hull()
+        for obstacle in (board, front, back):
+            clear('Lead turn', sweep, obstacle)
     wire = box([22.31, -2, 6], [27.69, 10, 15])
     clear('Unplugged or attached wire side entry', back, wire)
     clear('Gate across the lay-in slot', front, box([22.6, -2, 6], [27.4, 4.5, 15]))
@@ -152,6 +176,7 @@ def check_housing(folder):
         if not np.allclose(bolt.bounding_box(), expected, atol=.005, rtol=0):
             raise ValueError(f'Unexpected direct screw location at {x}: {bolt.bounding_box()}')
         clear('M3 head against board', board, bolt)
+        clear('6.4 mm counterbore', back, cylinder(x, 0, 6., 5.399, 3.19))
         clear('Key and screw access', back, cylinder(x, 0, -8, 19.399, 3.0))
         clear('M3 through back', back, cylinder(x, 0, 11, 4, 1.69))
         bearing = cylinder(x, 0, 11.401, 2.798, 3.9) - cylinder(x, 0, 11, 4, 1.71)
@@ -162,11 +187,12 @@ def check_housing(folder):
         floor = cylinder(x, 0, 20.46, 1, 2.1)
         if (wall - mount).volume() > .001 or (floor - mount).volume() > .001:
             raise ValueError('Insufficient insert boss or pilot floor')
-    print('  Two internal M3x8, 2.8 mm bearing lands. 3.3 mm to bare board, 1.05 mm to pilot bottom.')
+    print('  Two internal M3x8, 2.8 mm bearing lands. 2.4 mm to bare board, 1.05 mm to pilot bottom.')
     print('  Verify 4.2 x 6.25 mm pilots against actual inserts and check rear PCB components.')
     print('  Two 6 x 2.4 mm DIN 562 pockets. Loading, stops, cover retention and anti-rotation checked.')
     print('  M3x8 tips 1.2 mm past the nuts, 1.1 mm to the blind ends before clamping.')
-    print('  62.5 x 13 x 1.6 mm board gauge, side wire entry and keyed closure clear.')
+    print(f'  62.5 x 9 x 1 mm PCB gauge, {supported:.1f} mm² seat and two side registers.')
+    print('  Plug recess, 6 x 0.9 mm trial wire turn, side entry and keyed closure clear.')
 
 
 def check_installed(folder):
@@ -215,7 +241,7 @@ def check_installed(folder):
         for n in ['ov5640-back', 'panzer-cover-x1', 'ov5640-nut-lower', 'ov5640-nut-upper']:
             clear('Straight insertion', parts[n].translate(-d * DEPTH), mount)
     wire = cylinder(25, 0, 6., 26., 2.25).transform(frame)
-    barrel = cylinder(1.4, 0, -10., 13.5, 5.).transform(frame)
+    barrel = cylinder(1.4, 0, -10., 15., 5.).transform(frame)
     for name, part in parts.items():
         clear('Lead through open slot', part, wire)
         if name != 'ov5640-lens-gauge':

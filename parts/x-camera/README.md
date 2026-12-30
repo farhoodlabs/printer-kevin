@@ -1,20 +1,23 @@
 # OV5640 and XZ chain carrier
 
+**[Stuart · housing only · first fit](kevin-ov5640-housing-A1-mini.3mf)** · One cover and one back. Black PETG, textured PEI, 0.4 mm nozzle. **50 min 38 s, 13.81 g.** [Fit order](#housing-fit) · [Slice and geometry checks](../../tools/checks/results/2026-12-30-camera-housing-stuart.txt)
+
 **[Stuart · mount only · first fit](kevin-x-camera-mount-A1-mini.3mf)** · Black PETG, 0.4 mm nozzle, textured PEI. **1 h 36 min, 30.34 g.**
 
-**PRINT HOLD — ALL OTHER FILES.** Leave the housing and combined plate on hold until the actual module, inserts and wiring have been checked.
+**PRINT HOLD — ALL OTHER FILES.** Use the two reviewed projects as saved. The three-object project is retired.
 
 Kevin’s [full assembly](../../cad/kevin-printer.sc) now places
 the X motor over the Z rail. The black carrier supports the existing chain joint and
 fixes the lens **8 mm above the nozzle, 12° down and 21° toward the front**.
-The carrier, reinforced cover and direct-mount back are unprinted. The earlier riser
-bracket and insert shells printed successfully and are retired. [Fit record #54](https://github.com/farhoodlabs/printer-kevin/issues/54).
+Prints of this carrier and the revised shells are unconfirmed. The earlier riser
+housing fit the real module with its cable plugged in. [Fit record #54](https://github.com/farhoodlabs/printer-kevin/issues/54).
 
 [![Carrier and closed housing](module.png)](kevin-x-camera-mount.sc)
 
 | On Kevin | Mounting details |
 |---|---|
 | [![Whole printer](on-kevin.png)](../../cad/kevin-printer.sc) | ![Lens, duct and shifted motor](lens.png) |
+| ![Closed housing from the bed](closed.png) | ![PCB seat, wire outlet and recessed screws](inside.png) |
 | ![M5 beam screws](seats.png) | ![Rear rib and cable outlet](rear.png) |
 | ![Chain base, nut entries and tie slots](tie.png) | ![Tie return and nut slots](feed.png) |
 
@@ -23,8 +26,8 @@ bracket and insert shells printed successfully and are retired. [Fit record #54]
 ![Simulated view at first layer and Z60](framing.png)
 
 The nominal front of the lens is X108 Y−102 Z185.7 in the saved assembly.
-The Ø10 mm barrel gauge projects 5 mm beyond the 10.75 mm throat. The board sits
-3.5 mm behind the face. Verify lens diameter, projection, focus and image rotation.
+The Ø10 mm barrel gauge projects 5 mm beyond the 10.75 mm throat. The board gauge runs
+from 5 to 6 mm behind the front face. Verify lens diameter, projection, focus and image rotation.
 
 The [ray check](../../tools/checks/results/2026-12-29-camera-x-rays.txt) assumes
 an uncropped landscape 4∶3 sensor and a 160° diagonal equidistant fisheye. The
@@ -34,7 +37,24 @@ The near edge starts to leave the frame around Z39. About 1.3% of the sheet
 grid falls outside the frame at Z60, 4.9% at Z90 and 27% at Z180. A print,
 wiring, optical crop or the moving chain can obscure the view.
 
-## First fit on Stuart
+## Housing fit
+
+![Bambu Studio plate with the cover face down and the back open side up](housing-plate.png)
+
+The older printed tray is the fit reference. The back restores its 9.2 mm wide,
+1 mm deep recess. The plug pocket extends 4.1 mm beyond the nominal board end.
+Both halves have relief for the lead to turn toward the back, clear of the end nut.
+
+1. Dry-fit the PCB in the back with the cable connected. The connector belongs at
+   the open end of the seat. The board should lie flat without rocking on a component.
+2. Lay the individual leads around the end into the rear outlet. Bring the cover on
+   straight. Check the lens clears the bevel and the seam closes by hand. Stop if
+   the plug lifts, the wires pinch or the PCB moves when the cable flexes.
+3. For installation, remove the board, fasten the empty back to the carrier first
+   and load the thin square nuts from inside. Refit the board and cable. The end screws
+   should hold an already closed seam. Check for play and verify the image before routing the harness.
+
+## Carrier fit on Stuart
 
 1. Dry-fit the carrier without the housing or inserts. With the motor end open, slide
    the two carrier nuts into the lower slot **before** the motor block nuts, inboard
@@ -54,12 +74,12 @@ wiring, optical crop or the moving chain can obscure the view.
    The two straight runs gain about 70.6 mm total. Measure with the replacement
    pulley, clamps and tensioner before cutting. The CAD belt is a routing
    reference. X still homes sensorlessly at the idler.
-2. Check the 62.5 × 13 × 1.6 mm board envelope, connector and components on
-   the back of the board. The [two inside screw heads](inside.png) have 3.3 mm
-   of space to the bare board. Components above the heads must clear them.
+2. The trial PCB is 62.5 × 9 × 1 mm. These are estimates from the earlier housing
+   and ruler photos. The [two screw heads](inside.png) sit 2.4 mm below the board
+   in Ø6.4 mm counterbores. Check that rear components clear the seat and screws.
 3. Fit two M3 heat-set inserts flush in the inclined carrier face. The blind
    pilot holes are Ø4.2 × 6.25 mm, on 12 mm centers. Check the insert supplier’s
-   pilot and depth before printing the housing or fitting inserts. The design
+   pilot and depth before fitting inserts. The design
    assumes 5 mm length. The motor
    side is the bed face and the wire turns along the other side, leaving no
    straight nut entry there. These are the only inserts on the camera.
@@ -103,8 +123,12 @@ runs contact earlier material at nominal extrusion widths. The longest span
 is 4.60 mm across the tie feeds. The chain nut roofs span 2.52 mm and the
 M5 head recesses span 4.26 mm. [Slice and hardware checks](../../tools/checks/results/2026-12-30-camera-stuart.txt).
 
-The earlier three-object plate includes the housing. Its 9.55 mm span belongs
-to the back. [Combined plate review](../../tools/checks/results/2026-12-29-camera-x-slice.txt).
+The [housing plate](kevin-ov5640-housing-A1-mini.3mf) uses the same settings.
+The cover prints lens face down and the back rests on its flat outer face.
+The 71 layers have 31 bridge runs. Both ends of each contact earlier material at
+nominal line width. The longest span is 7.63 mm over the recessed F on layer 3.
+The longest elsewhere is 2.14 mm. Inspect the mark, wire opening and nut slots.
+[Toolpaths and fit checks](../../tools/checks/results/2026-12-30-camera-housing-stuart.txt).
 
 ## Source and review files
 
@@ -114,10 +138,9 @@ to the back. [Combined plate review](../../tools/checks/results/2026-12-29-camer
 | **HOLD** [kevin-ov5640-cover.sc](kevin-ov5640-cover.sc) | **HOLD** [kevin-ov5640-cover.stl](kevin-ov5640-cover.stl) | Lens face down |
 | **HOLD** [kevin-ov5640-back.sc](kevin-ov5640-back.sc) | **HOLD** [kevin-ov5640-back.stl](kevin-ov5640-back.stl) | Rear face down |
 
-**HOLD** [Support-free A1 mini review plate](kevin-ov5640-x-fixed-A1-mini.3mf).
-[Geometry and hashes](../../tools/checks/results/2026-12-29-camera-x-assembly.txt)
-and [slice notes](../../tools/checks/results/2026-12-29-camera-x-slice.txt).
-The barrel, screws and nuts in the full model are hardware references.
+The barrel, screws and nuts in the full model are hardware references. The board,
+plug and wire are clearance checks in [x_camera.py](../../tools/checks/x_camera.py).
+Use the saved SolidCraft view `OV5640 | Closed housing from bed` for the installed cover.
 
 The camera interface follows [Biny’s public-domain V-Minion housing](https://www.printables.com/model/763681-webcam-mount-for-v-minion),
 after Slidr. The front carries the [Farhood Labs F](https://git.farh.net/farhoodlabs/logos/src/branch/main/alternates/f-side/farhood-labs-f-mark-mono.svg)

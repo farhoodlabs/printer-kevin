@@ -1,7 +1,7 @@
 # Running notes
 
 > [!CAUTION]
-> **Print hold except for the [six first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [seven first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -24,6 +24,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - [Stuart’s carrier-only plate](../parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) is for a first fit of
   the XZ chain joint and the two beam screws. Load the carrier nuts before the motor block nuts.
   Camera electronics, inserts and both shells remain outside this fit check.
+- The previous OV5640 housing fit with the cable connected. The separate [two-piece
+  housing plate](../parts/x-camera/kevin-ov5640-housing-A1-mini.3mf) restores its
+  9.2 mm board recess, 6 mm seat depth and 4.1 mm connector space past the board.
+  This back uses recessed carrier screws. The lead turns through a relief in both halves.
+  The revised shells are unprinted. [Bench fit and installed views](../parts/x-camera/#housing-fit).
 
 ## 2026-12-29
 

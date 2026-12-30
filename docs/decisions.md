@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **Print hold except for the [six first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [seven first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -647,7 +647,7 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
   against the Dragon, EVA duct, front, side panels, backplate and blower. A print
   can hide the tip as it grows. The front mount and its clearances are untested.
 
-**K14. Fixed OV5640 on the moving X beam** (2026-12-29, carrier first fit added December 30)
+**K14. Fixed OV5640 on the moving X beam** (2026-12-29, carrier and housing first fits added December 30)
 
 - The owner chose a fixed lens **8 mm above the nozzle and 12° down**. The
   [XZ carrier](../parts/x-camera/) aims 21° toward the front. The 40° study
@@ -665,7 +665,7 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
   inside the back fasten it directly to the inclined pad. The two extra nuts
   would need access through the bed face or the cable bend, so these two holes
   take heat sets. Thin M3 square nuts remain at the ends and chain base.
-  The [new slice](../tools/checks/results/2026-12-29-camera-x-slice.txt)
+  The [earlier combined slice](../tools/checks/results/2026-12-29-camera-x-slice.txt)
   has no supports. The end washers give the M3×8 screws 1.1 mm tip clearance.
 - Trial barrel projection is 5 mm. Verify the board, cable loop under the
   motor, chain entry, tie access, beam nuts, focus and motion. Physical validation remains
@@ -674,8 +674,14 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
 - The [carrier-only plate](../parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) separates
   the chain joint fit from the unverified camera module. The 30% gyroid trial had
   marginal starts at layers 31 and 87. The [40% gyroid slice at 0°](../tools/checks/results/2026-12-30-camera-stuart.txt)
-  gives both ends of each bridge run contact with preceding material. The housing
-  and original three-object plate stay on hold.
+  gives both ends of each bridge run contact with preceding material.
+- **December 30, housing.** The owner confirmed the earlier riser housing closed with
+  the cable attached. Its 9.2 mm recess seats the board 6 mm behind the front face.
+  A 9 mm board could move between the previous X-beam rails until it hit the screw
+  heads. The new back supports it on plastic and recesses those heads by 2.4 mm.
+  The cover restores 4.1 mm beyond the nominal PCB end. Both halves clear a trial
+  wire turn while retaining the square nut. The [two-part slice](../tools/checks/results/2026-12-30-camera-housing-stuart.txt)
+  replaces the three-object plate. Check the actual lead and board retention on the bench.
 
 ## Power supply mount
 

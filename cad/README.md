@@ -1,7 +1,7 @@
 # kevin in SolidCraft
 
 > [!CAUTION]
-> **Print hold except for the [six first-fit plates](../parts/README.md).** The December 30 assembly shows the current
+> **Print hold except for the [seven first-fit plates](../parts/README.md).** The December 30 assembly shows the current
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
@@ -24,9 +24,12 @@ and `EVA | Tension screw`. Both cable covers fit around the 9 mm belt band.
 The right cover follows the new 45° lead-in with 0.30 mm clearance.
 
 For the [fixed camera](../parts/x-camera/), select `OV5640 | Fixed camera on Kevin`,
-then `OV5640 | Lens and saddle`, `Beam seats` and `Rear and wire gate`. The views
+then `OV5640 | Closed housing from bed` for the lens and end fasteners. See also
+`OV5640 | Lens and saddle`, `Beam seats` and `Rear and wire gate`. The views
 `OV5640 | Top cable tie` and `OV5640 | Feed strap` show the tie slots by the XZ joint.
 The [mount-only plate for Stuart](../parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) uses this carrier. It takes the two existing M3×16 chain screws and thin square nuts.
+The [housing plate](../parts/x-camera/kevin-ov5640-housing-A1-mini.3mf) has the two linked halves.
+The back supports the PCB in a 9.2 mm recess. The cover clears the connector and wire turn.
 The trial lens is a Ø10 mm gauge extending 5 mm past the front. The beam, chain
 and housing screws are modeled. Hide the cover and lens gauge to see the two
 internal M3×8 screws and square nut pockets. The two M3 heat sets, beam
@@ -75,7 +78,7 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `Phaetus Dragon HF` | The hotend | Phaetus, [Printables 850269](https://www.printables.com/model/850269) | Public domain | `[0,-1,0,69.83, -1,0,0,-36.42, 0,0,-1,261.25]` |
 | `AMZ Stealthburner (for its Orbiter 2)` | Only its Orbiter 2 mock-up is in the tree; the stored file is the whole toolhead | djos_1475, [Printables 345237](https://www.printables.com/model/345237) | GPL-3.0 | `[-1,0,0,69.23, 0,-1,0,-44.74, 0,0,1,190]` |
 | `panzer-cover-x1` | Faceted OV5640 cover with a 45° lens bevel and recessed F | [SolidCraft cover](../parts/x-camera/kevin-ov5640-cover.sc) adapted from Biny's housing | Original housing public domain, Farhood Labs mark | Lens X108 Y−102 Z185.7, 21° toward front and 12° down |
-| `ov5640-back` | Linked back with a side opening and two captive nuts | [Native back](../parts/x-camera/kevin-ov5640-back.sc), interface from [Biny](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | GPL-3.0, reference public domain | Clamped against the 12° seat |
+| `ov5640-back` | Linked back with PCB seat, wire exit and two captive nuts | [Native back](../parts/x-camera/kevin-ov5640-back.sc), interface from [Biny](https://www.printables.com/model/763681-webcam-mount-for-v-minion) | GPL-3.0, reference public domain | Clamped against the 12° seat |
 | `ov5640-nut-upper`, `ov5640-nut-lower` | M3 DIN 562 hardware gauges | Native in assembly | GPL-3.0 | 5.5 mm square, 1.8 mm thick, nominal screw passage |
 | `dj-spool-holder-front-mount` | The spool holder | DJ_Designs, [Printables 548546](https://www.printables.com/model/548546-v-minion-spool-holder-front-mounted) | CC BY-NC-SA | `[-1,0,0,-0.5, 0,-1,0,-41.2, 0,0,1,25]` |
 | `filament-guide-belted-z-v2` | The filament guide on the belted Z's top | Marcin Miszewski, [Printables 404258](https://www.printables.com/model/404258-ratrig-v-minion-filament-guide-belted-z-v2) | CC BY-NC | `[1,0,0,83.89, 0,-1,0,41.94, 0,0,-1,361.5]` |

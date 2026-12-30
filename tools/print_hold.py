@@ -12,6 +12,15 @@ PARTS = Path(__file__).resolve().parents[1] / 'parts'
 IDLER = 'x-idler-9mm/kevin-x-idler-9mm-18p8'
 ARMS = 'psu-mount/kevin-psu-arms-M5-A1-mini.3mf'
 FIT_PROJECTS = {
+    'x-camera/kevin-ov5640-housing-A1-mini.3mf': {
+        'x-camera/kevin-ov5640-housing-A1-mini.3mf': '069c952ba2359df5dfaf0930ac4948c1c95f0ad8d9e036cb8f5cce9270fd877a',
+        'x-camera/kevin-ov5640-cover.sc': '3d6b38303100306dd003c97bc24f4b17761d31a06949d9a7fd34b27dd9e0b610',
+        'x-camera/kevin-ov5640-cover.stl': '1b573d70e9b874c59abc11517c007fa38ea1c2da4e4f5ffab01f9958d292ace2',
+        'x-camera/kevin-ov5640-back.sc': '3b51fb74b1ff0658aaa651247d08aa4a00f7351c8229b100c3a4e350fdf2ca78',
+        'x-camera/kevin-ov5640-back.stl': '24d54b44772eb1dfaf8cf9878524eda561c55d7b3562a97eec128f5a0547243c',
+        'x-camera/kevin-x-camera-mount.sc': 'b9b48bb9a0ec1a1167179b84e50dafee6588082c589dad8446587c76a734c1bd',
+        'x-camera/kevin-x-camera-mount.stl': '33e348ca1c0b6079d36d3e06053ddc6bd76c0cd892671672f007097e9884470f',
+    },
     'x-camera/kevin-x-camera-mount-A1-mini.3mf': {
         'x-camera/kevin-x-camera-mount-A1-mini.3mf': '4be75103881c05b13655e01152464caaa898bd153cae82990e784811926e3e53',
         'x-camera/kevin-x-camera-mount.stl': '33e348ca1c0b6079d36d3e06053ddc6bd76c0cd892671672f007097e9884470f',

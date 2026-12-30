@@ -414,9 +414,8 @@ def compare_exports(folder):
                             {path.name: b, rear.name: trimesh.load(rear)})
             elif part == 'panzer-cover-x1':
                 back = Path(REPO) / PRINT_FILES['ov5640-back']
-                mount = Path(REPO) / PRINT_FILES['x-camera-mount']
-                check_plate(path.with_name('kevin-ov5640-x-fixed-A1-mini.3mf'),
-                            {path.name: b, back.name: trimesh.load(back), mount.name: trimesh.load(mount)})
+                check_plate(path.with_name('kevin-ov5640-housing-A1-mini.3mf'),
+                            {path.name: b, back.name: trimesh.load(back)})
             error = surface_error(a, b, part)
             print(f'    Both directions, vertices and face centres, sampled surface bound {error:.6f} mm')
             if not np.isfinite(error) or error > .004:

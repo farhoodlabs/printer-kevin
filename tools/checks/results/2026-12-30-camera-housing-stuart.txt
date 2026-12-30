@@ -1,0 +1,93 @@
+Kevin • OV5640 housing • 2026-12-30
+Stuart, Bambu Lab A1 mini • First fit of the cover and back only
+
+Use parts/x-camera/kevin-ov5640-housing-A1-mini.3mf as saved.
+The separate XZ carrier plate is unchanged. The former three-object plate is retired.
+
+The owner confirmed the earlier riser housing fit with the cable connected.
+The two halves here are unprinted. Their PCB support and connector recess use
+the earlier printed tray and cover as the reference, aligned by the end screws.
+The ruler photos inform the gauge dimensions. They do not establish tolerances.
+
+Back • 78.3 × 16 × 9.2 mm, flat back on the bed
+The back seats the PCB at 6 mm behind the lens face. The register is 9.2 mm
+wide and 1 mm deep. The seat extends from X−31.25 to X19.1 with two Ø6.4 mm
+counterbores. Moving the board gauge 0.1 mm into the seat gives an effective
+contact area of 391.5 mm². The former X-beam back fails this test at 0.0 mm².
+The screw heads sit 2.4 mm below the bare board. Fit the back to the carrier
+before loading the two thin square nuts and the connected module.
+
+Cover • 84 × 19.6 × 14.2 mm, lens face on the bed
+The pocket extends 4.1 mm past the nominal PCB end. The lead turns through
+a 45° relief into the back. A trial row of loose leads 6 mm wide and 0.9 mm
+thick clears the end of the board and both halves with a 1.5 mm centerline
+radius on the return. The external Ø4.5 mm routing gauge is a separate test.
+Actual plug dimensions, stiffness and slack in this bend are unverified.
+Check that the board is stable, wires can flex and the seam closes by hand.
+Stop if closing the cover loads the plug, board components or lens.
+
+Bambu Studio 02.09.02.65 • 0.4 mm nozzle, textured PEI, black Generic PETG
+Arachne, 0.20 mm layers, four walls, 40% gyroid at 0°. 71 layers.
+50 min 38 s total, 13.81 g. No support settings enabled, painted enforcers,
+support extrusion or slicer warnings. Two main first-layer contacts of
+893.62 and 857.63 mm² plus two details in the recessed mark. No disconnected
+starts above 0.05 mm² after layer 1 in the extrusion footprint check.
+
+The 30% trial left a 9.29 mm open span on layer 37. With the selected plate
+that span drops to 2.14 mm. Layer 3 bridges over the 0.4 mm recessed F.
+Both ends of all 31 bridge runs contact previous material at nominal bead
+width. The smallest overlap is 0.063 mm. Inspect the mark and nut pockets
+for sag. Angles are relative to bed X. Spans measure the longest uncovered
+straight segment on each layer against the preceding layer footprint.
+
+Layer    runs    max span (mm)    angle (°)    minimum end overlap (mm)
+    3      10            7.633         43.1                     0.21075
+    5       3            1.919          7.2                     0.20510
+   11       5            1.984         83.3                     0.06280
+   14       6            1.248        153.9                     0.20015
+   29       1            1.864         30.9                     0.20600
+   33       1            0.281        173.7                     0.13645
+   34       3            1.227        143.6                     0.20195
+   37       2            2.136          4.5                     0.20415
+
+Native assembly and print checks
+SolidCraft 0.77 • 17 current links. No interference among the 12 camera,
+carrier and hardware bodies. No skipped pairs. Both housing STLs rebuild
+byte-for-byte from their marked print faces. The independent assembly audit
+compares 18 bodies and seven plates. Zero faults.
+
+  ov5640-back          export     8273.64  print file     8273.64  +0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-ov5640-back.stl SHA-256 24d54b44772eb1dfaf8cf9878524eda561c55d7b3562a97eec128f5a0547243c
+    Both directions, vertices and face centres, sampled surface bound 0.000380 mm
+  panzer-cover-x1      export     5705.54  print file     5705.54  +0.0000 %  sizes differ by at most 0.000  closed True
+    kevin-ov5640-cover.stl SHA-256 1b573d70e9b874c59abc11517c007fa38ea1c2da4e4f5ffab01f9958d292ace2
+    kevin-ov5640-housing-A1-mini.3mf SHA-256 069c952ba2359df5dfaf0930ac4948c1c95f0ad8d9e036cb8f5cce9270fd877a
+    kevin-ov5640-cover.stl, 2586 triangles, maximum corner difference 0.00000191 mm
+    kevin-ov5640-back.stl, 10956 triangles, maximum corner difference 0.00000188 mm
+    Both directions, vertices and face centres, sampled surface bound 0.000012 mm
+5. Fixed OV5640 and XZ chain carrier on the moving X beam
+  Octagonal seat tapers into the 10.75 mm lens bore.
+  One upright 10.5 mm Farhood Labs mark below lens, 0.4 mm recessed.
+  Two internal M3x8, 2.8 mm bearing lands. 2.4 mm to bare board, 1.05 mm to pilot bottom.
+  Verify 4.2 x 6.25 mm pilots against actual inserts and check rear PCB components.
+  Two 6 x 2.4 mm DIN 562 pockets. Loading, stops, cover retention and anti-rotation checked.
+  M3x8 tips 1.2 mm past the nuts, 1.1 mm to the blind ends before clamping.
+  62.5 x 9 x 1 mm PCB gauge, 391.5 mm² seat and two side registers.
+  Plug recess, 6 x 0.9 mm trial wire turn, side entry and keyed closure clear.
+  Backrest gap 0.000 mm. M3 and M5 driver paths clear on bracket.
+  12 mm spacing, 4.5 mm M5 seats. 5.5 mm remains for the extrusion slot.
+  Ø10 mm trial barrel 0–10 mm proud, nominal 5 mm. Straight Ø4.5 wire exit clear.
+  Check real optics, board fit, cable loop, T-nuts and motion on the machine.
+
+0 faults
+
+The nozzle lip and extrusion point rays cleared all 185 sampled X positions at
+each whole millimeter of barrel projection from 0 through 10 mm. The closest
+toolhead gap was 1.736 mm from duct to carrier. These are geometry checks.
+Focus, field coverage and motion with the actual harness need a physical test.
+
+SHA-256
+9ee7d6a3ca84564e20c96f22148d4bd52076a40ee100219dc3a42ebdb5b53c78  cad/kevin-printer.sc
+069c952ba2359df5dfaf0930ac4948c1c95f0ad8d9e036cb8f5cce9270fd877a  parts/x-camera/kevin-ov5640-housing-A1-mini.3mf
+3b51fb74b1ff0658aaa651247d08aa4a00f7351c8229b100c3a4e350fdf2ca78  parts/x-camera/kevin-ov5640-back.sc
+3d6b38303100306dd003c97bc24f4b17761d31a06949d9a7fd34b27dd9e0b610  parts/x-camera/kevin-ov5640-cover.sc
