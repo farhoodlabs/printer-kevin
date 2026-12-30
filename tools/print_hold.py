@@ -12,6 +12,12 @@ PARTS = Path(__file__).resolve().parents[1] / 'parts'
 IDLER = 'x-idler-9mm/kevin-x-idler-9mm-18p8'
 ARMS = 'psu-mount/kevin-psu-arms-M5-A1-mini.3mf'
 FIT_PROJECTS = {
+    'x-camera/kevin-x-camera-mount-A1-mini.3mf': {
+        'x-camera/kevin-x-camera-mount-A1-mini.3mf': '4be75103881c05b13655e01152464caaa898bd153cae82990e784811926e3e53',
+        'x-camera/kevin-x-camera-mount.stl': '33e348ca1c0b6079d36d3e06053ddc6bd76c0cd892671672f007097e9884470f',
+        'x-camera/kevin-x-camera-mount.sc': 'b9b48bb9a0ec1a1167179b84e50dafee6588082c589dad8446587c76a734c1bd',
+        'x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean.stl': '7d77ab08a4defd2b6409abf4e0cc60d9649c14fa4dfb4521489e9872f7f79868',
+    },
     'x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean-P1S.3mf': {
         'x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean-P1S.3mf': '3ef7f356adeeb9fb0d50eaa613f4694a3b0126f5548dbb4c9e2c8328d3e45ca5',
         'x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean.stl': '7d77ab08a4defd2b6409abf4e0cc60d9649c14fa4dfb4521489e9872f7f79868',

@@ -1,7 +1,7 @@
 # Checks
 
 > [!CAUTION]
-> **Print hold except for the [five first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [six first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../../parts/README.md)
@@ -17,7 +17,7 @@ paint or unverified settings. These block fit prints. Inspect the actual Bambu S
 paths for stable starts and anchored bridges before recommending any print.
 Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
-A zero exit code checks the labels and the hashes of all five first-fit projects and their linked sources. The current rebuild
+A zero exit code checks the labels and the hashes of all six first-fit projects and their linked sources. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
 four rear fan pockets and both 4010 lid mounts. Earlier front assembly logs predate
 the Pi mounting change, relay removal and switch to one 24 V pair. No check approves printing.
@@ -235,14 +235,16 @@ Full printer fit and driver cooling remain open.
 
 Use an empty build directory to avoid stale outputs from retired parts.
 
-### Fixed X camera, December 29
+### Fixed X camera, December 30
 
 The [OV5640 bracket and both shells](../../parts/x-camera/) use linked designs.
 The [assembly audit](results/2026-12-29-camera-x-assembly.txt) checks the captive nuts, wire exit,
 two internal M3×8 screws, pilot walls, mark orientation and print surfaces. The [sightline study](results/2026-12-29-camera-x-rays.txt)
 uses a trial lens and sampled nozzle positions. The [Bambu Studio checks](results/2026-12-29-camera-x-slice.txt)
 cover the replacement plate with supports off. The motor-side face lies flat.
-All three camera parts remain on hold pending hardware fit.
+The [carrier-only plate for Stuart](results/2026-12-30-camera-stuart.txt) has a separate
+triangle comparison and first-fit record. The housing, raw exports and combined
+plate remain on hold. Check the actual camera, inserts and wire before assembly.
 
 ### Screen back plate, December 29
 

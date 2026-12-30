@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **Print hold except for the [five first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [six first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -636,7 +636,7 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
   against the Dragon, EVA duct, front, side panels, backplate and blower. A print
   can hide the tip as it grows. The front mount and its clearances are untested.
 
-**K14. Fixed OV5640 on the moving X beam** (2026-12-29, print hold)
+**K14. Fixed OV5640 on the moving X beam** (2026-12-29, carrier first fit added December 30)
 
 - The owner chose a fixed lens **8 mm above the nozzle and 12° down**. The
   [XZ carrier](../parts/x-camera/) aims 21° toward the front. The 40° study
@@ -659,6 +659,12 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
 - Trial barrel projection is 5 mm. Verify the board, cable loop under the
   motor, chain entry, tie access, beam nuts, focus and motion. Physical validation remains
   open in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
+
+- The [carrier-only plate](../parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) separates
+  the chain joint fit from the unverified camera module. The 30% gyroid trial had
+  marginal starts at layers 31 and 87. The [40% gyroid slice at 0°](../tools/checks/results/2026-12-30-camera-stuart.txt)
+  gives both ends of each bridge run contact with preceding material. The housing
+  and original three-object plate stay on hold.
 
 ## Power supply mount
 

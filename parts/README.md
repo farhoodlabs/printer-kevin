@@ -6,7 +6,7 @@
 
 [**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
 
-**2026-12-29 · [Fixed X camera](x-camera/) on hold.** The earlier riser bracket and insert shells printed. The XZ carrier, horizontal cover and keyed back remain unprinted.
+**2026-12-30 · [Camera and XZ chain carrier alone on Stuart](x-camera/kevin-x-camera-mount-A1-mini.3mf)** · Black PETG, motor face down, 1 h 36 min, 30.34 g. [Installed views and fit order](x-camera/). Both housing pieces and the combined project remain on hold. The earlier riser bracket and shells are retired.
 
 [**M5 PSU arms on Stuart**](psu-mount/kevin-psu-arms-M5-A1-mini.3mf) · Black PETG, both arms on one plate. [Bore and slice checks](psu-mount/#m5-arm-fit-print).
 
@@ -14,7 +14,7 @@
 
 [**Rear PSU shell on Gru**](psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf) · Two thin M3 square nuts. Reuse the keyed face. [Load and fit](psu-mount/#short-rear-housing).
 
-Only these five Bambu projects are cleared for first fit.
+Only these six Bambu projects are cleared for first fit.
 
 > [!CAUTION]
 > **All other files on hold.** Treat every design as suspect. Every part requires extensive
@@ -47,7 +47,7 @@ Updated 2026-12-30. A completed print records the part on hand. Hardware fit is 
 | [FBS 9 mm backplate](eva-fbs-9mm/) | ABS job started Dec 29, outcome unconfirmed | [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) closed for the slicer defect. Check [bridge sag](eva-fbs-9mm/landing.png) and slider travel on the print. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
-| [Fixed camera bracket](x-camera/) | Unprinted | Check M3 insert dimensions, M5 nuts on 12 mm centers, M3 chain nuts, tie and cable routing. |
+| [Fixed camera bracket](x-camera/) | First fit on Stuart, print unconfirmed | Check two M5 nuts on 12 mm centers, two thin square M3 chain nuts and the tie path. Leave the camera inserts out during this check. |
 | OV5640 horizontal cover and keyed back | Unprinted | Verify the board, lens, lead, focus and two square nuts on the bench. |
 | [Front bottom](front-case/) | Printed | [#67](https://git.farh.net/farhoodlabs/printer-kevin/issues/67) · Y idler blocks the tested installation path. Check Pi M3 seats on the bench. |
 | Front lid | Printed | [#28](https://git.farh.net/farhoodlabs/printer-kevin/issues/28) · Straight lift hits a corner bolt after 2 mm in CAD. Check fan and screen fit separately. |
@@ -186,6 +186,7 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | Raw mesh. A five-wall slice turned over open space at L26. | Test the inlet latch, 53 mm wired depth, insulation, lead bends and shell joints. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
+| **FIT PRINT ONLY** | `x-camera/kevin-x-camera-mount-A1-mini.3mf` | Stuart, black PETG, four walls, 40% gyroid at 0°, no supports. One carrier. | Load the two beam nuts before the motor block. Check both chain slots, the tie path and belt travel. |
 | **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Black PETG, supports off. 151 layers, 40.29 g. | Check the camera, inserts and cable. |
 | **HOLD** | `x-camera/kevin-x-camera-mount.sc` | Lens +8 mm, 21° forward and 12° down. | Two M5×10 fasteners and 2020 T-nuts. |
 | **HOLD** | `x-camera/kevin-x-camera-mount.stl` | Flat motor side down. Two Ø4.2 mm insert pilots. | Check the inserts, carriage screws, travel and wire. |

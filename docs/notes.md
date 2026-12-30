@@ -1,7 +1,7 @@
 # Running notes
 
 > [!CAUTION]
-> **Print hold except for the [five first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [six first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -21,6 +21,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   The previous three-screw file without the stop is the same size. Identify this one by the two upper seats.
   The final `4xM5-clean` revision also removes both M3 bores, nut pockets and raised seats.
   The XZ carrier alone takes the chain. Replacement print and fit are unconfirmed.
+- [Stuart’s carrier-only plate](../parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) is for a first fit of
+  the XZ chain joint and the two beam screws. Load the carrier nuts before the motor block nuts.
+  Camera electronics, inserts and both shells remain outside this fit check.
 
 ## 2026-12-29
 

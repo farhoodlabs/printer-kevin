@@ -1,0 +1,146 @@
+Kevin • X camera and XZ chain carrier • 2026-12-30
+Stuart, Bambu Lab A1 mini • First fit of the carrier only
+
+Use parts/x-camera/kevin-x-camera-mount-A1-mini.3mf unchanged.
+The housing, combined project and loose exports remain on hold.
+The current carrier geometry is unchanged. The adjacent motor block has
+four M5 seats and no chain holes. See parts/x-camera/ for the installed
+whole printer, lens, chain and fastener views and the print orientation.
+
+Bambu Studio 02.09.02.65 • 0.4 mm nozzle, textured PEI, black Generic PETG
+One object, motor side down, 54.70 × 65.40 × 30.10 mm. Arachne, four walls,
+0.20 mm layers, 40% gyroid at 0°. 151 layers, 1 h 35 min 40 s, 30.34 g.
+Supports off. No support overrides, painting, support paths or slice warnings.
+Layer 1 has one connected bed contact of 1648.48 mm². No new disconnected
+starts over 0.05 mm² were found above it in the extrusion footprint check.
+
+The 30% gyroid trial at 45° had marginal internal bridge starts on layers 31
+and 87. The selected slice has 44 continuous bridge runs. Both ends of each
+run intersect earlier material at the nominal line widths. The narrowest
+calculated overlap is only 0.032 mm, so inspect the physical print for sag.
+The table uses the largest open span on each layer and its direction measured
+from bed X. Layers 40 and 120 cross the chain nut pockets, 49 and 89 cross
+the tie feeds, 73 and 133 cross the M5 bores and 84 and 144 cross the head
+recesses. Layer 147 closes over infill.
+
+Layer    runs    max span (mm)    angle (°)    minimum end overlap (mm)
+    5       1            1.663         21.2                      0.0799
+    6       1            2.012         95.0                      0.1847
+    7       2            2.286        103.5                      0.0323
+   12       1            2.699         97.7                      0.0975
+   13       2            1.345        124.0                      0.1081
+   27       1            1.832        172.2                      0.2017
+   30       1            1.593          8.2                      0.2188
+   31       3            1.939          1.7                      0.0884
+   34       2            0.944         90.0                      0.2265
+   40       1            2.520          0.3                      0.2136
+   49       1            4.600          0.0                      0.2247
+   72       1            1.324        148.6                      0.2094
+   73       1            2.578         90.0                      0.2477
+   84       1            4.260         90.0                      0.1038
+   86       1            1.917        173.9                      0.2035
+   87       2            1.795        163.5                      0.0544
+   89       1            4.600        179.9                      0.2249
+   90       1            1.626         11.8                      0.1187
+   91       2            2.056         72.5                      0.2081
+   92       1            2.215          0.8                      0.2281
+   93       1            1.032        134.0                      0.0691
+  109       4            1.975         75.4                      0.2006
+  114       2            0.944         90.0                      0.2265
+  120       1            2.520          0.3                      0.2110
+  133       1            2.578         90.0                      0.2477
+  139       1            1.339        154.6                      0.1704
+  144       1            4.260         90.0                      0.2228
+  147       6            1.952         62.4                      0.2004
+
+First fit
+With the motor end open, slide both M5 nuts into the lower slot before
+the motor block nuts. Load the inboard nut first. Check actual 2020 nuts
+against the 10 mm gauges on 12 mm centers. With the carrier off the beam,
+load two thin DIN 562 M3 nuts from behind, start both M3×16 chain screws
+and check the tie feed and return. With power off and belt slack, straddle
+both belt runs and install two M5×10 screws from below. Check thread pickup,
+belt clearance, chain articulation and travel by hand. The near-zero chain
+gap in the mesh is the intended joint. Leave both camera pilots empty.
+The actual insert, module, harness and physical fit are unverified.
+
+SolidCraft and Bambu geometry
+The installed body was transformed into the print pose before comparing
+surfaces including the internal features. Rebuilding the source and checking
+the 3MF against the STL are separate from that installed-body comparison.
+SolidCraft reported mesh quality warnings on other printer components and
+the lens gauge at the 0.004 mm chord limit. None identified the carrier.
+
+kevin-printer.sc SHA-256 75736b410441d15c8bf4e89d3ec1e21b586893c427faac473e5d900353fe51eb
+kevin-x-camera-mount.sc SHA-256 b9b48bb9a0ec1a1167179b84e50dafee6588082c589dad8446587c76a734c1bd
+kevin-x-camera-mount.stl SHA-256 33e348ca1c0b6079d36d3e06053ddc6bd76c0cd892671672f007097e9884470f
+printer_settings_id Bambu Lab A1 mini 0.4 nozzle
+filament_settings_id ['Generic PETG @BBL A1M']
+filament_colour ['#202020']
+enable_support 0
+wall_loops 4
+layer_height 0.2
+sparse_infill_density 40%
+sparse_infill_pattern gyroid
+infill_direction 0
+    kevin-x-camera-mount-A1-mini.3mf SHA-256 4be75103881c05b13655e01152464caaa898bd153cae82990e784811926e3e53
+    kevin-x-camera-mount.stl, 38234 triangles, maximum corner difference 0.00000116 mm
+SolidCraft 0.77.0 rebuild matches all oriented STL triangles exactly after sorting.
+
+5. Fixed OV5640 and XZ chain carrier on the moving X beam
+  Octagonal seat tapers into the 10.75 mm lens bore.
+  One upright 10.5 mm Farhood Labs mark below lens, 0.4 mm recessed.
+  Two internal M3x8, 2.8 mm bearing lands. 3.3 mm to bare board, 1.05 mm to pilot bottom.
+  Verify 4.2 x 6.25 mm pilots against actual inserts and check rear PCB components.
+  Two 6 x 2.4 mm DIN 562 pockets. Loading, stops, cover retention and anti-rotation checked.
+  M3x8 tips 1.2 mm past the nuts, 1.1 mm to the blind ends before clamping.
+  62.5 x 13 x 1.6 mm board gauge, side wire entry and keyed closure clear.
+  Backrest gap 0.000 mm. M3 and M5 driver paths clear on bracket.
+  12 mm spacing, 4.5 mm M5 seats. 5.5 mm remains for the extrusion slot.
+  Ø10 mm trial barrel 0–10 mm proud, nominal 5 mm. Straight Ø4.5 wire exit clear.
+  Check real optics, board fit, cable loop, T-nuts and motion on the machine.
+Installed surface check in both directions, vertices and triangle centers
+Maximum sampled difference 0.003762 mm
+  ZX_BASE bears on carrier. Thin 5.5 × 5.5 × 1.8 nuts load from rear. M3×16 paths clear.
+M5 at X 114 tip gap to beam 0.5993 mm, nut to carrier 0.6 mm
+M5 at X 126 tip gap to beam 0.5993 mm, nut to carrier 0.6 mm
+Simulated 10 mm stepped M5 2020 nuts, preloaded from motor end. Edge gap 2.0 mm.
+0 faults. Fastener and nut checks use nominal hardware. Physical fit open.
+
+  SolidCraft checked 17 links
+Nozzle centre [ 69.78  -29.931 177.7  ] lens gauge [ 108.  -102.   185.7] offset 8.0
+Moving
+  cage to x-camera-mount: 1.368 mm
+  face to x-camera-mount: 1.273 mm
+  chain to x-camera-mount: 0.004 mm
+  motor to x-camera-mount: 1.273 mm
+  plug ≥ 2 mm
+  motor-back ≥ 2 mm
+  plate to x-camera-mount: 0.624 mm
+  end ≥ 2 mm
+  belt to x-camera-mount: 1.863 mm
+  cart ≥ 2 mm
+  plate-329 ≥ 2 mm
+  plate-336 ≥ 2 mm
+Fixed across Z −5…180, swept boxes
+  drive-b ≥ 2 mm
+  drive-c ≥ 2 mm
+  drive-a ≥ 2 mm
+  arm-a ≥ 2 mm
+  arm-b ≥ 2 mm
+  z-motor ≥ 2 mm
+  z-top ≥ 2 mm
+  z-bottom ≥ 2 mm
+  z-plug ≥ 2 mm
+  pulley ≥ 2 mm
+  side-a ≥ 2 mm
+  side-b ≥ 2 mm
+  shield ≥ 2 mm
+  holder ≥ 2 mm
+  guide ≥ 2 mm
+  rear ≥ 2 mm
+  ZX_BASE bears on carrier. Thin 5.5 × 5.5 × 1.8 nuts load from rear. M3×16 paths clear.
+  3.3 × 1.4 mm band, return and lock gauges clear. Trial Ø4.5 lead ends below chain.
+  Verify real lead bends, tie threading, strain relief and chain entry on the machine.
+  Camera assembly is 19.53 mm outside the bed in X.
+  At motor end X79.5, nearest head gap 1.736 mm, duct to x-camera-mount.

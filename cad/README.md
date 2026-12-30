@@ -1,7 +1,7 @@
 # kevin in SolidCraft
 
 > [!CAUTION]
-> **Print hold except for the [five first-fit plates](../parts/README.md).** The December 30 assembly shows the current
+> **Print hold except for the [six first-fit plates](../parts/README.md).** The December 30 assembly shows the current
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
@@ -25,7 +25,7 @@ The right cover follows the new 45° lead-in with 0.30 mm clearance.
 For the [fixed camera](../parts/x-camera/), select `OV5640 | Fixed camera on Kevin`,
 then `OV5640 | Lens and saddle`, `Beam seats` and `Rear and wire gate`. The views
 `OV5640 | Top cable tie` and `OV5640 | Feed strap` show the tie slots by the XZ joint.
-The carrier takes the two existing M3×16 chain screws and thin square nuts.
+The [mount-only plate for Stuart](../parts/x-camera/kevin-x-camera-mount-A1-mini.3mf) uses this carrier. It takes the two existing M3×16 chain screws and thin square nuts.
 The trial lens is a Ø10 mm gauge extending 5 mm past the front. The beam, chain
 and housing screws are modeled. Hide the cover and lens gauge to see the two
 internal M3×8 screws and square nut pockets. The two M3 heat sets, beam

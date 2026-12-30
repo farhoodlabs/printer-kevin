@@ -1,6 +1,8 @@
 # OV5640 and XZ chain carrier
 
-**PRINT HOLD — ALL PARTS.** The support-free plate has been sliced. Check the actual module, inserts and hardware before printing.
+**[Stuart · mount only · first fit](kevin-x-camera-mount-A1-mini.3mf)** · Black PETG, 0.4 mm nozzle, textured PEI. **1 h 36 min, 30.34 g.**
+
+**PRINT HOLD — ALL OTHER FILES.** Leave the housing and combined plate on hold until the actual module, inserts and wiring have been checked.
 
 Kevin’s [full assembly](../../cad/kevin-printer.sc) now places
 the X motor over the Z rail. The black carrier supports the existing chain joint and
@@ -32,7 +34,20 @@ The near edge starts to leave the frame around Z39. About 1.3% of the sheet
 grid falls outside the frame at Z60, 4.9% at Z90 and 27% at Z180. A print,
 wiring, optical crop or the moving chain can obscure the view.
 
-## Installation and fit checks
+## First fit on Stuart
+
+1. Dry-fit the carrier without the housing or inserts. With the motor end open, slide
+   the two carrier nuts into the lower slot **before** the motor block nuts, inboard
+   first. The 10 mm long M5 nuts for 2020 have a 2 mm gap at the 12 mm spacing.
+2. On the bench, load two thin DIN 562 M3 square nuts (5.5 × 5.5 × 1.8 mm)
+   from the rear. Start the two M3×16 screws through the XZ chain base.
+   Check the tie passes through both feeds and the return.
+3. With the belt slack, place the open throat around both runs. Fasten the
+   carrier from below with two M5×10 socket screws. Check seating, thread
+   pickup, belt clearance and travel by hand with power off. Leave both camera
+   pilots empty until the actual insert dimensions have been confirmed.
+
+## Final installation and fit checks
 
 1. Move the [four-screw motor block](../x-motor-cage-9mm/), its fasteners, motor and
    pulley 35.3 mm toward the column. Leave the X idler and XZ chain in place.
@@ -44,7 +59,8 @@ wiring, optical crop or the moving chain can obscure the view.
    of space to the bare board. Components above the heads must clear them.
 3. Fit two M3 heat-set inserts flush in the inclined carrier face. The blind
    pilot holes are Ø4.2 × 6.25 mm, on 12 mm centers. Check the insert supplier’s
-   pilot and depth before printing. The design assumes 5 mm length. The motor
+   pilot and depth before printing the housing or fitting inserts. The design
+   assumes 5 mm length. The motor
    side is the bed face and the wire turns along the other side, leaving no
    straight nut entry there. These are the only inserts on the camera.
 4. On the bench, seat the empty back directly against the carrier and fit two
@@ -55,7 +71,7 @@ wiring, optical crop or the moving chain can obscure the view.
    in its ends. The 0.75 mm integral washers leave 1.1 mm at the blind ends.
    The screws reach 1.2 mm past the nuts nominally.
 5. Load a **second pair** of thin M3 square nuts into the two rear slots at
-   the top of the carrier. Leave the old motor block slots empty. Start both
+   the top of the carrier. The motor block has no chain slots. Start both
    M3×16 screws through the chain base into the carrier. Check pickup and
    seating before tightening. Keep the tie passage below the nuts clear.
 6. With the belt slack, place the open throat around both runs. Fit two
@@ -80,10 +96,15 @@ The broad motor-side face lies flat. Each layer follows the C-shaped belt openin
 The housing attaches directly to the angled pad. The shoulders, long spine and
 end ears of the upright version are gone. Both M5 holes have peaked roofs.
 
-The A1 mini plate uses black PETG with supports off. The 151-layer slice
-estimates 2 h 0 min and 40.29 g. The chain nut slots bridge 2.52 mm and
-the tie feeds bridge 4.6 mm. The longest measured span on the plate is
-9.55 mm near one end of the back. [Layer review](../../tools/checks/results/2026-12-29-camera-x-slice.txt).
+The [one-object plate for Stuart](kevin-x-camera-mount-A1-mini.3mf) uses 0.20 mm
+layers, four walls and 40% gyroid at 0° with supports off. The 151-layer slice
+has one first-layer footprint of about 1,648 mm². Both ends of all 44 bridge
+runs contact earlier material at nominal extrusion widths. The longest span
+is 4.60 mm across the tie feeds. The chain nut roofs span 2.52 mm and the
+M5 head recesses span 4.26 mm. [Slice and hardware checks](../../tools/checks/results/2026-12-30-camera-stuart.txt).
+
+The earlier three-object plate includes the housing. Its 9.55 mm span belongs
+to the back. [Combined plate review](../../tools/checks/results/2026-12-29-camera-x-slice.txt).
 
 ## Source and review files
 
