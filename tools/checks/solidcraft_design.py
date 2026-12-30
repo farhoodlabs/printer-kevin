@@ -273,6 +273,10 @@ def surface_error(installed, printed, part):
     elif part == 'kevin-fbs-panel-left':
         mounted.apply_translation([-47.75080174, 103.41975403, -204.59731545])
         mounted.vertices = mounted.vertices[:, [1, 2, 0]]
+    elif part == 'screen-plate':
+        # The 25 degree case tilt has already been removed in compare_exports.
+        mounted.vertices = -mounted.vertices[:, [0, 2, 1]]
+        mounted.apply_translation(-mounted.bounds[0])
     elif part not in ('panzer-cover-x1', 'ov5640-back', 'x-camera-mount'):  # Both already in print pose.
         signs = [1, 1, -1] if part == 'psu-bracket-rear' else [1, -1, 1]
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * signs
@@ -392,11 +396,11 @@ def compare_exports(folder):
               % (part, a.volume, b.volume, dv * 100, ds, a.is_watertight))
         if not ok:
             fault("%s does not match %s" % (part, rel))
-        elif part in ('kevin-fbs-backplate', 'kevin-fbs-panel-right', 'kevin-fbs-panel-left',
+        elif part in ('screen-plate', 'kevin-fbs-backplate', 'kevin-fbs-panel-right', 'kevin-fbs-panel-left',
                       'uhp-rear-shell', 'iec-inlet-panel', 'x-camera-mount', 'panzer-cover-x1', 'ov5640-back',
                       'psu-bracket-front', 'psu-bracket-rear', 'x-idler-14mm-9mm', 'x-motor-cage-9mm'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
-            if part == 'x-idler-14mm-9mm':
+            if part in ('screen-plate', 'x-idler-14mm-9mm'):
                 check_plate(path.with_name(path.stem + '-A1-mini.3mf'), {path.name: b})
             elif part == 'psu-bracket-front':
                 rear = Path(REPO) / PRINT_FILES['psu-bracket-rear']

@@ -1,7 +1,7 @@
 # kevin
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [three first-fit plates](parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](parts/README.md)
@@ -184,7 +184,7 @@ running log it draws on.
 
 ## Parts in this repository
 
-**Two first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
+**Three first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
 The owner reported that both M3 screws and nuts failed to fit the [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
 The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut insertion](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) is a separate issue.
 
@@ -193,9 +193,9 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/eva-fbs-9mm/`](parts/eva-fbs-9mm/) | ABS toolhead parts. FBS 1.1 backplate with a 1 mm landing and matching right cover, original left cover | **HOLD — DO NOT PRINT** |
 | [`parts/front-case/`](parts/front-case/) | Front case with four M3 posts for the owner's reamed Pi, 5 V exhaust fan and recessed screen leaning back 25° | **HOLD — DO NOT PRINT** |
 | [`parts/rear-case/`](parts/rear-case/) | SKR 2 moved forward 12 mm, four upright 2510s in the raised black rear panel and a recessed 4010 exhaust mount in the lid | **HOLD — DO NOT PRINT** |
-| [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **HOLD — DO NOT PRINT** |
+| [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **FIT PRINT ONLY** · [A1 mini plate](parts/screen-mount/kevin-screen-plate-A1-mini.3mf) |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
-| [Fixed OV5640 on the X beam](parts/x-camera/) | Carries the XZ chain. Lens 8 mm above nozzle, 12° down. Redesign the carrier to print without supports. | **HOLD** |
+| [Fixed OV5640 on the X beam](parts/x-camera/) | Carries the XZ chain. Lens 8 mm above nozzle, 12° down. Support-free slice checked. Verify the camera and insert fit. | **HOLD** |
 | [X motor cage](parts/x-motor-cage-9mm/) | Motor moved 35.3 mm over Z. Allow for a longer 9 mm belt. 1.65 mm clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
 | [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |

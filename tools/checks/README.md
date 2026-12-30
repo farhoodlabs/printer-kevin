@@ -1,7 +1,7 @@
 # Checks
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [three first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../../parts/README.md)
@@ -17,7 +17,7 @@ paint or unverified settings. These block fit prints. Inspect the actual Bambu S
 paths for stable starts and anchored bridges before recommending any print.
 Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
-A zero exit code checks the labels and the hashes of both first-fit projects and their linked sources. The current rebuild
+A zero exit code checks the labels and the hashes of all three first-fit projects and their linked sources. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
 four rear fan pockets and both 4010 lid mounts. Earlier front assembly logs predate
 the Pi mounting change, relay removal and switch to one 24 V pair. No check approves printing.
@@ -65,7 +65,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 
 | Script | Command, after `verify.py out` | Checks | Needs from outside |
 |---|---|---|---|
-| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, seventeen component links, 18 installed STL comparisons, the arm, idler and housing Bambu projects, PSU arm bores and two-way surface checks on twelve parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
+| `solidcraft_design.py` | `solidcraft_design.py cad/kevin-printer.sc --export` | Stored file hashes, placements, path and address scan, seventeen component links, 18 installed STL comparisons, the arm, idler, screen and camera Bambu projects, PSU arm bores and two-way surface checks on thirteen parts. [Details](../../cad/#the-file) | SolidCraft CLI, NumPy, scipy, rtree and trimesh for fresh exports. Omit the flag for archive and path checks only. |
 | `x_drive.py` | `x_drive.py cad/kevin-printer.sc [--part motor or --part idler]` | Installed beam, rail and routed belt against the X ends, shifted motor and chain base on the camera carrier, idler hardware, roller insertion and axle reach. [Installed motor face and frame screws](results/2026-12-29-x-camera-drive.txt) supplement the chain fastener checks. | SolidCraft CLI, NumPy, trimesh and manifold3d |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
@@ -239,11 +239,16 @@ Use an empty build directory to avoid stale outputs from retired parts.
 
 The [OV5640 bracket and both shells](../../parts/x-camera/) use linked designs.
 The [assembly audit](results/2026-12-29-camera-x-assembly.txt) checks the captive nuts, wire exit,
-mark orientation and print surfaces. It flags the supported plate as **HOLD** even
-when every mesh matches. The [sightline study](results/2026-12-29-camera-x-rays.txt)
+two internal M3×8 screws, pilot walls, mark orientation and print surfaces. The [sightline study](results/2026-12-29-camera-x-rays.txt)
 uses a trial lens and sampled nozzle positions. The [Bambu Studio checks](results/2026-12-29-camera-x-slice.txt)
-document the rejected plate for Stuart. The shoulder and shelves need a support-free
-redesign. All three parts remain on hold.
+cover the replacement plate with supports off. The motor-side face lies flat.
+All three camera parts remain on hold pending hardware fit.
+
+### Screen back plate, December 29
+
+The [screen review](results/2026-12-29-screen-plate.txt) covers the six-wall
+Stuart fit project, fasteners and screen removal. The assembly audit removes
+the case tilt and compares both surfaces and all 4220 plate triangles.
 
 ### Full rear face, December 28
 

@@ -1,0 +1,32 @@
+Waveshare 4.3 inch DSI back plate · 2026-12-29 · Fit print only
+Stuart A1 mini · Bambu Studio 02.09.02.65 · 0.4 mm · textured PEI
+Black Generic PETG · 0.20 mm · six walls · bottom 7, top 8 · 30% gyroid
+Project SHA-256 7d8f511d42ff599045cccb5cdb6004507bdce1a5e2ce440edca19a0884bb61ca
+Plate STL SHA-256 1a4a7c1135cec77070774e987031e8dc716be4519c944480cdce7700284f27ff
+Reference front bezel SHA-256 9c2ca10b19685089b9566686ca105272ed0ef0ed57950bb23cf4225f9c9c61be
+
+83 layers. 1 h 18 min 2 s, 29.05 g. No supports or slicer warning.
+A single connected first layer covers about 3633 mm² with the screen face down.
+No new region larger than 0.05 mm² began clear of the previous layer.
+Bridge runs at layer 9 (Z1.8) span up to 2.69 mm at 144° and at layer 23
+(Z4.6) up to 2.87 mm at 52° in plate XY. Both longest runs land on material.
+All continuous bridge starts and ends fall within half a bead of prior material.
+The wedge and two upper tool passages build without a floating start.
+All 4220 triangles match the STL in print orientation. The installed surface
+sample check after reversing the 25° tilt differs by less than 0.00002 mm.
+
+The front_case_and_screen.py check used the rebuilt Pi base and lid, the
+LCD and standoff gauges, external bezel and frame hulls from the assembly STEP.
+No overlap of the screen with case, lid or Pi at rest. No clashes when the
+screen pulls out 1, 10 and 30 mm or when the lid lifts 1, 10 and 40 mm.
+The 5.2 mm upper tool gauges and four M3 shanks clear. Load the hex nuts first.
+Use four M2.5x6 at the screen and M3 countersunk screws through the bezel,
+two 25 mm lower and two 30 mm upper. Confirm actual seating and ribbon folds.
+The Pi overlaps the plate when lifted 12 mm. Remove the screen first.
+Frame hulls flagged the existing case base and lid at the cross extrusion
+and corner bracket. No such overlap involved the plate or bezel. The case
+and ribbon routing are outside this plate-only fit review.
+
+Installed Y-chain check with the matching bezel reference at Y185. The moving
+bed bracket clears the plate by 2.729 mm and the bezel by 7.679 mm. All 192
+positions passed the trial bend check. Loaded cable travel remains untested.

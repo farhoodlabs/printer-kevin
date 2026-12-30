@@ -1,7 +1,7 @@
 # kevin in SolidCraft
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](../parts/README.md).** The December 29 assembly shows the current
+> **Print hold except for the [three first-fit plates](../parts/README.md).** The December 29 assembly shows the current
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
@@ -26,9 +26,11 @@ For the [fixed camera](../parts/x-camera/), select `OV5640 | Fixed camera on Kev
 then `OV5640 | Lens and saddle`, `Beam seats` and `Rear and wire gate`. The views
 `OV5640 | Top cable tie` and `OV5640 | Feed strap` show the tie slots by the XZ joint.
 The carrier takes the two existing M3×16 chain screws and thin square nuts.
-The trial lens is a Ø10 mm gauge extending 5 mm past the front. The M5 and M3 screws and two
-square nuts are present. T-nuts, actual electronics and cable are absent.
-Hide the cover and lens gauge to inspect the square nuts.
+The trial lens is a Ø10 mm gauge extending 5 mm past the front. The beam, chain
+and housing screws are modeled. Hide the cover and lens gauge to see the two
+internal M3×8 screws and square nut pockets. The two M3 heat sets, beam
+T-nuts, electronics and wire are absent. Use `Screen | On Kevin` and
+`Screen | Front plate` to review the screen back plate on the case.
 
 The UHP-350 sits 50 mm from the 3060. Four M5 screws clamp the arms to the frame with
 6 mm grip. The Ø5.5 mm frame bores are unconfirmed on the [physical pair](../parts/README.md#psu-print-history). The removable caps
@@ -60,7 +62,7 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `psu-bracket-front`, `psu-bracket-rear`, `uhp-one-piece-cap`, `uhp-rear-shell`, `iec-inlet-panel` | M5 frame mounts and both end assemblies | [PSU mount](../parts/psu-mount/), front cap adapted from Rat Rig | GPL-3.0, front cap CC BY-NC-SA 4.0 | X −3.0321, Z −0.0488 from the part datum |
 | `kevin-y-chain.sc` | Three-hole carrier and corrected frame foot | [Squirrelbrain and 6d6178](../parts/y-chain/) | CC BY-SA 4.0 | 1 |
 | `kevin-fbs-backplate`, `kevin-fbs-panel-left`, `kevin-fbs-panel-right`, `x-belt-over-z` | Linked ABS backplate and right cover, embedded left cover and native 9 mm belt envelope | [EVA FBS revision and credits](../parts/eva-fbs-9mm/) | CC BY-NC-SA 4.0 | Plate `[1,0,0,47.7508, 0,0,-1,-73.6286, 0,1,0,185.1973]`, right `[0,0,-1,91.7508, -1,0,0,-77.1286, 0,1,0,204.5973]`, others 1 |
-| `x-camera-mount` | XZ carrier with M5×10 beam, M3×10 housing and M3×16 chain screws | [Native design](../parts/x-camera/kevin-x-camera-mount.sc) | GPL-3.0 | Under 2020 at X114 and X126, saved in assembly coordinates |
+| `x-camera-mount` | XZ carrier with M5×10 beam, four M3×8 housing and M3×16 chain screws | [Native design](../parts/x-camera/kevin-x-camera-mount.sc) | GPL-3.0 | Under 2020 at X114 and X126, saved in assembly coordinates |
 | `Kevin | 9 mm X motor cage` | Printed block over Z, original chain slots unused | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | `[-1,0,0,160.067863, 0,0,1,-95.975907, 0,1,0,218.697316]` |
 | `x-idler-14mm-9mm` | 14 mm axial pocket, 18.8 mm throat, linked solid | [Kevin’s adaptation of Dan Cernogorsky’s housing](../parts/x-idler-9mm/) | CC BY-NC-SA 4.0 | `[0,0,1,-154.032137, 1,0,0,-68.025907, 0,1,0,218.697316]` |
 | `kevin x-back-cartesian-9mm`, `x-belt-grabber-9mm` | The 9 mm belt's carriage back and belt grabber | Dan Cernogorsky, [Printables 297798](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod) | CC BY-NC-SA 4.0 | shifted 10.7 mm toward −X with the toolhead |
@@ -103,7 +105,7 @@ groove-mount collar for the Dragon (hidden).
 Use the individual [part folders](../parts/) for build orientation and print history.
 Eighteen of the 24 rebuilt STLs correspond to installed parts. The other outputs include
 samples and earlier driver fan accessories. The assembly check compares the 18 installed
-exports for closed meshes, volume and dimensions. The arm, idler and camera plates are checked triangle by triangle.
+exports for closed meshes, volume and dimensions. The arm, idler, screen and camera plates are checked triangle by triangle.
 Run `python3 tools/checks/x_drive.py cad/kevin-printer.sc` separately to check fit.
 The [shifted block](../tools/checks/results/2026-12-29-x-camera-drive.txt) clears the belt by 1.65 mm.
 The camera carrier supports the XZ joint. Measure the longer belt on the machine.
@@ -122,7 +124,7 @@ KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 The [assembly check](../tools/checks/results/2026-12-29-camera-x-assembly.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
 seventeen links in SolidCraft and compares fresh exports with the print files.
-For all three FBS parts, the X motor cage and idler, camera bracket and both shells, both PSU arms and both rear PSU parts,
+For the screen plate, all three FBS parts, the X motor cage and idler, camera bracket and both shells, both PSU arms and both rear PSU parts,
 it rotates the installed bodies into print orientation and checks every vertex and triangle
 centre against the other surface in both directions. This check uses scipy and rtree.
 Other parts still require individual surface checks and [full-model review](../AGENTS.md).

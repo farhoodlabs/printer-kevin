@@ -20,7 +20,7 @@ Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pul
   cage / beam gap 0.0000 mm (search limit 5 mm)
   cage / rail gap 5.0000 mm (search limit 5 mm)
   cage / belt gap 1.6499 mm (search limit 5 mm)
-  cage / carrier gap 0.9533 mm (search limit 5 mm)
+  cage / carrier gap 1.3679 mm (search limit 5 mm)
   cage / chain gap 1.9964 mm (search limit 5 mm)
   cage / motor-face gap 0.0000 mm (search limit 5 mm)
   cage / shaft gap 5.0000 mm (search limit 5 mm)

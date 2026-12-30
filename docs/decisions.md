@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [three first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -649,8 +649,13 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
   The printed motor block and idler keep their shapes. Sensorless homing
   remains at the idler. Allow about 70.6 mm more across the two straight
   belt runs. Measure with the actual 9 mm pulley and tensioner before cutting.
-- The carrier failed the support-free review. Its shoulder and shelves rely
-  on painted supports. Rework the geometry in SolidCraft before another slice.
+- The upright carrier failed the support-free review. The replacement prints
+  on its flat motor side, with the belt opening in each layer. Two M3×8 screws
+  inside the back fasten it directly to the inclined pad. The two extra nuts
+  would need access through the bed face or the cable bend, so these two holes
+  take heat sets. Thin M3 square nuts remain at the ends and chain base.
+  The [new slice](../tools/checks/results/2026-12-29-camera-x-slice.txt)
+  has no supports. The end washers give the M3×8 screws 1.1 mm tip clearance.
 - Trial barrel projection is 5 mm. Verify the board, cable loop under the
   motor, chain entry, tie access, beam nuts, focus and motion. Physical validation remains
   open in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).

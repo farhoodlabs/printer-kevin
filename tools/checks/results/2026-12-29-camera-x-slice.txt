@@ -1,34 +1,41 @@
-Kevin XZ camera carrier · 2026-12-29 · PRINT HOLD
-REJECTED. The carrier requires supports. Redesign it in SolidCraft before printing.
-Lens 8 mm above the tip, 12 degrees down, 21 degrees forward.
-Bambu Studio 02.09.02.65, Stuart A1 mini, textured PEI, 0.4 mm nozzle.
-Black Generic PETG, 0.20 mm, Arachne, 4 walls, 30% gyroid.
+Kevin OV5640 direct mount · 2026-12-29 · PRINT HOLD
+A1 mini, 0.4 mm nozzle, textured PEI, Bambu Studio 02.09.02.65
+Black Generic PETG, 0.20 mm Arachne, four walls, 30% gyroid
 kevin-ov5640-x-fixed-A1-mini.3mf
-SHA-256 5bce053ce286ae04754531b026d8383e0d0cf22cd2d6ad8bfc59f27bd6a830e8
-Carrier STL SHA-256 6c5dafc0165fbddb42529aeed5603481f38769a64445407b354e6dcc8b276d8a
+SHA-256 141a6f79ab4f3efd67c03c31805b174877cde898cb8fc10761100696f9bf2130
+Carrier STL SHA-256 33e348ca1c0b6079d36d3e06053ddc6bd76c0cd892671672f007097e9884470f
+Cover STL SHA-256 2b80763188394495bf131fe1ace041006e327437d2e4c904bed3ea84c7034fe4
+Back STL SHA-256 48a0ea9871ac45fa841decb4edc3b4f86894f6c7a522d837ad6c150511602841
 
-The carrier prints upright on the spine. The cover prints lens down and
-the back prints with the nut entries up. The shell meshes are unchanged.
-Bambu estimated 2 h 36 min 52 s and 50.42 g for the plate with no warning.
-Maximum Z 56.4 mm. The file includes intermediate support heights.
+The carrier sits on the motor side (X137.7) with the belt path in the layer
+plane. The previous upright design needed painted supports and is retired.
+The cover faces the bed. The back lies flat with the inner lands up.
+SolidCraft interference check on the 12 camera and mounting bodies found
+zero intersections, zero unchecked pairs. See the separate assembly and
+sightline reports for hardware paths, clearances and project mesh checks.
 
-This trial used normal manual supports, snug style, with 605 painted
-facets on the shoulder and shelves. Automatic supports entered the nut slots. The tree
-trial limited to the build plate gave an unsupported overhang warning.
-The checked plate uses neither of these trial settings. The support paint
-is stored as paint_supports in the Bambu project. The assembly audit verifies
-each triangle including its orientation and checks the paint separately.
-Format reference https://github.com/bambulab/BambuStudio/blob/master/src/libslic3r/Format/bbs_3mf.cpp
+151 layers, 30.1 mm part height, 2 h 0 min 3 s, 40.29 g. No warning.
+Project supports disabled. No painted faces, support overrides, or support
+extrusions. Layer one gives about 1648 mm² on the carrier, 891 on the back
+and 861 on the cover including the small islands inside the recessed mark.
+No isolated new extrusion region above 0.05 mm² on later layers.
 
-Extruded path review on a 0.2 mm Z grid, in mm. Support and model paths
-were separated. Four model regions above 0.05 mm² started without contact
-to the preceding model layer. All four overlap support two or three grid
-steps below. The long bridge paths across the shelves at Z21 and Z44.8
-span up to 26.78 mm outside prior model material. Those paths stay within
-0.55 mm in XY of the support in the preceding three steps. Last support
-at Z44.4. No support crosses the tie return. Its roof bridges 5.30 mm at
-Z35.6. The two nut roofs bridge 5.88 mm at Z52.2.
+Selected maximum spans beyond previous model paths, measured in plate XY.
+Layer    Z mm    span mm   direction   location
+  3       0.6      7.65       133°      face mark
+  5       1.0      9.55       177°      back, near end wall
+ 40       8.0      2.52         0°      first chain nut slot
+ 49       9.8      4.60         0°      first tie feed
+ 73      14.6      2.58        90°      M5 passage
+ 84      16.8      4.26        90°      M5 head recess
+ 89      17.8      4.60       180°      second tie feed
+120      24.0      2.52         0°      second chain nut slot
+133      26.6      2.58        90°      M5 passage
+144      28.8      4.26        90°      M5 head recess
+147      29.4      8.96         3°      top skin across infill
 
-Review the beam foot, belt opening, M5 seats, shoulder and short bridges
-on the redesigned part with supports off. Check the real camera, 12 mm M5 nut spacing,
-belt, lead bend, tie access and chain motion before release. No print sent.
+Both ends of each listed span meet preceding material. Short turns over
+gyroid can end off the preceding line. This review cannot predict PETG sag,
+strength or shrinkage. Inspect the two nut slots and tie feeds before assembly.
+Verify the actual heat-set pilot requirement, board components behind the lens,
+cable and fastener fit before a print decision. No job sent.

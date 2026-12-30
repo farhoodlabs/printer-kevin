@@ -1,10 +1,10 @@
   SolidCraft checked 17 links
 Nozzle centre [ 69.78  -29.931 177.7  ] lens gauge [ 108.  -102.   185.7] offset 8.0
 Moving
-  cage to x-camera-mount: 0.953 mm
+  cage to x-camera-mount: 1.368 mm
   face to x-camera-mount: 1.273 mm
   chain to x-camera-mount: 0.004 mm
-  motor ≥ 2 mm
+  motor to x-camera-mount: 1.273 mm
   plug ≥ 2 mm
   motor-back ≥ 2 mm
   plate to x-camera-mount: 0.624 mm

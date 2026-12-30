@@ -1,7 +1,7 @@
 # Running notes
 
 > [!CAUTION]
-> **Print hold except for the [two first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [three first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -32,7 +32,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   toward the column. The two straight belt runs gain about 70.6 mm in total.
   The new carrier takes the chain base in its original position. The lens is 8 mm
   above the nozzle and points 12° down and 21° forward. The carrier and
-  both shells are unprinted. The carrier needs a support-free redesign.
+  both shells are unprinted. The new carrier prints flat on its motor side without supports.
   The lens in CAD is a trial gauge. Verify the actual
   barrel, field, wire path and focus before committing to this layout.
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than

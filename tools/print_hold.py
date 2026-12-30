@@ -12,6 +12,12 @@ PARTS = Path(__file__).resolve().parents[1] / 'parts'
 IDLER = 'x-idler-9mm/kevin-x-idler-9mm-18p8'
 ARMS = 'psu-mount/kevin-psu-arms-M5-A1-mini.3mf'
 FIT_PROJECTS = {
+    'screen-mount/kevin-screen-plate-A1-mini.3mf': {
+        'screen-mount/kevin-screen-plate-A1-mini.3mf': '7d8f511d42ff599045cccb5cdb6004507bdce1a5e2ce440edca19a0884bb61ca',
+        'screen-mount/kevin-screen-plate.stl': '1a4a7c1135cec77070774e987031e8dc716be4519c944480cdce7700284f27ff',
+        'front-case/kevin-front-case-bottom.stl': '4fdc82310e6d9709c2bedac348723b093704736afa34e09c9ba2dffb62fefcad',
+        'front-case/kevin-front-case-top.stl': '736bb149227ccf3d48eb03777dc4f57c5e45abf8d59d86d5911821402448c766',
+    },
     ARMS: {
         ARMS: '8be0292b437d79a0397fde1187571fa73a1fd5ca51960c36ed4f786c625d9b7e',
         'psu-mount/kevin-psu-bracket-front-M5.stl': '0c823ba3b42f130558c26129a1a085c5922b000d8e0302b5094cd64905eb039b',

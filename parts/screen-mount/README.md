@@ -1,14 +1,22 @@
 # Screen plate for the front case
 
-> [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Treat every design and variant as suspect.
-> Extensive printability and hands-on assembly validation are outstanding. This overrides all
-> earlier print advice, CAD checks, slicer results and reports of a part being fitted.
-> [Individual holds and required tests](../README.md)
+**FIT PRINT ONLY** · [Screen back plate for Stuart](kevin-screen-plate-A1-mini.3mf)
+
+| Kevin | Plate on the case |
+|---|---|
+| ![Full printer](whole.png) | ![Openings and screw seats](front.png) |
+
+Use the existing front bezel. The screen face of the plate lies on textured PEI.
+Black Generic PETG, 0.4 mm nozzle, 0.20 mm layers, six walls, 30% gyroid,
+supports off. Bambu Studio estimates 1 h 18 min and 29.05 g on the A1 mini.
+[Slice and fit review](../../tools/checks/results/2026-12-29-screen-plate.txt).
+The physical standoffs, bezel, screw engagement and ribbon folds need checking.
+Remove the screen assembly before lifting out the Pi.
+
+**PRINT HOLD — ALL OTHER FILES.** Only the project above has been reviewed for a fit print.
 
 The back plate of kevin's Waveshare 4.3" DSI screen. With the screen and its front frame it closes the open front
-of the [front case](../front-case/), leaning back 25° between the case's two side walls. **Unprinted.** Checked in
-the model only.
+of the [front case](../front-case/), leaning back 25° between the case's two side walls. **Unprinted.** Checked in CAD and Bambu Studio.
 
 | File | What |
 |---|---|
@@ -36,8 +44,7 @@ the model only.
 - A notch each side of the window: one round the DSI connector, one where jumper plugs stand on the first pins
   of the Pi's GPIO header.
 - A wedge along the top edge, on the back. Its top is in the plane of the front frame's top face and comes down
-  to the lid's top 29 mm behind the frame's face; the lid's top stops against it. The proposed unsupported ramp on the
-  back still needs validation.
+  to the lid's top 29 mm behind the frame's face; the lid's top stops against it. The wedge sliced without supports. Check its thin edge after printing.
 - The lower back edge is cut level, 1.4 mm above the extrusions' underside, over a 1.1 mm skin of the case's
   floor.
 

@@ -8,7 +8,9 @@
 
 [**M5 PSU arms on Stuart**](psu-mount/kevin-psu-arms-M5-A1-mini.3mf) · Black PETG, both arms on one plate. [Bore and slice checks](psu-mount/#m5-arm-fit-print).
 
-Only the idler and PSU arm projects above are cleared for first fit.
+[**Screen back plate on Stuart**](screen-mount/kevin-screen-plate-A1-mini.3mf) · [Installed views and checks](screen-mount/). Use the existing bezel.
+
+Only these three Bambu projects are cleared for first fit.
 
 > [!CAUTION]
 > **All other files on hold.** Treat every design as suspect. Every part requires extensive
@@ -38,7 +40,7 @@ The next bench check is the two X ends. The revised FBS backplate and right cove
 | [FBS 9 mm backplate](eva-fbs-9mm/) | Printing in ABS · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | [Layer 61 now bridges straight across](eva-fbs-9mm/landing.png) on Gru with ABS. Check bridge sag and slider travel. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
-| [Fixed camera bracket](x-camera/) | Unprinted | Redesign the shoulder and shelves to print without supports. Check the M5 nuts on 12 mm centers, M3 chain nuts, tie and cable routing. |
+| [Fixed camera bracket](x-camera/) | Unprinted | Check M3 insert dimensions, M5 nuts on 12 mm centers, M3 chain nuts, tie and cable routing. |
 | OV5640 horizontal cover and keyed back | Unprinted | Verify the board, lens, lead, focus and two square nuts on the bench. |
 | [Front bottom](front-case/) | Printed | Check Pi M3 seats and installation past the Y idler. |
 | Front lid | Printed | Check fan, screen and lift past the corner bolts. |
@@ -93,6 +95,7 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 | **HOLD** | `front-case/kevin-front-case-bottom.sc` | Inspect the four 13 mm bevelled feet, Ø6.8 mm rings, Ø3.4 mm bores and square nut bridges. | Verify access under the screen support with the reamed Pi, actual DIN 562 nuts and M3×10 screws. Check the lower screen nut path beside the joined foot. |
 | **HOLD** | `front-case/kevin-front-case-bottom.stl` | [#53](https://git.farh.net/farhoodlabs/printer-kevin/issues/53) covers the Pi fit failure. [#62](https://git.farh.net/farhoodlabs/printer-kevin/issues/62) covers the four Pi and three lid nut roofs. | Check Pi, screen and lid hardware in assembly order, including the buried M5 and SD access. Verify the 24 V pair at the tie-down. Buck converter fit and mounting are deferred. |
 | **HOLD** | `front-case/kevin-front-case-top.stl` | Check seam flatness, grille webs, two bridge layers over each 4010 nut and split post. | Fit four M3×16 socket screws from inside, check baffle, wires, plugs and screen wedge, then remove the lid. |
+| **FIT PRINT ONLY** | `screen-mount/kevin-screen-plate-A1-mini.3mf` | Stuart, black PETG, 0.20 mm, six walls, no supports. | Check standoff engagement, both screw lengths and DSI folds. |
 | **HOLD** | `screen-mount/kevin-screen-plate.stl` | Inspect the wedge, thin edge, recessed seats and two upper tool holes. | Check bezel, all four standoffs, both screw lengths, thread engagement, DSI bend and service path. |
 
 ## Toolhead and driver cooling
@@ -171,13 +174,13 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, both 2.3 mm bridges, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
-| **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Rejected plate. The carrier relies on painted supports. | Replace after redesign and review the support-free slice. |
+| **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Black PETG, supports off. 151 layers, 40.29 g. | Check the camera, inserts and cable. |
 | **HOLD** | `x-camera/kevin-x-camera-mount.sc` | Lens +8 mm, 21° forward and 12° down. | Two M5×10 fasteners and 2020 T-nuts. |
-| **HOLD** | `x-camera/kevin-x-camera-mount.stl` | Shoulder and shelves fail the support-free requirement. | Redesign in SolidCraft. Check carriage screws, travel and wire. |
+| **HOLD** | `x-camera/kevin-x-camera-mount.stl` | Flat motor side down. Two Ø4.2 mm insert pilots. | Check the inserts, carriage screws, travel and wire. |
 | **HOLD** | `x-camera/kevin-ov5640-cover.sc` | Recessed upright mark. | Measure actual lens diameter and projection. |
 | **HOLD** | `x-camera/kevin-ov5640-cover.stl` | Lens face down. | Check board nest and keyed wire gate. |
 | **HOLD** | `x-camera/kevin-ov5640-back.sc` | Two DIN 562 square nuts. | Confirm insertion and cable entry. |
-| **HOLD** | `x-camera/kevin-ov5640-back.stl` | Back flat, seats open up. | Check M3×10 pickup and tip clearance. |
+| **HOLD** | `x-camera/kevin-ov5640-back.stl` | Back flat, seats open up. | Check four M3×8 screws, rear component height and tip clearance. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Linked original cage with two ZX chain attachments. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
 | **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Rear face down. Check slot roofs and original bridges. | The two M3×16 screws and thin square nuts now go in the [XZ carrier](x-camera/). |
 | **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |
