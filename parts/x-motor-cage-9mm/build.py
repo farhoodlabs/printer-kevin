@@ -19,7 +19,7 @@ def export(out, original):
         raise ValueError("The original cage reference changed")
     source = Path(__file__).with_name("kevin-x-motor-cage-9mm.sc")
     out.mkdir(exist_ok=True, parents=True)
-    raw = out / "kevin-x-motor-cage-9mm-no-stop.stl"
+    raw = out / "kevin-x-motor-cage-9mm-4xM5.stl"
     request = [{"command": "file.export", "params": {
         "bodies": ["x-motor-cage-9mm"], "path": str(raw.resolve()),
         "flat_faces": "compact", "curved_faces": "chord", "chord": .004}}]
@@ -31,6 +31,9 @@ def export(out, original):
         raise ValueError("Expected one closed motor cage")
     if max(abs(cage.extents - [42, 42, 49])) > .002:
         raise ValueError("Expected Kevin's 42 × 42 × 49 mm block without the raised rail stop")
+    # The three-screw revision without the stop has the same bounding box.
+    if abs(cage.volume - 43462.25) > 1:
+        raise ValueError("Expected the restored upper wall with four M5 seats")
     # The shaft moves over Z while the original ZX_BASE stays on the new carrier.
     shift = 35.3
     place = (124.767863127 + shift, -95.975907252, 218.697316)

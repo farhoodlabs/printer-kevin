@@ -973,12 +973,23 @@ superseded. Evidence for P1 to P8:
 
 **X3. Remove the rail stop from the shifted motor block** (2026-12-30)
 - K14 moved the motor beyond the end of the MGN12 rail. A clearance test still passed
-  with the old stop present. The [current block](../parts/x-motor-cage-9mm/) removes
+  with the old stop present. The intermediate three-screw version removed
   the 6 mm projection and the 8 mm return to the M5 boss. The shoulder follows the
   existing 45° bevel. The idler, sensorless home and chain attachment remain unchanged.
-- The [drive check](../tools/checks/results/2026-12-30-x-no-stop.txt) now tests the
+- The [X3 check](../tools/checks/results/2026-12-30-x-no-stop.txt) tested the
   maximum deck height and the empty space under the old lip. The original block fails both.
   The replacement pulley and hardware fit remain open in [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).
+
+**X4. Restore the upper wall and fourth beam screw** (2026-12-30, supersedes X3)
+- Removing the stop still left a cutout for a rail that ends inboard of the motor.
+  The [four-screw block](../parts/x-motor-cage-9mm/) carries the full 11 mm wall to the beam
+  and continues the motor screw passage. The added M5×10 sits 1.5 mm closer to the middle
+  than its lower counterpart. Mirroring the lower hole would leave only 0.495 mm between
+  passages. The offset leaves 1.995 mm and 3.5 mm between the two upper slot nuts.
+- The three existing slot nuts sat 0.10 mm inside the extrusion lips in CAD. All four now
+  seat on the lips. The [drive check](../tools/checks/results/2026-12-30-x-4xM5.txt)
+  checks for material in the former recess, four seated fasteners, slot entry and key access.
+  The X3 and X4 outside dimensions are identical. Use the two upper seats to distinguish them.
 
 ## Mistakes made and corrected
 

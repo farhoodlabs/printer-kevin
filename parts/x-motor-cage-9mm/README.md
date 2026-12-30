@@ -1,51 +1,59 @@
 # 9 mm X motor block over the Z rail
 
-**[Gru · motor block without the rail stop](kevin-x-motor-cage-9mm-no-stop-P1S.3mf) · FIT PRINT ONLY**
+**[Gru · four M5 screws](kevin-x-motor-cage-9mm-4xM5-P1S.3mf) · FIT PRINT ONLY**
 
-Check the size in Bambu Studio. This revision measures **42 × 42 × 49 mm**.
-The 42 × 48 × 49 mm block printed December 29 has the old stop.
+Look for **two recessed heads above the beam and two below**. This block and the
+superseded three-screw revision without the stop both measure 42 × 42 × 49 mm.
+Start from the linked project. An older Bambu Studio tab retains its original mesh.
 
-| On Kevin | Installed at the top M5 screw |
+| On Kevin | Both upper seats |
 |---|---|
-| [![Complete printer](whole.png)](../../cad/kevin-printer.sc) | [![New deck beside the rail](installed.png)](rail-end.png) |
-| Superseded block with stop | Current block in print orientation |
-| ![Old projection and lip](superseded.png) | ![Open shoulder](preview.png) |
+| [![Complete printer](whole.png)](../../cad/kevin-printer.sc) | [![Two M5 heads in the restored wall](installed.png)](rail-end.png) |
+| Rail end and motor screw access | Motor face down on the plate |
+| ![Full upper wall beside the rail](rail-end.png) | ![Four beam screws in two opposing walls](preview.png) |
 
-The [SolidCraft part](kevin-x-motor-cage-9mm.sc) removes the 6 mm projection
-and the 8 mm wide lip beneath it. The existing 45° shoulder continues to the
-M5 mounting boss. The printed part loses 1,682.15 mm³ in this region. No
-material changed outside it. Select **9 mm X | Rail stop removed** in the
-[full assembly](../../cad/kevin-printer.sc).
+The [SolidCraft block](kevin-x-motor-cage-9mm.sc) fills the old MGN12 recess with an
+11 mm upper wall and continues the 4 mm corner bevel. The rail ends before the block.
+The top screws are 13.5 mm apart, the bottom pair 15 mm. Shifting the new upper hole
+1.5 mm toward the center leaves 1.995 mm between its head recess and the motor screw
+passage. The Ø5.3 mm hole has a Ø9 mm recess 6.5 mm deep and a 4.5 mm seat.
+Select **9 mm X | Four M5 screws** in the [assembly](../../cad/kevin-printer.sc).
 
-**PRINT HOLD — ALL OTHER FILES.** The replacement has no confirmed print or fit.
-**HOLD** [Verification mesh](kevin-x-motor-cage-9mm-no-stop.stl). The earlier
-mesh `838d7b83dd53` is superseded. The uploaded plate for the earlier print is unknown.
+**PRINT HOLD — ALL OTHER FILES.** No print or physical fit confirmed for this revision.
+**HOLD** [Verification mesh](kevin-x-motor-cage-9mm-4xM5.stl).
+The December 29 print had the [old rail stop](superseded.png). The intermediate
+three-screw mesh (`611084a70e14`) is also superseded.
 
 ## Fit and assembly
 
-1. Position the block on the 2020 beam with the motor 35.3 mm toward the column
-   from its old location. Keep the idler and sensorless home unchanged. Check
-   all three M5×10 screws start in their slot nuts and the block seats flat.
-2. Check the replacement pulley and set screw access before fitting the motor.
-   The CAD pulley is the original reference. The new belt route adds about
-   70.6 mm across the two straight runs. Check the actual length before cutting.
-3. Leave the two M3 holes on the block empty in this layout. The [XZ carrier](../x-camera/)
-   supports the chain base in its original position with two thin square nuts
-   and M3×16 screws. The [old mounting slots](chain-nuts.png) remain on the block.
+1. Use **four M5×10 socket heads and four M5 slot nuts for 2020**, one more of
+   each than before. From the open motor end, load two nuts per slot, inboard
+   first. Leave the end cap off until the nuts are in. The upper pair have
+   3.5 mm between them and the lower pair 5 mm.
+2. Slide the block onto the beam. Position the motor axis over Z, 35.3 mm from
+   its former position. Start all four screws loosely, check the faces seat
+   flat and tighten with a 4 mm hex key. Keep the two M3 chain slots empty.
+   The [XZ carrier](../x-camera/) holds the chain with two M3×16 screws and thin square nuts.
+3. Check the replacement pulley and set screw access before fitting the motor.
+   The CAD pulley is still the original reference. The two straight runs gain
+   about 70.6 mm total. Measure before cutting the belt. Verify pulley alignment,
+   tracking and sensorless travel at the idler. [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76)
+   stays open for the physical checks.
 
-The [drive check](../../tools/checks/results/2026-12-30-x-no-stop.txt) rejects
-the original block and checks the replacement against the beam, rail, motor,
-chain, carrier, screws and routed belt. The belt clears by 1.65 mm in CAD.
-Physical fit, pulley alignment and tracking remain open in
-[#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).
+The [drive check](../../tools/checks/results/2026-12-30-x-4xM5.txt) tests the upper wall,
+mounting hardware, key access and slot entry. The modeled belt clears by 1.65 mm.
+The [assembly audit](../../tools/checks/results/2026-12-30-x-4xM5-cad.txt) compares
+the installed surfaces to the STL in both directions and all 45,148 triangles in
+the Bambu Studio project. The maximum sampled surface difference is 0.00362 mm.
 
 ## Bambu Studio
 
-Motor face down, Gru P1S, 0.4 mm nozzle, Inland Yellow with Generic PETG,
-0.20 mm layers, four walls, 35% gyroid, no supports. Estimated **1 h 42 min, 37.06 g**.
-The slot roofs bridge 3 mm on layer 54. The two higher bridge levels cross 6 mm
-on layers 96 and 131. The [assembly audit](../../tools/checks/results/2026-12-30-x-no-stop-cad.txt)
-compares the full installed surfaces and the 16,676 triangles in the saved project.
+Gru P1S, 0.4 mm nozzle, Inland Yellow with Generic PETG, motor face down.
+0.20 mm layers, four walls, 35% gyroid, supports off. Estimated **1 h 48 min, 39.91 g**.
+The first layer has one footprint. The original bridges span 3.01 mm along Y at
+layer 54, 6 mm along X at 96 and 6 mm along Y at 131. At the new screw hole,
+layers 208 and 217 lay the inner walls before the overhang perimeters.
+Layers 209 and 218 bridge 1.75 mm and 2.65 mm along X with material at both ends.
 
 ## Source
 

@@ -16,8 +16,9 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 
 - The owner reported the [71 mm rear PSU shell with M3 square nuts](../parts/psu-mount/#short-rear-housing)
   printing, then cancelled the job to prioritize the X block. The 4 mm IEC face fitted the previous shell.
-- The shift over Z left the original rail stop on the printed motor block. The new
-  [42 × 42 × 49 mm block](../parts/x-motor-cage-9mm/) removes the 6 mm projection and the lip beneath it.
+- Moving the motor over Z put it beyond the rail. Removing the stop alone still left
+  the rail recess. The [four-screw block](../parts/x-motor-cage-9mm/) fills that recess and adds an upper M5×10.
+  The previous three-screw file without the stop is the same size. Identify this one by the two upper seats.
   Both M3 chain holes remain. The XZ carrier takes the chain. Replacement print and fit are unconfirmed.
 
 ## 2026-12-29

@@ -45,7 +45,7 @@ PRINT_FILES = {
     "uhp-one-piece-cap": "parts/psu-mount/kevin-psu-front-cap.stl",
     "uhp-rear-shell": "parts/psu-mount/kevin-psu-rear-cap.stl",
     "iec-inlet-panel": "parts/psu-mount/kevin-psu-iec-panel.stl",
-    "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop.stl",
+    "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5.stl",
     "x-idler-14mm-9mm": "parts/x-idler-9mm/kevin-x-idler-9mm-18p8.stl",
     "x-camera-mount": "parts/x-camera/kevin-x-camera-mount.stl",
     "ov5640-back": "parts/x-camera/kevin-ov5640-back.stl",

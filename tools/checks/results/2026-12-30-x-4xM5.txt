@@ -1,0 +1,107 @@
+  SolidCraft checked 17 links
+Idler trial, measured Ø17.8 flanges. Rolling contact and thread fit excluded.
+  housing / roller gap 0.4962 mm (search limit 5 mm)
+  housing / rear-shim gap 0.1000 mm (search limit 5 mm)
+  housing / front-shim gap 0.1000 mm (search limit 5 mm)
+  housing / washer gap 0.0000 mm (search limit 5 mm)
+  housing / axle gap 0.1469 mm (search limit 5 mm)
+  housing / mount-361 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-362 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-371 gap 0.0000 mm (search limit 5 mm)
+  housing / beam gap 0.0500 mm (search limit 5 mm)
+  housing / rail gap 0.0000 mm (search limit 5 mm)
+  housing / belt gap 2.3999 mm (search limit 5 mm)
+  axle / beam gap 0.6002 mm (search limit 5 mm)
+  housing / insertion gap 0.4961 mm (search limit 5 mm)
+  Ø17.8 flange with 0.15 mm radial displacement, minimum gap 0.3461 mm
+  Nut thickness 5.000 mm, tip beyond nut 0.100 mm
+  Axial travel to beam core 1.049 mm (search limit 5 mm)
+Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.
+  Projection above deck -0.0000 mm, missing upper wall 0.0000 mm³
+  mount-2063 with nut-2064 at X153.973, tip gap to beam 0.599 mm
+  mount-396 with nut-398 at X167.473, tip gap to beam 0.599 mm
+  mount-399 with nut-400 at X152.473, tip gap to beam 0.599 mm
+  mount-415 with nut-397 at X167.473, tip gap to beam 0.599 mm
+  nut-2064 to nut-398 gap 3.500 mm
+  nut-400 to nut-397 gap 5.000 mm
+  cage / beam gap 0.0000 mm (search limit 5 mm)
+  cage / rail gap 5.0000 mm (search limit 5 mm)
+  cage / belt gap 1.6499 mm (search limit 5 mm)
+  cage / carrier gap 1.3679 mm (search limit 5 mm)
+  cage / chain gap 1.9964 mm (search limit 5 mm)
+  cage / motor-face gap 0.0000 mm (search limit 5 mm)
+  cage / shaft gap 5.0000 mm (search limit 5 mm)
+  cage / chain-nut-1 gap 3.5353 mm (search limit 5 mm)
+  cage / chain-nut-2 gap 5.0000 mm (search limit 5 mm)
+  cage / mount-396 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-399 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-415 gap 0.0000 mm (search limit 5 mm)
+  cage / nut-397 gap 0.6000 mm (search limit 5 mm)
+  cage / nut-398 gap 0.6000 mm (search limit 5 mm)
+  cage / nut-400 gap 0.6000 mm (search limit 5 mm)
+  cage / mount-2063 gap 0.0000 mm (search limit 5 mm)
+  cage / nut-2064 gap 0.6000 mm (search limit 5 mm)
+  cage / plate gap 0.0000 mm (search limit 5 mm)
+  cage / end gap 1.9000 mm (search limit 5 mm)
+  cage / cart gap 4.0000 mm (search limit 5 mm)
+  cage / plate-329 gap 1.2500 mm (search limit 5 mm)
+  cage / plate-336 gap 1.2500 mm (search limit 5 mm)
+  X pulley shaft at X159.973. Chain carried by camera bracket.
+0 faults. Static geometry only. PRINT HOLD.
+
+2026-12-30  |  Kevin 9 mm X motor block  |  4xM5 fit project
+python3 tools/checks/x_drive.py cad/kevin-printer.sc
+See 2026-12-30-x-4xM5-cad.txt for hashes, installed surfaces and 3MF triangle comparison.
+
+SolidCraft 0.73.0
+  One closed motor block. The raised stop and rail recess are gone.
+  Upper wall 11 mm. Corner bevel 4 mm. Motor screw passage Ø5.82 mm in new material.
+  Upper M5 spacing 13.5 mm. Lower spacing 15 mm. New bore Ø5.3 mm, recess Ø9 × 6.5 mm.
+  Minimum nominal web between head and transverse passage 1.995 mm.
+  Three imported slot nuts shifted 0.10 mm to seat against the lips.
+  Additional M5×10 bolt and 2020 slot nut installed at X153.973, Y−59.976.
+  SolidCraft interference test of the block, beam, rail, carrier, belt, chain base,
+  added screw and added nut found zero conflicts. One intended screw/nut thread
+  pair excluded. Zero unchecked pairs in that set.
+
+Installed joint checks
+  The section through the old cutout must be solid except for the two screw paths.
+  Negative control with the superseded 42 × 42 × 49 mm STL failed as intended.
+  Missing wall volume inside the gauge was 2055.555 mm³.
+  Checked four head passages and four lands with stepped gauges.
+  All four screw entries clear using Ø8.52 × 31 mm gauges.
+  Four Ø4.72 × 60 mm gauges clear for straight 4 mm AF key access.
+  Swept the stepped profile of each nut through the 2020 from the open end,
+  0.15 mm off the seating lips. Fit both inboard nuts before the outboard nuts.
+  Assumes the end cap is removed. Actual threads and nut variants untested.
+  Original 6 mm pulley is a reference. The replacement pulley, belt alignment,
+  tension and physical hardware fit remain open under #76.
+
+Bambu Studio 02.09.02.65, saved 4xM5 P1S project sliced with supports off
+  Gru, 0.4 mm nozzle, Generic PETG, Inland Yellow #FFB51B, motor face down.
+  0.20 mm, Arachne, four walls, 35% gyroid. 245 layers. 1 h 47 min 39 s, 39.91 g.
+  No slice warning. One continuous first-layer footprint, estimated 1158 mm².
+  No disconnected starts above 0.05 mm² in the deposited-path check.
+  Longest open spans were 6.00 mm on layers 96 (X) and 131 (Y).
+  Slot roof spans 3.01 mm on layer 54 (Y).
+  In the new stepped bore, overhang walls follow inner walls on layers 208 and
+  217. The edge runs touch the adjacent beads, with up to 0.21 mm at the ends
+  beyond the estimated bead footprint. Bridges have landings on both sides.
+  The new bore closes across X at 209 (1.75 mm) and the counterbore at 218
+  (2.65 mm). Physical surface finish and screw fit remain unverified.
+
+Bridge paths by layer, count, longest open span in mm and angle from print X in degrees
+  15 25 2.716 132.4
+  26 104 2.037 66.5
+  48 14 0.897 0.0
+  54 33 3.009 90.0
+  60 74 1.618 0.7
+  61 9 1.147 167.0
+  96 13 6.0 0.1
+  131 31 6.0 90.0
+  140 299 2.208 54.1
+  168 101 2.751 35.2
+  169 73 2.967 118.8
+  209 16 1.753 0.0
+  218 52 2.647 0.0
+  240 325 2.291 39.0

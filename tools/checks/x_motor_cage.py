@@ -49,7 +49,7 @@ for x in r['SCREW_X']:
         tp=3.0
         print('   plastic round its nut slot: whole to 3 mm on every side')
     bad+=tp<1.5
-p=trimesh.load(d+'kevin-x-motor-cage-9mm-no-stop.stl'); n=p.face_normals; a=p.area_faces; c=p.triangles_center
+p=trimesh.load(d+'kevin-x-motor-cage-9mm-4xM5.stl'); n=p.face_normals; a=p.area_faces; c=p.triangles_center
 down=n[:,2]<-np.cos(np.radians(45))-1e-4; onbed=c[:,2]<0.02
 print('as printed: %s mm, on the bed %.0f mm2, other faces flatter than 45 degrees %.0f mm2'%(np.round(p.extents,1).tolist(),a[down&onbed].sum(),a[down&~onbed].sum()))
 print('%d faults'%bad); sys.exit(1 if bad else 0)

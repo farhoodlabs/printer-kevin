@@ -67,7 +67,7 @@ Placements are row-major 3 × 4, the last column the shift in mm. "1" means the 
 | `kevin-y-chain.sc` | Three-hole carrier and corrected frame foot | [Squirrelbrain and 6d6178](../parts/y-chain/) | CC BY-SA 4.0 | 1 |
 | `kevin-fbs-backplate`, `kevin-fbs-panel-left`, `kevin-fbs-panel-right`, `x-belt-over-z` | Linked ABS backplate and right cover, embedded left cover and native 9 mm belt envelope | [EVA FBS revision and credits](../parts/eva-fbs-9mm/) | CC BY-NC-SA 4.0 | Plate `[1,0,0,47.7508, 0,0,-1,-73.6286, 0,1,0,185.1973]`, right `[0,0,-1,91.7508, -1,0,0,-77.1286, 0,1,0,204.5973]`, others 1 |
 | `x-camera-mount` | XZ carrier with M5×10 beam, four M3×8 housing and M3×16 chain screws | [Native design](../parts/x-camera/kevin-x-camera-mount.sc) | GPL-3.0 | Under 2020 at X114 and X126, saved in assembly coordinates |
-| `Kevin | 9 mm X motor cage` | Block over Z, rail stop and lip removed, chain slots unused | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | `[-1,0,0,160.067863, 0,0,1,-95.975907, 0,1,0,218.697316]` |
+| `Kevin | 9 mm X motor cage` | Full upper wall over Z, four M5×10 screws, chain slots unused | [`parts/x-motor-cage-9mm`](../parts/x-motor-cage-9mm/), after Dan Cernogorsky | CC BY-NC-SA 4.0 | `[-1,0,0,160.067863, 0,0,1,-95.975907, 0,1,0,218.697316]` |
 | `x-idler-14mm-9mm` | 14 mm axial pocket, 18.8 mm throat, linked solid | [Kevin’s adaptation of Dan Cernogorsky’s housing](../parts/x-idler-9mm/) | CC BY-NC-SA 4.0 | `[0,0,1,-154.032137, 1,0,0,-68.025907, 0,1,0,218.697316]` |
 | `kevin x-back-cartesian-9mm`, `x-belt-grabber-9mm` | The 9 mm belt's carriage back and belt grabber | Dan Cernogorsky, [Printables 297798](https://www.printables.com/model/297798-ratrig-v-minion-9mm-x-belt-mod) | CC BY-NC-SA 4.0 | shifted 10.7 mm toward −X with the toolhead |
 | `kevin x-belt-9mm` | Squirrelbrain's 6 mm X belt widened to 9 mm | from his model | CC BY-NC-SA 4.0 | 1 |
@@ -111,9 +111,10 @@ Eighteen of the 24 rebuilt STLs correspond to installed parts. The other outputs
 samples and earlier driver fan accessories. The assembly check compares the 18 installed
 exports for closed meshes, volume and dimensions. The rear shell, arm, motor, idler, screen and camera plates are checked triangle by triangle.
 Run `python3 tools/checks/x_drive.py cad/kevin-printer.sc` separately to check fit.
-The [shifted block](../tools/checks/results/2026-12-30-x-no-stop.txt) clears the belt by 1.65 mm.
+The [shifted block](../tools/checks/results/2026-12-30-x-4xM5.txt) clears the belt by 1.65 mm.
+The upper M5 pair is 13.5 mm apart and the lower pair 15 mm. All four slot nuts seat against the 2020 lips.
 The camera carrier supports the XZ joint. Measure the longer belt on the machine.
-Select `9 mm X | Rail stop removed` or `9 mm X | Flange clearance` in Named Views to inspect the joints.
+Select `9 mm X | Four M5 screws` or `9 mm X | Flange clearance` in Named Views to inspect the joints.
 
 ## The file
 
@@ -125,7 +126,7 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-30-x-no-stop-cad.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-30-x-4xM5-cad.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
 seventeen links in SolidCraft and compares fresh exports with the print files.
 For the screen plate, all three FBS parts, the X motor cage and idler, camera bracket and both shells, both PSU arms and both rear PSU parts,
