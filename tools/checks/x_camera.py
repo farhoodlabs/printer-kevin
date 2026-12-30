@@ -12,20 +12,19 @@ from manifold3d import Manifold, Mesh
 
 # Machine frame at the saved nozzle height. The reference point is the front of
 # the nominal 5 mm protruding barrel. Camera X runs lengthwise toward the cable.
-LENS = np.array([180., -125., 197.2])
-YAW, TILT = np.radians([14., 22.])
+LENS = np.array([108., -102., 185.7])
+YAW, TILT = np.radians([21., 12.])
 U = np.array([np.sin(YAW), np.cos(YAW), 0.])
 DEPTH = np.array([np.cos(YAW)*np.cos(TILT), -np.sin(YAW)*np.cos(TILT), np.sin(TILT)])
 AXES = np.column_stack((U, np.cross(DEPTH, U), DEPTH))
 ORIGIN = LENS - U*1.4 + DEPTH*5
-SADDLE = np.column_stack((U, [np.cos(YAW), -np.sin(YAW), 0.], [0., 0., -1.]))
 SEAT = np.array([*ORIGIN[:2], 208.697316])
 CAMERA_REFERENCES = ('ov5640-nut-lower', 'ov5640-nut-upper', 'ov5640-lens-gauge',
                      'Body1', 'Body2', 'Body3', 'Body4')
 
 
 def mount_in_print_pose(mesh):
-    mesh.vertices = (mesh.vertices - SEAT) @ SADDLE
+    """The long bottom of the spine prints flat in the machine XY plane."""
     mesh.apply_translation(-mesh.bounds[0])
     return mesh
 
@@ -152,7 +151,7 @@ def check_installed(folder):
             raise ValueError(f'Expected a closed solid in {name}')
         return Manifold(Mesh(np.array(mesh.vertices, np.float32), np.array(mesh.faces, np.uint32)))
 
-    print('\n5. Fixed OV5640 saddle on the moving X beam')
+    print('\n5. Fixed OV5640 and XZ chain carrier on the moving X beam')
     check_cover(cover_in_print_pose(trimesh.load(folder / 'panzer-cover-x1.stl')))
     check_housing(folder)
     from itertools import combinations
@@ -161,7 +160,7 @@ def check_installed(folder):
     for a, b in combinations(parts, 2):
         clear(f'{a} / {b}', parts[a], parts[b])
     mount = parts['x-camera-mount']
-    for name, x in [('Body1', 155.), ('Body2', 173.)]:
+    for name, x in [('Body1', 114.), ('Body2', 126.)]:
         y = -59.975907252
         head = np.reshape(parts[name].bounding_box(), (2, 3))
         if not np.allclose(head.mean(0), [x, y, SEAT[2]-2.], atol=.002, rtol=0):
@@ -198,7 +197,7 @@ def check_installed(folder):
     if not .11 < gap < .13:
         raise ValueError(f'Fixed backrest clearance {gap}')
     print(f'  Backrest gap {gap:.3f} mm. M3 and M5 driver paths clear on bracket.')
-    print('  18 mm spacing, 4.5 mm M5 seats. 5.5 mm remains for the extrusion slot.')
+    print('  12 mm spacing, 4.5 mm M5 seats. 5.5 mm remains for the extrusion slot.')
     print('  Ø10 mm trial barrel 0–10 mm proud, nominal 5 mm. Straight Ø4.5 wire exit clear.')
     print('  Check real optics, board fit, cable loop, T-nuts and motion on the machine.')
 

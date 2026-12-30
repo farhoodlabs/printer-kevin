@@ -4,7 +4,7 @@
 
 [**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
 
-**2026-12-29 · [Fixed X camera](x-camera/) on hold.** The earlier riser bracket and insert shells printed. The beam saddle, horizontal cover and keyed back remain unprinted.
+**2026-12-29 · [Fixed X camera](x-camera/) on hold.** The earlier riser bracket and insert shells printed. The XZ carrier, horizontal cover and keyed back remain unprinted.
 
 [**M5 PSU arms on Stuart**](psu-mount/kevin-psu-arms-M5-A1-mini.3mf) · Black PETG, both arms on one plate. [Bore and slice checks](psu-mount/#m5-arm-fit-print).
 
@@ -32,12 +32,12 @@ The next bench check is the two X ends. The revised FBS backplate and right cove
 
 | Part | Print | Next check |
 |---|---|---|
-| [X motor block](x-motor-cage-9mm/) | Printed on Gru | Load two thin M3 square nuts before the motor, check the chain base and 9 mm pulley. |
+| [X motor block](x-motor-cage-9mm/) | Printed on Gru | Move 35.3 mm over Z. Leave the block’s nut slots empty. Verify the longer belt and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
 | [FBS 9 mm backplate](eva-fbs-9mm/) | Printing in ABS · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | [Layer 61 now bridges straight across](eva-fbs-9mm/landing.png) on Gru with ABS. Check bridge sag and slider travel. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
-| [Fixed camera bracket](x-camera/) | Unprinted | Check the two M5 T-nuts, carriage screw heads and top tie before the XZ chain joint. |
+| [Fixed camera bracket](x-camera/) | Unprinted | Check M5 nuts on 12 mm centers, two thin M3 nuts for the chain, tie and cable routing. |
 | OV5640 horizontal cover and keyed back | Unprinted | Verify the board, lens, lead, focus and two square nuts on the bench. |
 | [Front bottom](front-case/) | Printed | Check Pi M3 seats and installation past the Y idler. |
 | Front lid | Printed | Check fan, screen and lift past the corner bolts. |
@@ -170,15 +170,15 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, both 2.3 mm bridges, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
-| **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Black PETG, A1 mini, 0.20 mm. Inspect bridge ends. | Wait for lens, wire and focus checks. |
-| **HOLD** | `x-camera/kevin-x-camera-mount.sc` | Fixed 14° yaw and 22° down. | Two M5×10 fasteners and 2020 T-nuts. |
-| **HOLD** | `x-camera/kevin-x-camera-mount.stl` | Rail face down, slot open. | Check carriage screws, travel and wire. |
+| **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Black PETG, A1 mini, 0.20 mm. Keep the painted shelf supports. | Wait for lens, wire and focus checks. |
+| **HOLD** | `x-camera/kevin-x-camera-mount.sc` | Lens +8 mm, 21° forward and 12° down. | Two M5×10 fasteners and 2020 T-nuts. |
+| **HOLD** | `x-camera/kevin-x-camera-mount.stl` | Flat spine down. Support the shoulder and shelves. | Check carriage screws, travel and wire. |
 | **HOLD** | `x-camera/kevin-ov5640-cover.sc` | Recessed upright mark. | Measure actual lens diameter and projection. |
 | **HOLD** | `x-camera/kevin-ov5640-cover.stl` | Lens face down. | Check board nest and keyed wire gate. |
 | **HOLD** | `x-camera/kevin-ov5640-back.sc` | Two DIN 562 square nuts. | Confirm insertion and cable entry. |
 | **HOLD** | `x-camera/kevin-ov5640-back.stl` | Back flat, seats open up. | Check M3×10 pickup and tip clearance. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Linked original cage with two ZX chain attachments. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) Beam and rail locate the block. Check pulley reach and clearance. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Rear face down. Check slot roofs and original bridges. | [Revised mount](x-motor-cage-9mm/) uses two M3×16 and thin square nuts before fitting the motor. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Linked original cage with two ZX chain attachments. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Rear face down. Check slot roofs and original bridges. | The two M3×16 screws and thin square nuts now go in the [XZ carrier](x-camera/). |
 | **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.sc` | Linked housing with 18.8 mm throat. | CAD source only. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.stl` | Verification mesh. | Use the reviewed Bambu project above for the fit. |

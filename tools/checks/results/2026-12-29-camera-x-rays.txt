@@ -1,24 +1,24 @@
   SolidCraft checked 17 links
-Nozzle centre [ 69.78  -29.931 177.7  ] lens gauge [ 180.  -125.   197.2] offset 19.5
+Nozzle centre [ 69.78  -29.931 177.7  ] lens gauge [ 108.  -102.   185.7] offset 8.0
 Moving
-  cage to x-camera-mount: 1.732 mm
-  face ≥ 2 mm
-  chain ≥ 2 mm
+  cage to x-camera-mount: 0.953 mm
+  face to x-camera-mount: 1.273 mm
+  chain to x-camera-mount: 0.004 mm
   motor ≥ 2 mm
   plug ≥ 2 mm
   motor-back ≥ 2 mm
-  plate to x-camera-mount: 0.524 mm
-  end to x-camera-mount: 1.338 mm
-  belt ≥ 2 mm
+  plate to x-camera-mount: 0.624 mm
+  end ≥ 2 mm
+  belt to x-camera-mount: 1.863 mm
   cart ≥ 2 mm
-  plate-329 to x-camera-mount: 1.121 mm
+  plate-329 ≥ 2 mm
   plate-336 ≥ 2 mm
 Fixed across Z −5…180, swept boxes
   drive-b ≥ 2 mm
   drive-c ≥ 2 mm
   drive-a ≥ 2 mm
   arm-a ≥ 2 mm
-  arm-b to x-camera-mount: 1.967 mm
+  arm-b ≥ 2 mm
   z-motor ≥ 2 mm
   z-top ≥ 2 mm
   z-bottom ≥ 2 mm
@@ -30,20 +30,26 @@ Fixed across Z −5…180, swept boxes
   holder ≥ 2 mm
   guide ≥ 2 mm
   rear ≥ 2 mm
-  Both tie slots pass a 3.8 × 1.4 mm tail gauge at Z80, 22 mm above and 26 mm below.
-  Return and 6.5 × 6.5 × 5.6 mm inboard head gauges clear. Central land 4.7 mm.
-  Ø4.5 trial loop clears to XYZ (151, −107, 250) before ZX_BASE. 11.2 mm trial bend radius.
-  Verify cable flexibility, slack, lock size and actual chain entry on the machine.
+  ZX_BASE bears on carrier. Thin 5.5 × 5.5 × 1.8 nuts load from rear. M3×16 paths clear.
+  3.3 × 1.4 mm band, return and lock gauges clear. Trial Ø4.5 lead ends below chain.
+  Verify real lead bends, tie threading, strain relief and chain entry on the machine.
+  Camera assembly is 19.53 mm outside the bed in X.
+  At motor end X79.5, nearest head gap 1.736 mm, duct to x-camera-mount.
 Assumed uncropped 160° diagonal equidistant lens, 4:3 landscape, 128° × 96°.
-   0 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 111.1 × 35.9°, Z180 89.3 × 84.0°
-   1 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 111.4 × 36.0°, Z180 89.5 × 84.3°
-   2 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 111.7 × 36.1°, Z180 89.7 × 84.6°
-   3 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 112.1 × 36.2°, Z180 89.9 × 84.9°
-   4 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 112.4 × 36.3°, Z180 90.1 × 85.2°
-   5 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 112.7 × 36.4°, Z180 90.4 × 85.6°
-   6 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 113.0 × 36.6°, Z180 90.6 × 85.9°
-   7 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 113.3 × 36.7°, Z180 90.8 × 86.2°
-   8 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 113.6 × 36.8°, Z180 91.0 × 86.5°
-   9 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 114.0 × 36.9°, Z180 91.2 × 86.9°
-  10 mm proud, 185/185 nozzle lip and sheet rays clear. FOV at Z0.2 114.3 × 37.0°, Z180 91.5 × 87.2°
+   0 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 114.0 × 19.6°
+   1 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 114.6 × 19.7°
+   2 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 115.1 × 19.8°
+   3 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 115.7 × 19.8°
+   4 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 116.3 × 19.9°
+   5 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 116.9 × 20.0°
+    Centered bed grid outside frame at Z38 mm: 0.00%
+    Centered bed grid outside frame at Z39 mm: 0.01%
+    Centered bed grid outside frame at Z60 mm: 1.29%
+    Centered bed grid outside frame at Z90 mm: 4.93%
+    Centered bed grid outside frame at Z180 mm: 27.18%
+   6 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 117.5 × 20.1°
+   7 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 118.0 × 20.2°
+   8 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 118.6 × 20.3°
+   9 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 119.2 × 20.3°
+  10 mm proud, 185/185 nozzle and lip rays clear. Centered bed at Z0.2 requires 119.8 × 20.4°
 No measured optics, print, actual harness, nozzle sock or moving chain simulated. PRINT HOLD.

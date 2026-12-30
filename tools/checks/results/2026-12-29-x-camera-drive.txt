@@ -1,0 +1,33 @@
+  SolidCraft checked 17 links
+Idler trial, measured Ø17.8 flanges. Rolling contact and thread fit excluded.
+  housing / roller gap 0.4962 mm (search limit 5 mm)
+  housing / rear-shim gap 0.1000 mm (search limit 5 mm)
+  housing / front-shim gap 0.1000 mm (search limit 5 mm)
+  housing / washer gap 0.0000 mm (search limit 5 mm)
+  housing / axle gap 0.1469 mm (search limit 5 mm)
+  housing / mount-361 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-362 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-371 gap 0.0000 mm (search limit 5 mm)
+  housing / beam gap 0.0500 mm (search limit 5 mm)
+  housing / rail gap 0.0000 mm (search limit 5 mm)
+  housing / belt gap 2.3999 mm (search limit 5 mm)
+  axle / beam gap 0.6002 mm (search limit 5 mm)
+  housing / insertion gap 0.4961 mm (search limit 5 mm)
+  Ø17.8 flange with 0.15 mm radial displacement, minimum gap 0.3461 mm
+  Nut thickness 5.000 mm, tip beyond nut 0.100 mm
+  Axial travel to beam core 1.049 mm (search limit 5 mm)
+Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.
+  cage / beam gap 0.0000 mm (search limit 5 mm)
+  cage / rail gap 5.0000 mm (search limit 5 mm)
+  cage / belt gap 1.6499 mm (search limit 5 mm)
+  cage / carrier gap 0.9533 mm (search limit 5 mm)
+  cage / chain gap 1.9964 mm (search limit 5 mm)
+  cage / motor-face gap 0.0000 mm (search limit 5 mm)
+  cage / shaft gap 5.0000 mm (search limit 5 mm)
+  cage / chain-nut-1 gap 3.5353 mm (search limit 5 mm)
+  cage / chain-nut-2 gap 5.0000 mm (search limit 5 mm)
+  cage / mount-396 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-399 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-415 gap 0.0000 mm (search limit 5 mm)
+  X pulley shaft at X159.973. Chain carried by camera bracket.
+0 faults. Static geometry only. PRINT HOLD.

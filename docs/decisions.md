@@ -638,24 +638,21 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
 
 **K14. Fixed OV5640 on the moving X beam** (2026-12-29, print hold)
 
-- The [saddle](../parts/x-camera/) uses the 37.2 mm of underside slot between the
-  existing block and X cap. Moving the pulley over the Z rail by 35.3 mm would
-  add about 70.6 mm to the two straight belt runs and require another chain seat.
-  The present layout keeps both printed X ends. X homes at the idler with the
-  TMC2209. Review the idler contact area for a possible reinforcement later.
-- The camera follows the nozzle in Z. Trial lens X180 Y−125, 19.5 mm above
-  the nozzle, aimed 14° toward the front. At 5° down, the full bed sweep at
-  Z180 needed about 118° vertical. A 22° seat brings that within the hypothetical
-  96° vertical field without moving the nominal lens point. The actual camera
-  is unmeasured. [Rays and clearances](../tools/checks/results/2026-12-29-camera-x-rays.txt).
-- The 5 mm protrusion represents the external barrel face. Focus, entrance pupil,
-  lead bend, dynamic chain and physical Z clearance remain unverified. K13’s
-  front bracket was only a study. The Z cap handle remains deferred.
-- The first wider neck cleared the assembled housing but fouled the cover during
-  insertion. The final saddle moves both chamfered tie slots closer to the beam
-  and restores the straight approach. One tie keeps the lead on top of the neck
-  before the XZ joint. Raise the beam to Z80 to thread it. Low Z leaves too little
-  room to feed a long tail past the Z drive. Trim it before moving the axis.
+- The owner chose a fixed lens **8 mm above the nozzle and 12° down**. The
+  [XZ carrier](../parts/x-camera/) aims 21° toward the front. The 40° study
+  put the nozzle near the top of the image. Lowering the lens to 4 mm
+  compressed the first-layer view. The centered bed fits through Z38 in the
+  assumed 160° diagonal projection. The near edge crops on taller prints.
+  [Simulated views](../parts/x-camera/framing.png) and [ray checks](../tools/checks/results/2026-12-29-camera-x-rays.txt).
+- Moving the X motor 35.3 mm over the Z rail frees its former location.
+  The original chain base and screws stay put and seat on the carrier.
+  The printed motor block and idler keep their shapes. Sensorless homing
+  remains at the idler. Allow about 70.6 mm more across the two straight
+  belt runs. Measure with the actual 9 mm pulley and tensioner before cutting.
+- Trial barrel projection is 5 mm. Verify the board, cable loop under the
+  motor, chain entry, tie access, beam nuts, focus and motion. Use the
+  painted supports in the Bambu review project. Physical validation remains
+  open in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
 ## Power supply mount
 
@@ -949,7 +946,8 @@ superseded. Evidence for P1 to P8:
   The previous assembly located the cage from that joint and put it 3 mm too far forward.
   The [revised block](../parts/x-motor-cage-9mm/) seats on the beam with the motor
   moved back 3 mm. The chain screws stay fixed, 7.636 mm from the new rear face.
-  Two thin square nuts and two 0.5 mm seats support the unchanged chain base.
+  K14 moves this block over Z. The camera carrier now takes the two thin
+  square nuts and the unchanged chain base.
 - [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) The owner measured 12.8 mm across the bearing.
   Trial the [14 mm pocket](../parts/x-idler-9mm/) with equal 0.5 mm shims and a longer
   axle. The original throat left 0.097 mm clearance. The 18.8 mm throat and R9.4 seat

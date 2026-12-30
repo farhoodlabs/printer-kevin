@@ -14,9 +14,9 @@ import trimesh
 
 import solidcraft_design as design
 
-GANTRY = {"beam": "2020 362 mm", "rail": "MGN12 rail 250mm", "belt": "kevin-fbs-belt"}
+GANTRY = {"beam": "2020 362 mm", "rail": "MGN12 rail 250mm", "belt": "x-belt-over-z"}
 MOTOR = {
-    "cage": "x-motor-cage-9mm", "chain": "ZX_BASE",
+    "carrier": "x-camera-mount", "cage": "x-motor-cage-9mm", "chain": "ZX_BASE",
     "motor-face": '"Top"@occ[2/4/6/320/395/402/406]',
     "shaft": '"Shaft"@occ[2/4/6/320/395/402/409]',
     "chain-nut-1": "M3_SQNUT", "chain-nut-2": '"M3_SQNUT"@occ[2/432/457/469]',
@@ -136,9 +136,21 @@ def main():
             if other == "cage":
                 continue
             check(parts, "cage", other)
-        for seat in ("motor-face", "beam", "rail", "chain"):
+        for seat in ("motor-face", "beam"):
             if parts["cage"].min_gap(parts[seat], 1) > .01:
                 design.fault(f"Motor cage not seated on {seat}")
+        # The X rail ends inboard of the shifted cage. The separate camera
+        # carrier takes the original chain load and clamps to the lower slot.
+        for other in (*GANTRY, *MOTOR):
+            if other not in ("cage", "carrier"):
+                check(parts, "carrier", other)
+        for seat in ("beam", "chain"):
+            if parts["carrier"].min_gap(parts[seat], 1) > .01:
+                design.fault(f"XZ carrier not seated on {seat}")
+        shaft = np.reshape(parts["shaft"].bounding_box(), (2, 3)).mean(axis=0)
+        print(f"  X pulley shaft at X{shaft[0]:.3f}. Chain carried by camera bracket.")
+        if abs(shaft[0] - 159.967863) > .01:
+            design.fault("Shifted motor misses the Z axis")
     print(f"{design.faults} faults. Static geometry only. PRINT HOLD.")
     return int(bool(design.faults))
 

@@ -1,82 +1,78 @@
-# Fixed OV5640 on the X beam
+# OV5640 and XZ chain carrier
 
-**PRINT HOLD — ALL PARTS.** The saddle, horizontal front and keyed back are unprinted.
-The earlier riser bracket and insert shells printed successfully. They have been retired.
-The real 160° module has yet to be measured. [Fit record #54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
+**PRINT HOLD — ALL PARTS.** Kevin’s [full assembly](../../cad/kevin-printer.sc) now places
+the X motor over the Z rail. The black carrier supports the existing chain joint and
+fixes the lens **8 mm above the nozzle, 12° down and 21° toward the front**.
+The carrier, horizontal cover and square-nut back are unprinted. The earlier riser
+bracket and insert shells printed successfully and are retired. [Fit record #54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
-[![Complete Kevin with the camera at the motor end](on-kevin.png)](../../cad/kevin-printer.sc)
+[![Carrier and closed housing](module.png)](kevin-x-camera-mount.sc)
 
-| Lens and recessed F | Rear and open wire entry |
+| On Kevin | Mounting details |
 |---|---|
-| ![Fixed lens angle and front cover](lens.png) | ![Saddle spine and cable gate](rear.png) |
-| ![M5 seats beside the motor](seats.png) | ![Motor and chain clearance](motor.png) |
-| Beam screws from below | Existing motor block and chain |
-| ![Top tie-down on the way to the XZ chain joint](tie.png) | ![Two chamfered feed slots](feed.png) |
-| Lead runs over the neck | One tie passes through both slots |
+| [![Whole printer](on-kevin.png)](../../cad/kevin-printer.sc) | ![Lens, duct and shifted motor](lens.png) |
+| ![M5 beam screws](seats.png) | ![Rear rib and cable outlet](rear.png) |
+| ![Chain base, nut entries and tie slots](tie.png) | ![Tie return and nut slots](feed.png) |
 
-## Placement and view
+## Framing
 
-The fixed saddle rides the X beam in Z, between the motor block and end cap.
-The motor, belt, X idler and chain stay in their existing positions. The 37.2 mm gap
-accepts the foot with two M5 holes on 18 mm centers. The underside tapers to clear
-both M3 heads on the carriage plate. The closest gap to that plate is 0.52 mm.
-Check that gap before moving Z. Three shallow panels with sloped roofs and diagonal
-ribs follow the faceted rear edge. The top stays flat for printing.
+![Simulated view at first layer and Z60](framing.png)
 
-The lens gauge is at X180 Y−125 Z197.2 in the saved assembly, 19.5 mm above
-the nozzle. The optical axis points across the bed, 14° toward the front and
-22° below horizontal. The housing seats on an angled backrest with 0.12 mm
-nominal gap. The two screws clamp the housing after it is seated.
+The nominal front of the lens is X108 Y−102 Z185.7 in the saved assembly.
+The Ø10 mm barrel gauge projects 5 mm beyond the 10.75 mm throat. The board sits
+3.5 mm behind the face. Verify lens diameter, projection, focus and image rotation.
 
-The gauge assumes a 10 mm barrel that projects 5 mm beyond the cover. The
-lens throat is 10.75 mm and the board sits 3.5 mm behind the face. Measure
-the widest part of the lens that has to pass through the throat and the barrel
-height above the board before printing. A wider lens hood may prevent assembly.
+The [ray check](../../tools/checks/results/2026-12-29-camera-x-rays.txt) assumes
+an uncropped landscape 4∶3 sensor and a 160° diagonal equidistant fisheye. The
+lip and extrusion point clear the modeled hardware at all 185 X samples for
+0–10 mm of projection. With 5 mm projection the centered bed fits through Z38.
+The near edge starts to leave the frame around Z39. About 1.3% of the sheet
+grid falls outside the frame at Z60, 4.9% at Z90 and 27% at Z180. A print,
+wiring, optical crop or the moving chain can obscure the view.
 
-With the assumed 160° diagonal equidistant lens and uncropped landscape 4∶3
-image, the available field is 128° × 96°. At nominal projection, the sheet
-sweep needs about 113° × 36° at the first layer and 90° × 86° at Z180.
-The [sightline check](../../tools/checks/results/2026-12-29-camera-x-rays.txt)
-samples 185 nozzle positions at each of 11 barrel projections from flush to
-10 mm proud. The nozzle lip and point below it clear the tested geometry.
-Actual image orientation, focus, distortion, cropping, print occlusion and
-the moving cable are unknown.
+## Installation and fit checks
 
-## Bench assembly
+1. Move the [printed motor block](../x-motor-cage-9mm/), its fasteners, motor and
+   pulley 35.3 mm toward the column. Leave the X idler and XZ chain in place.
+   The two straight runs gain about 70.6 mm total. Measure with the replacement
+   pulley, clamps and tensioner before cutting. The CAD belt is a routing
+   reference. X still homes sensorlessly at the idler.
+2. Check the 62.5 × 13 × 1.6 mm board envelope and connector. Load two thin
+   DIN 562 M3 nuts (5.5 × 5.5 × 1.8 mm) into the back from the board side.
+   Lay the cable in the side gate and close the keyed cover. [Nut seats](inside.png).
+3. Feed the cable through the carrier’s open slot and seat the housing on the
+   12° backrest. Fit both M3×10 screws on the bench. The nominal backrest gap
+   is 0.12 mm. Screw tips have 0.8 mm clearance to the blind ends.
+4. Load a **second pair** of thin M3 square nuts into the two rear slots at
+   the top of the carrier. Leave the old motor block slots empty. Start both
+   M3×16 screws through the chain base into the carrier. Check pickup and
+   seating before tightening. Keep the tie passage below the nuts clear.
+5. With the belt slack, place the open throat around both runs. Fit two
+   M5×10 screws from below at X114 and X126, Y−59.976. The Ø5.5 mm bores
+   have 4.5 mm seats. Use two 2020 nuts that fit on **12 mm centers**.
+   Verify access, thread engagement and bottoming with the actual nuts.
+6. Route the lead under the motor and up the rear rib. Thread a small tie
+   through both slots and the transverse return. The [check](../../tools/checks/x_camera_sightlines.py)
+   uses a Ø4.5 mm lead, 14 and 16 mm trial bends, a 3.3 × 1.4 mm band and a
+   6.5 × 6.5 × 6 mm lock. It stops below the chain. Check real flexibility,
+   connector access and space inside the loaded chain.
+7. Verify X and Z motion, cable slack and belt tracking before powered use.
+   The carrier clears the plate by 0.62 mm, the motor cage by 0.95 mm and
+   the belt by 1.86 mm. At the motor end the duct is 1.74 mm away. The
+   housing lies 19.53 mm outside the swept bed width. Confirm on the machine.
 
-1. Test the 62.5 × 13 × 1.6 mm board envelope and connector against the module.
-   The front nest is 63.3 × 13.3 mm. The trial wire diameter is 4.5 mm.
-2. Seat two thin DIN 562 M3 nuts (5.5 × 5.5 × 1.8 mm) in the back from
-   the board side. Lay the lead into the side gate and close the keyed cover.
-   [View the nut seats](inside.png).
-3. Feed the lead through the saddle’s open 7 mm channel and seat the back against
-   the slope. Fit both M3×10 socket heads on the bench. The X end cap blocks
-   straight access to the forward screw after installation. The screws extend
-   1.5 mm past the nuts with 0.8 mm nominal clearance to the blind ends.
-4. Fit two M5×10 socket heads from below into compatible 2020 slot nuts.
-   The Ø5.5 mm passages have 4.5 mm seats. Verify engagement and bottoming
-   with the real nuts. A closed extrusion end may require roll-in nuts.
-5. With the beam raised to Z80, lay the wire above the neck toward the XZ joint.
-   Thread one 2.5 mm tie down the inboard slot, underneath the neck and back up
-   beside the yellow cap. Keep the lock on the motor side. Leave enough slack
-   at the outlet to avoid pulling on the board. Trim the tail before lowering Z.
-6. Confirm clearance to both carriage screws and the Z drive at the bottom
-   of travel. Check the cable loop through full Z travel before powered use.
-   Recheck visibility with a live feed.
+## Bambu Studio review
 
-Both slots measure 4.6 × 2.0 mm with 0.45 mm chamfers on both faces and a
-4.7 mm strip of plastic between them. The clearance check uses a 3.8 × 1.4 mm
-threading gauge, an inboard lock envelope of 6.5 × 6.5 × 5.6 mm and a trial
-Ø4.5 mm wire looping back over the saddle. The first bend has an 11.2 mm
-radius in plan. The gauge ends outside the XZ joint. Check the actual lead's
-minimum bend radius, plug and spare room inside the loaded chain. The gauges
-are in the [clearance check](../../tools/checks/x_camera_sightlines.py).
+The carrier prints upright on the flat bottom of its long spine. Keep the painted
+supports under the shoulder, beam foot and upper belt shelf. Automatic supports
+can fill the nut slots. The housing halves retain their meshes and print faces.
+Inspect the 5.88 mm nut bridges and 5.3 mm tie return after support removal.
 
 ## Source and review files
 
 | SolidCraft | Matching mesh | Orientation |
 |---|---|---|
-| **HOLD** [kevin-x-camera-mount.sc](kevin-x-camera-mount.sc) | **HOLD** [kevin-x-camera-mount.stl](kevin-x-camera-mount.stl) | Beam face down |
+| **HOLD** [kevin-x-camera-mount.sc](kevin-x-camera-mount.sc) | **HOLD** [kevin-x-camera-mount.stl](kevin-x-camera-mount.stl) | Flat spine down, painted supports |
 | **HOLD** [kevin-ov5640-cover.sc](kevin-ov5640-cover.sc) | **HOLD** [kevin-ov5640-cover.stl](kevin-ov5640-cover.stl) | Lens face down |
 | **HOLD** [kevin-ov5640-back.sc](kevin-ov5640-back.sc) | **HOLD** [kevin-ov5640-back.stl](kevin-ov5640-back.stl) | Rear face down |
 
@@ -87,4 +83,4 @@ The barrel, screws and nuts in the full model are hardware references.
 
 The camera interface follows [Biny’s public-domain V-Minion housing](https://www.printables.com/model/763681-webcam-mount-for-v-minion),
 after Slidr. The front carries the [Farhood Labs F](https://git.farh.net/farhoodlabs/logos/src/branch/main/alternates/f-side/farhood-labs-f-mark-mono.svg)
-recessed 0.4 mm. The saddle and keyed housing are GPL-3.0.
+recessed 0.4 mm. The carrier and keyed housing are GPL-3.0.

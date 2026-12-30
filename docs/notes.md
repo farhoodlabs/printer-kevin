@@ -24,12 +24,14 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   The revised 18.8 mm opening clears the measured Ø17.8 mm flange by 0.496 mm in CAD. Confirm shim contact and the M5×30 trial with a 1 mm head washer.
   The [motor block](../parts/x-motor-cage-9mm/) was 3 mm forward. The correction seats
   it on the beam, brings the motor back with it and keeps the chain screws fixed.
-  The belt clears by 1.65 mm. [Installed checks and Bambu Studio review](../tools/checks/results/2026-12-29-x-drive.txt)
+  The belt clears by 1.65 mm. [Earlier block and Bambu Studio review](../tools/checks/results/2026-12-29-x-drive.txt)
 - The owner reports an M5 head almost passes through the printed PSU arms. The
   [frame pad and tool opening](../parts/psu-mount/) have different diameters.
   The physical pair needs identification before considering a reprint.
-- The [OV5640](../parts/x-camera/) follows the X beam in Z. The motor, 9 mm belt,
-  chain base and sensorless homing direction stay as fitted. The fixed saddle and
+- The [OV5640](../parts/x-camera/) follows the X beam in Z. The X motor now sits 35.3 mm farther
+  toward the column. The two straight belt runs gain about 70.6 mm in total.
+  The new carrier takes the chain base in its original position. The lens is 8 mm
+  above the nozzle and points 12° down and 21° forward. The carrier and
   both shells are unprinted. The lens in CAD is a trial gauge. Verify the actual
   barrel, field, wire path and focus before committing to this layout.
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than

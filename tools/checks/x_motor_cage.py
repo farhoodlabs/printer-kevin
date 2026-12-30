@@ -1,4 +1,4 @@
-"""The 9 mm X motor cage with the chain base's mount (parts/x-motor-cage-9mm): does Squirrelbrain's chain base go on it?
+"""Legacy interface test for the printed cage. For the installed joint see x_drive and x_camera_sightlines.
 usage: x_motor_cage.py x-motor-cage-9mm-build [his-zx-base.stl]
 The build folder is what the part's build.py wrote. The chain base is taken as its tongue alone, a box with the numbers read
 from his machine model (88.2 to 144.0 out, 98.0 to 86.6 behind the cross piece's face, 4.7 thick on the deck, two 3.4 mm holes),
@@ -12,7 +12,11 @@ def M_(t): return Manifold(Mesh(vert_properties=np.asarray(t.vertices,np.float32
 def box(x0,y0,z0,x1,y1,z1): return Manifold.cube([x1-x0,y1-y0,z1-z0]).translate([x0,y0,z0])
 def cyl_z(x,y,z0,z1,r): return Manifold.cylinder(z1-z0,r,r,48).translate([x,y,z0])
 V=lambda a,b:(a^b).volume()
-d=sys.argv[1]+'/'; r=pickle.load(open(d+'ref.pkl','rb')); ct=trimesh.load(d+'assembled-x-motor-cage.stl'); C=M_(ct); bad=0
+d=sys.argv[1]+'/'; r=pickle.load(open(d+'ref.pkl','rb')); ct=trimesh.load(d+'assembled-x-motor-cage.stl'); bad=0
+# Return the test specimen to its original datum for this interface only.
+ct.apply_translation([-r.get('CAGE_SHIFT', 0.), 0., 0.])
+C=M_(ct)
+print('Original cage attachment only. The installed ZX_BASE sits on the OV5640 carrier.')
 sy,rear,deck=r['SCREW_Y'],r['REAR_Y'],r['DECK_Z']
 print('cage: %.1f cm3, X %.1f..%.1f, Y %.1f..%.1f, Z %.1f..%.1f; rear face Y %.2f, deck Z %.1f'%(ct.volume/1000,*np.c_[ct.bounds[0],ct.bounds[1]].ravel(),rear,deck))
 tongue=box(88.2,-98.0,deck,144.0,-86.6,deck+4.7)

@@ -1,4 +1,4 @@
-# 9 mm X motor block with the ZX chain attachment
+# 9 mm X motor block over the Z rail
 
 **2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
 
@@ -7,33 +7,33 @@
 
 **HOLD** [`kevin-x-motor-cage-9mm.stl`](kevin-x-motor-cage-9mm.stl) · [Linked SolidCraft source](kevin-x-motor-cage-9mm.sc)
 
-[Kevin installed](../x-idler-9mm/x-whole.png) · [Motor and chain fitted](installed.png) · [Nut entries](chain-nuts.png)
+[Kevin installed](../x-idler-9mm/x-whole.png) · [Shifted motor and camera](installed.png) · [Chain attachment](../x-camera/tie.png)
 
-![Stock 9 mm block on the beam with the motor and chain base hidden to expose the mounting seats](preview.png)
+## Motor and chain placement
 
-## What changed on December 29
+The [current assembly](../../cad/kevin-printer.sc) uses the printed block unchanged.
+Slide it 35.3 mm toward the column with the motor, pulley, three M5 screws and
+their slot nuts. The shaft sits at X159.97. The beam locates the block. The
+X rail now ends inboard of it. Leave the old M3 slots empty.
 
-The beam, rail and three M5 screws locate the original 9 mm block. The previous assembly
-placed it 3 mm too far forward. Kevin now seats the motor on the rear face, 3 mm
-farther back. The chain base stays in its original location. The old endstop plate
-and its screws are hidden together. No upstream part was edited.
+The [OV5640 carrier](../x-camera/) holds the XZ joint where it was. Load its
+two thin M3 square nuts from the rear and use the original M3×16 screws.
+The straight belt runs gain about 70.6 mm total. Measure the belt with the
+actual pulley and tensioner before cutting. The idler and sensorless home
+remain unchanged.
 
-The [SolidCraft model](kevin-x-motor-cage-9mm.sc) starts with the original cage mesh.
-Only the chain attachment changes the printed shape.
+## Original block geometry
 
-- Two Ø3.4 mm holes are 16 mm apart and **7.636 mm from the motor face**.
-- Two rear-loading slots are 5.8 mm wide, 3 mm tall and 10.536 mm deep.
-- Two local 0.5 mm pads bring the deck up to the rear lip under the chain base.
-
-Slide two thin M3 square nuts (5.5 × 5.5 × 1.8 mm) in from the motor side
-**before the motor goes on**. Start both M3×16 screws through the chain base
-to locate the nuts. Check seating before the motor closes the entries.
-The screw ends have 1.7 mm spare and the slots retain at least 1.5 mm of plastic.
+The [SolidCraft model](kevin-x-motor-cage-9mm.sc) retains the two unused holes
+and [nut entries](chain-nuts.png) from the previous mounting position. The
+Ø3.4 mm holes are 16 mm apart and 7.636 mm from the motor face. The rear-loading
+slots are 5.8 × 3 mm and 10.536 mm deep. Two 0.5 mm pads bring the deck up
+to the rear lip. [Original block in isolation](preview.png).
 
 ## Fit and slicing
 
-The [installed checks](../../tools/checks/results/2026-12-29-x-drive.txt) cover the
-beam, rail, motor face, shaft, chain base, nut paths and 9 mm belt. Belt clearance
+The [installed checks](../../tools/checks/results/2026-12-29-x-camera-drive.txt) cover the
+beam, rail, motor face, shaft, carrier, chain base and 9 mm belt. Belt clearance
 is 1.65 mm. The wider drive pulley, set screw access and physical fit remain open
 in [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).
 Kevin still has the original motor pulley as a reference.

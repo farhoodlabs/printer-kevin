@@ -29,14 +29,16 @@ def export(out, original):
     cage = trimesh.load(raw)
     if not cage.is_volume or cage.body_count != 1:
         raise ValueError("Expected one closed motor cage")
-    # Independent beam datum and ZX_BASE hardware coordinates for x_motor_cage.py.
-    place = (124.767863127, -95.975907252, 218.697316)
+    # The shaft moves over Z while the original ZX_BASE stays on the new carrier.
+    shift = 35.3
+    place = (124.767863127 + shift, -95.975907252, 218.697316)
     mounted = cage.copy()
     mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [-1, 1, 1] + place
     export_held(mounted, out / "assembled-x-motor-cage.stl")
     cage.apply_translation(-cage.bounds[0])
     export_held(cage, raw)
-    ref = dict(SCREW_X=(116.767863, 132.767863), SCREW_Y=-91.340067,
+    # Retain the original attachment coordinates for the legacy fit check.
+    ref = dict(CAGE_SHIFT=shift, SCREW_X=(116.767863, 132.767863), SCREW_Y=-91.340067,
                HOLE_D=3.4, HOLE_Z0=229.997316, NUT_W=5.8, NUT_Z=(232.197316, 235.197316),
                NUT_Y1=-88.440067, REAR_Y=-98.975907252, DECK_Z=239.697316,
                PAD_Y=(-93.975907, -86.475907), PLACE_T=place)

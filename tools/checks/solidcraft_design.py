@@ -258,7 +258,7 @@ def surface_error(installed, printed, part):
     mounted = installed.copy()
     if part == 'x-motor-cage-9mm':
         mounted.vertices = mounted.vertices[:, [0, 2, 1]] * [-1, 1, 1]
-        mounted.apply_translation([145.767863127, -197.697316, 98.975907252])
+        mounted.apply_translation([181.067863127, -197.697316, 98.975907252])
     elif part == 'x-idler-14mm-9mm':
         mounted.vertices = mounted.vertices[:, [1, 2, 0]] - [-68.025907252, 218.697316, -154.032136873]
     elif part == 'kevin-fbs-backplate':
@@ -314,7 +314,32 @@ def check_plate(project, meshes):
             model = ET.fromstring(archive.read(source.lstrip('/')))
             if item.get('printable', '1') != '1':
                 raise ValueError(f'{name} excluded from plate')
+            if name == 'kevin-x-camera-mount.stl':
+                check_carrier_supports(archive, model)
             check_plate_mesh(name, meshes[name], model, component, item)
+
+
+def check_carrier_supports(archive, model):
+    """Protect the reviewed Bambu support paint independently of the STL."""
+    import numpy as np
+
+    settings = json.loads(archive.read('Metadata/project_settings.config'))
+    expected = {'enable_support': '1', 'support_type': 'normal(manual)', 'support_style': 'snug'}
+    if any(settings.get(key) != value for key, value in expected.items()):
+        fault('Expected manually painted snug supports for the camera carrier')
+    vertices = np.array([[float(v.get(k)) for k in 'xyz'] for v in model.findall('.//{*}vertex')])
+    vertices -= vertices.min(axis=0)
+    triangles = model.findall('.//{*}triangle')
+    points = vertices[[[int(t.get(k)) for k in ('v1', 'v2', 'v3')] for t in triangles]]
+    normals = np.cross(points[:, 1]-points[:, 0], points[:, 2]-points[:, 0])
+    z = points[:, :, 2].mean(axis=1)
+    # Only the shoulder and the two shelves need paint. Leave the tie and nut slots clear.
+    shelves = ((z > 12) & (z < 25)) | ((z > 42) & (z < 46))
+    required = shelves & (normals[:, 2] < -.76*np.linalg.norm(normals, axis=1))
+    actual = [t.get('paint_supports', '') for t in triangles]
+    if not required.any() or not np.array_equal(actual, np.where(required, '4', '')):
+        fault('Camera carrier support paint changed. Review the new Bambu slice.')
+    print(f'    Camera shelf support paint checked on {required.sum()} facets')
 
 
 def check_plate_mesh(name, mesh, model, component, item):
