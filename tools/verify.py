@@ -41,6 +41,9 @@ for part,script,args in JOBS:
         # Run separately so the part-specific build module is loaded from the FBS folder.
         check = subprocess.run([py, '-B', f'{repo}/tools/checks/eva_fbs_9mm.py', o])
         failed |= check.returncode != 0
+    if part == 'x-motor-cage-9mm':
+        check = subprocess.run([py, '-B', f'{repo}/tools/checks/x_motor_cage.py', o])
+        failed |= check.returncode != 0
     if part == 'front-case':
         try:
             check_pi_mounts(Path(o), Path(o)/'kevin-front-case-bottom.stl')

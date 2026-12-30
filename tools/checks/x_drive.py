@@ -59,8 +59,25 @@ def check(parts, left, right):
         print(f"  {left} / {right} gap {a.min_gap(b, 5):.4f} mm (search limit 5 mm)")
 
 
+def check_motor_deck(cage):
+    """Compare both former chain mounts to the untouched portion of the upstream cage."""
+    reference = Path(__file__).resolve().parents[2] / "parts/x-motor-cage-9mm/x_motor_cage-9mm-dan-cernogorsky.stl"
+    source = solid(reference).transform([[-1, 0, 0, 160.067863127],
+                                         [0, 0, 1, -95.975907252],
+                                         [0, 1, 0, 218.697316]])
+    # Include the full depth of the screw, slot mouth, buried nut seat and
+    # raised pad. The opening between them is part of the original cage.
+    for x in (152.067863127, 168.067863127):
+        region = md.Manifold.cube([9.5, 13.4, 10.5]).translate([x - 4.75, -99.175907252, 229.697316])
+        expected, actual = source ^ region, cage ^ region
+        missing, extra = (expected - actual).volume(), (actual - expected).volume()
+        print(f"  Former chain mount X{x:.3f}, void {missing:.4f} mm³, pad {extra:.4f} mm³")
+        if expected.volume() < 1183 or missing > .02 or extra > .02:
+            design.fault(f"Unexpected hole, pocket or pad in motor deck at X{x:.3f}")
+
+
 def check_rail_stop(cage):
-    """Both revisions without the stop have identical bounds. Test the restored wall too."""
+    """Several revisions have identical bounds. Test the restored wall too."""
     lo, hi = np.reshape(cage.bounding_box(), (2, 3))
     if not np.allclose(hi-lo, [42, 49, 42], atol=.002, rtol=0):
         design.fault(f"Expected installed 42 × 49 × 42 mm block, got {hi-lo}")
@@ -207,6 +224,7 @@ def main():
         check_axle(parts)
     if "cage" in parts:
         print("Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.")
+        check_motor_deck(parts["cage"])
         check_rail_stop(parts["cage"])
         check_motor_mounts(parts)
         for other in [*GANTRY, *MOTOR]:

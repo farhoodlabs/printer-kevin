@@ -991,6 +991,16 @@ superseded. Evidence for P1 to P8:
   checks for material in the former recess, four seated fasteners, slot entry and key access.
   The X3 and X4 outside dimensions are identical. Use the two upper seats to distinguish them.
 
+**X5. Remove the obsolete chain mount from the motor block** (2026-12-30, supersedes X4)
+- The XZ joint moved to the camera carrier, but X4 left two chain screw holes,
+  two nut slots and two raised seats on the motor. All six features were deleted
+  from the SolidCraft timeline. The opening between the seats belongs to the
+  upstream cage and stays. The four M5 mounts and motor position stay as in X4.
+- The old check still required both unused nuts to fit. The [replacement check](../tools/checks/results/2026-12-30-x-clean.txt)
+  compares both locations to the unmodified cage through the entire depth of the
+  old pockets. It rejects the X4 mesh even though both revisions have the same
+  outer dimensions and four mounting screws.
+
 ## Mistakes made and corrected
 
 Listed together because an audit should find them easily.

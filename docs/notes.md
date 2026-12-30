@@ -19,7 +19,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - Moving the motor over Z put it beyond the rail. Removing the stop alone still left
   the rail recess. The [four-screw block](../parts/x-motor-cage-9mm/) fills that recess and adds an upper M5×10.
   The previous three-screw file without the stop is the same size. Identify this one by the two upper seats.
-  Both M3 chain holes remain. The XZ carrier takes the chain. Replacement print and fit are unconfirmed.
+  The final `4xM5-clean` revision also removes both M3 bores, nut pockets and raised seats.
+  The XZ carrier alone takes the chain. Replacement print and fit are unconfirmed.
 
 ## 2026-12-29
 

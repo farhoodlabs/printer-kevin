@@ -1,6 +1,6 @@
 # Print register
 
-**2026-12-30 · [Four-screw X motor block on Gru](x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-P1S.3mf)** · Look for two recessed M5 heads above and two below the beam. [Installed views and changes](x-motor-cage-9mm/). The rear PSU shell job was cancelled. [Build and assembly chart](#build-status)
+**2026-12-30 · [X motor block without chain mounts for Gru](x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean-P1S.3mf)** · Look for four M5 seats and no small holes flanking the center opening. [Installed views and changes](x-motor-cage-9mm/). The rear PSU shell job was cancelled. [Build and assembly chart](#build-status)
 
 **2026-12-29 · Printed on Gru (P1S).** The earlier X motor block with its rail stop and the idler both printed successfully. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
 
@@ -42,7 +42,7 @@ Updated 2026-12-30. A completed print records the part on hand. Hardware fit is 
 
 | Part | Print | Next check |
 |---|---|---|
-| [X motor block](x-motor-cage-9mm/) | Original printed. Three-screw replacement superseded. Four-screw print and fit unconfirmed. | Use `4xM5` with the full upper wall. Move 35.3 mm toward Z. Leave the two M3 chain slots empty. Verify the longer belt and 9 mm pulley. |
+| [X motor block](x-motor-cage-9mm/) | Original printed. Earlier replacements superseded. Clean block print and fit unconfirmed. | Use `4xM5-clean` with the full upper wall. Move 35.3 mm toward Z. Attach the chain only to the XZ carrier. Verify the longer belt and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
 | [FBS 9 mm backplate](eva-fbs-9mm/) | ABS job started Dec 29, outcome unconfirmed | [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) closed for the slicer defect. Check [bridge sag](eva-fbs-9mm/landing.png) and slider travel on the print. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
@@ -193,9 +193,9 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `x-camera/kevin-ov5640-cover.stl` | Lens face down. | Check board nest and keyed wire gate. |
 | **HOLD** | `x-camera/kevin-ov5640-back.sc` | Two DIN 562 square nuts. | Confirm insertion and cable entry. |
 | **HOLD** | `x-camera/kevin-ov5640-back.stl` | Back flat, seats open up. | Check four M3×8 screws, rear component height and tip clearance. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Full upper wall and four recessed M5×10 screws. No rail stop. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
-| **FIT PRINT ONLY** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-P1S.3mf` | Gru, motor face down, Inland Yellow PETG, four walls, 35% gyroid, supports off. | Load four M5 slot nuts. Check the four seats, pulley access and tracking. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5.stl` | Motor face down. Upper M5 bore and recess bridge on layers 209 and 218. | The two M3×16 screws and thin square nuts now go in the [XZ carrier](x-camera/). |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Four M5×10 screws. No rail stop, chain pads, M3 bores or nut pockets. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
+| **FIT PRINT ONLY** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean-P1S.3mf` | Gru, motor face down, Inland Yellow PETG, four walls, 35% gyroid, supports off. | Load four M5 slot nuts. Check the four seats, pulley access and tracking. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-4xM5-clean.stl` | Motor face down. Upper M5 bore and recess bridge on layers 209 and 218. | The two M3×16 screws and thin square nuts now go in the [XZ carrier](x-camera/). |
 | **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.sc` | Linked housing with 18.8 mm throat. | CAD source only. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.stl` | Verification mesh. | Use the reviewed Bambu project above for the fit. |
