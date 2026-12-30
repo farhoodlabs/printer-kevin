@@ -24,15 +24,15 @@ The live Klipper and Moonraker configuration is in
 V-Minion files is in [farhoodliquor/printers](https://git.farh.net/farhoodliquor/printers) under
 `parts/kevin/v-minion/`.
 
-Build notes and part revisions through 2026-12-29. The owner has printed [both cases](parts/README.md#case-print-history)
+[Build and assembly chart](parts/README.md#build-status) updated 2026-12-30. The owner has printed [both cases](parts/README.md#case-print-history)
 and [both 50 mm PSU arms](parts/README.md#psu-print-history). The owner reports oversized
 holes on the physical arms. The current Ø5.5 mm frame bores are verified in the files only.
 Hardware fit remains open. Gru's 75 mm rear cap failed at the unsupported panel seat.
 The next print was cancelled because the inlet bezel projected from the rear face.
 The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.
 The front cap and keyed IEC face are printed. The face fits the previous insert shell.
-The new rear shell uses two face-loaded M3 DIN 562 square nuts and remains unprinted.
-Both [9 mm X ends](parts/README.md#build-status) printed successfully on Gru. The first check is the motor-side nut fit and free rotation of the shimmed idler.
+The new rear shell with two face-loaded M3 DIN 562 square nuts is printing. Fit with the existing face is pending.
+Both [9 mm X ends](parts/README.md#build-status) printed successfully on Gru. Check the shifted motor position and free rotation of the shimmed idler.
 Review every finished part [on the full printer](cad/kevin-printer.sc)
 against its actual print mesh before recommending a print.
 

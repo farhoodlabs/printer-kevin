@@ -12,6 +12,11 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 [farhoodliquor/printer-configs](https://git.farh.net/farhoodliquor/printer-configs). File names such as
 `printer-kevin.cfg` are in that repository; `parts/kevin/...` paths are in `printers`.
 
+## 2026-12-30
+
+- The owner reported the [71 mm rear PSU shell with M3 square nuts](../parts/psu-mount/#short-rear-housing)
+  printing. The 4 mm IEC face fitted the previous shell. Its fit on the revised shell is still open.
+
 ## 2026-12-29
 
 - **[Y chain](../parts/y-chain/).** The existing frame foot fits and works. The owner counted 12 links.
@@ -38,7 +43,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
   Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
 - Replaced both rear IEC heat-set bores with face-loaded M3 DIN 562 pockets.
-  The [new shell](../parts/psu-mount/#short-rear-housing) is unprinted. The keyed panel is unchanged.
+  The [new shell](../parts/psu-mount/#short-rear-housing) keeps the same keyed panel.
   The five-wall P1S slice turned across open air on layer 26. Use the reviewed two-wall plate for a fit check only.
 - The owner confirmed the recessed front PSU cap and earlier insert version of the keyed 71 mm rear shell are printed.
   The owner also confirmed the printed 4 mm IEC face fits the keyed rear shell.

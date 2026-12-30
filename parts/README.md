@@ -1,5 +1,7 @@
 # Print register
 
+**2026-12-30 · Printing** · [Rear PSU shell with two thin M3 square nuts](psu-mount/#short-rear-housing). The existing IEC face fitted the earlier shell. Fit on this revision is pending. [Build and assembly chart](#build-status)
+
 **2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
 
 [**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
@@ -32,29 +34,33 @@ fit prints. Repeat after every change. [Review procedure](../AGENTS.md)
 
 ## Build status
 
-Updated 2026-12-29. A completed print records the part on hand. Hardware fit is tracked separately.
-The next bench check is the two X ends. The revised FBS backplate and right cover are a matched pair.
+Updated 2026-12-30. A completed print records the part on hand. Hardware fit is tracked separately.
+
+- **While the shell prints**, dry-fit the two X ends. Check that the idler turns freely with one 0.5 mm shim per side and that the motor clears the column in its shifted position.
+- **When the shell cools**, bench-fit the existing IEC face with two thin square nuts and both M3×8 screws. Check that the face seats flush and comes off again.
+- **Frame mounting is blocked.** The owner reports oversized holes on both PSU arms. The [front base and lid](#case-print-history) each hit hardware along the tested paths.
 
 | Part | Print | Next check |
 |---|---|---|
 | [X motor block](x-motor-cage-9mm/) | Printed on Gru | Move 35.3 mm over Z. Leave the block’s nut slots empty. Verify the longer belt and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
-| [FBS 9 mm backplate](eva-fbs-9mm/) | Printing in ABS · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | [Layer 61 now bridges straight across](eva-fbs-9mm/landing.png) on Gru with ABS. Check bridge sag and slider travel. |
+| [FBS 9 mm backplate](eva-fbs-9mm/) | ABS job started Dec 29, outcome unconfirmed | [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) closed for the slicer defect. Check [bridge sag](eva-fbs-9mm/landing.png) and slider travel on the print. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
 | [Fixed camera bracket](x-camera/) | Unprinted | Check M3 insert dimensions, M5 nuts on 12 mm centers, M3 chain nuts, tie and cable routing. |
 | OV5640 horizontal cover and keyed back | Unprinted | Verify the board, lens, lead, focus and two square nuts on the bench. |
-| [Front bottom](front-case/) | Printed | Check Pi M3 seats and installation past the Y idler. |
-| Front lid | Printed | Check fan, screen and lift past the corner bolts. |
+| [Front bottom](front-case/) | Printed | [#67](https://git.farh.net/farhoodlabs/printer-kevin/issues/67) · Y idler blocks the tested installation path. Check Pi M3 seats on the bench. |
+| Front lid | Printed | [#28](https://git.farh.net/farhoodlabs/printer-kevin/issues/28) · Straight lift hits a corner bolt after 2 mm in CAD. Check fan and screen fit separately. |
 | [Screen bezel and back plate](screen-mount/) | Bezel printed, plate unprinted | Check screw access, cable bend and lid removal. |
 | [Rear bottom](rear-case/) | Printed | Fit the SKR 2 and four 2510s. Check nut pickup. |
 | Rear lid | Original printed and kept | Bevel revision unprinted. Check fan and lift with the base populated. |
-| [Front and rear PSU arms](psu-mount/) | Earlier pair printed, bore revision uncertain | [M5 first-fit plate](psu-mount/kevin-psu-arms-M5-A1-mini.3mf). Compare the 6 mm inner pads before replacing the pair. |
+| [Front and rear PSU arms](psu-mount/) | Both printed, oversized holes reported | M5 head seating unresolved. The Ø5.5 mm bores are verified in the current files only. |
 | Front PSU cap | Printed | Check the two M3 joints and removal. |
-| Rear PSU shell | Square-nut revision unprinted | Two M3 DIN 562 nuts behind the IEC face. Verify slide, thread pickup and lead space. |
+| [Rear PSU shell](psu-mount/#short-rear-housing) | **Printing** · 71 mm square-nut revision | [#56](https://git.farh.net/farhoodlabs/printer-kevin/issues/56) · Check both DIN 562 nuts slide into place, screw pickup and lead space. |
 | IEC face | Printed, fits the earlier shell | Reuse with two M3×8 buttons. Check both keyed lips on the revised shell. |
 | [Y chain and mounts](y-chain/) | Existing foot fits and works, 12 links confirmed | Check cable slack under load at both ends. Lid access tradeoff accepted. |
-| Front buck converter mount | Deferred | Select converter and location. |
+| 24 V feeds to both cases | Routing pending | [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25) · Check both routes and service slack. Manual power, no relay. |
+| Front 24 V to 5 V buck converter mount | Deferred | Select converter and location inside the Pi case. |
 | SKR fan clip and duct | Previously printed | Earlier cooling options. The new base carries four fans. |
 | Rear split-post sample | Printed, nut fits | Confirm access in the printed base. |
 | 2510 pocket, SKR post and PSU nut samples | No print reported | Check the full parts already on hand first. |
@@ -116,12 +122,12 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
-**2026-12-29.** The [rear PSU shell](psu-mount/#short-rear-housing) now uses two thin square nuts for the removable face. Only the previous insert shell has been printed. The IEC face mesh is unchanged.
+**2026-12-30.** The owner reported the [rear PSU shell](psu-mount/#short-rear-housing) with two thin square nuts printing. Completion and fit are pending. The IEC face mesh is unchanged.
 
-Both arms printed. The owner reports M6-sized holes. The earlier
+**2026-12-29.** Both arms printed. The owner reports M6-sized holes. The earlier
 entry incorrectly assigned the prints to the Ø5.5 mm files. The submitted plate
 has not been matched to either pair of hashes. The recessed front cap and the
-keyed 71 mm rear shell are printed. The owner also confirmed
+earlier 71 mm rear shell with inserts are printed. The owner also confirmed
 the printed 4 mm IEC face fits the shell. The frame screws, square nuts, cap joints, inlet
 retention, nut seating and removal with leads attached still need a physical check.
 
@@ -155,9 +161,9 @@ Keep each printed revision in the table when the geometry changes.
 | Recessed F front cap, standard CAD export | Same geometry as printed | `884e3446b458fecd34ec6a4829e14a2b2ff0afbe4a24ba6b1651d41f73c3c0c9` |
 | Superseded 71.4 mm rear shell with proud bezel | Cancelled | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
 | Superseded 38 × 64 mm IEC bezel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
-| Rear shell, 71 mm, M3 DIN 562 drop slots on 41 mm centres | Unprinted | `4d170d2963b436a29cf7a96f9afbc1dd812702618d40907d8ecff1075fcccfbb` |
+| Rear shell, 71 mm, M3 DIN 562 drop slots on 41 mm centres | In progress | `4d170d2963b436a29cf7a96f9afbc1dd812702618d40907d8ecff1075fcccfbb` |
 | Superseded rear shell, 71 mm, two locating grooves and inserts on 41 mm centres | Printed | `f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c` |
-| Full IEC end face, 4 mm plate with locating lips, shell fit confirmed | Printed | `87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b` |
+| Full IEC end face, 4 mm plate with locating lips, fit confirmed on the insert shell | Printed | `87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b` |
 
 The front cap printed on Gru (`e419bbe750bf`) and the standard export (`884e3446b458`)
 have [identical solid geometry](../tools/checks/results/2026-12-28-flat-seat-fit.txt) with
