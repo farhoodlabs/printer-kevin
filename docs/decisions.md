@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **Print hold except for the [four first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [five first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -646,7 +646,7 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
   [Simulated views](../parts/x-camera/framing.png) and [ray checks](../tools/checks/results/2026-12-29-camera-x-rays.txt).
 - Moving the X motor 35.3 mm over the Z rail frees its former location.
   The original chain base and screws stay put and seat on the carrier.
-  The printed motor block and idler keep their shapes. Sensorless homing
+  K14 kept the printed motor block and idler shapes. X3 later removed the motor block rail stop. Sensorless homing
   remains at the idler. Allow about 70.6 mm more across the two straight
   belt runs. Measure with the actual 9 mm pulley and tensioner before cutting.
 - The upright carrier failed the support-free review. The replacement prints
@@ -970,6 +970,15 @@ superseded. Evidence for P1 to P8:
   Keep the original housing on hold. The original 6 mm pulley remains at the motor.
 - [Installed clearance and slicer evidence](../tools/checks/results/2026-12-29-x-drive.txt)
   and [print file comparisons](../tools/checks/results/2026-12-29-x-drive-assembly.txt).
+
+**X3. Remove the rail stop from the shifted motor block** (2026-12-30)
+- K14 moved the motor beyond the end of the MGN12 rail. A clearance test still passed
+  with the old stop present. The [current block](../parts/x-motor-cage-9mm/) removes
+  the 6 mm projection and the 8 mm return to the M5 boss. The shoulder follows the
+  existing 45° bevel. The idler, sensorless home and chain attachment remain unchanged.
+- The [drive check](../tools/checks/results/2026-12-30-x-no-stop.txt) now tests the
+  maximum deck height and the empty space under the old lip. The original block fails both.
+  The replacement pulley and hardware fit remain open in [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).
 
 ## Mistakes made and corrected
 

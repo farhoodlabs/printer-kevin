@@ -19,7 +19,7 @@ def export(out, original):
         raise ValueError("The original cage reference changed")
     source = Path(__file__).with_name("kevin-x-motor-cage-9mm.sc")
     out.mkdir(exist_ok=True, parents=True)
-    raw = out / "kevin-x-motor-cage-9mm.stl"
+    raw = out / "kevin-x-motor-cage-9mm-no-stop.stl"
     request = [{"command": "file.export", "params": {
         "bodies": ["x-motor-cage-9mm"], "path": str(raw.resolve()),
         "flat_faces": "compact", "curved_faces": "chord", "chord": .004}}]
@@ -29,6 +29,8 @@ def export(out, original):
     cage = trimesh.load(raw)
     if not cage.is_volume or cage.body_count != 1:
         raise ValueError("Expected one closed motor cage")
+    if max(abs(cage.extents - [42, 42, 49])) > .002:
+        raise ValueError("Expected Kevin's 42 × 42 × 49 mm block without the raised rail stop")
     # The shaft moves over Z while the original ZX_BASE stays on the new carrier.
     shift = 35.3
     place = (124.767863127 + shift, -95.975907252, 218.697316)

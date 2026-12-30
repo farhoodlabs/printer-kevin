@@ -45,7 +45,7 @@ PRINT_FILES = {
     "uhp-one-piece-cap": "parts/psu-mount/kevin-psu-front-cap.stl",
     "uhp-rear-shell": "parts/psu-mount/kevin-psu-rear-cap.stl",
     "iec-inlet-panel": "parts/psu-mount/kevin-psu-iec-panel.stl",
-    "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl",
+    "x-motor-cage-9mm": "parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop.stl",
     "x-idler-14mm-9mm": "parts/x-idler-9mm/kevin-x-idler-9mm-18p8.stl",
     "x-camera-mount": "parts/x-camera/kevin-x-camera-mount.stl",
     "ov5640-back": "parts/x-camera/kevin-ov5640-back.stl",
@@ -400,7 +400,9 @@ def compare_exports(folder):
                       'uhp-rear-shell', 'iec-inlet-panel', 'x-camera-mount', 'panzer-cover-x1', 'ov5640-back',
                       'psu-bracket-front', 'psu-bracket-rear', 'x-idler-14mm-9mm', 'x-motor-cage-9mm'):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
-            if part in ('screen-plate', 'x-idler-14mm-9mm'):
+            if part == 'x-motor-cage-9mm':
+                check_plate(path.with_name(path.stem + '-P1S.3mf'), {path.name: b})
+            elif part in ('screen-plate', 'x-idler-14mm-9mm'):
                 check_plate(path.with_name(path.stem + '-A1-mini.3mf'), {path.name: b})
             elif part == 'uhp-rear-shell':
                 check_plate(path.with_name('kevin-psu-rear-cap-square-M3-P1S.3mf'), {path.name: b})

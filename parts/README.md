@@ -1,8 +1,8 @@
 # Print register
 
-**2026-12-30 · Printing** · [Rear PSU shell with two thin M3 square nuts](psu-mount/#short-rear-housing). The existing IEC face fitted the earlier shell. Fit on this revision is pending. [Build and assembly chart](#build-status)
+**2026-12-30 · [X motor block without the rail stop on Gru](x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop-P1S.3mf)** · 42 × 42 × 49 mm. [Installed views and changes](x-motor-cage-9mm/). The rear PSU shell job was cancelled. [Build and assembly chart](#build-status)
 
-**2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
+**2026-12-29 · Printed on Gru (P1S).** The earlier X motor block with its rail stop and the idler both printed successfully. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
 
 [**First fit on Stuart · 9 mm X idler**](x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf) · [Assembly, hardware and checks](x-idler-9mm/).
 
@@ -14,7 +14,7 @@
 
 [**Rear PSU shell on Gru**](psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf) · Two thin M3 square nuts. Reuse the keyed face. [Load and fit](psu-mount/#short-rear-housing).
 
-Only these four Bambu projects are cleared for first fit.
+Only these five Bambu projects are cleared for first fit.
 
 > [!CAUTION]
 > **All other files on hold.** Treat every design as suspect. Every part requires extensive
@@ -36,13 +36,13 @@ fit prints. Repeat after every change. [Review procedure](../AGENTS.md)
 
 Updated 2026-12-30. A completed print records the part on hand. Hardware fit is tracked separately.
 
-- **While the shell prints**, dry-fit the two X ends. Check that the idler turns freely with one 0.5 mm shim per side and that the motor clears the column in its shifted position.
-- **When the shell cools**, bench-fit the existing IEC face with two thin square nuts and both M3×8 screws. Check that the face seats flush and comes off again.
+- **First, dry-fit the revised X block and the existing idler.** Check that the idler turns freely with one 0.5 mm shim per side and that the motor clears the column in its shifted position.
+- **Rear PSU shell print cancelled.** Once the shell is available, bench-fit the existing IEC face with two thin square nuts and both M3×8 screws. Check that the face seats flush and comes off again.
 - **Frame mounting is blocked.** The owner reports oversized holes on both PSU arms. The [front base and lid](#case-print-history) each hit hardware along the tested paths.
 
 | Part | Print | Next check |
 |---|---|---|
-| [X motor block](x-motor-cage-9mm/) | Printed on Gru | Move 35.3 mm over Z. Leave the block’s nut slots empty. Verify the longer belt and 9 mm pulley. |
+| [X motor block](x-motor-cage-9mm/) | Old block printed, replacement prioritized. New job start unconfirmed. | Use the 42 × 42 × 49 mm version without the stop. Move 35.3 mm toward Z. Leave the block’s nut slots empty. Verify the longer belt and 9 mm pulley. |
 | [X idler](x-idler-9mm/) | Printed on Gru | Check equal 0.5 mm shims, axle reach, free spin and tracking. |
 | [FBS 9 mm backplate](eva-fbs-9mm/) | ABS job started Dec 29, outcome unconfirmed | [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) closed for the slicer defect. Check [bridge sag](eva-fbs-9mm/landing.png) and slider travel on the print. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
@@ -56,7 +56,7 @@ Updated 2026-12-30. A completed print records the part on hand. Hardware fit is 
 | Rear lid | Original printed and kept | Bevel revision unprinted. Check fan and lift with the base populated. |
 | [Front and rear PSU arms](psu-mount/) | Both printed, oversized holes reported | M5 head seating unresolved. The Ø5.5 mm bores are verified in the current files only. |
 | Front PSU cap | Printed | Check the two M3 joints and removal. |
-| [Rear PSU shell](psu-mount/#short-rear-housing) | **Printing** · 71 mm square-nut revision | [#56](https://git.farh.net/farhoodlabs/printer-kevin/issues/56) · Check both DIN 562 nuts slide into place, screw pickup and lead space. |
+| [Rear PSU shell](psu-mount/#short-rear-housing) | **Cancelled** · 71 mm square-nut revision | [#56](https://git.farh.net/farhoodlabs/printer-kevin/issues/56) · Check both DIN 562 nuts slide into place, screw pickup and lead space. |
 | IEC face | Printed, fits the earlier shell | Reuse with two M3×8 buttons. Check both keyed lips on the revised shell. |
 | [Y chain and mounts](y-chain/) | Existing foot fits and works, 12 links confirmed | Check cable slack under load at both ends. Lid access tradeoff accepted. |
 | 24 V feeds to both cases | Routing pending | [#25](https://git.farh.net/farhoodlabs/printer-kevin/issues/25) · Check both routes and service slack. Manual power, no relay. |
@@ -122,7 +122,7 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
-**2026-12-30.** The owner reported the [rear PSU shell](psu-mount/#short-rear-housing) with two thin square nuts printing. Completion and fit are pending. The IEC face mesh is unchanged.
+**2026-12-30.** The owner started the [rear PSU shell](psu-mount/#short-rear-housing) with two thin square nuts and cancelled it to prioritize the X motor block. Fit is pending. The IEC face mesh is unchanged.
 
 **2026-12-29.** Both arms printed. The owner reports M6-sized holes. The earlier
 entry incorrectly assigned the prints to the Ø5.5 mm files. The submitted plate
@@ -161,7 +161,7 @@ Keep each printed revision in the table when the geometry changes.
 | Recessed F front cap, standard CAD export | Same geometry as printed | `884e3446b458fecd34ec6a4829e14a2b2ff0afbe4a24ba6b1651d41f73c3c0c9` |
 | Superseded 71.4 mm rear shell with proud bezel | Cancelled | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
 | Superseded 38 × 64 mm IEC bezel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
-| Rear shell, 71 mm, M3 DIN 562 drop slots on 41 mm centres | In progress | `4d170d2963b436a29cf7a96f9afbc1dd812702618d40907d8ecff1075fcccfbb` |
+| Rear shell, 71 mm, M3 DIN 562 drop slots on 41 mm centres | Cancelled | `4d170d2963b436a29cf7a96f9afbc1dd812702618d40907d8ecff1075fcccfbb` |
 | Superseded rear shell, 71 mm, two locating grooves and inserts on 41 mm centres | Printed | `f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c` |
 | Full IEC end face, 4 mm plate with locating lips, fit confirmed on the insert shell | Printed | `87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b` |
 
@@ -193,8 +193,9 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `x-camera/kevin-ov5640-cover.stl` | Lens face down. | Check board nest and keyed wire gate. |
 | **HOLD** | `x-camera/kevin-ov5640-back.sc` | Two DIN 562 square nuts. | Confirm insertion and cable entry. |
 | **HOLD** | `x-camera/kevin-ov5640-back.stl` | Back flat, seats open up. | Check four M3×8 screws, rear component height and tip clearance. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Linked original cage with two ZX chain attachments. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
-| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.stl` | Rear face down. Check slot roofs and original bridges. | The two M3×16 screws and thin square nuts now go in the [XZ carrier](x-camera/). |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc` | Rail stop and lip removed. Both unused M3 slots remain. | [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) The beam locates the shifted block. Check pulley reach and clearance. |
+| **FIT PRINT ONLY** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop-P1S.3mf` | Gru, motor face down, Inland Yellow PETG, four walls, 35% gyroid, supports off. | Check M5 seats, pulley access and tracking on the shifted beam. |
+| **HOLD** | `x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop.stl` | Motor face down. Check slot roofs and original bridges. | The two M3×16 screws and thin square nuts now go in the [XZ carrier](x-camera/). |
 | **FIT PRINT ONLY** | `x-idler-9mm/kevin-x-idler-9mm-18p8-A1-mini.3mf` | [Stuart, black PETG](x-idler-9mm/), flat end down, socket up. | [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) Confirm inner race contact, axle reach, spin and tracking. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.sc` | Linked housing with 18.8 mm throat. | CAD source only. |
 | **HOLD** | `x-idler-9mm/kevin-x-idler-9mm-18p8.stl` | Verification mesh. | Use the reviewed Bambu project above for the fit. |
@@ -211,7 +212,7 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `psu-mount/ratrig-y_idler.stl` | Original reference only. Check actual idler, frame datums and fastener access. |
 | **HOLD** | `psu-mount/kevin-uhp350-reinforced.sc` | Source for both revised brackets and the upper pocket sample. Verify the four flange seats and the four cap seats with their respective hardware. |
 | **HOLD** | `y-chain/kevin-y-chain.sc` | Existing foot fits. Check the installed 12-link chain for cable slack and end fitting clearance at both Y limits. [Rear lid access is an accepted tradeoff](y-chain/). |
-| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 29 assembly. Check frame access, Y travel, wiring and fit. All installed and hidden components remain on hold. |
+| **HOLD** | [`cad/kevin-printer.sc`](../cad/) | December 30 assembly. Check frame access, Y travel, wiring and fit. All installed and hidden components remain on hold. |
 | **HOLD** | `cad/references/kevin-2510-references.sc` | Four driver fan references. Verify actual hole pitch, screws, nuts, rotor and wire clearance. |
 | **HOLD** | `cad/references/kevin-4010-references.sc` | Two lid fan references. Verify actual bodies, fasteners, inlet clearance and cable routing. |
 | **HOLD** | Personal recessed F-mark caps | Check both 0.8 mm recesses, the front bridge, the rear side wall and both sets of screw seats. |

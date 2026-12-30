@@ -53,6 +53,20 @@ def check(parts, left, right):
         print(f"  {left} / {right} gap {a.min_gap(b, 5):.4f} mm (search limit 5 mm)")
 
 
+def check_rail_stop(cage):
+    """The shifted motor can clear the rail even when the old lug is still present."""
+    lo, hi = np.reshape(cage.bounding_box(), (2, 3))
+    if not np.allclose(hi-lo, [42, 49, 42], atol=.002, rtol=0):
+        design.fault(f"Expected installed 42 × 49 × 42 mm block, got {hi-lo}")
+    # Sweep the former rail-stop tongue up from the edge of the 2020
+    # seating surface. Simply flattening the top leaves an 8 × 3 mm lip.
+    throat = md.Manifold.cube([8, 16, 12]).translate([152.267863, -66, 228.697316])
+    intrusion = (cage ^ throat).volume()
+    print(f"  Former rail stop above deck {hi[2]-239.697316:.4f} mm, lip in opening {intrusion:.4f} mm³")
+    if abs(hi[2]-239.697316) > .002 or intrusion > .001:
+        design.fault("Rail stop or its return remains on the X motor block")
+
+
 def check_axle(parts):
     # The trial points along +Y. Bound the nut independently of the bolt length.
     nut = np.array(parts["slot-nut"].bounding_box()).reshape(2, 3)
@@ -132,6 +146,7 @@ def main():
         check_axle(parts)
     if "cage" in parts:
         print("Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.")
+        check_rail_stop(parts["cage"])
         for other in [*GANTRY, *MOTOR]:
             if other == "cage":
                 continue

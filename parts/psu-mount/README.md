@@ -9,7 +9,7 @@
 **[Gru · rear shell only · P1S](kevin-psu-rear-cap-square-M3-P1S.3mf) · FIT PRINT ONLY.**
 Two M3 DIN 562 square nuts replace the heat-sets. Reuse the 4 mm keyed face.
 The front cap and earlier rear shell are printed. The face fitted that shell.
-**2026-12-30 · [Revised 71 mm shell](#short-rear-housing) printing.** Fit with the
+**2026-12-30 · [Revised 71 mm shell](#short-rear-housing) print cancelled to prioritize the X motor block.** Fit with the
 existing face, inlet, harness and electrical installation remain unverified.
 
 Gru's 75 mm shell was scrapped after the

@@ -34,7 +34,7 @@ wiring, optical crop or the moving chain can obscure the view.
 
 ## Installation and fit checks
 
-1. Move the [printed motor block](../x-motor-cage-9mm/), its fasteners, motor and
+1. Move the [motor block without the rail stop](../x-motor-cage-9mm/), its fasteners, motor and
    pulley 35.3 mm toward the column. Leave the X idler and XZ chain in place.
    The two straight runs gain about 70.6 mm total. Measure with the replacement
    pulley, clamps and tensioner before cutting. The CAD belt is a routing

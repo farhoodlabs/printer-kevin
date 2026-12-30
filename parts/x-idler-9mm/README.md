@@ -1,6 +1,6 @@
 # X idler housing for the 9 mm belt
 
-**2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
+**2026-12-29 · Printed on Gru (P1S).** The original X block and idler printed successfully. The December 30 motor block change leaves the idler unchanged. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
 
 **FIT PRINT ONLY** · [Open the finished housing in Bambu Studio](kevin-x-idler-9mm-18p8-A1-mini.3mf)
 

@@ -1,49 +1,51 @@
 # 9 mm X motor block over the Z rail
 
-**2026-12-29 · Printed on Gru (P1S).** The owner confirmed the X motor block and idler both came out well. Hardware fit and belt tracking are still open. The exact P1S plate was not recorded.
+**[Gru · motor block without the rail stop](kevin-x-motor-cage-9mm-no-stop-P1S.3mf) · FIT PRINT ONLY**
 
-> [!CAUTION]
-> **PRINT HOLD — ALL PARTS. DO NOT PRINT.** Physical fit and the replacement pulley are unverified.
+Check the size in Bambu Studio. This revision measures **42 × 42 × 49 mm**.
+The 42 × 48 × 49 mm block printed December 29 has the old stop.
 
-**HOLD** [`kevin-x-motor-cage-9mm.stl`](kevin-x-motor-cage-9mm.stl) · [Linked SolidCraft source](kevin-x-motor-cage-9mm.sc)
+| On Kevin | Installed at the top M5 screw |
+|---|---|
+| [![Complete printer](whole.png)](../../cad/kevin-printer.sc) | [![New deck beside the rail](installed.png)](rail-end.png) |
+| Superseded block with stop | Current block in print orientation |
+| ![Old projection and lip](superseded.png) | ![Open shoulder](preview.png) |
 
-[Kevin installed](../x-idler-9mm/x-whole.png) · [Shifted motor and camera](installed.png) · [Chain attachment](../x-camera/tie.png)
+The [SolidCraft part](kevin-x-motor-cage-9mm.sc) removes the 6 mm projection
+and the 8 mm wide lip beneath it. The existing 45° shoulder continues to the
+M5 mounting boss. The printed part loses 1,682.15 mm³ in this region. No
+material changed outside it. Select **9 mm X | Rail stop removed** in the
+[full assembly](../../cad/kevin-printer.sc).
 
-## Motor and chain placement
+**PRINT HOLD — ALL OTHER FILES.** The replacement has no confirmed print or fit.
+**HOLD** [Verification mesh](kevin-x-motor-cage-9mm-no-stop.stl). The earlier
+mesh `838d7b83dd53` is superseded. The uploaded plate for the earlier print is unknown.
 
-The [current assembly](../../cad/kevin-printer.sc) uses the printed block unchanged.
-Slide it 35.3 mm toward the column with the motor, pulley, three M5 screws and
-their slot nuts. The shaft sits at X159.97. The beam locates the block. The
-X rail now ends inboard of it. Leave the old M3 slots empty.
+## Fit and assembly
 
-The [OV5640 carrier](../x-camera/) holds the XZ joint where it was. Load its
-two thin M3 square nuts from the rear and use the original M3×16 screws.
-The straight belt runs gain about 70.6 mm total. Measure the belt with the
-actual pulley and tensioner before cutting. The idler and sensorless home
-remain unchanged.
+1. Position the block on the 2020 beam with the motor 35.3 mm toward the column
+   from its old location. Keep the idler and sensorless home unchanged. Check
+   all three M5×10 screws start in their slot nuts and the block seats flat.
+2. Check the replacement pulley and set screw access before fitting the motor.
+   The CAD pulley is the original reference. The new belt route adds about
+   70.6 mm across the two straight runs. Check the actual length before cutting.
+3. Leave the two M3 holes on the block empty in this layout. The [XZ carrier](../x-camera/)
+   supports the chain base in its original position with two thin square nuts
+   and M3×16 screws. The [old mounting slots](chain-nuts.png) remain on the block.
 
-## Original block geometry
+The [drive check](../../tools/checks/results/2026-12-30-x-no-stop.txt) rejects
+the original block and checks the replacement against the beam, rail, motor,
+chain, carrier, screws and routed belt. The belt clears by 1.65 mm in CAD.
+Physical fit, pulley alignment and tracking remain open in
+[#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).
 
-The [SolidCraft model](kevin-x-motor-cage-9mm.sc) retains the two unused holes
-and [nut entries](chain-nuts.png) from the previous mounting position. The
-Ø3.4 mm holes are 16 mm apart and 7.636 mm from the motor face. The rear-loading
-slots are 5.8 × 3 mm and 10.536 mm deep. Two 0.5 mm pads bring the deck up
-to the rear lip. [Original block in isolation](preview.png).
+## Bambu Studio
 
-## Fit and slicing
-
-The [installed checks](../../tools/checks/results/2026-12-29-x-camera-drive.txt) cover the
-beam, rail, motor face, shaft, carrier, chain base and 9 mm belt. Belt clearance
-is 1.65 mm. The wider drive pulley, set screw access and physical fit remain open
-in [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76).
-Kevin still has the original motor pulley as a reference.
-
-The file sits motor face down, 42 × 48 × 49 mm. In Bambu Studio the two
-slot roofs bridge 3 mm at Z 10.8 with supported endpoints. The stock 6 mm
-spans higher up are unchanged. For the reviewed A1 mini settings the estimate
-is 2 h 02 min and 36.77 g. Use the repository file with SHA-256
-`838d7b83dd53fa04d8d20757a5561384fced0d4f21c13f89a9f83a4ab4be72ed`.
-The older v1 download predates this correction.
+Motor face down, Gru P1S, 0.4 mm nozzle, Inland Yellow with Generic PETG,
+0.20 mm layers, four walls, 35% gyroid, no supports. Estimated **1 h 42 min, 37.06 g**.
+The slot roofs bridge 3 mm on layer 54. The two higher bridge levels cross 6 mm
+on layers 96 and 131. The [assembly audit](../../tools/checks/results/2026-12-30-x-no-stop-cad.txt)
+compares the full installed surfaces and the 16,676 triangles in the saved project.
 
 ## Source
 

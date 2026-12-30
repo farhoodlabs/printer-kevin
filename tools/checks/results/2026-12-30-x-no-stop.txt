@@ -1,0 +1,90 @@
+Kevin | 9 mm X block without rail stop | 2026-12-30 | fit print only
+
+The previous printed shape retained the raised stop and its return when
+the X motor was shifted 35.3 mm. The rail in this assembly ends at X120.968.
+The closest edge of the block is at X139.068. A collision-only test passed
+the old shape. x_drive.check_rail_stop now tests deck height and an 8 × 16
+mm section through the old lip separately from the rail collision test.
+Old installed body failed both checks. Projection 6.000 mm, overlap with
+the gauge 507.922 mm³. A flat cut across the top alone leaves a lip.
+Current installed body passed both. See the drive run below.
+
+SolidCraft 0.73.0. Existing linked part, two cuts. Shoulder sketch 0 DOF.
+One closed body, motor face set and verified in the print-face export.
+Old and new print STL subtraction in the same bed coordinates
+  old minus new 1682.147 mm³ in one connected region
+  X 14.8 to 28.8, Y 39 to 48, Z 25 to 49 mm
+  new minus old 0.000 mm³
+The motor face, shaft opening, chain seats and all three M5 seats remain.
+A 23 mm long Ø4.72 mm tool envelope above each M5 head cleared the block,
+motor face, beam, rail, carrier, chain base, chain nuts, shaft and belt.
+The six-body SolidCraft check on block, beam, rail, belt, carrier and chain
+reported zero intersections, zero skipped and zero unchecked pairs.
+The wider pulley, set screws, cable and physical tracking still need a trial.
+All 24 project STL exports matched the stored files byte for byte.
+38220f4c503bd2e345d8c49d3303fde19045e5f273f65f85cae480ceb338f897  parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm.sc
+24ba47b12f7a38e8969933afbdc38a7451897d40e69af3ba5a2bb8cc475058da  parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop-P1S.3mf
+611084a70e14c3b13e07a2585256897fd3a82b66d444cc4466a60914b96ab5f7  parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop.stl
+
+Bambu Studio 02.09.02.65. Gru P1S 0.4 mm. Yellow Generic PETG profile
+for Inland Yellow, 0.20 mm layers, four walls, 35% gyroid. No supports.
+42 × 42 × 49 mm, motor face down. 245 layers, 1 h 41 min 31 s, 37.06 g.
+No plate warning or support paths. One connected first layer, 1157.97 mm²
+estimated from buffered paths. No new detached regions larger than 0.05 mm².
+Both ends of continuous bridge runs land on a previous layer or earlier bead.
+The maximum endpoint centre offset from those beads was 0.185 mm.
+L54 crosses the nut slots along Y. The stock opening at L96 bridges along
+X and the two side windows at L131 along Y. All three had both end centres
+on prior material. The stop cuts introduce no new downward-facing shelves.
+
+Layer, longest unsupported bridge infill span (mm), direction from X (degrees)
+15 2.716 132.4
+26 2.037 66.5
+48 0.897 0.0
+54 3.009 90.0
+60 1.618 0.7
+61 1.147 167.0
+96 6.0 0.1
+131 6.0 90.0
+140 2.352 125.0
+160 2.237 163.1
+168 2.751 35.2
+169 2.152 53.9
+209 1.748 0.0
+218 2.642 0.0
+240 2.413 42.2
+
+  SolidCraft checked 17 links
+Idler trial, measured Ø17.8 flanges. Rolling contact and thread fit excluded.
+  housing / roller gap 0.4962 mm (search limit 5 mm)
+  housing / rear-shim gap 0.1000 mm (search limit 5 mm)
+  housing / front-shim gap 0.1000 mm (search limit 5 mm)
+  housing / washer gap 0.0000 mm (search limit 5 mm)
+  housing / axle gap 0.1469 mm (search limit 5 mm)
+  housing / mount-361 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-362 gap 0.0000 mm (search limit 5 mm)
+  housing / mount-371 gap 0.0000 mm (search limit 5 mm)
+  housing / beam gap 0.0500 mm (search limit 5 mm)
+  housing / rail gap 0.0000 mm (search limit 5 mm)
+  housing / belt gap 2.3999 mm (search limit 5 mm)
+  axle / beam gap 0.6002 mm (search limit 5 mm)
+  housing / insertion gap 0.4961 mm (search limit 5 mm)
+  Ø17.8 flange with 0.15 mm radial displacement, minimum gap 0.3461 mm
+  Nut thickness 5.000 mm, tip beyond nut 0.100 mm
+  Axial travel to beam core 1.049 mm (search limit 5 mm)
+Motor cage, chain base, motor face, shaft, nuts and beam screws. Replacement pulley excluded.
+  Former rail stop above deck -0.0000 mm, lip in opening 0.0000 mm³
+  cage / beam gap 0.0000 mm (search limit 5 mm)
+  cage / rail gap 5.0000 mm (search limit 5 mm)
+  cage / belt gap 1.6499 mm (search limit 5 mm)
+  cage / carrier gap 1.3679 mm (search limit 5 mm)
+  cage / chain gap 1.9964 mm (search limit 5 mm)
+  cage / motor-face gap 0.0000 mm (search limit 5 mm)
+  cage / shaft gap 5.0000 mm (search limit 5 mm)
+  cage / chain-nut-1 gap 3.5353 mm (search limit 5 mm)
+  cage / chain-nut-2 gap 5.0000 mm (search limit 5 mm)
+  cage / mount-396 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-399 gap 0.0000 mm (search limit 5 mm)
+  cage / mount-415 gap 0.0000 mm (search limit 5 mm)
+  X pulley shaft at X159.973. Chain carried by camera bracket.
+0 faults. Static geometry only. PRINT HOLD.

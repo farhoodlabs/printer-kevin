@@ -1,7 +1,7 @@
 # kevin
 
 > [!CAUTION]
-> **Print hold except for the [four first-fit plates](parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [five first-fit plates](parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](parts/README.md)
@@ -31,8 +31,8 @@ Hardware fit remains open. Gru's 75 mm rear cap failed at the unsupported panel 
 The next print was cancelled because the inlet bezel projected from the rear face.
 The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.
 The front cap and keyed IEC face are printed. The face fits the previous insert shell.
-The new rear shell with two face-loaded M3 DIN 562 square nuts is printing. Fit with the existing face is pending.
-Both [9 mm X ends](parts/README.md#build-status) printed successfully on Gru. Check the shifted motor position and free rotation of the shimmed idler.
+The owner cancelled the square-nut shell print to prioritize the X motor block. The shell still needs a fit check.
+The original X block and idler printed on Gru. The [revised motor block](parts/x-motor-cage-9mm/) removes the rail stop and its lip. Fit is pending.
 Review every finished part [on the full printer](cad/kevin-printer.sc)
 against its actual print mesh before recommending a print.
 
@@ -196,7 +196,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [`parts/screen-mount/`](parts/screen-mount/) | The back plate of the Waveshare screen, which closes the front case's open front | **FIT PRINT ONLY** · [A1 mini plate](parts/screen-mount/kevin-screen-plate-A1-mini.3mf) |
 | [`parts/skr2-driver-fan-clip/`](parts/skr2-driver-fan-clip/) | A friction-fit clip holding a 25 mm fan over the X and Y driver heatsinks, and a ducted version | **HOLD — DO NOT PRINT** |
 | [Fixed OV5640 on the X beam](parts/x-camera/) | Carries the XZ chain. Lens 8 mm above nozzle, 12° down. Support-free slice checked. Verify the camera and insert fit. | **HOLD** |
-| [X motor cage](parts/x-motor-cage-9mm/) | Motor moved 35.3 mm over Z. Allow for a longer 9 mm belt. 1.65 mm clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
+| [X motor cage](parts/x-motor-cage-9mm/) | Rail stop removed. Motor over Z. Allow for a longer 9 mm belt. 1.65 mm clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **FIT PRINT ONLY** · [Gru](parts/x-motor-cage-9mm/kevin-x-motor-cage-9mm-no-stop-P1S.3mf) |
 | [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
 | [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **FIT PRINT ONLY** · [Rear shell on Gru](parts/psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf) and [arms on Stuart](parts/psu-mount/kevin-psu-arms-M5-A1-mini.3mf). All other files held. |
@@ -217,8 +217,8 @@ The four M5 frame screws have 6 mm of grip at the arms.
 
 A full rebuild requires `solidcraft-cli`. Run `KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py out`
 for all 24 outputs and the installed [Y-chain check](tools/checks/#y-chain).
-The [assembly audit](cad/#the-file) compares 18 installed parts with 18 STLs and checks all five Bambu plates against their meshes.
-The [installed X drive check](tools/checks/results/2026-12-29-x-drive.txt) checks the motor block and trial idler against the beam, rail and belt.
+The [assembly audit](cad/#the-file) compares 18 installed parts with 18 STLs and checks all six Bambu plates against their meshes.
+The [installed X drive check](tools/checks/results/2026-12-30-x-no-stop.txt) checks the motor block and trial idler against the beam, rail and belt.
 Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The [PSU instructions](parts/psu-mount/#regenerate) cover print orientation, assembly coordinates, preview generation and the optional recessed marks.
 
 ### Not here
