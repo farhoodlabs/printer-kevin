@@ -189,7 +189,7 @@ for name, body in parts.items():
     shallow = p.area_faces[~bed & (down < -np.sqrt(.5)-1e-4)].sum()
     print(f'{name:19s} bed contact {contact:6.1f} mm², downward faces below 45° off bed {shallow:6.1f} mm²')
     if name == 'rear-cap':
-        check('rear cap bed face', contact > 1900 and abs(p.extents[2]-71)<.001)
+        check('rear cap bed face', abs(contact - 1844.86) < .1 and abs(p.extents[2]-71)<.001)
         side = (p.face_normals[:, 0] < -.999) & (abs(p.triangles_center[:, 0]-.8)<.001)
         side_area = p.area_faces[side].sum()
         check('rear side mark', abs(side_area - 636.865) < .05)

@@ -1,7 +1,7 @@
 # kevin
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [four first-fit plates](parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](parts/README.md)
@@ -30,8 +30,8 @@ holes on the physical arms. The current Ø5.5 mm frame bores are verified in the
 Hardware fit remains open. Gru's 75 mm rear cap failed at the unsupported panel seat.
 The next print was cancelled because the inlet bezel projected from the rear face.
 The [current shell and full-width face](parts/psu-mount/#short-rear-housing) meet on a relieved seam with two locating lips.
-The recessed front cap, keyed rear shell and removable IEC face are printed.
-The owner confirmed the IEC face fits the shell.
+The front cap and keyed IEC face are printed. The face fits the previous insert shell.
+The new rear shell uses two face-loaded M3 DIN 562 square nuts and remains unprinted.
 Both [9 mm X ends](parts/README.md#build-status) printed successfully on Gru. The first check is the motor-side nut fit and free rotation of the shimmed idler.
 Review every finished part [on the full printer](cad/kevin-printer.sc)
 against its actual print mesh before recommending a print.
@@ -184,7 +184,7 @@ running log it draws on.
 
 ## Parts in this repository
 
-**Three first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
+**Four first-fit plates are listed below.** The [part register](parts/README.md) supersedes all prior recommendations.
 The owner reported that both M3 screws and nuts failed to fit the [front Pi mounts](https://git.farh.net/farhoodlabs/printer-kevin/issues/53).
 The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut insertion](https://git.farh.net/farhoodlabs/printer-kevin/issues/31) is a separate issue.
 
@@ -199,7 +199,7 @@ The revised M3 base is printed. Hardware fit is unconfirmed. [Rear base nut inse
 | [X motor cage](parts/x-motor-cage-9mm/) | Motor moved 35.3 mm over Z. Allow for a longer 9 mm belt. 1.65 mm clearance [#76](https://git.farh.net/farhoodlabs/printer-kevin/issues/76) | **HOLD — DO NOT PRINT** |
 | [X idler](parts/x-idler-9mm/) | 18.8 mm throat, 14 mm axial pocket. Ø17.8 mm flanges clear by 0.496 mm in CAD. [#77](https://git.farh.net/farhoodlabs/printer-kevin/issues/77) | **FIT PRINT ONLY · A1 mini 3MF** |
 | [SolidCraft machine](cad/) | December 29 assembly with the 9 mm X idler trial, linked cases, both fan sets, Y chain, 50 mm PSU mounts, recessed F caps and removable IEC panel. | **HOLD — DO NOT PRINT** |
-| [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **FIT PRINT ONLY** · [M5 arms on Stuart](parts/psu-mount/kevin-psu-arms-M5-A1-mini.3mf). All other files held. |
+| [`parts/psu-mount/`](parts/psu-mount/) | UHP-350 brackets with 50 mm clear to the Y extrusion. Front aligned with the Y idler. Rear shortened 20 mm with a removable full-width IEC face. | **FIT PRINT ONLY** · [Rear shell on Gru](parts/psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf) and [arms on Stuart](parts/psu-mount/kevin-psu-arms-M5-A1-mini.3mf). All other files held. |
 | [`parts/y-chain/`](parts/y-chain/) | SolidCraft assembly reference with the corrected frame foot, bed bracket, hardware and 12 moving links. [Travel and service checks](tools/checks/results/2026-12-29-cad-y-chain.txt) | **HOLD — DO NOT PRINT** |
 | [`tools/`](tools/) | `stepbox.py` for frame measurements, `render.py` for previews, `verify.py` for part rebuilds and CAD reference checks, and [`checks/`](tools/checks/) for clearance results | |
 
@@ -217,7 +217,7 @@ The four M5 frame screws have 6 mm of grip at the arms.
 
 A full rebuild requires `solidcraft-cli`. Run `KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py out`
 for all 24 outputs and the installed [Y-chain check](tools/checks/#y-chain).
-The [assembly audit](cad/#the-file) compares 18 installed parts with 18 STLs and checks all three Bambu plates against their meshes.
+The [assembly audit](cad/#the-file) compares 18 installed parts with 18 STLs and checks all five Bambu plates against their meshes.
 The [installed X drive check](tools/checks/results/2026-12-29-x-drive.txt) checks the motor block and trial idler against the beam, rail and belt.
 Check the hold labels without a rebuild with `python3 tools/print_hold.py`. The [PSU instructions](parts/psu-mount/#regenerate) cover print orientation, assembly coordinates, preview generation and the optional recessed marks.
 

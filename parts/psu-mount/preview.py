@@ -48,6 +48,6 @@ tile(3, 'Front cap', 'Front face on the bed, cavity up',
      [part('kevin-psu-front-cap', YEL)], (42, -55))
 tile(4, 'Full-width rear face', 'Centred inlet   /   41 mm screw spacing',
      [part('assembled-rear-cap', YEL), part('assembled-iec-panel', YEL)], (24, -125))
-tile(5, 'Rear parts on the bed', '71 mm shell   /   6 mm with lips',
+tile(5, 'Square-nut rear shell and keyed face', '71 mm shell   /   reuse the 4 mm face',
      [part('kevin-psu-rear-cap', YEL), part('kevin-psu-iec-panel', YEL, (64, 0, 0))], (55, -105))
 sheet.save(sys.argv[2])

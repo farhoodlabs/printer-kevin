@@ -1,7 +1,7 @@
 # Running notes
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [four first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -37,7 +37,10 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   barrel, field, wire path and focus before committing to this layout.
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
   Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
-- The owner confirmed the recessed front PSU cap and keyed 71 mm rear shell are printed.
+- Replaced both rear IEC heat-set bores with face-loaded M3 DIN 562 pockets.
+  The [new shell](../parts/psu-mount/#short-rear-housing) is unprinted. The keyed panel is unchanged.
+  The five-wall P1S slice turned across open air on layer 26. Use the reviewed two-wall plate for a fit check only.
+- The owner confirmed the recessed front PSU cap and earlier insert version of the keyed 71 mm rear shell are printed.
   The owner also confirmed the printed 4 mm IEC face fits the keyed rear shell.
   Inlet retention, fastening and removal with leads attached remain unverified.
 - The owner reported successful prints of both [50 mm PSU arms](../parts/README.md#psu-print-history)

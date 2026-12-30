@@ -1,0 +1,54 @@
+Kevin rear IEC shell | 2026-12-29 | P1S fit print only
+Only the shell changed. Reuse the 4 mm keyed face. Both buttons are M3×8
+on 41 mm centres. Use two M3 DIN 562 nuts, 5.5 × 5.5 × 1.8 mm.
+Load through the square windows in the mating face, slide down 5.8 mm.
+The slots are closed toward the wiring. With the face off an inverted
+shell can release the nuts through their entry windows.
+SolidCraft checked the shell, panel, two buttons, two nuts and rear arm.
+Seven bodies, zero interferences, zero skipped pairs. Hardware envelopes
+only. The bought inlet and wired harness are absent. Physical fit, actual
+nut dimensions, bridge sag, load and insulation remain unverified.
+The previous insert shell failed the bearing-land gauge.
+Rear seat on bed 1844.86 mm². Verified roofs at Z2.6, 5.0, 5.2 and 6.6.
+Full perimeter matches at Y -177 mm. Shell and panel contact over 1822.30 mm².
+Both walls support each roof. Lips engage 2 mm with 0.15 mm per side and 0.6 mm roof clearance.
+Closed 5 mm return. 0.8 mm nominal side gap to PSU.
+Full IEC face. 1.0 mm snap lip, R2 corners, clip relief and withdrawal checked.
+Two recessed M3 buttons on 41 mm centres. DIN 562 face entry, drop, stop, anti-rotation and closed walls checked. 1.4 mm past nut, 0.8 mm tip clearance.
+55.0 mm face to supply, 24.5 mm past bare tabs, 2.0 mm beyond the 53 mm wired depth.
+HOLD. Confirm printed seat, clip retention, bearing, insulation and connected inlet removal.
+
+994057d6373cffdd3648343ef7a7a80f2b24a19efa8cdd1e7b34993465873dc7  parts/psu-mount/kevin-uhp350-rear.sc
+4d170d2963b436a29cf7a96f9afbc1dd812702618d40907d8ecff1075fcccfbb  parts/psu-mount/kevin-psu-rear-cap.stl
+87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b  parts/psu-mount/kevin-psu-iec-panel.stl
+5e510550c4b73fd894b67c86d8f6072dc0220fa35c7bd37ebdf4316e8666aaa8  parts/psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf
+
+Bambu Studio 02.09.02.65. Gru P1S 0.4 mm, 0.20 mm layers, textured PEI.
+Inland Yellow using Generic PETG, two walls, 35% gyroid and supports off.
+355 layers. 2 h 18 min 03 s, 60.18 g. No plate warnings or support paths.
+One connected model footprint on L1 (~1769 mm² buffered extrusions).
+No new disconnected starts over 0.05 mm² on the other 354 layers.
+Rejected the five-wall project. A perimeter turns over the outer drop slot
+on L26 at X109.677 from Y117.400 to Y122.377 before the bridge infill.
+The independent path check rejects that slice and passes the saved one.
+The following counts cover the middle of each roof, omitting 0.30 mm
+at its margins. They include perimeter moves as well as Bridge moves.
+upper lip L14: 89 straight passes across 2.3 mm in Y, both ends overlap prior layer
+lower lip L14: 57 straight passes across 2.3 mm in Y, both ends overlap prior layer
+outer entry L26: 16 straight passes across 6 mm in X, both ends overlap prior layer
+outer stop L26: 1 straight passes across 6 mm in X, both ends overlap prior layer
+outer shoulder L27: 1 straight passes across 3.6 mm in Y, both ends overlap prior layer
+outer shoulder L27: 2 straight passes across 3.6 mm in Y, both ends overlap prior layer
+outer tip L34: 7 straight passes across 3.6 mm in X, both ends overlap prior layer
+inner entry L26: 16 straight passes across 6 mm in X, both ends overlap prior layer
+inner stop L26: 1 straight passes across 6 mm in X, both ends overlap prior layer
+inner shoulder L27: 2 straight passes across 3.6 mm in Y, both ends overlap prior layer
+inner shoulder L27: 1 straight passes across 3.6 mm in Y, both ends overlap prior layer
+inner tip L34: 7 straight passes across 3.6 mm in X, both ends overlap prior layer
+
+Additional bridge infill by layer. Maximum unsupported length in mm and
+direction in degrees from X for the longest segment. Below 0.60 mm, only
+length is reported. Both ends of continuous runs overlap an earlier bead
+or the preceding layer. Worst endpoint offset to plastic was 0.137 mm.
+L35 3.37 at 164.5°, L130 0.73 at 90°, L201 2.32 at 90°, L202 3.60 at 0°,
+L203 0.30, L235 2.43 at 173.9°, L240 0.58, L243 0.68 at 90°, L350 2.27 at 53.1°.

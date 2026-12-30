@@ -1,7 +1,7 @@
 # Checks
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [four first-fit plates](../../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../../parts/README.md)
@@ -17,7 +17,7 @@ paint or unverified settings. These block fit prints. Inspect the actual Bambu S
 paths for stable starts and anchored bridges before recommending any print.
 Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
-A zero exit code checks the labels and the hashes of all three first-fit projects and their linked sources. The current rebuild
+A zero exit code checks the labels and the hashes of all four first-fit projects and their linked sources. The current rebuild
 includes the Pi M3, flat floor, 24 V entry, SKR 2 and UHP square nut checks, plus the
 four rear fan pockets and both 4010 lid mounts. Earlier front assembly logs predate
 the Pi mounting change, relay removal and switch to one 24 V pair. No check approves printing.
@@ -69,7 +69,7 @@ python tools/checks/psu_mount.py out/psu-mount-build
 | `x_drive.py` | `x_drive.py cad/kevin-printer.sc [--part motor or --part idler]` | Installed beam, rail and routed belt against the X ends, shifted motor and chain base on the camera carrier, idler hardware, roller insertion and axle reach. [Installed motor face and frame screws](results/2026-12-29-x-camera-drive.txt) supplement the chain fastener checks. | SolidCraft CLI, NumPy, trimesh and manifold3d |
 | `psu_mount.py` | `psu_mount.py out/psu-mount-build [--y-belt belt.stl]` | Braces, both one-piece caps, supply, sensor lane, fasteners, Y belt, terminal access, bed faces and optional engraving | Optional SolidCraft Y belt export for CAD comparison |
 | `psu_nuts.py` | `psu_nuts.py out/psu-mount-build [--assembly DIR] [--covers DIR] [--supply DIR]` | Four flange and four cap seats, sample, square nut paths, stops, retention and screw access | Optional world-space exports described below |
-| `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build` | Short rear housing, closed return, removable inlet panel, snap lip and insert pilots | Both generated bodies |
+| `psu_back_cover.py` | `psu_back_cover.py out/psu-mount-build` | Short rear housing, closed return, removable inlet panel, snap lip, two square-nut paths and blind screw ends | Both generated bodies |
 | `pi_mounts.py` | `pi_mounts.py out/front-case-build [alternate-base.stl]` | Continuous floor at the old post locations, M3 bores, Pi height, nut and screw insertion, slim hex key access. Also runs in `verify.py`. | None after the build |
 | `front_case_and_screen.py` | `front_case_and_screen.py out/front-case-build out/screen-mount-build bezel-frame.stl frame.pkl` | Case, lid, screen plate, LCD and Pi against each other and the frame; lid and screen removal; nut seats and ways in; plugs on the GPIO header; overhangs | The screen's printed front frame; `frame.pkl` |
 | `eva_fbs_9mm.py` | `eva_fbs_9mm.py out/eva-fbs-9mm-build` | FBS interfaces, 1 mm landing, matching 0.30 mm cover gap, fastener seats, belt and grabber envelopes, print faces | Optional `--assembly DIR` for the actual toolhead meshes |
@@ -250,11 +250,18 @@ The [screen review](results/2026-12-29-screen-plate.txt) covers the six-wall
 Stuart fit project, fasteners and screen removal. The assembly audit removes
 the case tilt and compares both surfaces and all 4220 plate triangles.
 
-### Full rear face, December 28
+### Square-nut rear shell, December 29
 
-Run `python3 tools/checks/psu_bridges.py PATH/plate_1.gcode` on each Bambu Studio
-0.20 mm rear shell slice in the supplied orientation. It checks that the bridge lines
-cross the short span at Z2.8 and land within the nominal wall paths at Z2.6.
+Run `python3 tools/checks/psu_bridges.py PATH/plate_1.gcode` on the unrotated,
+single-shell Gru slice at 0.20 mm. The check uses the preceding layer and the
+extruded line widths. It rejects turns inside the spans on layers 14, 26, 27
+and 34, including perimeter moves before bridge infill. The five-wall trial fails
+at L26. The [two-wall project](results/2026-12-29-iec-square.txt) passes.
+`psu_back_cover.py` requires both DIN 562 entry paths, intact bearing lands,
+stops, anti-rotation, isolation from the cavity, covered entries and blind tip relief.
+The assembly audit compares the reviewed P1S mesh to the STL.
+
+### Earlier insert shell, December 28
 
 The [fit checks](results/2026-12-28-full-face-fit.txt) compare the entire perimeter and check the
 centred inlet, snap lip, insert pilots, button seats, access order and opening-down orientation.

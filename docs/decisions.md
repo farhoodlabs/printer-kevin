@@ -1,7 +1,7 @@
 # Decision record
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
+> **Print hold except for the [four first-fit plates](../parts/README.md).** Treat every design and variant as suspect.
 > Extensive printability and hands-on assembly validation are outstanding. This overrides all
 > earlier print advice, CAD checks, slicer results and reports of a part being fitted.
 > [Individual holds and required tests](../parts/README.md)
@@ -767,6 +767,15 @@ P21 and P22 supersede the original spacing, rear shell and IEC support below.
   the cap screws. Remove the face first. [Installed view and checks](../parts/psu-mount/#short-rear-housing)
 - Before any print recommendation show the owner every finished part in the full assembly
   and verify the actual print geometry. Repeat on revision. [Review steps](../AGENTS.md)
+
+**P25. Load two thin M3 square nuts behind the keyed IEC face, 2026-12-29.**
+- P24 carried over two heat-set bores without checking the preferred nut path. The
+  71 mm shell now takes two 5.5 × 5.5 × 1.8 mm DIN 562 nuts through the flat face.
+  They slide down to stops behind 2.6 mm of plastic. The slots are closed toward
+  the inlet and terminal cavity. The keyed plate covers both entries.
+- The M3×8 buttons, 41 mm spacing, panel, mounting screws and 55 mm depth stay
+  unchanged. [Checks](../parts/psu-mount/#short-rear-housing) cover nut insertion,
+  anti-rotation, screw clearance, the assembled joint and support-free toolpaths.
 
 ### Earlier mount decisions
 

@@ -1,7 +1,7 @@
 # kevin in SolidCraft
 
 > [!CAUTION]
-> **Print hold except for the [three first-fit plates](../parts/README.md).** The December 29 assembly shows the current
+> **Print hold except for the [four first-fit plates](../parts/README.md).** The December 29 assembly shows the current
 > design. See the [part register](../parts/README.md) for the printed revisions and open checks.
 
 Open [kevin-printer.sc](kevin-printer.sc) with the repository folder structure intact.
@@ -39,6 +39,10 @@ The rear shell has a closed return. The removable IEC face meets the shell along
 on matching relieved edges. Two locating lips sit in closed grooves behind the seam. See [PSU assembly](../parts/psu-mount/) for the hardware and print orientations.
 The named views `UHP | IEC on Kevin`, `UHP | Removable IEC panel` and `UHP | IEC face and screws`
 show the whole printer, installed joint and head-on view. The bought inlet and wires are absent.
+`UHP | DIN 562 face joint` shows the two M3×8 buttons. Hide the IEC panel and
+both buttons to see the nut entries. `iec-nut-outer` and `iec-nut-inner` are 5.5 × 5.5 × 1.8 mm
+square hardware gauges in the shell. The [loading view](../parts/psu-mount/rear-load.png)
+also hides the nuts. The 4 mm face and both lips are unchanged.
 
 The [front lid and base](../parts/front-case/#how-it-sits-on-the-frame) still have frame
 access issues. The [Y chain](../parts/y-chain/) shows all 12 links. The simulated bend reaches both limits.
@@ -105,7 +109,7 @@ groove-mount collar for the Dragon (hidden).
 Use the individual [part folders](../parts/) for build orientation and print history.
 Eighteen of the 24 rebuilt STLs correspond to installed parts. The other outputs include
 samples and earlier driver fan accessories. The assembly check compares the 18 installed
-exports for closed meshes, volume and dimensions. The arm, idler, screen and camera plates are checked triangle by triangle.
+exports for closed meshes, volume and dimensions. The rear shell, arm, idler, screen and camera plates are checked triangle by triangle.
 Run `python3 tools/checks/x_drive.py cad/kevin-printer.sc` separately to check fit.
 The [shifted block](../tools/checks/results/2026-12-29-x-camera-drive.txt) clears the belt by 1.65 mm.
 The camera carrier supports the XZ joint. Measure the longer belt on the machine.
@@ -121,7 +125,7 @@ python3 tools/checks/solidcraft_design.py cad/kevin-printer.sc --export
 KEVIN_ASSEMBLY=cad/kevin-printer.sc python3 tools/verify.py /tmp/kevin-rebuild
 ```
 
-The [assembly check](../tools/checks/results/2026-12-29-camera-x-assembly.txt) verifies stored
+The [assembly check](../tools/checks/results/2026-12-29-iec-square-cad.txt) verifies stored
 hashes, scans design text and STEP headers for personal paths and addresses, checks all
 seventeen links in SolidCraft and compares fresh exports with the print files.
 For the screen plate, all three FBS parts, the X motor cage and idler, camera bracket and both shells, both PSU arms and both rear PSU parts,

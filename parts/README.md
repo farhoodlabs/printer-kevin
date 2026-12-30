@@ -10,7 +10,9 @@
 
 [**Screen back plate on Stuart**](screen-mount/kevin-screen-plate-A1-mini.3mf) · [Installed views and checks](screen-mount/). Use the existing bezel.
 
-Only these three Bambu projects are cleared for first fit.
+[**Rear PSU shell on Gru**](psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf) · Two thin M3 square nuts. Reuse the keyed face. [Load and fit](psu-mount/#short-rear-housing).
+
+Only these four Bambu projects are cleared for first fit.
 
 > [!CAUTION]
 > **All other files on hold.** Treat every design as suspect. Every part requires extensive
@@ -49,8 +51,8 @@ The next bench check is the two X ends. The revised FBS backplate and right cove
 | Rear lid | Original printed and kept | Bevel revision unprinted. Check fan and lift with the base populated. |
 | [Front and rear PSU arms](psu-mount/) | Earlier pair printed, bore revision uncertain | [M5 first-fit plate](psu-mount/kevin-psu-arms-M5-A1-mini.3mf). Compare the 6 mm inner pads before replacing the pair. |
 | Front PSU cap | Printed | Check the two M3 joints and removal. |
-| Rear PSU shell | Printed | Check lead space and attachment to the arm. |
-| IEC face | Printed, fits shell | Check inlet retention and insert engagement. |
+| Rear PSU shell | Square-nut revision unprinted | Two M3 DIN 562 nuts behind the IEC face. Verify slide, thread pickup and lead space. |
+| IEC face | Printed, fits the earlier shell | Reuse with two M3×8 buttons. Check both keyed lips on the revised shell. |
 | [Y chain and mounts](y-chain/) | Existing foot fits and works, 12 links confirmed | Check cable slack under load at both ends. Lid access tradeoff accepted. |
 | Front buck converter mount | Deferred | Select converter and location. |
 | SKR fan clip and duct | Previously printed | Earlier cooling options. The new base carries four fans. |
@@ -114,12 +116,14 @@ The actual slicer inputs were not independently verified. A new STL has its own 
 
 ### PSU print history
 
-**2026-12-29.** Both arms printed. The owner reports M6-sized holes. The earlier
+**2026-12-29.** The [rear PSU shell](psu-mount/#short-rear-housing) now uses two thin square nuts for the removable face. Only the previous insert shell has been printed. The IEC face mesh is unchanged.
+
+Both arms printed. The owner reports M6-sized holes. The earlier
 entry incorrectly assigned the prints to the Ø5.5 mm files. The submitted plate
 has not been matched to either pair of hashes. The recessed front cap and the
 keyed 71 mm rear shell are printed. The owner also confirmed
 the printed 4 mm IEC face fits the shell. The frame screws, square nuts, cap joints, inlet
-retention, insert seating and removal with leads attached still need a physical check.
+retention, nut seating and removal with leads attached still need a physical check.
 
 **2026-12-28.** The owner abandoned the recessed-seat rear shell on Gru (P1S)
 and scrapped the part. Its ledge started 3.6 mm above the bed. The owner cancelled the
@@ -151,7 +155,8 @@ Keep each printed revision in the table when the geometry changes.
 | Recessed F front cap, standard CAD export | Same geometry as printed | `884e3446b458fecd34ec6a4829e14a2b2ff0afbe4a24ba6b1651d41f73c3c0c9` |
 | Superseded 71.4 mm rear shell with proud bezel | Cancelled | `eee3e2f7f6aa81df7a410da59d97350bfa51772fadf98c30521540fe6d512f6c` |
 | Superseded 38 × 64 mm IEC bezel | Unprinted | `985b2ff42e2925aa0b0c0e1ed366811692b4341973ab9e68881d481746a29256` |
-| Rear shell, 71 mm, two locating grooves and inserts on 41 mm centres | Printed | `f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c` |
+| Rear shell, 71 mm, M3 DIN 562 drop slots on 41 mm centres | Unprinted | `4d170d2963b436a29cf7a96f9afbc1dd812702618d40907d8ecff1075fcccfbb` |
+| Superseded rear shell, 71 mm, two locating grooves and inserts on 41 mm centres | Printed | `f7a0cf49dbc377a0ef1f36d0d0c3b4b40f7452dda94622bde50fd692dfae944c` |
 | Full IEC end face, 4 mm plate with locating lips, shell fit confirmed | Printed | `87fdf7eec131d978892f499034f56ba55b442d9876e3645cc8bc8a49cdfd6c3b` |
 
 The front cap printed on Gru (`e419bbe750bf`) and the standard export (`884e3446b458`)
@@ -171,7 +176,8 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `psu-mount/kevin-psu-nut-sample.stl` | Check the upper front slot, flat stop, wall and cross bore. | Try a thin M3 square nut, 2 mm flange spacer and M3×8 screw. Check tip depth, rotation and the gap to a straightedge. |
 | **HOLD** | `psu-mount/kevin-psu-front-cap.stl` | Check face flatness, bevels, continuous return and screw seats. | Test both M3×16 joints on the revised front arm (#57). Check supply and idler clearances and cap removal with wiring in place. |
 | **HOLD** | `psu-mount/kevin-uhp350-cap.sc` | [One-piece shell](psu-mount/#one-piece-removable-cap). Check the continuous ramp and two M3×16 seats. | Verify 25 mm forward withdrawal, tool access, cable bends and refitting. See [#60](https://git.farh.net/farhoodlabs/printer-kevin/issues/60). |
-| **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, both 2.3 mm bridges, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
+| **FIT PRINT ONLY** | `psu-mount/kevin-psu-rear-cap-square-M3-P1S.3mf` | Gru, yellow PETG, two walls, 35% gyroid, no supports. Use the saved settings. | Check both drop slots and screw engagement with the existing panel. |
+| **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | Raw mesh. A five-wall slice turned over open space at L26. | Test the inlet latch, 53 mm wired depth, insulation, lead bends and shell joints. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
 | **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Black PETG, supports off. 151 layers, 40.29 g. | Check the camera, inserts and cable. |

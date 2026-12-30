@@ -402,6 +402,8 @@ def compare_exports(folder):
             print(f'    {Path(rel).name} SHA-256 {hashlib.sha256((Path(REPO) / rel).read_bytes()).hexdigest()}')
             if part in ('screen-plate', 'x-idler-14mm-9mm'):
                 check_plate(path.with_name(path.stem + '-A1-mini.3mf'), {path.name: b})
+            elif part == 'uhp-rear-shell':
+                check_plate(path.with_name('kevin-psu-rear-cap-square-M3-P1S.3mf'), {path.name: b})
             elif part == 'psu-bracket-front':
                 rear = Path(REPO) / PRINT_FILES['psu-bracket-rear']
                 check_plate(path.with_name('kevin-psu-arms-M5-A1-mini.3mf'),
