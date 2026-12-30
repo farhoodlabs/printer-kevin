@@ -28,7 +28,7 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   housing plate](../parts/x-camera/kevin-ov5640-housing-A1-mini.3mf) restores its
   9.2 mm board recess, 6 mm seat depth and 4.1 mm connector space past the board.
   This back uses recessed carrier screws. The lead turns through a relief in both halves.
-  The revised shells are unprinted. [Bench fit and installed views](../parts/x-camera/#housing-fit).
+  The owner started the two shells on Stuart on December 30. Print result and fit are pending. [Bench fit and installed views](../parts/x-camera/#housing-fit).
 
 ## 2026-12-29
 

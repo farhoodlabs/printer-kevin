@@ -50,7 +50,7 @@ Updated 2026-12-30. A completed print records the part on hand. Hardware fit is 
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
 | [Fixed camera bracket](x-camera/) | First fit on Stuart, print unconfirmed | Check two M5 nuts on 12 mm centers, two thin square M3 chain nuts and the tie path. Leave the camera inserts out during this check. |
-| [OV5640 cover and keyed back](x-camera/#housing-fit) | First fit on Stuart, unprinted | Earlier housing fit with the cable plugged in. Verify this seat, wire turn and two square nuts before mounting. |
+| [OV5640 cover and keyed back](x-camera/#housing-fit) | Started on Stuart, Dec 30. Result pending. | Earlier housing fit with the cable plugged in. Verify this seat, wire turn and two square nuts before mounting. |
 | [Front bottom](front-case/) | Printed | [#67](https://github.com/farhoodlabs/printer-kevin/issues/67) · Y idler blocks the tested installation path. Check Pi M3 seats on the bench. |
 | Front lid | Printed | [#28](https://github.com/farhoodlabs/printer-kevin/issues/28) · Straight lift hits a corner bolt after 2 mm in CAD. Check fan and screen fit separately. |
 | [Screen bezel and back plate](screen-mount/) | Bezel printed, plate unprinted | Check screw access, cable bend and lid removal. |

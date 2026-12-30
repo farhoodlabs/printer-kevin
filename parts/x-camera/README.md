@@ -9,7 +9,7 @@
 Kevin’s [full assembly](../../cad/kevin-printer.sc) now places
 the X motor over the Z rail. The black carrier supports the existing chain joint and
 fixes the lens **8 mm above the nozzle, 12° down and 21° toward the front**.
-Prints of this carrier and the revised shells are unconfirmed. The earlier riser
+The owner started both revised shells on Stuart on December 30. Completion, fit and the separate carrier print are unconfirmed. The earlier riser
 housing fit the real module with its cable plugged in. [Fit record #54](https://github.com/farhoodlabs/printer-kevin/issues/54).
 
 [![Carrier and closed housing](module.png)](kevin-x-camera-mount.sc)
