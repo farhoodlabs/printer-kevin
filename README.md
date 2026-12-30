@@ -1,3 +1,13 @@
+# Kevin has moved to [Gitea](https://git.farh.net/farhoodlabs/printer-kevin)
+
+**[Open the current Kevin project](https://git.farh.net/farhoodlabs/printer-kevin)** for the latest designs, print holds and assembly notes.
+
+[Get the editable model](https://git.farh.net/farhoodlabs/printer-kevin#user-content-get-the-files) · [Build status](https://git.farh.net/farhoodlabs/printer-kevin#user-content-build-status) · [Printable parts](https://git.farh.net/farhoodlabs/printer-kevin#user-content-parts-in-this-repository) · [Report an issue](https://git.farh.net/farhoodlabs/printer-kevin/issues)
+
+This GitHub copy preserves the project history. The snapshot below may be out of date.
+
+---
+
 # Kevin
 
 ![Kevin in SolidCraft, showing the EVA toolhead, X and Z cable chains, side spool and yellow power supply caps](cad/kevin.png)
