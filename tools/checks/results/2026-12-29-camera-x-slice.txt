@@ -1,4 +1,5 @@
 Kevin XZ camera carrier · 2026-12-29 · PRINT HOLD
+REJECTED. The carrier requires supports. Redesign it in SolidCraft before printing.
 Lens 8 mm above the tip, 12 degrees down, 21 degrees forward.
 Bambu Studio 02.09.02.65, Stuart A1 mini, textured PEI, 0.4 mm nozzle.
 Black Generic PETG, 0.20 mm, Arachne, 4 walls, 30% gyroid.
@@ -11,8 +12,8 @@ the back prints with the nut entries up. The shell meshes are unchanged.
 Bambu estimated 2 h 36 min 52 s and 50.42 g for the plate with no warning.
 Maximum Z 56.4 mm. The file includes intermediate support heights.
 
-Retain the 605 painted facets on the shoulder and shelves. Use normal manual
-supports, snug style. Automatic supports entered the nut slots. The tree
+This trial used normal manual supports, snug style, with 605 painted
+facets on the shoulder and shelves. Automatic supports entered the nut slots. The tree
 trial limited to the build plate gave an unsupported overhang warning.
 The checked plate uses neither of these trial settings. The support paint
 is stored as paint_supports in the Bambu project. The assembly audit verifies
@@ -28,6 +29,6 @@ span up to 26.78 mm outside prior model material. Those paths stay within
 at Z44.4. No support crosses the tie return. Its roof bridges 5.30 mm at
 Z35.6. The two nut roofs bridge 5.88 mm at Z52.2.
 
-Inspect support removal under the beam foot, the belt opening, M5 seats,
-shoulder and short bridges. Check the real camera, 12 mm M5 nut spacing,
+Review the beam foot, belt opening, M5 seats, shoulder and short bridges
+on the redesigned part with supports off. Check the real camera, 12 mm M5 nut spacing,
 belt, lead bend, tie access and chain motion before release. No print sent.

@@ -1,6 +1,8 @@
 # OV5640 and XZ chain carrier
 
-**PRINT HOLD — ALL PARTS.** Kevin’s [full assembly](../../cad/kevin-printer.sc) now places
+**PRINT HOLD — ALL PARTS.** The carrier needs a support-free redesign. Do not print the current plate.
+
+Kevin’s [full assembly](../../cad/kevin-printer.sc) now places
 the X motor over the Z rail. The black carrier supports the existing chain joint and
 fixes the lens **8 mm above the nozzle, 12° down and 21° toward the front**.
 The carrier, horizontal cover and square-nut back are unprinted. The earlier riser
@@ -63,20 +65,21 @@ wiring, optical crop or the moving chain can obscure the view.
 
 ## Bambu Studio review
 
-The carrier prints upright on the flat bottom of its long spine. Keep the painted
-supports under the shoulder, beam foot and upper belt shelf. Automatic supports
-can fill the nut slots. The housing halves retain their meshes and print faces.
-Inspect the 5.88 mm nut bridges and 5.3 mm tie return after support removal.
+**Rejected.** With the spine down, the shoulder, beam foot and upper belt shelf
+rely on painted supports. At Z21 and Z44.8 the slicer runs paths up to 26.78 mm
+over support material. Disabling supports leaves the same geometry in place.
+Rework the carrier in SolidCraft, then verify the new shelf starts, nut pockets
+and tie return in a [support-free slice](../../AGENTS.md#design-every-printed-part-to-print-without-supports).
 
 ## Source and review files
 
 | SolidCraft | Matching mesh | Orientation |
 |---|---|---|
-| **HOLD** [kevin-x-camera-mount.sc](kevin-x-camera-mount.sc) | **HOLD** [kevin-x-camera-mount.stl](kevin-x-camera-mount.stl) | Flat spine down, painted supports |
+| **HOLD** [kevin-x-camera-mount.sc](kevin-x-camera-mount.sc) | **HOLD** [kevin-x-camera-mount.stl](kevin-x-camera-mount.stl) | Spine down failed review |
 | **HOLD** [kevin-ov5640-cover.sc](kevin-ov5640-cover.sc) | **HOLD** [kevin-ov5640-cover.stl](kevin-ov5640-cover.stl) | Lens face down |
 | **HOLD** [kevin-ov5640-back.sc](kevin-ov5640-back.sc) | **HOLD** [kevin-ov5640-back.stl](kevin-ov5640-back.stl) | Rear face down |
 
-**HOLD** [Bambu Studio A1 mini review plate](kevin-ov5640-x-fixed-A1-mini.3mf).
+**HOLD** [Rejected A1 mini plate, for comparison only](kevin-ov5640-x-fixed-A1-mini.3mf).
 [Geometry and hashes](../../tools/checks/results/2026-12-29-camera-x-assembly.txt)
 and [slice notes](../../tools/checks/results/2026-12-29-camera-x-slice.txt).
 The barrel, screws and nuts in the full model are hardware references.

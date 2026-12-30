@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 PARTS = Path(__file__).resolve().parents[1] / 'parts'
@@ -46,6 +47,28 @@ def print_history(register):
     return {digest: status for status, digest in rows}
 
 
+def support_issues(archive):
+    """Screen Bambu settings. Only a toolpath review can establish printability."""
+    if not {'Metadata/project_settings.config', 'Metadata/model_settings.config'} <= set(archive.namelist()):
+        return ['no Bambu support settings to verify']
+    project = json.loads(archive.read('Metadata/project_settings.config'))
+    issues = []
+    if 'enable_support' not in project:
+        issues.append('project support setting unspecified')
+    elif str(project['enable_support']).lower() not in ('0', 'false'):
+        issues.append('project supports enabled')
+    settings = ET.fromstring(archive.read('Metadata/model_settings.config'))
+    if any(node.get('value', '').lower() not in ('0', 'false')
+           for node in settings.iter() if node.get('key') == 'enable_support'):
+        issues.append('support override on plate or object')
+    if any(node.get('subtype') == 'support_enforcer' for node in settings.iter()):
+        issues.append('support enforcer present')
+    if any(re.search(rb'\bpaint_supports\s*=', archive.read(name))
+           for name in archive.namelist() if name.endswith('.model')):
+        issues.append('support paint present')
+    return issues
+
+
 def audit():
     register = (PARTS / 'README.md').read_text()
     history = print_history(register)
@@ -63,6 +86,16 @@ def audit():
         else:
             reviewed.add(project)
     for name, path in sorted(models.items()):
+        detail = ''
+        if path.suffix.lower() == '.3mf':
+            with ZipFile(path) as archive:
+                issues = support_issues(archive)
+            if issues:
+                detail = '  ' + ', '.join(issues)
+                if name in FIT_PROJECTS:
+                    errors.append(f'Fit print blocked for {name}{detail}')
+                    print(f'HOLD  {name}{detail}')
+                    continue
         if name in FIT_PROJECTS:
             if not any('**FIT PRINT ONLY**' in line and f'`{name}`' in line for line in register.splitlines()):
                 errors.append(f'Missing fit print entry for {name}')
@@ -85,7 +118,6 @@ def audit():
             for component in [doc, *doc.get('components', [])]:
                 if 'PRINT HOLD' not in component.get('metadata', {}).get('description', ''):
                     errors.append(f'Missing CAD warning in {name} on {component.get("name")}')
-        detail = ''
         if re.fullmatch(r'kevin-((front|rear)-case-(top|bottom)|psu-(bracket-(front|rear)-M5|(front|rear)-cap|iec-panel))\.stl', path.name):
             digest = hashlib.sha256(path.read_bytes()).hexdigest()
             detail = '  ' + history.get(digest, 'No print reported for this revision')

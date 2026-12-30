@@ -23,7 +23,8 @@ The notes below identify what to investigate first. **Every row also needs the f
 
 Before recommending **any** print, show the owner the finished part on the full
 [Kevin assembly](../cad/kevin-printer.sc), verify its actual print surfaces against that
-installed body and review the slice. Repeat after every change. [Review procedure](../AGENTS.md)
+installed body and review the Bambu Studio toolpaths with supports off. This includes
+fit prints. Repeat after every change. [Review procedure](../AGENTS.md)
 
 ## Build status
 
@@ -37,7 +38,7 @@ The next bench check is the two X ends. The revised FBS backplate and right cove
 | [FBS 9 mm backplate](eva-fbs-9mm/) | Printing in ABS · [#78](https://git.farh.net/farhoodlabs/printer-kevin/issues/78) | [Layer 61 now bridges straight across](eva-fbs-9mm/landing.png) on Gru with ABS. Check bridge sag and slider travel. |
 | FBS left and right panels | Plate contents unconfirmed | ABS for all EVA parts. Use the revised right cover. Check clips and assembly sequence around the chain and blowers. |
 | 9 mm belt grabber | Existing design | Verify belt fit in the 9.1 mm groove. |
-| [Fixed camera bracket](x-camera/) | Unprinted | Check M5 nuts on 12 mm centers, two thin M3 nuts for the chain, tie and cable routing. |
+| [Fixed camera bracket](x-camera/) | Unprinted | Redesign the shoulder and shelves to print without supports. Check the M5 nuts on 12 mm centers, M3 chain nuts, tie and cable routing. |
 | OV5640 horizontal cover and keyed back | Unprinted | Verify the board, lens, lead, focus and two square nuts on the bench. |
 | [Front bottom](front-case/) | Printed | Check Pi M3 seats and installation past the Y idler. |
 | Front lid | Printed | Check fan, screen and lift past the corner bolts. |
@@ -170,9 +171,9 @@ The [fixed X camera](x-camera/) supersedes the riser bracket. [Fit record #54](h
 | **HOLD** | `psu-mount/kevin-psu-rear-cap.stl` | IEC seat directly on bed. Check the first layer, both 2.3 mm bridges, insert roofs, return and tabs. | Test the inlet latch, 53 mm wired depth, insulation and lead bends. Test both panel inserts with M3×8 buttons and both shell joints with M3×16 screws. |
 | **HOLD** | `psu-mount/kevin-psu-iec-panel.stl` | Check the flat exterior, two locating lips, 1 mm inlet ledge and both button seats. | Verify both M3×8 heads and removal with the actual inlet attached. |
 | **HOLD** | `psu-mount/kevin-uhp350-rear.sc` | Check the 48 mm shell extension, 4 mm full face, 41 mm screw pitch and 55 mm inlet face depth. | Remove the IEC face first. Confirm harness clearance and access to the two cap screws. |
-| **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Black PETG, A1 mini, 0.20 mm. Keep the painted shelf supports. | Wait for lens, wire and focus checks. |
+| **HOLD** | `x-camera/kevin-ov5640-x-fixed-A1-mini.3mf` | Rejected plate. The carrier relies on painted supports. | Replace after redesign and review the support-free slice. |
 | **HOLD** | `x-camera/kevin-x-camera-mount.sc` | Lens +8 mm, 21° forward and 12° down. | Two M5×10 fasteners and 2020 T-nuts. |
-| **HOLD** | `x-camera/kevin-x-camera-mount.stl` | Flat spine down. Support the shoulder and shelves. | Check carriage screws, travel and wire. |
+| **HOLD** | `x-camera/kevin-x-camera-mount.stl` | Shoulder and shelves fail the support-free requirement. | Redesign in SolidCraft. Check carriage screws, travel and wire. |
 | **HOLD** | `x-camera/kevin-ov5640-cover.sc` | Recessed upright mark. | Measure actual lens diameter and projection. |
 | **HOLD** | `x-camera/kevin-ov5640-cover.stl` | Lens face down. | Check board nest and keyed wire gate. |
 | **HOLD** | `x-camera/kevin-ov5640-back.sc` | Two DIN 562 square nuts. | Confirm insertion and cable entry. |

@@ -30,7 +30,10 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from print_hold import FIT_PROJECTS, PARTS, support_issues
+
+REPO = str(PARTS.parent)
 PRINT_FILES = {
     "front-case-base": "parts/front-case/kevin-front-case-bottom.stl",
     "front-shell": "parts/front-case/kevin-front-case-top.stl",
@@ -298,6 +301,13 @@ def check_plate(project, meshes):
 
     print(f'    {project.name} SHA-256 {hashlib.sha256(project.read_bytes()).hexdigest()}')
     with zipfile.ZipFile(project) as archive:
+        issues = support_issues(archive)
+        if issues:
+            reason = f"{project.name} — {', '.join(issues)}"
+            if project.relative_to(PARTS).as_posix() in FIT_PROJECTS:
+                fault(reason)
+            else:
+                print(f'    PRINT HOLD — {reason}')
         root = ET.fromstring(archive.read('3D/3dmodel.model'))
         settings = ET.fromstring(archive.read('Metadata/model_settings.config'))
         names = {o.get('id'): o.find("metadata[@key='name']").get('value')
@@ -314,32 +324,7 @@ def check_plate(project, meshes):
             model = ET.fromstring(archive.read(source.lstrip('/')))
             if item.get('printable', '1') != '1':
                 raise ValueError(f'{name} excluded from plate')
-            if name == 'kevin-x-camera-mount.stl':
-                check_carrier_supports(archive, model)
             check_plate_mesh(name, meshes[name], model, component, item)
-
-
-def check_carrier_supports(archive, model):
-    """Protect the reviewed Bambu support paint independently of the STL."""
-    import numpy as np
-
-    settings = json.loads(archive.read('Metadata/project_settings.config'))
-    expected = {'enable_support': '1', 'support_type': 'normal(manual)', 'support_style': 'snug'}
-    if any(settings.get(key) != value for key, value in expected.items()):
-        fault('Expected manually painted snug supports for the camera carrier')
-    vertices = np.array([[float(v.get(k)) for k in 'xyz'] for v in model.findall('.//{*}vertex')])
-    vertices -= vertices.min(axis=0)
-    triangles = model.findall('.//{*}triangle')
-    points = vertices[[[int(t.get(k)) for k in ('v1', 'v2', 'v3')] for t in triangles]]
-    normals = np.cross(points[:, 1]-points[:, 0], points[:, 2]-points[:, 0])
-    z = points[:, :, 2].mean(axis=1)
-    # Only the shoulder and the two shelves need paint. Leave the tie and nut slots clear.
-    shelves = ((z > 12) & (z < 25)) | ((z > 42) & (z < 46))
-    required = shelves & (normals[:, 2] < -.76*np.linalg.norm(normals, axis=1))
-    actual = [t.get('paint_supports', '') for t in triangles]
-    if not required.any() or not np.array_equal(actual, np.where(required, '4', '')):
-        fault('Camera carrier support paint changed. Review the new Bambu slice.')
-    print(f'    Camera shelf support paint checked on {required.sum()} facets')
 
 
 def check_plate_mesh(name, mesh, model, component, item):

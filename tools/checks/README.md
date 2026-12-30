@@ -12,6 +12,9 @@ with `manifold3d`. The PSU checks also test hole positions, print surfaces and t
 
 Check the hold labels with `python3 tools/print_hold.py`. It also matches the [case files](../../parts/README.md#case-print-history)
 and [PSU arms, public caps and IEC panel](../../parts/README.md#psu-print-history) by SHA-256.
+The audit flags projects with supports enabled, support overrides, enforcers,
+paint or unverified settings. These block fit prints. Inspect the actual Bambu Studio
+paths for stable starts and anchored bridges before recommending any print.
 Both public caps include the recessed Farhood Labs F. A changed file
 starts with no reported print. Print status has no effect on the hold. No CAD rebuild is needed.
 A zero exit code checks the labels and the hashes of both first-fit projects and their linked sources. The current rebuild
@@ -236,9 +239,11 @@ Use an empty build directory to avoid stale outputs from retired parts.
 
 The [OV5640 bracket and both shells](../../parts/x-camera/) use linked designs.
 The [assembly audit](results/2026-12-29-camera-x-assembly.txt) checks the captive nuts, wire exit,
-mark orientation, print surfaces and the Bambu shelf support paint. The [sightline study](results/2026-12-29-camera-x-rays.txt)
+mark orientation and print surfaces. It flags the supported plate as **HOLD** even
+when every mesh matches. The [sightline study](results/2026-12-29-camera-x-rays.txt)
 uses a trial lens and sampled nozzle positions. The [Bambu Studio checks](results/2026-12-29-camera-x-slice.txt)
-cover the three-part project on Stuart. All three parts remain on hold.
+document the rejected plate for Stuart. The shoulder and shelves need a support-free
+redesign. All three parts remain on hold.
 
 ### Full rear face, December 28
 

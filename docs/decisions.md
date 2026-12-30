@@ -83,7 +83,7 @@ These came from the owner over the period and were applied to every part.
 | Parts of unknown licence stay out; a CC BY-ND part may not be passed on changed | Each Printables page, read 2026-12-25 | The camera's old arm, the DIN holders and Aldoale's supply supports are named, not included. New parts are drawn from scratch round them |
 | Prefer thin square nuts for side insertion and hex nuts when loaded from the opposite face. Use heat-sets selectively when they solve a real access, retention or service problem. | Owner, clarified 2026-12-27 | Check the loading path, tool access and retention on each joint. Keep simple joints simple. |
 | PETG for frame and cases, ABS for EVA toolhead parts | 2026-12-29 | Owner confirmed EVA material. The CAD uses nominal dimensions. Verify compensation with the chosen ABS profile. |
-| No supports | Throughout; sharpest on 2026-12-26 | Original goal in P8. See P23 for the rear shell correction and the [FBS plate warning](../parts/eva-fbs-9mm/) |
+| No supports | Reaffirmed 2026-12-29 | [Required for every print, including fit checks](../AGENTS.md#design-every-printed-part-to-print-without-supports). See P8, P23 and K14. |
 | Match the neighbours: Squirrelbrain's and Rat Rig's style | 2026-12-25 ("quality matching aesthetics") | Cases follow his exterior. The PSU cap follows the idler's front facets |
 | kevin is black and yellow | 2026-12-24 | Pictures, KlipperScreen theme |
 | Measure in the files before asking | 2026-12-24 ("if i have to answer all these questions from the same files") | Frame positions are read from the model, and said to be so |
@@ -649,9 +649,10 @@ for physical fit. The riser bracket and earlier C920 hardware are retired.
   The printed motor block and idler keep their shapes. Sensorless homing
   remains at the idler. Allow about 70.6 mm more across the two straight
   belt runs. Measure with the actual 9 mm pulley and tensioner before cutting.
+- The carrier failed the support-free review. Its shoulder and shelves rely
+  on painted supports. Rework the geometry in SolidCraft before another slice.
 - Trial barrel projection is 5 mm. Verify the board, cable loop under the
-  motor, chain entry, tie access, beam nuts, focus and motion. Use the
-  painted supports in the Bambu review project. Physical validation remains
+  motor, chain entry, tie access, beam nuts, focus and motion. Physical validation remains
   open in [#54](https://git.farh.net/farhoodlabs/printer-kevin/issues/54).
 
 ## Power supply mount

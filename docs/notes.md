@@ -32,7 +32,8 @@ and the README disagree, the README is the newer. "printer-configs #NN" means a 
   toward the column. The two straight belt runs gain about 70.6 mm in total.
   The new carrier takes the chain base in its original position. The lens is 8 mm
   above the nozzle and points 12° down and 21° forward. The carrier and
-  both shells are unprinted. The lens in CAD is a trial gauge. Verify the actual
+  both shells are unprinted. The carrier needs a support-free redesign.
+  The lens in CAD is a trial gauge. Verify the actual
   barrel, field, wire path and focus before committing to this layout.
 - Kevin's accent filament is Inland Yellow PETG. The owner describes it as more orange than
   Bob's lemon yellow. The SolidCraft preview uses `#FFB51B` as an estimate.
